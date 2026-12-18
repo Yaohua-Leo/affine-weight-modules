@@ -1,0 +1,1073 @@
+% !TeX program = xelatex
+% Standalone source. No external figures or bibliography database.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Isomorphism of simple modules over the countable Weyl algebra},
+  pdfsubject={Finite restrictions, Borel covers and hypersmoothness}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\Weyl}{\mathcal W_\infty}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Sim}{\operatorname{Sim}}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\NF}{\operatorname{NF}}
+\newcommand{\id}{\operatorname{id}}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ad}{ad}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Simple modules over the countable Weyl algebra]{Isomorphism of simple modules\\
+over the countable Weyl algebra}
+\date{18 December 2026}
+\subjclass[2020]{16D60, 16S32, 03E15, 17B10}
+\begin{document}
+\begin{abstract}
+For the ordinary complex Weyl algebra on countably many pairs,
+isomorphism of simple modules is Borel bireducible with eventual
+equality of sequences of reals. For a finite Weyl algebra it
+reduces to eventual equality of binary sequences, with mutual
+reducibility in ranks at least two. The finite upper bound also
+holds for the enveloping algebra of a finite-dimensional complex
+Lie algebra with a finite group of Lie automorphisms adjoined.
+We prove that a cyclic submodule over a finite Weyl
+subalgebra has only scalar endomorphisms compatible with a sufficiently
+large finite restriction. This yields finite-dimensional parameter
+spaces on which bounded changes of cyclic vector have polynomial
+growth after fixing selected rational coordinates. We adapt a covering
+argument for hyperfiniteness to Borel metrics with uncountable balls.
+\end{abstract}
+\maketitle
+
+\section{The two bounds}\label{sec:main}
+Write \(E_0\) for eventual equality on \(2^\N\), and \(E_1\) for
+eventual equality on \((2^\N)^\N\). A Borel reduction \(E\le_B F\)
+is a Borel map preserving and reflecting equivalence. We write
+\(\sim_B\) for mutual reducibility. An equivalence relation is
+\emph{smooth} if it reduces to equality on a standard Borel space.
+It is \emph{hypersmooth} if it is an increasing countable union of
+smooth Borel equivalence relations. Equivalently, it reduces to
+\(E_1\), by listing one complete invariant for each relation in the
+union. A \emph{hyperfinite} relation is an increasing countable union
+of Borel equivalence relations with finite classes.
+
+All modules are nonzero unital left modules over \(\C\), with
+algebraic bases. For a countable-dimensional algebra \(A\) we write
+\(\Iso(A)\) for isomorphism of simple modules coded by column-finite
+matrices. This includes finite dimensions. Every simple module is
+cyclic and hence has at most countable dimension. Let \(A_n\) be the
+Weyl algebra with generators \(x_i,\partial_i\), \(1\le i\le n\),
+and relations
+\[
+ [\partial_i,x_j]=\delta_{ij},\qquad
+ [x_i,x_j]=[\partial_i,\partial_j]=0 .
+\]
+We take \(\Weyl=\bigcup_{n\ge1} A_n\), with finite words and sums.
+
+\begin{thm}\label{t:main}
+For unrestricted simple modules one has
+\[
+                       \Iso(\Weyl)\sim_B E_1 .
+\]
+In finite rank \(\Iso(A_n)\le_B E_0\) for all \(n\ge1\), and
+\(\Iso(A_n)\sim_B E_0\) for \(n\ge2\). For a finite-dimensional
+complex Lie algebra \(\g\) and a finite group \(\Gamma\) acting by
+Lie automorphisms,
+\[
+                  \Iso\bigl(U(\g)\rtimes\Gamma\bigr)\le_B E_0 .
+\]
+The finite upper bounds hold also for Borel families of these algebras
+when the parameter is retained as an equality coordinate.
+\end{thm}
+
+For the last assertion the dimensions and finite group tables are
+discrete data. The structure constants and matrices of the group
+action in specified bases must be Borel in a standard Borel parameter.
+Modules at distinct parameter values are declared inequivalent.
+A Borel restriction, for example to simple weight modules, inherits
+the corresponding upper bound.
+
+The number operators \(x_i\partial_i\) need not have a common
+eigenvector. For modules diagonal over these operators see
+\cite[Theorem~5]{FGM}. The infinite-rank lower bound is the
+restricted tensor product construction of \cite[\S3]{Iso},
+recalled below. In rank two we use the differential operator
+construction of \cite[Corollary~3.2 and Remark~5.1]{Zero}.
+Kechris and Louveau \cite[Theorem~4.2]{KL} show that \(E_1\) does
+not reduce to any orbit relation of a Borel action of a Polish
+group. In the other direction the theorem excludes a reduction of
+any nonhyperfinite countable Borel equivalence relation to
+\(\Iso(\Weyl)\), by the countable hypersmooth case of
+\cite[Theorem~5.1]{DJK}, recalled at the end.
+
+\subsection*{Outline}
+Choose a cyclic vector \(v\). Isomorphisms moving \(v\) in both
+directions by operators in \(A_n\) identify the subspaces
+\(A_nv\). The crucial observation is that for some finite \(m\ge n\)
+the pair
+\[
+                       A_nv\subseteq A_mv
+\]
+already has scalar endomorphisms, where endomorphisms of \(A_mv\)
+are \(A_m\)-linear and preserve \(A_nv\). We prove this using
+fractions of a subalgebra generated by a subset of the \(2n\)
+generators. The proof uses no Noetherian assertion about \(\Weyl\).
+
+For such pairs we choose coordinates for the cyclic presentation
+and maximize the number of rational coordinates within one space
+of presentations. Once their positions and values are fixed, only
+polynomially many presentations are reachable at bounded cost.
+In finite rank this yields a direct application of the polynomial
+growth results in \cite{GMRS}. For Borel graphs the polynomial
+growth bounds are due to Bernshteyn and Yu
+\cite[Corollaries~1.16 and~3.16]{BY}. For \(\Weyl\) one must also
+pass between different prefixes. Conley et al.\
+\cite[Theorem~7.3]{CJMST} prove hyperfiniteness for compatible
+sequences of proper Borel extended metrics of finite Borel
+asymptotic dimension. We adapt the cover construction of
+\cite[Lemma~4.3]{GMRS}, using analytic separation to treat
+uncountable balls, and arrange its uniformity hypotheses by
+restricting the allowed steps of a path. For the issue of
+uncountable classes and a different criterion using maps of
+bounded displacement see Schneider \cite[Remark~1.4 and
+Lemma~4.3]{Sch}.
+
+\section{Cyclic codes and their metrics}\label{sec:codes}
+In each algebra fix the ordered Poincar\'e--Birkhoff--Witt (PBW)
+monomials, with a group element on the right for a crossed product.
+All subspaces of a countable-dimensional algebra are coded by
+intersections with successive finite spans of its basis. Compatibility
+of intersections, the left ideal property, and all finite-dimensional
+linear calculations below are Borel by row reduction. For a proper
+left ideal \(I\) we take the first basis elements independent modulo
+\(I\), successively, to give a Borel basis of \(A/I\).
+
+Simplicity is Borel in the matrix codes. In detail, on a simple
+module \(V\) each endomorphism \(T\) is scalar. Otherwise \(T-z\)
+is invertible for all \(z\in\C\), and for \(w\ne0\) the vectors
+\((T-z)^{-1}w\) are linearly independent, by clearing denominators
+and factoring a nonzero polynomial in \(T\). This contradicts
+countable dimension. For independent \(w_1,\ldots,w_l\), the image
+of \(a\mapsto(aw_1,\ldots,aw_l)\) is all of \(V^l\). A proper
+submodule of that finite semisimple sum would be killed by a
+nonzero map to \(V\), giving a scalar linear dependence.
+Conversely this surjectivity on all finite initial segments of a
+basis implies simplicity. The elementary targets are tested by
+membership in successive finite spans of images of basis words.
+The same tests on the quotient codes show that the space \(X\)
+of maximal left ideals is standard Borel.
+
+For \(x\in X\) write \(I_x\) for its ideal, \(V_x=A/I_x\), and
+\(v_x=1+I_x\). One passes from a simple table to \(X\) by taking
+the annihilator of its first vector. We compare the quotients up to
+isomorphism, allowing that vector to move. In the parametrized case
+the algebra parameter is included in \(x\).
+
+For \(A=\Weyl\) let \(F_d^n\subset A_n\) be the span of monomials
+of total degree at most \(d\). In the finite case use just one
+prefix, the whole algebra \(A_n=A\), with \(n\) fixed. In a crossed
+product use the PBW filtration for \(d\ge1\) and \(F_0^n=\C1\).
+Always \(F_d^n F_e^n\subseteq F_{d+e}^n\).
+Set \(C_n(x)=A_n v_x\).
+
+Define \(\rho_n(x,y)\) to be the smallest \(d\ge0\) for which an
+isomorphism \(T\colon V_y\to V_x\) satisfies
+\begin{equation}\label{eq:cost}
+        Tv_y\in F_d^n v_x,\qquad T^{-1}v_x\in F_d^n v_y .
+\end{equation}
+Use \(+\infty\) when no such map exists, including across different
+algebra parameters. These are integer-valued Borel extended metrics.
+Indeed, distance zero means equality of ideals and composition adds
+at most the two costs. To test the bound \(d\), take the subspace of
+vectors in \(F_d^n v_x\) killed by a countable spanning set for
+\(I_y\). Its dimension is obtained from ranks on a finite number
+of columns with countably many rows. A nonzero vector gives an
+isomorphism by simplicity. Test the reverse direction independently.
+The two maps are inverse up to a nonzero scalar by the endomorphism
+calculation above. This justifies using the same \(T\) in
+\eqref{eq:cost}. For \(\Weyl\),
+\begin{equation}\label{eq:union}
+   \rho_{n+1}\le\rho_n,\qquad
+   V_x\simeq V_y\quad\Longleftrightarrow\quad
+                       \exists n\ \rho_n(x,y)<\infty .
+\end{equation}
+Finite \(\rho_n\) means precisely that under an isomorphism the two
+subspaces \(C_n\) correspond. The same is then true of every \(C_m\)
+for \(m\ge n\).
+
+\section{Rigidity on a finite restriction}\label{sec:rigid}
+For \(m\ge n\), a map of the pairs
+\((C_m(y),C_n(y))\to(C_m(x),C_n(x))\) is an \(A_m\)-linear map
+sending the indicated submodule into the indicated submodule.
+It is determined by the image of \(v_y\) in \(C_n(x)\).
+Call a pair \emph{rigid} if its endomorphisms are the scalar maps.
+The finite case, with \(m=n\) in the preceding convention,
+is rigid by simplicity.
+
+\begin{prop}\label{p:rigid}
+Let \(V\) be any simple \(\Weyl\)-module, \(0\ne v\in V\), and
+\(n\ge1\). For some \(m\ge n\) the pair \((A_m v,A_n v)\) is
+rigid. It stays rigid for every larger \(m\).
+\end{prop}
+\begin{proof}
+Among the \(2n\) generators choose a subset maximal under inclusion
+such that for the algebra \(B\) it generates the map \(b\mapsto bv\)
+is injective. The empty subset is allowed. The associated graded of
+\(B\) is a polynomial ring by PBW, so \(B\) is a domain. Two nonzero
+elements \(a,b\) have a common nonzero left multiple. In fact if
+their degrees are at most \(l\), the two spaces \(B_{\le d}a\) and
+\(B_{\le d}b\) have dimension \(\dim B_{\le d}\) and lie in
+\(B_{\le d+l}\), whose dimension divided by \(\dim B_{\le d}\)
+tends to one. The same holds on the right. We use the ordinary
+Ore division ring \(D\) of fractions
+\cite[Theorem~1.3]{Ore}.
+
+The \(B\)-torsion vectors form a \(B\)-submodule by the common
+multiple property. Every omitted generator \(y\) satisfies
+\([y,B]\subseteq B\), including those beyond the first \(n\) pairs.
+If \(bw=0\), \(b\ne0\), then \(byw=[b,y]w\) is torsion, so \(yw\)
+is torsion. This submodule of \(V\) omits \(v\) and must be zero.
+Thus \(V\) embeds in \(V_D=D\otimes_B V\). Indeed \(D\) as a right
+\(B\)-module is the directed union of \(b^{-1}B\), \(b\ne0\),
+and the transition maps after tensoring are left multiplications by
+nonzero elements of \(B\).
+
+Each omitted generator acts on \(V_D\) by
+\[
+ y(d\otimes w)=\delta_y(d)\otimes w+d\otimes yw,\qquad
+           \delta_y|_B=\ad y .
+\]
+The derivation extends by
+\(\delta_y(b^{-1})=-b^{-1}\delta_y(b)b^{-1}\), as follows also
+by extending \(b\mapsto b+\epsilon\delta_y(b)\) to fractions with a
+central square-zero \(\epsilon\). The formula respects the balanced
+tensor product. The derivations commute since brackets of generators
+are scalar, and vanish for all generators beyond the first \(n\)
+pairs. The formulas therefore respect the Weyl relations.
+
+Let \(y_1,\ldots,y_t\) be the omitted generators among the first
+\(2n\). By maximality, for each \(i\) there is a relation
+\[
+       \sum_{j=0}^{h_i} b_{ij} y_i^j v=0,\qquad
+       b_{ij}\in B,\quad b_{i h_i}\ne0,\quad h_i>0 .
+\]
+Here PBW puts \(B\) on the left, and injectivity excludes \(h_i=0\).
+The left \(D\)-span \(L=D(A_n v)\subset V_D\) is finite dimensional.
+It is spanned by \(y_1^{a_1}\cdots y_t^{a_t}v\) with \(a_i<h_i\).
+For a power outside this box, move \(h_i\) copies to the right,
+replace \(y_i^{h_i}v\) using the relation and move the coefficients
+back to the left. All correction terms decrease the total number
+of \(y\)'s, proving the assertion by induction.
+
+Consider the algebra \(R\) of complex-linear operators on \(D\)
+generated by left and right multiplications and the \(t\) derivations
+\(\delta_{y_i}\). We claim that \(R\) is left Noetherian.
+First \(B\otimes_\C B^\op\) is left Noetherian by its polynomial
+associated graded. Every element of \(D\otimes_\C D^\op\) can be
+multiplied on the left by a unit \(b\otimes c^\op\), with
+\(b,c\in B\setminus\{0\}\), to lie in \(B\otimes_\C B^\op\).
+Use common left denominators in the first factor and common right
+denominators in the second. Thus every left ideal is generated by
+its contraction, proving left Noetherianity. Its image, the algebra
+of sums of left and right multiplication products, is left
+Noetherian as well. Filtering \(R\) by the number of derivations,
+the associated graded is a quotient of a polynomial algebra in
+\(t\) central variables over this image, by the Leibniz rule and
+commutation of the derivations. The Hilbert basis argument for
+central variables and passage from graded to filtered rings prove
+the claim.
+
+Choose a left \(D\)-basis of \(L\) and extend it to one of \(V_D\).
+For \(u\in L\) with coordinate column \(\xi\in D^r\), every
+coordinate of \(a u\), \(a\in\Weyl\), has the form
+\(\sum_{i=1}^r P_i(\xi_i)\) with \(P_i\in R\). Indeed a generator
+in \(B\) acts by left multiplication. For an omitted generator the
+coefficients of the images of basis elements multiply the coordinates
+on the right, in addition to the derivation term. This property is
+preserved under finite sums and products.
+
+Take all rows \((P_1,\ldots,P_r)\) obtained in this way from
+\(a\in\Ann_{\Weyl}v\). Their left \(R\)-span in \(R^r\) is
+generated by finitely many of the rows. Choose \(m\ge n\) so the
+corresponding elements \(a\) all belong to \(A_m\). It follows that
+for \(u\in A_n v\),
+\[
+  (\Ann_{A_m}v)u=0\quad\Longrightarrow\quad
+                         (\Ann_{\Weyl}v)u=0 .
+\]
+The last condition says that \(v\mapsto u\) defines an endomorphism
+of \(V\), so \(u\in\C v\). This proves rigidity and the assertion
+for larger \(m\).
+\end{proof}
+
+\section{Finite-dimensional parameter spaces}\label{sec:parameters}
+We need a polynomial bound for certain finite constructible sets,
+and a Borel choice for countably many algebraic conditions in a
+fixed finite tuple. Here constructible means a finite Boolean
+combination of complex polynomial equalities.
+
+\begin{lem}\label{l:eliminate}
+\leavevmode
+\begin{enumerate}
+\item Fix \(q\). In \(\C^q\) let \(S\) be the set defined by
+      \(p_i=0\) for all \(i\) and \(q_j\ne0\) for at least one \(j\),
+      with finite lists of polynomials of degree at most \(D\ge1\).
+      If \(S\) is finite, then \(|S|\) is bounded by a polynomial
+      in \(D\) depending only on \(q\).
+\item Finite systems of constructible conditions can be projected
+      effectively by field operations and equality tests. Given a
+      countable list of constructible conditions in finitely many
+      complex unknowns, with coefficients Borel in a parameter,
+      existence of a simultaneous solution is Borel. Where one
+      exists it can be chosen Borelly.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For the first assertion replace the two lists by bases of their
+complex spans. Each now has at most \((D+1)^q\) members. In projecting
+out a variable \(t\), fix \(j\) and specialize the other variables.
+There is a common root of the \(p_i\) where \(q_j\) does not vanish
+if and only if
+\begin{equation}\label{eq:univariate}
+                     q_j^D\notin (p_i)_i\subseteq\C[t].
+\end{equation}
+This follows by factoring the greatest common divisor, including
+the unit case. If all \(p_i\) vanish identically it says exactly
+that \(q_j\) is not the zero polynomial. For membership it suffices
+to allow multipliers of degree at most \(D^2+2D\). In a representation
+choose a nonzero \(p_i\) and reduce the other multipliers modulo it.
+The remaining product with \(p_i\) then has degree at most
+\(\max(D^2,2D)\). The all-zero case needs only zero multipliers.
+
+Thus \eqref{eq:univariate} asks whether adjoining one column
+increases the rank of a coefficient matrix. Its sizes and entry
+degrees are polynomially bounded in \(D\) for fixed \(q\). For
+each possible original rank \(a\), require all \((a+1)\)-minors
+of the original matrix to vanish and some \((a+1)\)-minor of the
+augmented matrix to be nonzero. The original rank is then exactly
+\(a\). This gives polynomially many sets of the initial form and
+of polynomially bounded degree, allowing all \(j\). A long list of
+minors is harmless since one can again take a basis of each span.
+Repeat in the fixed number of variables. A finite subset of the
+line so obtained is bounded in size by summing the degree bounds
+of its nonempty pieces, each of which requires some nonzero
+polynomial equation. Apply this to each coordinate projection
+and multiply the bounds. Dimension zero is immediate.
+
+The same argument, without the size estimate or the basis
+shortening, projects any constructible set by taking finite unions.
+It works with the coefficients as parameters. Consider now the
+first \(l\) conditions of an infinite list and project their solutions
+to the first coordinate. If every finite initial list is solvable,
+these are decreasing nonempty constructible subsets of the line.
+They are finite or cofinite. If some is finite, their intersection
+is nonempty and one may choose a surviving element. Otherwise
+one avoids a countable union of finite sets. The finite and
+cofinite alternatives are Borel by the univariate equations.
+Finite sets are enumerated Borelly by Luzin--Novikov
+\cite[Theorem~14.6]{Tse}. To avoid a countable list of points,
+choose nested closed discs with centers in \(\Q+i\Q\) and positive
+rational radii tending to zero, at each step inside the preceding
+interior and missing the next point. Use the first allowable choice
+in a fixed enumeration. This gives a Borel first coordinate.
+Substitute it and repeat. Finite initial solvability is retained
+at each step, proving both the test and the selection assertion.
+\end{proof}
+
+\subsection*{Charts for proper left ideals}
+Fix the algebra \(A_m\) and the subalgebra \(A_n\) for \(m\ge n\).
+In finite rank we allow \(A_m=A_n=U(\g)\rtimes\Gamma\).
+Use the degree-lexicographic order on PBW monomials. In a crossed
+product regard the ring as a free left \(U(\g)\)-module with basis
+\(\Gamma\), breaking monomial ties by an order of the group elements
+with the identity first. In this paragraph a \emph{component} refers
+to a group element, and there is just one component in the ordinary
+PBW case. Left multiplication by a PBW monomial without a group
+factor adds its exponent
+to the leading exponent without changing the component. Indeed
+all commutator corrections have smaller total degree.
+
+Fix in each component the finite antichain of minimal leading
+exponents of a left ideal. Finiteness follows from the monomial
+ideal property and Dickson's lemma. Call a monomial normal if it
+is outside these upward closures. For every minimal exponent
+use a monic relation with that leading term and only smaller
+normal monomials in its tail. These relations are unique for a
+given ideal, by reduction and the independence of normal monomials.
+Their coefficients are a finite tuple \(z\in\C^q\). We call the
+fixed monomial data a \emph{chart} \(h\), and its admissible
+parameter space \(Z_h\). We always exclude a leading monomial
+equal to \(1\), so the ideal is proper.
+
+\begin{lem}\label{l:chart}
+The spaces \(Z_h\) are constructible. The chart and tuple for a
+given ideal are Borel in its subspace code. In a fixed chart the
+normal form \(\NF_z\) of an element of degree at most \(D\) is
+linear in its coefficients with polynomial entries in \(z\), of
+degrees polynomially bounded in \(D+1\).
+\end{lem}
+\begin{proof}
+We recall the PBW Gr\"obner basis argument
+\cite[Proposition~3.1, Corollary~3.2 and the criterion after
+Definition~3.3]{AL}. To reduce, process every monomial of degree
+at most \(D\) in descending order. At each reducible term subtract
+its current coefficient times a fixed monomial left multiple of a
+monic relation with that leading monomial. Each step raises the
+coefficient degrees in \(z\) by at most one. The number of steps
+is bounded by the number of monomials up to \(D\), a polynomial
+for fixed \(h\).
+
+For two leading terms in the same component take the difference
+of their monic multiples at the coordinatewise maximum of the
+exponents. It suffices that every such difference reduce to zero.
+Indeed a cancellation at any common higher term is a sum of
+monomial multiples of these differences up to strictly lower
+terms, since reordering the multipliers produces only lower terms.
+Replacing each difference by its reduction expresses the cancellation
+using smaller leading terms. Induction eliminates all cancellations
+above the leading term of an element of the generated submodule.
+This proves the criterion also for the free module with several
+components. In the crossed product require additionally that the
+left product of each relation by each group element reduce to zero.
+This gives stability of the generated submodule under the group,
+since the group acts on \(U(\g)\) by automorphisms. These are
+finitely many polynomial tests. Finally the leading terms and the
+tails of the reduced relations are read off by row reduction on
+successive finite spans. This is Borel, since equality with each of
+the countably many choices of leading data is a countable test.
+\end{proof}
+
+For \(z\in Z_h\) write \(I_z\) for the ideal of \(A_m\),
+\(M_z=A_m/I_z\), \(w_z=1+I_z\), and
+\[
+                         P_z=(M_z,A_nw_z).
+\]
+The indices \(m,n\) are understood whenever a chart is used.
+We put \(z\sim_d z'\) if the pairs are isomorphic with the two
+cyclic vectors related by \eqref{eq:cost}, using \(w\) in place
+of \(v\). We allow distinct charts for this definition. Write
+\(z\sim z'\) if this holds for some \(d\). We refer to pairs at
+finite prefixes as finite pairs. Their modules need not be simple
+or finite dimensional.
+
+\begin{lem}\label{l:rank}
+Each bounded test \(z\sim_d z'\) is constructible. Rigidity is a
+countable intersection of constructible conditions. Moreover,
+for a fixed chart \(h\), a rigid \(z\in Z_h\) and \(d\ge1\), the set
+\[
+                    \{y\in Z_h:y\sim_d z\}
+\]
+is a union of polynomially many sets of the form in
+Lemma~\ref{l:eliminate}(1), with polynomial bounds in \(d\)
+on all degrees. The bounds are uniform in \(z\).
+\end{lem}
+\begin{proof}
+For \(a\in F_d^n\) the formula \(w_y\mapsto a w_z\) gives a
+map of pairs \(P_y\to P_z\) exactly when
+\begin{equation}\label{eq:hom}
+                  \NF_z(g a)=0
+           \qquad(g\text{ a reduced relation at }y).
+\end{equation}
+Let \(L_{zy}\) be this linear system in \(a\), with the bound \(d\)
+implicit. Use \(L_{yz}\) for the reverse map \(w_z\mapsto b w_y\).
+The inverse identities are
+\[
+                 \NF_z(ba-1)=0,\qquad \NF_y(ab-1)=0.
+\]
+Projection of these constructible tests proves the first assertion.
+With \(y=z\) the dimension of bounded endomorphisms is
+\(\dim\ker L_{zz}-\dim\ker(\NF_z|_{F_d^n})\), since a map is
+determined by the actual image of \(w_z\). Requiring this difference
+to be one at every \(d\) proves the second assertion.
+
+For the quantitative claim impose on \(y\) the dimension-one
+endomorphism test just at \(2d\). It is necessary for a pair
+isomorphic to the rigid \(P_z\). Let \(\epsilon_z\) select the
+coefficient of \(1\) in the normal form, so \(\epsilon_z(1)=1\).
+The further condition needed is that the bilinear pairing
+\begin{equation}\label{eq:pairing}
+          (b,a)\longmapsto\epsilon_z(ba)
+                 \quad\text{on }\ker L_{yz}\times\ker L_{zy}
+\end{equation}
+be nonzero. Indeed the composite on \(P_z\) is scalar by rigidity,
+and a nonzero scalar composite ensures that the other composite
+is nonzero. The latter has cost at most \(2d\), so is also scalar.
+The two scalars agree by associativity and one can rescale a map
+without changing either degree bound.
+
+Write \(Q\) for the matrix of the pairing before restriction.
+Its rank on the two kernels equals
+\[
+ \rank\begin{pmatrix} Q & L_{yz}^{\,t}\\ L_{zy}&0\end{pmatrix}
+                       -\rank L_{yz}-\rank L_{zy}.
+\]
+This follows by choosing bases adapted to the kernels. Thus only
+a fixed number of ranks need be stratified. All matrix dimensions
+are polynomially bounded since the products reduced have degrees
+at most \(2d\) plus a chart constant. Lemma~\ref{l:chart} gives
+polynomial degree bounds for their entries and hence their minors.
+For each rank value impose vanishing of all larger minors and
+nonvanishing of some minor of that rank. Intersecting finitely
+many such tests again gives the form of Lemma~\ref{l:eliminate}(1),
+by taking products among the nonvanishing lists. Only polynomially
+many rank tuples occur. The fixed tests for \(Z_h\) do not affect
+the estimate.
+\end{proof}
+
+\subsection*{Fixing rational coordinates}
+For \(z\in Z_h\) put
+\[
+        r(z)=\max\{\#\{i:y_i\in\Q\}:y\in Z_h,\ y\sim z\}.
+\]
+The comparison is restricted to this one chart. Fix
+\(J\subseteq\{1,\ldots,q\}\) and \(a\in\Q^J\). Say that \(y\) is
+in the \emph{slice} \((J,a)\) if \(y_J=a\) and \(r(y)=|J|\).
+
+\begin{prop}\label{p:polynomial}
+If \(P_z\) is rigid and \(r(z)=|J|\), then
+\[
+                \#\{y\in Z_h:y_J=a,\ y\sim_d z\}
+                       \le C(1+d)^b
+\]
+for constants depending only on the fixed chart and algebra sizes.
+\end{prop}
+\begin{proof}
+The set is constructible. If infinite, some coordinate outside
+\(J\) has infinite projection. An infinite constructible subset of
+the complex line is cofinite, and thus contains a rational number.
+This increases the number of rational coordinates while leaving the
+ones in \(J\) fixed, a contradiction. Apply Lemma~\ref{l:eliminate}(1)
+to the pieces in Lemma~\ref{l:rank} with the extra linear equalities.
+\end{proof}
+
+\section{The bound for a fixed prefix}\label{sec:fixed}
+Return to \(X\). Write \(z_m(x)\) for the chart parameter of
+\(I_x\cap A_m\), retaining the chart. The finite pair of \(x\)
+is \(P_{z_m(x)}\). Fix \(n\le m\) and a chart \(h\), a set \(J\)
+and a rational tuple \(a\) as above. Define
+\[
+ Y=Y(n,m,h,J,a)=
+ \{x\in X:z_m(x)\in Z_h,\ P_{z_m(x)}\text{ rigid},
+                      \ z_m(x)_J=a,\ r(z_m(x))=|J|\}.
+\]
+This is Borel. In fact the condition \(r(z)\le l\) is a countable
+intersection of constructible tests. For every \(d\), every \(l+1\)
+indices and rational values there, exclude existence of an
+equivalent tuple in \(Z_h\) with those values and cost at most \(d\),
+using Lemmas~\ref{l:eliminate} and~\ref{l:rank}.
+
+\begin{lem}\label{l:transfer}
+Suppose \(P_{z_m(x)}\) is rigid. Every parameter \(y\sim_d z_m(x)\)
+of a finite pair comes from a unique \(x'\in X\) with
+\(\rho_n(x,x')\le d\) and \(z_m(x')=y\). Consequently the restriction
+of \(\rho_n\) to \(Y\) has uniformly polynomial ball growth.
+\end{lem}
+\begin{proof}
+Take inverse maps with \(w_y\mapsto u v_x\) and \(v_x\mapsto b w_y\)
+for \(u,b\in F_d^n\). Then \(b u v_x=v_x\). Set
+\(I_{x'}=\Ann_A(u v_x)\). This ideal is maximal by simplicity and
+its restriction to \(A_m\) equals \(I_y\), since the finite map
+is injective. The same \(u,b\) witness the bound on \(\rho_n\).
+Any other such identification restricts to another isomorphism
+of the same finite pairs. They differ by a scalar by rigidity,
+giving the same full annihilator. Conversely every \(x'\) within
+the indicated distance restricts to such a finite pair. Now
+Proposition~\ref{p:polynomial} counts the entire ball in \(Y\),
+including the data beyond \(m\), by this uniqueness.
+\end{proof}
+
+\begin{prop}\label{p:fixed}
+For every fixed \(n\), the relation
+\(x\,R_n\,y\Longleftrightarrow\rho_n(x,y)<\infty\)
+is Borel reducible to \(E_0\).
+\end{prop}
+\begin{proof}
+Choose the least \(m\ge n\) giving rigidity, and the first chart
+in a fixed enumeration realized by a pair isomorphic to this
+finite pair. Both are \(R_n\)-invariant. The first exists by
+Proposition~\ref{p:rigid} or by simplicity in the finite case.
+For the second, existence in a prescribed chart is a countable
+union over \(d\) of constructible tests, using both charts in
+Lemma~\ref{l:rank}. Within the chosen chart maximize the number
+of rational coordinates and take the first possible positions
+and rational values realizing the maximum. The tests are of
+the same kind. By Lemma~\ref{l:eliminate}(2) choose witnesses
+at the first successful degree and form the full ideal in
+Lemma~\ref{l:transfer}. This gives a Borel map into the countable
+disjoint union of the \(Y\)'s, with the same indices for
+\(R_n\)-equivalent inputs. It reduces \(R_n\) to finite distance
+in that union, using \(\rho_n\) on each part and infinite distance
+between parts.
+
+On each part the finite-distance relation is hyperfinite by
+the polynomial growth case of \cite[Theorem~A]{GMRS}, applied to
+the constant sequence of metrics. The disjoint union is hyperfinite.
+For clarity, we give the usual reduction of a hyperfinite relation
+to \(E_0\), cf.\ \cite[Theorem~7.1]{DJK}. Write it as the union of
+increasing finite Borel equivalence relations \(H_j\), beginning
+with equality at \(j=0\). Give the space an injective Borel label
+in \(2^\N\). At stage \(j\ge1\) record the finite tree of partitions
+of the \(H_j\)-class by the \(H_i\), \(i\le j\). At each vertex
+order its children by the least full label below each. Record the
+first \(j\) bits of every leaf label and, separately, the index
+of the child of the root containing the input. These finite data
+are Borel by Luzin--Novikov and are eventually identical for
+equivalent points. If two records agree from stage \(j_0\) onward,
+then at every stage \(j>j_0\) the child indices from \(j\) down
+through \(j_0+1\) locate the two \(H_{j_0}\)-classes in identical
+positions. Their finite sets of labels agree to every precision,
+so the classes coincide. Code the natural number at stage \(j\)
+by a single one in row \(j\) of a binary array, and enumerate the
+array by \(\N\). This reduces eventual equality of the finite
+records to \(E_0\).
+\end{proof}
+
+In the finite case \(R_n\) is full isomorphism. This proves the
+finite upper bounds in Theorem~\ref{t:main}. For the parametrized
+version, include the discrete algebra sizes in the chart index and
+the algebra parameter in every point of \(Y\). The estimates on
+numbers and degrees of equations use the sizes of the multiplication
+tables and the filtration, independent of their scalar entries.
+The field tests are Borel with these entries as coefficients.
+
+\subsection*{Sharpness from rank two}
+The companion construction \cite[Corollary~3.2, \S5 and
+Remark~5.1]{Zero} supplies a Borel family of simple \(A_2\)-modules
+\(M_\lambda\), \(\lambda\in\mathbb R\), with
+\[
+       M_\lambda\simeq M_\mu\quad\Longleftrightarrow\quad
+                \lambda-\mu\in\mathbb Z+\sqrt 2\,\mathbb Z ,
+\]
+and a continuous reduction of \(E_0\) to this parameter relation.
+The operator used there is
+\[
+    t\partial_t+\sqrt2\,s\partial_s+
+                   \bigl(ts(1+t+s)\bigr)^{-2}.
+\]
+The cited restriction to \(A_2\) is essential since the displayed
+operator uses a denominator. For \(n>2\) tensor the family with
+the polynomial representation on the last \(n-2\) variables.
+In a nonzero vector, differentiate according to the exponents
+of a term of maximal total degree. This isolates a nonzero
+constant with coefficient in \(M_\lambda\). The first
+two pairs generate the whole coefficient module and multiplication
+gives all monomials. This proves simplicity. The joint kernel of
+the added derivatives recovers \(M_\lambda\), and the tensor
+matrices are Borel. This proves sharpness for all \(n\ge2\).
+The finite upper bound is independent of the companion construction.
+
+\section{Smooth covers with uncountable balls}\label{sec:covers}
+We now give the passage from metric covers to hypersmoothness.
+This step will be used for a sequence of modified metrics, not
+directly for the sets \(Y\) of the previous section.
+
+Let \(D\) be a Borel extended metric with values in
+\(\NN\cup\{\infty\}\) on a standard Borel space \(X\).
+A \emph{family} will be specified by a partial Borel map to a
+standard Borel label space, with Borel domain. Its members are
+the nonempty fibers. The family is \(s\)-separated if points
+in distinct members are at distance greater than \(s\).
+A \emph{smooth \((s,d)\)-cover} is a finite list of \(s\)-separated
+families with each member of diameter at most \(d\), whose domains
+cover \(X\). The number of families is called the number of colors.
+This agrees with the usual Borel covers of bounded diameter on a
+locally finite metric space, since a Borel family of disjoint finite
+sets has Borel labels given by their least elements in a Borel order.
+
+\begin{lem}\label{l:enlarge}
+Suppose a family \(\mathcal A\) is \(s\)-separated, with diameters
+at most \(d\), and \(s\ge2r\).
+\begin{enumerate}
+\item It has a Borel enlargement containing the closed \(r\)-ball
+      about each member, with the same label there, separation
+      \(s-2r\), and diameter bound \(d+2r\).
+\item Given a smooth cover \(\mathcal U\) with diameter bound \(r\),
+      it has an enlargement with those same bounds, each enlarged
+      member a union of members of \(\mathcal U\). Every member
+      of \(\mathcal U\) meeting an original member is included
+      with that original label.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+We use the following consequence of analytic separation
+\cite[Theorem~13.6]{Tse}. If a symmetric analytic conflict
+relation \(C\) on a standard Borel space has no pair inside an
+analytic set \(S\), choose a Borel \(T_1\supseteq S\) disjoint
+from \(C[S]\), where \(C[S]\) is the set of neighbors of \(S\).
+Then \(C[T_1]\) is analytic and disjoint from \(S\). Separate once
+more to get a Borel \(S\subseteq T_2\subseteq T_1\) disjoint from
+\(C[T_1]\). Thus \(T_2\) contains no conflict pair.
+
+In (1) use candidate pairs \((x,t)\) of a point and a label.
+They designate the singleton \(\{x\}\) with label \(t\). Let \(S\)
+consist of those pairs for which \(x\) is within \(r\) of some
+point of original label \(t\). In (2) take candidate pairs
+\(((i,u),t)\) designating the entire member with label \(u\) of
+the \(i\)-th family of \(\mathcal U\), to be given label \(t\).
+Allow empty members in the ambient parameter space. Let \(S\)
+consist of those candidates where the designated member meets the
+original fiber of \(t\). These sets \(S\) are analytic.
+
+Declare two candidates in conflict if the same object has two
+different labels, or if two points of their designated sets violate
+the desired separation for distinct labels or the diameter bound
+for equal labels. This is analytic since the membership tests are
+Borel. There is no conflict inside \(S\), by the triangle inequality.
+Take \(T_2\) as above. Its projection onto objects and the unique
+label there are Borel by Luzin--Novikov. In (2) give a point the
+assigned label of any one of the finitely many members containing
+it that have received a label. All such labels agree by separation.
+This proves the two claims. Extra assignments made by separation
+still satisfy the bounds and, in (2), are made on whole members.
+\end{proof}
+
+\begin{prop}\label{p:smooth}
+Let \(D_1\ge D_2\ge\cdots\) be integer-valued Borel extended
+metrics on \(X\). Suppose that for each \(k\) some finite number
+\(c_k\ge1\) of colors suffices for smooth \((s,d)\)-covers in
+\(D_k\) at every integer separation \(s\ge1\), where \(d\) may
+depend on \(s,k\). Then
+\[
+                 \bigcup_{k\ge1}\{(x,y):D_k(x,y)<\infty\}
+\]
+is hypersmooth.
+\end{prop}
+\begin{proof}
+We adapt \cite[Lemma~4.3 and Remark~4.4]{GMRS}. Their metric
+argument uses locally finite or locally countable balls.
+Lemma~\ref{l:enlarge} supplies the Borel operations needed here.
+Put \(d'_0=1\). At stage \(k\) choose integers
+\[
+ s_k\ge 4(c_{k+1}+1)d'_{k-1},\qquad
+ d_k\ge k,\qquad d'_k=d_k+4(c_{k+1}+1)d'_{k-1}
+\]
+where \(d_k\) is large enough for an \((s_k,d_k)\)-cover
+\((\mathcal W^k_j)_{1\le j\le c_k}\) in \(D_k\).
+All \(c_k\) are fixed before choosing the separations.
+
+Build a matrix \((\mathcal U^k_{ij})\) of families with
+\(c_{k+1}+1\) rows and \(c_k\) columns. Every row is a smooth
+cover with diameter bound \(d'_k\). In the first matrix use the
+chosen cover in every row. For \(k\ge2\) use \(r=d'_{k-1}\).
+In column \(j\), enlarge \(\mathcal W^k_j\) by
+Lemma~\ref{l:enlarge}(2) with row \(j\) of the preceding matrix,
+to get \(\mathcal U^k_{1j}\). The row used has diameter bound
+\(r\) also in \(D_k\), since \(D_k\le D_{k-1}\). Obtain each
+subsequent entry in the column by (1) of that lemma followed by
+(2) with the same preceding row. At most \(4r\) of separation
+is lost per row and at most \(4r\) is added to the diameter.
+The choices ensure the hypotheses at every operation and leave
+nonnegative separation. Each row enlarges the original cover.
+
+Say that a family divides a pair if one of its members contains
+just one point of the pair. For a pair at \(D_k\)-distance at most
+\(r\), each column divides the pair in at most one row. After
+a division the next entry contains both points in one member,
+and every later entry keeps them together. Also a division in
+column \(j\) requires some division by row \(j\) of the preceding
+matrix, since the new members are unions of members of that row.
+
+Fix a pair with \(D_l(x,y)<\infty\). For all sufficiently large
+\(k\) we have \(D_k(x,y)\le d'_{k-1}\). Let \(u_k\) count all
+entries dividing the pair, and \(v_k\) those in the last row.
+For these large \(k\), each dividing entry comes from a different
+column, hence can be charged to a distinct dividing entry in the
+preceding matrix, never in its last row. Thus
+\[
+                          u_k\le u_{k-1}-v_{k-1}.
+\]
+It follows that \(v_k=0\) eventually. Conversely if every \(D_k\)
+is infinite on a pair, each last row divides it by coverage and
+finite diameter. Record the tuple of labels of the last row,
+using an extra symbol for absence from a domain. The tuples are
+Borel and agree eventually exactly for the asserted relation.
+Coding each tuple in \(2^\N\) proves the result.
+\end{proof}
+
+\section{Putting the prefixes together}\label{sec:glue}
+Let \(A=\Weyl\). We will construct decreasing Borel metrics to
+which Proposition~\ref{p:smooth} applies. We need bounds on the
+number of colors at arbitrarily large separation with the metric
+fixed. Neither the size of a presentation nor a degree witnessing a
+change of cyclic vector is uniformly bounded over \(X\).
+
+\subsection*{Countably many restrictions at each prefix}
+For each \(n\) enumerate the sets \(G=G(n,m,h,J,a,e)\), where
+\(m\ge n\), \(h,J,a\) are as in Section~\ref{sec:fixed}, and
+\(e\ge1\) is an integer. The conditions on \(x\) are
+\begin{equation}\label{eq:G}
+\begin{gathered}
+    z=z_m(x)\in Z_h,\qquad P_z\text{ rigid},\qquad r(z)\le |J|,\\
+    \exists y\in Z_h\quad y_J=a,\quad y\sim_e z .
+\end{gathered}
+\end{equation}
+The last condition forces \(r(z)=|J|\). These Borel sets cover
+\(X\) for each \(n\). Indeed choose a rigid \(m\), use the actual
+chart of \(x\) there, and maximize the number of rational coordinates
+in that chart among isomorphic finite pairs. The maximizing pair
+has a finite cost.
+
+Each \(G\) in its restricted \(\rho_n\) metric has smooth covers
+at every separation with a fixed finite number of colors. To see
+this, use Lemmas~\ref{l:eliminate} and~\ref{l:transfer} to choose
+Borelly \(\psi(x)\) in the associated \(Y\) with
+\(\rho_n(x,\psi(x))\le e\). By Lemma~\ref{l:transfer} that space
+has uniformly polynomial ball growth. Hence for some integer \(b\)
+it has Borel covers with at most \(b+1\) colors at every separation,
+by \cite[Corollary~3.10]{GMRS}. The result there for sufficiently
+large separations gives all smaller separations too. Members have
+uniformly bounded finite diameter, and so are finite and have
+Borel labels. Pull back the families at separation \(s+2e\)
+under \(\psi\). Distinct members of any one family are then more
+than \(s\) apart, and their diameter bound increases by at most
+\(2e\).
+
+\subsection*{A sequence of path metrics}
+Let \(X_{n,k}\) be the union of the first \(k\) sets in this
+enumeration for \(n\). For \(k\ge1\), allow a step of index \(n\le k\)
+from \(x\) to \(y\) if both belong to \(X_{n,k}\) and
+\(\rho_n(x,y)<\infty\). Its length is \(\rho_n(x,y)\).
+Define \(D_k\) by shortest path length with these steps, allowing
+the empty path and putting \(D_k=\infty\) between unconnected
+points. This is the restriction of allowed steps used in the
+proof of \cite[Theorem~4.10]{GMRS}. We have
+\begin{equation}\label{eq:metric}
+  D_k\ge D_{k+1},\qquad
+  \exists k\ D_k(x,y)<\infty
+               \quad\Longleftrightarrow\quad V_x\simeq V_y .
+\end{equation}
+Indeed each step preserves equivalence. Conversely, if \(\rho_n\)
+is finite on a pair, then for all sufficiently large \(k\) the
+pair is allowed as a single step of index \(n\).
+
+\begin{lem}\label{l:paths}
+Each \(D_k\) is Borel. For \(n\le k\) and \(l\in\NN\) the set of
+\(x\) with \(D_k(x,X_{n,k})\le l\) is Borel. On that set one can
+choose Borelly an endpoint in \(X_{n,k}\) at distance at most \(l\).
+\end{lem}
+\begin{proof}
+For fixed \(l\) it suffices to test paths with at most \(l\)
+nontrivial steps. Fix their number \(t\), their indices \(n_i\),
+and positive integer bounds \(d_i\) on their costs with
+\(\sum_{i=1}^t d_i\le l\). The empty path is tested directly.
+Realize the successive cyclic vectors inside \(V_x\) as
+\begin{equation}\label{eq:path}
+   w_0=v_x,\qquad w_i=u_i w_{i-1},\qquad b_i w_i=w_{i-1},
+            \qquad u_i,b_i\in F_{d_i}^{n_i}.
+\end{equation}
+These equations ensure \(w_i\ne0\). Conversely any path with
+the specified bounds admits this form. Transport each next vector
+into \(V_x\) using an isomorphism realizing its step, composed
+with the preceding identification. The inverse bound in that
+same step gives \(b_i\). The \(i\)-th point is then
+\(\Ann_A w_i\).
+
+We verify that the remaining tests are a countable conjunction
+of constructible conditions in finitely many variables. For each
+membership in a finite union \(X_{n_i,k}\) fix one of its summands
+\eqref{eq:G}, on each end of each step. For membership of
+\(\Ann_A w_i\) in such a summand add the finitely many variables
+of its chart \(Z_h\). Require the reduced relations to kill \(w_i\)
+and all finite lists of distinct normal monomials to have linearly
+independent images on \(w_i\). Together with admissibility of the
+chart this says precisely that its ideal is \(\Ann_{A_m}w_i\).
+The rigidity and \(r(z)\le |J|\) conditions are countable
+intersections of constructible tests, as proved above. The last
+condition in \eqref{eq:G} is constructible by projection.
+
+For a specified final point \(y\) require on each finite initial
+span of the algebra that the kernel of \(a\mapsto a w_t\) equal
+the intersection with \(I_y\). These are again countably many
+rank tests. For an endpoint constrained only by membership in
+\(X_{n,k}\), use the same finite choice of a summand and the
+chart tests just given. In each test only a fixed finite list
+of vectors of \(V_x\) occurs with polynomial coefficients in the
+unknowns, by expanding \eqref{eq:path}. Their linear relations
+in \(V_x\) are Borel in \(x\). This handles the column-finite
+coding even when supports of these vectors vary with \(x\).
+
+Apply Lemma~\ref{l:eliminate}(2), then take the finite union over
+the discrete choices. A solution for the first successful choice
+gives a Borel endpoint by taking the full annihilator of \(w_t\).
+This also proves Borelness of the bounded distance tests, hence
+of \(D_k\).
+\end{proof}
+
+\begin{lem}\label{l:mixed}
+For each \(k\) a fixed finite number of colors suffices for
+smooth covers of \(D_k\) at all integer separations \(s\ge1\).
+\end{lem}
+\begin{proof}
+Fix \(s\) and put \(r_j=(j+1)s\) for \(1\le j\le k\). Assign to
+each \(x\) the largest \(j\le k\) such that
+\[
+                           D_k(x,X_{j,k})\le r_j .
+\]
+If there is none, the point is isolated at infinite distance from
+every other point, since it has no incident step. Use one color
+of singleton members for these points. Otherwise choose
+\(z_x\in X_{j,k}\) with \(D_k(x,z_x)\le r_j\) by
+Lemma~\ref{l:paths}, and assign it the first of the \(k\)
+summands \(G\) containing \(z_x\).
+
+Suppose \(x,x'\) have the same assigned \(j\) and
+\(D_k(x,x')\le s\). A path of length at most \(r_j\) from \(x\)
+to \(z_x\) cannot use a step of index \(h>j\). Reaching its first
+endpoint would put \(x\) within \(r_j\le r_h\) of \(X_{h,k}\).
+The same argument works for \(x'\) and for a path of length at
+most \(s\) between the two points. All these steps have costs
+dominating \(\rho_j\), since their indices are at most \(j\).
+Thus
+\begin{equation}\label{eq:near}
+                       \rho_j(z_x,z_{x'})\le 2r_j+s.
+\end{equation}
+
+Use separate colors for each pair \((j,G)\). On its assigned
+points pull back along \(x\mapsto z_x\) a smooth \(\rho_j\)-cover
+of \(G\) at separation \(2r_j+s\). Equation~\eqref{eq:near}
+gives separation greater than \(s\) in \(D_k\). If two chosen
+points \(z_x,z_{x'}\) lie in one member of diameter bound \(d\),
+then \(D_k(z_x,z_{x'})\le d\), because both points lie in
+\(X_{j,k}\) and the direct step of index \(j\) is allowed.
+The pulled-back member therefore has diameter at most \(d+2r_j\).
+Only finitely many bounds are used, and the sum of the color
+counts plus one is independent of \(s\).
+\end{proof}
+
+By \eqref{eq:metric} and Lemmas~\ref{l:paths}--\ref{l:mixed},
+Proposition~\ref{p:smooth} proves \(\Iso(\Weyl)\le_B E_1\).
+
+\subsection*{The reverse reduction}
+For \(a=(a_j)_{j\ge1}\in\C^\N\) let \(N_a\) be the direct limit
+of the polynomial modules \(\C[x_1,\ldots,x_j]\), with the next
+inclusion given by multiplication by \(1+a_{j+1}x_{j+1}\), as
+in \cite[\S3]{Iso}. Include the empty prefix. Earlier pairs act
+compatibly by multiplication and differentiation. Any two vectors
+are in a common finite prefix, simple for that prefix algebra by
+differentiation of a term of maximal total degree followed by
+multiplication. This proves simplicity of \(N_a\).
+
+Equal tails give isomorphic limits. Conversely the image of the
+empty-prefix vector under an isomorphism into \(N_b\) belongs
+to some finite prefix and is nonzero. For every larger index \(j\)
+the operator
+\[
+                  (1+a_j x_j)\partial_j-a_j
+\]
+kills the source vector and acts on the corresponding reference
+factor \(1+b_jx_j\) by sending it to \(b_j-a_j\). Thus \(a_j=b_j\)
+for those \(j\). These modules have Borel codes, since the
+annihilator of the reference vector on each finite span is computed
+in a finite prefix and one uses the quotient basis of
+Section~\ref{sec:codes}. A Borel injection \(2^\N\to\C\) applied
+coordinatewise gives \(E_1\le_B\Iso(\Weyl)\), finishing the proof
+of Theorem~\ref{t:main}.
+
+\subsection*{Countable relations}
+We recall the implication for countable relations from
+\cite[Theorem~5.1]{DJK},
+also stated in \cite[Remark~4.4]{GMRS}. Suppose a countable Borel
+equivalence relation reduces to \(\Iso(\Weyl)\). It is then an
+increasing union of smooth relations \(S_j\), with \(S_0\) equality.
+Each \(S_j\) has a Borel transversal by Luzin--Novikov applied to
+the reversed graph of a complete invariant, since all fibers are
+countable. Choose the representatives recursively, using a
+representative of some \(S_{j-1}\)-class for each \(S_j\)-class.
+At each level enumerate the countably many representatives of the
+child classes inside a parent class by Luzin--Novikov.
+
+At stage \(l\) link each parent representative at levels
+\(1,\ldots,l\) to the first \(l\) child representatives available
+in its enumeration. The connectedness relations are Borel and
+increasing. Their classes are finite by induction on the level,
+since each parent joins at most \(l+1\) of the previous finite
+components and all other components are unchanged. Every point
+eventually connects to its representative at any fixed level by
+the finitely many links up to that level. This proves hyperfiniteness.
+
+In particular, the shift of the free group on two generators
+on its binary Bernoulli space cannot reduce to \(\Iso(\Weyl)\).
+Here is a direct check of nonhyperfiniteness. Use the fair product
+measure and restrict to the conull free part. For each nonidentity
+group element, invariance along its infinite cyclic subgroup is a
+null condition. If a finite Borel subrelation is given, the mean
+number of the four neighbors in the same class is at most two.
+Indeed on each finite class the induced graph is a forest. Replacing
+the internal degree by its class average preserves its integral.
+To see this, send the internal degree of each point equally to all
+points of its class. Integrated outgoing and incoming amounts agree
+by summing over group elements and changing variables using shift
+invariance and freeness. For an increasing exhaustion by finite
+subrelations the internal degrees tend to four, a contradiction.
+
+\begin{thebibliography}{CJMST}
+\raggedright
+\bibitem[AL]{AL} M. Aschenbrenner and A. Leykin,
+\emph{Degree bounds for Gr\"obner bases in algebras of solvable type},
+\href{https://arxiv.org/abs/0710.4945v5}{arXiv:0710.4945v5},
+pp.~10--11, 15--16.
+\bibitem[BY]{BY} A. Bernshteyn and J. Yu,
+\emph{Large-scale geometry of Borel graphs of polynomial growth},
+\href{https://arxiv.org/abs/2302.04727v6}{arXiv:2302.04727v6},
+pp.~9, 22.
+\bibitem[CJMST]{CJMST} C. T. Conley, S. C. Jackson, A. S. Marks,
+B. M. Seward and R. D. Tucker-Drob,
+\emph{Borel asymptotic dimension and hyperfinite equivalence relations},
+\href{https://arxiv.org/abs/2009.06721v3}{arXiv:2009.06721v3},
+pp.~31--32.
+\bibitem[DJK]{DJK} R. Dougherty, S. Jackson and A. S. Kechris,
+\emph{The structure of hyperfinite Borel equivalence relations},
+Trans. Amer. Math. Soc. \textbf{341} (1994),
+\href{https://doi.org/10.1090/S0002-9947-1994-1149121-0}{193--225}.
+\bibitem[FGM]{FGM} V. Futorny, D. Grantcharov and V. Mazorchuk,
+\emph{Weight modules over infinite dimensional Weyl algebras},
+\href{https://arxiv.org/abs/1207.5780v2}{arXiv:1207.5780v2}.
+\bibitem[GMRS]{GMRS} J. Greb\'ik, A. S. Marks, V. Rozho\v n and
+F. Shinko, \emph{Borel dimension growth and hyperfiniteness},
+\href{https://arxiv.org/abs/2608.22565v1}{arXiv:2608.22565v1},
+pp.~2, 7, 12, 14--15, 17--18.
+\bibitem[HL]{Ore} J. Hoffmann and V. Levandovskyy,
+\emph{Constructive arithmetics in Ore localizations of domains},
+\href{https://arxiv.org/abs/1712.01773v1}{arXiv:1712.01773v1},
+pp.~3--4.
+\bibitem[Iso]{Iso} \emph{From support to isomorphism for simple
+affine weight modules}, companion manuscript, 17 December 2026,
+14 pp., revision 4, PDF SHA-256 prefix \texttt{890a80afbe9e}.
+\bibitem[KL]{KL} A. S. Kechris and A. Louveau,
+\emph{The classification of hypersmooth Borel equivalence relations},
+J. Amer. Math. Soc. \textbf{10} (1997),
+\href{https://doi.org/10.1090/S0894-0347-97-00221-X}{215--242}.
+\bibitem[Sch]{Sch} S. Schneider,
+\emph{Borel combinatorics of \(\N^\ell\)-shift actions and hypersmooth
+equivalence relations},
+\href{https://arxiv.org/abs/2611.20267v1}{arXiv:2611.20267v1},
+pp.~3, 18.
+\bibitem[Tse]{Tse} A. Tserunyan,
+\emph{Introduction to descriptive set theory},
+\href{https://www.math.mcgill.ca/atserunyan/Teaching_notes/dst_lectures.pdf}
+{lecture notes}, 25 October 2026, pp.~49, 54.
+\bibitem[Zero]{Zero} \emph{Nonsmooth isomorphism at level zero
+with prescribed commuting shifts}, companion manuscript,
+18 December 2026.
+\end{thebibliography}
+\end{document}

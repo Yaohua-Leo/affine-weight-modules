@@ -1,0 +1,93 @@
+\chapter{线性代数补充：Jordan 标准形与双线性型}\label{ch:linear-supp}
+
+本附录补两件在主定理证明中偶尔用到、但第 \ref{ch:linear} 章没有
+展开的线性代数事实：Jordan 标准形与双线性型的分类。
+
+\section{最小多项式}
+
+\begin{definition}[最小多项式]\label{def:minimal-polynomial}
+  设 \(V\) 是有限维 \(k\)-向量空间，\(T\in\End(V)\)。称首一多项式
+  \(m_T\) 为 \(T\) 的\emph{最小多项式}，若它是使 \(m_T(T)=0\) 的
+  次数最低的首一多项式。
+\end{definition}
+
+\begin{proposition}\label{prop:minimal-exists}
+  最小多项式存在且唯一；它整除任何使 \(p(T)=0\) 的多项式。
+\end{proposition}
+
+\begin{proof}
+  有限维空间上 \(\End(V)\) 有限维，故 \(I,T,T^2,\dots\) 线性相关，
+  存在非零多项式使 \(p(T)=0\)。取其中次数最低的首一者。若
+  \(p(T)=0\)，作带余除法 \(p=qm_T+r\)，\(\deg r<\deg m_T\)；
+  则 \(r(T)=0\)，由最小性 \(r=0\)。
+\end{proof}
+
+\begin{theorem}[Jordan 标准形]\label{thm:jordan}
+  设 \(k=\C\)，\(V\) 有限维，\(T\in\End(V)\)。则存在基使 \(T\) 的
+  矩阵为分块对角
+  \[
+    J=\operatorname{diag}(J_{m_1}(\lambda_1),\dots,J_{m_r}(\lambda_r)),
+  \]
+  其中 \(J_m(\lambda)=\lambda I_m+N_m\)，\(N_m\) 是第 \(m\) 条
+  上对角线为 \(1\)、其余为零的幂零矩阵。这些块在重排下唯一。
+\end{theorem}
+
+\begin{proof}
+  由定理 \ref{thm:generalized-eigenspace}，
+  \(V=\bigoplus_\lambda V_\lambda\)（广义特征空间）。在
+  \(V_\lambda\) 上 \(T=\lambda I+N\)，\(N\) 幂零。对幂零算子 \(N\)，
+  取链 \(0\subset\ker N\subset\ker N^2\subset\cdots\)，逐层选基并
+  按“最高层到最低层”组织，得到 Jordan 块。唯一性由各
+  \(\dim\ker N^j\) 决定。
+\end{proof}
+
+\section{双线性型的分类}
+
+\begin{definition}[对称、交错]\label{def:symmetric-alternating}
+  双线性型 \(B\) 称为\emph{对称}，若 \(B(x,y)=B(y,x)\)；
+  \emph{交错}，若 \(B(x,x)=0\) 对一切 \(x\)。
+\end{definition}
+
+\begin{proposition}\label{prop:alternating-symmetric}
+  在特征不等于 \(2\) 的域上，交错型必反称：\(B(x,y)=-B(y,x)\)。
+\end{proposition}
+
+\begin{proof}
+  \(0=B(x+y,x+y)=B(x,x)+B(x,y)+B(y,x)+B(y,y)
+  =B(x,y)+B(y,x)\)。
+\end{proof}
+
+\begin{theorem}[正交基]\label{thm:orthogonal-basis}
+  设 \(B\) 是有限维复向量空间上的非退化对称双线性型。则存在基
+  \(v_1,\dots,v_n\) 使 \(B(v_i,v_j)=\delta_{ij}\)。
+\end{theorem}
+
+\begin{proof}
+  对维数归纳。取 \(v_1\) 使 \(B(v_1,v_1)\ne0\)（若所有
+  \(B(v,v)=0\)，由极化恒等式得 \(B=0\)，与显然性矛盾）。
+  令 \(W=\{w:B(v_1,w)=0\}\)，则 \(V=\C v_1\oplus W\)，且 \(B|_W\)
+  非退化；对 \(W\) 归纳。
+\end{proof}
+
+\begin{example}\label{ex:trace-form-classification}
+  迹形式 \((A|B)=\tr(AB)\) 在 \(\sln\) 上非退化对称；在
+  \(\gl_N\) 上也是。它不是交错型，因为 \(\tr(A^2)\) 一般不为零。
+\end{example}
+
+\section*{习题}
+
+\begin{exercise}\label{exe:linsupp-1}
+  证明最小多项式整除特征多项式（Cayley--Hamilton）。
+\end{exercise}
+
+\begin{exercise}\label{exe:linsupp-2}
+  写出 \(2\times2\) 幂零矩阵的 Jordan 块，并说明唯一性。
+\end{exercise}
+
+\begin{exercise}\label{exe:linsupp-3}
+  证明命题 \ref{prop:alternating-symmetric} 中的极化恒等式。
+\end{exercise}
+
+\begin{exercise}\label{exe:linsupp-4}
+  对 \(B(x,y)=x_1y_1-x_2y_2\)，写出正交基。
+\end{exercise}

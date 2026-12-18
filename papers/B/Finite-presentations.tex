@@ -1,0 +1,806 @@
+% !TeX program = xelatex
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Borel classification of finitely presented simple modules}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\fp}{\mathrm{fp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.7em}
+\title[Finitely presented simple modules]{Borel classification of finitely presented\\
+simple modules}
+\date{18 December 2026}
+\subjclass[2020]{16D60, 16P90, 03E15, 17B67}
+\begin{document}
+\begin{abstract}
+For every countable-dimensional complex algebra, isomorphism of
+finitely presented simple modules is essentially countable. The
+conclusion still holds if the finite presentation is only required
+over the quotient by the annihilator of the module. We construct a
+countable Borel equivalence relation with a metric whose ball growth
+is bounded by a fixed power of the algebra growth on each of
+countably many sets. This gives an upper bound by eventual equality
+of binary sequences for polynomial growth and some intermediate
+growth rates. For ordinary affine Kac--Moody algebras we obtain
+this bound on an invariant conull Borel set for each probability
+measure. In contrast, on every prescribed nonzero-level full coset
+the lower bound by eventual equality of sequences of reals persists
+at a fixed primitive ideal among simple modules without finite
+presentations even over that primitive quotient.
+\end{abstract}
+\maketitle
+
+\section{Results}\label{sec:results}
+Let \(B\) be a unital complex algebra of at most countable dimension.
+Modules are algebraic, nonzero, unital and left. Use column-finite
+matrix codes on a fixed algebraic basis in each finite or countably
+infinite dimension. For a simple module \(V\) let \(P(V)=\Ann_B V\)
+be its two-sided annihilator. Consider two properties
+\begin{align*}
+  & V\text{ is finitely presented over }B,\\
+  & V\text{ is finitely presented over }B/P(V).
+\end{align*}
+The first implies the second by passing a presentation to the quotient.
+We use \(\Iso_{\fp}(B)\) for isomorphism on the first class and
+\(\Iso_{\fp}^{\,q}(B)\) on the second.
+
+An equivalence relation \(E\) is \emph{essentially countable} if it
+admits a Borel reduction to a countable Borel equivalence relation,
+meaning a Borel equivalence relation on a standard Borel space with
+countable classes. We write \(E\le_B F\) for the existence of a
+Borel map preserving and reflecting equivalence. On \(2^\N\) let
+\(E_0\) be eventual equality. On \((2^\N)^\N\) let \(E_1\) mean
+eventual equality of the rows. All countable-dimensional algebras
+admit increasing exhaustive filtrations \(B_n\), \(n\ge0\), by
+finite-dimensional subspaces, with \(B_0=\C1\) and
+\(B_n B_l\subseteq B_{n+l}\). For example, assign strictly
+increasing positive integral weights to a spanning sequence and
+take spans of words of weight at most \(n\).
+
+\begin{thm}\label{t:main}
+Both classes above are Borel. For either isomorphism relation
+\(R\) and any such filtration the following hold.
+\begin{enumerate}
+\item \(R\) reduces to finite distance for an integer-valued
+      Borel extended metric \(D\) with finite balls. Its space admits
+      a countable Borel partition into unions of components, with
+      a constant \(C\ge1\) on each part such that
+      \[
+           |B_D(y,n)|\le C(\dim B_{\lceil C(n+1)\rceil})^C .
+      \]
+      In particular \(R\) is essentially countable.
+\item If \(\log\dim B_n=O(n^\gamma)\), where \(\gamma\) is the
+      positive root of \((1-\gamma)^3=4\gamma\), then \(R\le_B E_0\).
+      This includes polynomial growth.
+\item If \(\log\dim B_n=o(n)\), then for every Borel probability
+      measure on the domain of \(R\), there is an invariant conull
+      Borel subset on which \(R\le_B E_0\).
+\end{enumerate}
+\end{thm}
+
+For \(B=U(\g)\) with \(\g\) an ordinary complex affine Kac--Moody
+algebra including centre and degree derivation, a weighted PBW
+filtration gives \(\log\dim B_n=O(\sqrt n)\). Thus (1) gives
+pointwise volume growth \(\exp(O(\sqrt n))\) and (3) applies.
+The exponent in (2) is about \(0.1523\), so this argument does
+not give (2) in the affine case.
+
+\begin{cor}\label{c:locate}
+Let \(f\) be any Borel reduction of \(E_1\) to isomorphism of
+simple \(B\)-modules. Then
+\[
+       \{x:f(x)\text{ is finitely presented over }B/P(f(x))\}
+\]
+is meagre and null for fair product measure. There is a primitive
+ideal \(P\) and a Borel subset of the image on which isomorphism
+still admits a reduction from \(E_1\), all modules having
+annihilator \(P\) and admitting no finite presentation over \(B/P\).
+\end{cor}
+
+In particular, fix a nonzero-level full root-lattice coset for
+any ordinary affine type and a group \(s\Z\) of commuting shift
+degrees, \(s\ge0\). By \cite[Theorem~4.1]{Iso} and
+Corollary~\ref{c:locate} the \(E_1\) lower bound holds at some
+fixed primitive ideal among modules with those data, all
+multiplicities infinite, without finite presentation over the
+primitive quotient. The same argument applies to the other supports
+of that theorem. The choice of primitive ideal is existential here.
+
+The argument grew out of the finite-dimensional parameter and
+rational specialization method of \cite[\S\S4--5]{Prefixes}.
+That argument for finite Weyl algebras and finite Lie enveloping
+algebras uses PBW normal forms. Instead we keep explicit
+certificates for the relations of a cyclic generator. The key
+step is to test whether the identity is a \emph{sum} of composites
+of bounded maps. This condition is linear after the spaces of maps
+are computed. A one-dimensional image test at the fixed simple
+module rules out larger summands. No bound on general ideal
+membership or a Noetherian hypothesis is needed.
+
+\section{Choosing cyclic presentations}\label{sec:codes}
+Every simple module is cyclic, so has at most countable dimension.
+Its endomorphisms are scalars by the countable Schur lemma. Indeed
+if \(T\) is not scalar then \(T-z\) is invertible for every
+\(z\in\C\). For \(v\ne0\) the vectors \((T-z)^{-1}v\) are
+linearly independent, by clearing denominators and factoring
+polynomials over \(\C\), a contradiction.
+
+For clarity we recall the coding checks from \cite[\S2]{Prefixes}.
+The algebra identities and column finiteness are Borel conditions.
+For a simple module \(V\) and independent \(v_1,\ldots,v_l\),
+the simultaneous evaluation map \(B\to V^l\) is onto. A proper
+submodule of the finite semisimple sum would be killed by a nonzero
+map to \(V\), contradicting independence by scalar endomorphisms.
+Conversely, surjectivity for all initial basis segments implies
+simplicity. Test the elementary targets by membership in finite
+spans of columns. This proves Borelness of the simple locus.
+For any left ideal \(I\) use its intersections with \(B_n\) as
+codes and choose the first successive basis elements independent
+modulo \(I\) to code \(B/I\). To test isomorphism of simple modules
+it suffices to test for a nonzero vector in the target killed by
+the annihilator of the first vector in the source. On each finite
+initial segment this uses countably many linear equations in
+finitely many unknowns. All these tests are Borel by row reduction.
+
+Let \(v\ne0\) generate \(V\), and \(I_v=\Ann_B v\). A module
+is finitely presented if it is a quotient of a finite free module
+by a finitely generated submodule. In the cyclic case this is
+equivalent to finite generation of \(I_v\). In fact, for a second
+surjection \(B^l\to V\) with finitely generated kernel \(K\),
+the pullback of the two surjections is isomorphic both to
+\(K\oplus B\) and to \(I_v\oplus B^l\), since both projections
+onto free modules split. Thus \(I_v\) is finitely generated.
+The converse is immediate. To test this condition require for
+some \(m\) that
+\[
+              I_v=B(I_v\cap B_m).
+\]
+Every member of the countable spanning list of \(I_v\) must lie
+in \(B_n(I_v\cap B_m)\) for some \(n\) depending on the member.
+This is Borel.
+
+The same proof works over \(B/P(V)\). Indeed, the parameter
+\(P(V)\cap B_n\) is the simultaneous kernel of evaluation on
+all basis vectors, another rank test on a finite-dimensional
+space. Two-sided ideals form a standard Borel space by compatibility
+of successive intersections and the two multiplication tests.
+Use the images of the \(B_n\) in the quotient with bases chosen
+by row reduction. The quotient multiplication coefficients and
+the quotient module tables are Borel. Henceforth one may use
+these quotient algebras in place of \(B\), retaining the parameter
+\(P\) as an equality coordinate. Isomorphisms over equal quotients
+are exactly the original module isomorphisms. The filtered
+dimensions can only decrease. All subsequent finite matrix
+operations are Borel in this parameter.
+
+\section{A metric on finite presentations}\label{sec:distance}
+For use below, a column is tagged by its chart size and, where
+applicable, its algebra parameter.
+For \(m\ge1\) use the space of columns \(K\in B_m^m\).
+Zero entries allow shorter lists. Write
+\[
+        I_K[n]=\{uK:u\in B_n^{1\times m}\},\qquad
+        I_K=\bigcup_n I_K[n],\qquad M_K=B/I_K .
+\]
+Allow the zero quotient temporarily. The tables are Borel in \(K\).
+Indeed
+\(I_K\cap B_j\) is the increasing union of \(I_K[n]\cap B_j\),
+eventually constant in the finite-dimensional \(B_j\).
+Call \(K\) simple when \(M_K\) is nonzero and simple.
+Allow two columns \(K,L\) of different lengths in the definitions
+below, with matrix sizes adapted to them. For \(n\ge1\) put
+\[
+ H_n(K,L)=\{a\in B_n:K a=A L
+                      \text{ for some matrix } A\text{ over }B_n\}.
+\]
+Each such \(a\) represents a map \(M_K\to M_L\) by right
+multiplication. Every such map has a representative of this kind
+for some \(n\), because the list of generators is finite.
+
+For linear subspaces \(H,J\), write \(HJ\) for the linear span of
+all products. Set
+\begin{equation}\label{eq:split}
+ S_n(K,L)\quad\Longleftrightarrow\quad
+      1\in I_K[2n]+ H_n(K,L) H_n(L,K).
+\end{equation}
+For distinct simple columns let \(D(K,L)\) be the least
+\(n\ge1\) for which both \(S_n(K,L)\) and \(S_n(L,K)\) hold,
+or infinity if none exists. Set \(D(K,K)=0\). Distinct chart
+indices may be treated as tags on copies of the same column.
+Keep distances between distinct algebra parameters infinite.
+
+\begin{lem}\label{l:triangle}
+This is a Borel extended metric. Two simple columns for the same
+algebra have finite distance exactly when their quotients are
+isomorphic.
+\end{lem}
+\begin{proof}
+All tests in \eqref{eq:split} use finite-dimensional linear
+algebra. In particular \(H_n(K,L)\) is the projection of a
+kernel, and the product space is spanned by products of basis
+elements. If \(S_n(K,L)\) holds, the identity on \(M_K\) is a
+sum of composites through \(M_L\), so one map to \(M_L\) is
+nonzero. For simple columns this gives an isomorphism. Inverses
+of an isomorphism have finite representatives, and both errors
+in the two identities are finite combinations of the appropriate
+relations. Increasing \(n\) therefore gives both tests.
+
+For the triangle inequality suppose
+\[
+  1=\sum_i a_i b_i+uK,\qquad
+  1=\sum_j c_j d_j+vL
+\]
+witness \(S_n(K,L)\) and \(S_l(L,N)\), respectively. Insert
+the second equality between \(a_i\) and \(b_i\) in the first.
+The products \(a_i c_j\) and \(d_j b_i\) belong to
+\(H_{n+l}(K,N)\) and \(H_{n+l}(N,K)\), since their witnessing
+matrices multiply. For \(L b_i=A_i K\) the additional errors
+are \(a_i v A_i K\) with coefficients of degree at most
+\(n+2l+n=2(n+l)\). This proves \(S_{n+l}(K,N)\). The reverse
+direction is identical, and equal columns cause no difficulty.
+\end{proof}
+
+\begin{lem}\label{l:detect}
+Fix a simple \(K\) and \(n\ge1\). Among arbitrary columns \(L\),
+the simple columns within distance \(n\) are given exactly by
+the two tests \eqref{eq:split} and
+\begin{equation}\label{eq:one}
+          \dim\bigl((H_n(L,K)+I_K)/I_K\bigr)=1 .
+\end{equation}
+\end{lem}
+\begin{proof}
+For a simple \(L\) within that distance the two tests hold
+(also when \(K=L\)). At least one map \(M_L\to M_K\) is
+nonzero, and these maps are all proportional by simplicity and
+the scalar endomorphism property. This gives \eqref{eq:one}.
+
+Conversely the test \eqref{eq:one} says that all represented
+maps \(M_L\to M_K\) are multiples of a single nonzero map \(T\).
+By \(S_n(L,K)\) the identity on \(M_L\) is a sum of composites
+of these maps followed by maps back to \(M_L\). Thus it factors
+through \(T\). Hence \(T\) is injective and its image is nonzero
+in the simple \(M_K\). This proves simplicity and the distance
+claim. Only \(I_K\cap B_n\), a fixed space independent of \(L\),
+is needed in \eqref{eq:one}.
+\end{proof}
+
+\section{Finite slices and ball growth}\label{sec:bounds}
+Call a subset of \(\C^q\) constructible if it is a finite Boolean
+combination of polynomial equalities. We recall the elementary
+elimination bound from \cite[Lemma~4.1]{Prefixes} to specify which
+parameters affect the estimate. A basic set here is given by
+\[
+        p_i=0\text{ for all }i,\qquad
+        q_j\ne0\text{ for some }j
+\]
+with finite lists, allowing the constant \(1\) for the second
+condition. A finite intersection of such tests is basic by taking
+products of the second lists.
+
+\begin{lem}\label{l:elim}
+Projections of constructible sets are constructible, with Borel
+tests for existence when the coefficients depend Borelly on
+parameters. For fixed \(q\), a finite basic subset of \(\C^q\)
+defined in degrees at most \(d\ge1\) has cardinality bounded by
+a polynomial in \(d\) independent of the lengths of the lists.
+\end{lem}
+\begin{proof}
+Take bases of the two polynomial spans separately. Each has size
+at most \((d+1)^q\). Project out one coordinate \(t\). At fixed
+values of the other coordinates, a common root of all \(p_i\)
+at which \(q_j\) is nonzero exists exactly when
+\[
+                     q_j^d\notin (p_i)_i\subseteq\C[t].
+\]
+This follows by factoring the greatest common divisor, including
+the case of a constant divisor. If all \(p_i\) are zero one
+just tests \(q_j\ne0\) as a polynomial. For membership when some
+\(p_i\ne0\), any representation may be replaced by one with
+multipliers of degree at most \(d^2+2d\). Reduce all the other
+multipliers modulo that nonzero \(p_i\) and bound the remaining
+product by subtraction.
+
+Thus nonmembership asks whether adjoining one column increases
+the rank of a coefficient matrix of polynomially bounded sizes
+and degrees. For each possible initial rank \(r\), require all
+\((r+1)\)-minors of the initial matrix to vanish and some
+\((r+1)\)-minor of the augmented one to be nonzero. This gives
+polynomially many basic sets of polynomially bounded degree,
+including the choice of \(j\). Repeating for a fixed number of
+variables gives the same type of bounds. All operations are
+finite coefficient and rank tests. General constructible sets
+are finite unions of basic sets. A finite subset of the line in
+the resulting description has polynomially bounded size, since
+each nonempty basic piece must have a nonzero equation. Apply
+this to each coordinate projection and multiply. The case of
+zero variables is immediate.
+\end{proof}
+
+\begin{prop}\label{p:estimate}
+Fix \(n\ge1\), an algebra and a simple column \(K\) in chart \(m\). As
+\(L\) varies in the same chart, the set of simple columns with
+\(D(K,L)\le n\) is constructible. With \(h=\dim B_{2n+m}\)
+it is a union of polynomially many basic sets of polynomially
+bounded degree in \(h\), for fixed \(m\).
+\end{prop}
+\begin{proof}
+Write \(K a=A L\) as a linear system in \(a,A\) with entries
+of degree at most one in the coordinates of \(L\). There are
+at most \((1+m^2)h\) columns and \(mh\) rows, using \(B_{n+m}\)
+for the outputs. The same holds with \(K,L\) exchanged.
+Stratify by the two ranks.
+
+On a rank \(r\) stratum the kernel of each system is spanned
+by polynomial columns of degree at most \(r\). Take every
+choice of \(r\) rows and \(r+1\) columns, putting their signed
+maximal minors in the selected positions and zero elsewhere.
+They lie in the kernel by expansion and vanishing of the larger
+minors. Fixing a nonzero \(r\)-minor and adjoining each free
+column shows spanning. For rank zero use the unit vectors and
+for full column rank use the empty list. Project the lists onto
+the \(a\)-coordinates to obtain spanning lists for \(H_n\).
+
+Take pairwise products for the two tests \eqref{eq:split} and
+adjoin the columns for \(I_K[2n]\) or \(I_L[2n]\). These are
+lists in \(B_{2n+m}\) of degree \(O_m(h)\). Test membership
+of \(1\) by comparing ranks before and after adjoining it.
+Test \eqref{eq:one} by adjoining the fixed columns for
+\(I_K\cap B_n\) to the list for \(H_n(L,K)\). Lemma~\ref{l:detect}
+now gives exactly the required set. The number of ranks used
+is fixed and each is \(O_m(h)\). Rank strata are basic by
+minors. Their degrees are polynomially bounded even though the
+lists of spanning columns can be long. Intersections require
+only a fixed number of products of nonvanishing tests.
+\end{proof}
+
+\subsection*{Selecting the chart}
+For each isomorphism type choose the least \(m\) admitting a
+simple column for that type. This is an invariant Borel test on
+simple presentation codes. Indeed, starting from any simple \(K\),
+test existence of \(L\) in chart \(m\) at any integer cost \(n\)
+using Lemmas~\ref{l:detect} and~\ref{l:elim}. The same construction
+as in Proposition~\ref{p:estimate} applies across different
+chart sizes without needing a quantitative bound. Starting
+instead from a module table in the given class, obtain an initial
+simple presentation Borelly as in Section~\ref{sec:codes}, padding
+with zeros and increasing the chart size as necessary.
+
+In the chosen chart use \(q=m\dim B_m\) coordinates, with
+adapted bases in the quotient version. Among all presentations of
+the type in that chart maximize the number of coordinates in
+\(\Q\subset\C\). Choose the first list \(J\) of that many positions
+and the first tuple \(a\in\Q^J\) realized there, using fixed
+enumerations. These tests are again Borel by countable unions of
+the existence tests above, with the additional equations
+\(L_J=a\). The resulting choices \(m,J,a\) are invariant.
+
+Let \(Y\) consist of the simple columns in the chosen chart of
+their type with these designated coordinate values. On this
+Borel space restrict the metric of Section~\ref{sec:distance}.
+For \(K\in Y\), every point at finite distance has the same
+indices and designated values. Consequently the radius \(n\)
+ball in \(Y\), for \(n\ge1\), is exactly the constructible set
+of Proposition~\ref{p:estimate} intersected with \(L_J=a\).
+It is finite. Otherwise a coordinate outside \(J\) would have
+infinite projection, hence cofinite projection by constructibility
+on the line. Specializing that coordinate to a rational number
+would contradict maximality.
+
+By Lemma~\ref{l:elim} the ball cardinality is bounded by a fixed
+power of \(h\) times a constant depending only on \(m\) and \(q\).
+In the quotient version \(q\le m\dim B_m\) with the original
+filtration on the right. This proves the quantitative estimate
+in Theorem~\ref{t:main}(1), grouping by the countably many
+chart indices. The finite-distance classes in \(Y\) are countable.
+The relation between a module and the members of \(Y\) representing
+its type is Borel with nonempty countable sections. By
+Luzin--Novikov \cite[Theorem~14.6]{Tse} choose one Borelly.
+This is the required reduction.
+
+\section{Global and conull bounds}\label{sec:conull}
+Recall that a Borel equivalence relation is hyperfinite if it
+is an increasing union of finite Borel equivalence relations.
+Every countable hyperfinite Borel relation reduces to \(E_0\)
+by \cite[Theorem~7.1]{DJK} in the nonsmooth case. For a smooth
+relation repeat each bit of a complete binary invariant infinitely
+often. A countable Borel relation reducible to \(E_1\) is also
+hyperfinite, since pulling back agreement of tails makes it an
+increasing union of smooth relations \cite[Theorem~5.1]{DJK}.
+
+Under the growth bound of Theorem~\ref{t:main}(2), part (1)
+gives pointwise volume growth \(\exp(O(n^\gamma))\) on \(Y\).
+Theorem~A of \cite{GMRS}, applied to the constant sequence of this
+metric, makes its finite-distance relation hyperfinite. This proves
+part (2). A polynomial growth bound certainly suffices. For example
+this recovers the upper bound in \cite[Theorem~1.1]{Prefixes}
+for finite Weyl algebras and enveloping algebras of finite-dimensional
+Lie algebras, including the indicated finite crossed products.
+Indeed the PBW filtration has polynomial growth and its polynomial
+associated graded algebra is Noetherian. The unextended algebras
+are therefore left Noetherian, and adjoining a finite group gives
+a finite free left module over the unextended algebra. Hence every
+simple module in these cases has a finite presentation.
+
+For the quotient version one may test the growth bound separately
+at each \(P\) using \(\dim(B_n/(B_n\cap P))\). The metric estimate
+in Section~\ref{sec:bounds} uses just these smaller dimensions.
+In fact if every finitely generated subalgebra of a given quotient
+has polynomial growth, that quotient admits a filtration with
+logarithmic growth \(O(n^\gamma)\). Let \(L_i\) span \(1\)
+and the first \(i\) elements of a spanning sequence there.
+Choose strictly increasing integers \(N_i\) so that
+\(\log\dim L_i^n\le n^\gamma\) for every \(n\ge N_i\). Give the
+\(i\)-th element weight \(N_i\). From \(N_i\) through
+\(N_{i+1}-1\) the word piece is contained in \(L_i^n\).
+For varying quotients, the polynomial growth tests on each
+\(L_i\) and the first eligible thresholds are Borel by ranks.
+In these variable filtrations use the countable partition by
+both \(m\) and \(q\) in Section~\ref{sec:bounds}, so every
+constant in the ball estimate is fixed on its part. This proves
+the same \(E_0\) upper bound on this Borel class.
+
+For subexponential growth we give the following measure argument.
+Compare the discussion in \cite[pp.~1--2]{GMRS} and the equivariant
+property A result for coarsely geodesic metric measure spaces
+of uniform subexponential growth in \cite[Proposition~3.5]{Tes}.
+Our extended metric need not be coarsely geodesic. We use the
+discrete coupling of Angel and Spinka \cite[Proposition~6]{AS}
+on finite sets, together with finite partitions of the whole
+Borel space.
+
+\begin{lem}\label{l:measure}
+Let \(D\) be an integer-valued Borel extended metric on a standard
+Borel space \(Y\) with finite balls and
+\(\log |B_D(y,n)|=o(n)\) for each \(y\). For every Borel probability
+measure \(\nu\) on \(Y\), the finite-distance relation \(E_D\)
+is hyperfinite on an invariant conull Borel subset.
+\end{lem}
+\begin{proof}
+For \(s>0\) put
+\[
+    p_y^s(z)=\frac{\exp(-sD(y,z))}
+                  {\sum_{w\in[y]_{E_D}}\exp(-sD(y,w))}
+                    \quad(z\in [y]_{E_D}).
+\]
+The denominators are finite by pointwise growth. All functions
+are Borel by countable enumeration. If \(D(y,y')=d<\infty\),
+the ratios of the two probability masses on their common class
+lie between \(e^{-2sd}\) and \(e^{2sd}\). Thus their total
+variation distance tends to zero as \(s\downarrow0\).
+
+We seek one Borel representative \(c(y)\in[y]_{E_D}\) at each
+point, allowing different choices at different points of the
+class. Fix \(s\) temporarily. Truncate each distribution to the
+ball of radius \(N\) and renormalize, obtaining \(p_y^{s,N}\).
+Use the first \(l\) bits of a fixed Borel injection \(Y\to2^\N\)
+as labels. Give the finitely many labels independent exponential
+clocks of mean one. Choose the point \(z\) of the ball minimizing
+the clock of its label divided by \(p_y^{s,N}(z)\), breaking ties
+by the injection. These choices are jointly Borel in the clocks
+and the point.
+
+For fixed \(y,y'\) in the same class and fixed \(N\), the labels
+eventually separate the finite union of the two balls as \(l\)
+increases. For probability vectors \(p,q\) on that union with
+total variation distance \(b=\frac12\sum_z|p(z)-q(z)|\),
+the probability of a common choice is then at least
+\((1-b)/(1+b)\). Indeed for a common positive coordinate \(z\)
+the probability that both choose it is
+\[
+ \left(\sum_w\max\left\{\frac{p(w)}{p(z)},\frac{q(w)}{q(z)}\right\}
+      \right)^{-1}
+       \ \ge\ \frac{\min\{p(z),q(z)\}}{\sum_w\max\{p(w),q(w)\}} .
+\]
+Condition on its clock and integrate the exponential tail for
+every other clock to get the equality. Sum the lower bounds over
+\(z\). This is the finite version of \cite[Proposition~6]{AS}.
+
+Enumerate \([y]_{E_D}\) Borelly by \(y_i(y)\), repeating the
+base point as needed. At stage \(j\) choose \(s\) small, then
+\(N\) large, then \(l\) large, so that the expected sum
+\[
+                 \sum_{i\le j}\nu\{y:c(y)\ne c(y_i(y))\}
+\]
+is less than \(2^{-j}\). This is possible by bounded convergence,
+using the total variation limit as \(s\downarrow0\), convergence
+of each truncation in total variation as \(N\to\infty\) and
+eventual separation on each pair of balls as \(l\to\infty\).
+Choose one deterministic set of clocks with the same strict
+bound, giving \(c_j\).
+
+By summability the set
+\[
+  C=\{y:\ \forall y'\in[y]_{E_D},\
+                c_j(y)=c_j(y')\text{ for all sufficiently large }j\}
+\]
+is conull. It is Borel by enumeration and invariant by transitivity
+of eventual equality. Points in different classes always have
+different representatives. Thus \(y\mapsto(c_j(y))_j\), after
+binary coding, reduces \(E_D|C\) to \(E_1\). Since \(E_D\) is
+countable this proves hyperfiniteness on \(C\).
+\end{proof}
+
+In Theorem~\ref{t:main}(3) push the given probability forward
+to \(Y\) by the reduction in part (1). The preimage of the set
+in Lemma~\ref{l:measure} is invariant and conull and the restriction
+reduces to \(E_0\). No quasi-invariance of the original measure is
+required.
+
+The analogous conclusion holds on the Borel class in the quotient
+version where every finitely generated subalgebra of the quotient
+has subexponential growth. In the threshold argument above simply
+require \(\log\dim L_i^n\le n/i\) for all \(n\ge N_i\), and
+apply Lemma~\ref{l:measure}.
+
+\section{Locating the lower bound}\label{sec:locate}
+For completeness, the growth assertion for an ordinary affine
+algebra, twisted or untwisted, follows by assigning weight
+\(1+|j|\) to each basis element of loop degree \(j\), and weight
+one to the centre and the degree derivation. The number of basis
+elements of each filtration weight is bounded by some constant
+\(c\). The brackets respect the filtration. Summing the weighted
+PBW monomials gives, for any \(t>0\),
+\[
+  \log\dim B_n\le tn-c\sum_{k\ge1}\log(1-e^{-tk})
+      =tn+c\sum_{j\ge1}\frac{1}{j(e^{tj}-1)}
+      \le tn+\frac{c}{t}\sum_{j\ge1} j^{-2}.
+\]
+Take \(t=n^{-1/2}\). This proof also appears in
+\cite[\S4]{Growth}. The strong ergodicity obstruction there applies
+without finite presentation. Here the additional hypothesis gives
+essential countability and an \(E_0\) upper bound modulo each
+probability measure.
+
+We next show how the essential countability assertion places a
+restriction on arbitrary \(E_1\) lower bounds. On the binary
+array space \(X=2^{\N\times\N}\) use fair product probability
+\(\mu\) and the product topology. We view \(E_1\) as equality
+of all sufficiently late rows. Addition on \(X\) is modulo two.
+
+\begin{lem}\label{l:cube}
+If \(S\subseteq X\) is Borel and either has positive measure or
+is nonmeagre, then there is a continuous injection \(i:X\to S\)
+such that for each row \(j\),
+\[
+               i(x)_j=i(y)_j\quad\Longleftrightarrow\quad x_j=y_j .
+\]
+\end{lem}
+\begin{proof}
+Enumerate the input cells. For each, we will reserve a fresh
+output cell in the same row. We need a fixed array whose bits
+in all those reserved cells can be flipped independently while
+remaining inside \(S\).
+
+In the positive measure case start with a compact subset
+\(K_0\subseteq S\) of positive measure. Given \(K_l\), choose an
+unused cell in the required row so far out that for its unit
+array \(e\) the compact set \(K_{l+1}=K_l\cap(K_l+e)\) has
+positive measure. This is possible by approximating \(K_l\)
+in measure by a finite union of cylinders and using invariance
+of product probability under flips. The sets are decreasing
+and invariant under every flip selected by the respective stage.
+Choose a point in the intersection. All finite selections of
+the permitted flips keep it in \(K_0\) by nesting, hence so do
+all infinite selections by closedness.
+
+In the nonmeagre case choose a nonempty basic cylinder on which
+\(S\) contains an intersection of relatively open dense sets
+\(U_l\). At a finite stage retain the fixed bits already assigned
+and all the reserved free cells. Reserve the next cell in its
+required row, avoiding this finite set. There are finitely many
+assignments to the free cells so far. For each, the preimage
+of \(U_l\) in the common space of the remaining bits is open
+dense, since the partially fixed cylinder is open. Fix finitely
+many more bits in a cylinder contained in their intersection.
+All choices of the reserved bits now give membership in \(U_l\).
+Iterate and set any unused bits to zero. In either construction
+the input determines the chosen flips and the resulting map
+has the stated properties.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:locate}]
+By \cite[Theorem~4.2]{KL}, \(E_1\) does not reduce to the orbit
+relation of a Borel Polish group action. This includes every
+countable Borel equivalence relation by Feldman--Moore
+\cite[Theorem~23.2]{Tse}. The preimage of the second class of
+Theorem~\ref{t:main} is Borel. If it had positive measure or
+were nonmeagre, Lemma~\ref{l:cube} would embed \(E_1\) there.
+Composing with \(f\) and the reduction in Theorem~\ref{t:main}(1)
+would contradict that nonreducibility.
+
+The Borel map \(x\mapsto P(f(x))\) is \(E_1\)-invariant.
+Preimages of Borel sets of ideals are therefore tail events
+for independent rows. Each such event has probability zero or
+one, being independent of every finite initial segment and thus
+of itself. A countable separating family on the space of ideals
+now gives a single value \(P\) on a conull Borel set. The common
+ideal is primitive because it is the annihilator of a simple
+module. Delete the null preimage found above and choose a compact
+subset of positive measure there on which \(f\) is continuous,
+using a compatible Polish topology on the target. Indeed, for
+each member of a countable open basis approximate its preimage
+and the complement from within by compact sets, with total
+measure loss less than \(1/2\) over all tests. On the intersection
+of these compact unions the preimages are relatively clopen.
+Intersect also with a compact subset of the prescribed conull
+set of measure greater than \(1/2\).
+
+Apply Lemma~\ref{l:cube} to the resulting compact set. Its image
+under \(f\) is compact and hence Borel, and the composite reduction
+has the stated properties.
+\end{proof}
+
+\section{An exponential-growth example}\label{sec:free}
+Finite presentation by itself cannot ensure an \(E_0\) upper
+bound, even after discarding a null set for a specified probability
+measure. We give a group algebra example. For general torus spectral
+gap criteria see \cite[Theorem~5 and Corollary~6]{BG}. Our modules
+are induced from characters with trivial stabilizer. This is the
+free-orbit case of the little-groups construction, for which
+\cite[Theorem~4.1]{WM} gives a finite-group version. We give
+the algebraic verification for the infinite group here.
+
+\begin{prop}\label{p:torus}
+There is a finitely generated complex algebra \(B\) of exponential
+growth such that isomorphism of simple modules with one cyclic
+generator and two defining relations does not reduce to \(E_1\).
+For a suitable Borel probability measure on those modules the
+same holds on every conull Borel subset.
+\end{prop}
+\begin{proof}
+The locus with at most two defining relations for some cyclic
+generator is Borel. Within the finitely presented class, repeat
+the chart existence test in Section~\ref{sec:bounds} requiring all
+but the first two entries to vanish.
+
+First choose a free subgroup \(\Gamma=\langle a,b\rangle\)
+of \(\operatorname{SL}_2(\Z)\) in which every nonidentity
+element is hyperbolic. To see this, take
+\[
+        A=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+        C=\begin{pmatrix}1&5\\0&1\end{pmatrix}.
+\]
+The two real eigenlines of \(A\), in the coordinate \(x/y\),
+are \((1\pm\sqrt5)/2\), while those of \(CAC^{-1}\) are their
+translates by five. Choose disjoint small closed arcs around
+the four lines on the real projective line, one for each
+attracting line of the two maps and their inverses. Sufficiently
+large common positive powers \(a,b\) of \(A,CAC^{-1}\)
+have the following property for every letter
+\(s\in\{a,b,a^{-1},b^{-1}\}\). The complement of the interior
+of the arc for \(s^{-1}\) is mapped into the interior of the
+arc for \(s\), by uniform convergence away from the repelling
+line in eigenvector coordinates. A cyclically reduced nonempty
+word maps the arc for its first letter into its interior.
+Its inverse does the same on the disjoint arc for the inverse
+of its last letter. Thus the word has two distinct fixed lines
+by the interval fixed point theorem and is not scalar. Its
+determinant is one, so it is hyperbolic. Conjugating proves the
+claim for all reduced words.
+
+The action on the character torus \(X=\widehat{\Z^2}\) is given
+by \((gx)(h)=x(g^{-1}h)\). It preserves Haar probability and
+is free on an invariant conull Borel set \(X_0\). Indeed a
+nonidentity \(g\) fixes only characters trivial on
+\((g-1)\Z^2\), a subgroup of finite index. The Fourier basis
+of the mean-zero \(L^2\) space is indexed by nonzero lattice
+vectors. Their stabilizers are trivial, since no nonidentity
+matrix has eigenvalue one. Thus the representation is a sum of
+regular representations and the action is strongly ergodic.
+In detail, orient the four-regular tree away from a root.
+Summing \(2|f(u)f(v)|\le |f(u)|^2/\sqrt3+\sqrt3|f(v)|^2\)
+over parent-child edges bounds the adjacency form in absolute
+value by \(2\sqrt3\|f\|_2^2\). For the four generators the
+sum of squared displacement norms on the mean-zero space is
+therefore at least \((8-4\sqrt3)\|f\|_2^2\). Apply this to
+centred indicators to get strong ergodicity, that is,
+\(\mu(gE_n\triangle E_n)\to0\) for all \(g\) implies
+\(\mu(E_n)(1-\mu(E_n))\to0\) for Haar probability \(\mu\).
+
+Take \(B=\C[\Z^2\rtimes\Gamma]\), a finitely generated algebra
+of exponential growth since the group contains \(\Gamma\).
+For \(x\in X_0\) use the vector space with basis \(\delta_y\)
+for \(y\in\Gamma x\). Let \(g\delta_y=\delta_{gy}\) and
+\(h\delta_y=y(h)\delta_y\) for \(g\in\Gamma\), \(h\in\Z^2\).
+These formulas respect the semidirect product. The two standard
+lattice elements \(h_1,h_2\) have distinct joint characters at
+different points. Interpolation on any finite support and
+transitivity give simplicity. The joint characters recover the
+orbit, and the tables are Borel by group enumeration.
+
+The annihilator of \(\delta_x\) is generated as a left ideal
+by \(h_i-x(h_i)1\), \(i=1,2\). Indeed the Laurent polynomial
+evaluation ideal is generated by these two elements. Every
+group word \(gh\) therefore reduces to \(x(h)g\) modulo that
+left ideal. The remaining vectors \(g\delta_x\) are independent
+by freeness, proving the presentation.
+
+If there were a reduction to \(E_1\) on a conull set for the
+pushforward of Haar probability, take the invariant conull
+part of its preimage by intersecting all group translates.
+This would give a Borel reduction of the orbit relation there
+to \(E_1\). For every \(n\), the resulting sequence of rows from
+position \(n\) onward has an atomless distribution, since each
+fiber is contained in a countable orbit. Choose a Borel set of
+these tails of probability \(1/2\), for example by a quantile
+after Borel injection into the real line. The preimages form
+an asymptotically invariant sequence by eventual agreement
+and dominated convergence. This contradicts strong ergodicity.
+\end{proof}
+
+The same family admits no Borel reduction on a conull set to
+isomorphism of simple modules of locally subexponential growth
+over any fixed countable-dimensional complex algebra. This follows
+from \cite[Theorem~1.1]{Growth} on the invariant conull preimage,
+since the torus action is strongly ergodic with countable null orbits.
+
+\clearpage
+\begin{thebibliography}{GMRS}
+\raggedright
+\bibitem[AS]{AS}
+O. Angel and Y. Spinka, \emph{Pairwise optimal coupling of multiple
+random variables}, \href{https://arxiv.org/abs/1903.00632v2}
+{arXiv:1903.00632v2}.
+\bibitem[BG]{BG}
+B. Bekka and Y. Guivarc'h, \emph{On the spectral theory of groups
+of affine transformations of compact nilmanifolds},
+\href{https://arxiv.org/abs/1106.2623v1}{arXiv:1106.2623v1}.
+\bibitem[DJK]{DJK}
+R. Dougherty, S. Jackson and A. S. Kechris,
+\emph{The structure of hyperfinite Borel equivalence relations},
+Trans. Amer. Math. Soc. \textbf{341} (1994),
+\href{https://doi.org/10.1090/S0002-9947-1994-1149121-0}{193--225}.
+\bibitem[GMRS]{GMRS}
+J. Greb\'ik, A. S. Marks, V. Rozho\v n and F. Shinko,
+\emph{Borel dimension growth and hyperfiniteness},
+\href{https://arxiv.org/abs/2608.22565v1}{arXiv:2608.22565v1}.
+\bibitem[Gro]{Growth}
+\emph{Strong ergodicity and simple modules of subexponential growth},
+companion manuscript, 18 December 2026.
+\bibitem[Iso]{Iso}
+\emph{The Borel complexity of isomorphism for simple affine weight
+modules}, companion manuscript, 18 December 2026.
+\bibitem[KL]{KL}
+A. S. Kechris and A. Louveau,
+\emph{The classification of hypersmooth Borel equivalence relations},
+J. Amer. Math. Soc. \textbf{10} (1997),
+\href{https://doi.org/10.1090/S0894-0347-97-00221-X}{215--242}.
+\bibitem[Pre]{Prefixes}
+\emph{Isomorphism of simple modules over the countable Weyl algebra},
+companion manuscript, 18 December 2026.
+\bibitem[Tes]{Tes}
+R. Tessera, \emph{Quantitative property A, Poincar\'e inequalities,
+\(L^p\)-compression and \(L^p\)-distortion for metric measure spaces},
+\href{https://arxiv.org/abs/math/0702384v2}{arXiv:math/0702384v2}.
+\bibitem[Tse]{Tse}
+A. Tserunyan, \emph{Introduction to descriptive set theory},
+\href{https://www.math.mcgill.ca/atserunyan/Teaching_notes/dst_lectures.pdf}
+{lecture notes}, 25 October 2026.
+\bibitem[Ven]{WM}
+G. Venkataraman, \emph{On irreducibility of induced modules and an
+adaptation of the Wigner--Mackey method of little groups},
+\href{https://arxiv.org/abs/0908.0026v1}{arXiv:0908.0026v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,614 @@
+% !TeX program = xelatex
+% Draft for independent mathematical review.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Restricted simple modules over affine sl(2)}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\bfa}{\mathfrak a}
+\newcommand{\bfb}{\mathfrak b}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\del}{\delta}
+\newcommand{\ad}{\operatorname{ad}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Restricted simple modules over affine \(\mathfrak{sl}_2\)]{Restricted simple modules over affine \(\mathfrak{sl}_2\)}
+\date{18 December 2026}
+\subjclass[2020]{17B10, 17B67, 17B68, 03E15}
+\begin{document}
+\begin{abstract}
+We reduce isomorphism of restricted simple modules at any complex level
+for affine \(\mathfrak{sl}_2\), with or without the derivation, to isomorphism
+of simple modules over a family of finite-dimensional Lie algebras with finite
+groups adjoined. We allow a commuting finite-dimensional Lie algebra and a
+finite cyclic group of simultaneous rotations and automorphisms. The reduction
+is Borel. Together with a finite-dimensional bound this gives an upper bound
+of eventual equality of binary sequences. We use ordinary localization at
+one real root, the logarithmic derivative of its current, and the positive
+part of a commuting Virasoro action.
+\end{abstract}
+\maketitle
+
+\section{An upper bound for a restricted action}
+Let \(\s=\mathfrak{sl}_2(\C)\), with standard basis \(e,f,h\) and invariant
+form \((e,f)=1\), \((h,h)=2\). Write \(x_i=x\otimes t^i\). The algebra
+\(\bfa\) is the central extension of \(\s[t,t^{-1}]\) at level \(k\in\C\),
+optionally with \(d\), with brackets
+\[
+ [x_i,y_j]=[x,y]_{i+j}+i\del_{i+j,0}(x,y)c,\qquad [d,x_i]=i x_i .
+\]
+Thus \(c\) acts as \(k\). Adjoin a commuting finite-dimensional complex Lie
+algebra \(\bfb\) and, optionally, a cyclic group \(G\) of order \(s\) whose
+generator acts on \(\bfb\) by a Lie automorphism, fixes \(c,d\), and sends
+\(x_j\) to \(\zeta^j x_j\), with \(\zeta^s=1\). We consider simple modules
+for the entire algebra \(U(\bfa\oplus\bfb)\rtimes G\). A module is
+\emph{restricted} if each vector is killed by all \(x_j\), \(x\in\s\), for
+all sufficiently large positive \(j\), depending on the vector. This is
+also called smoothness of the current action.
+
+\begin{thm}\label{t:main}
+Isomorphism of restricted simple modules admits a Borel reduction to
+isomorphism of simple modules over Borel families of finite-dimensional
+complex Lie algebras with finite groups of automorphisms adjoined.
+The parameters of the families are retained as equality coordinates.
+Assuming the finite-dimensional assertion of \cite[Theorem~1.1]{W},
+isomorphism on this class is Borel reducible to \(E_0\), eventual equality
+on binary sequences. This holds uniformly in the above data if their
+parameters are retained, and in particular on the Borel subclass of
+ordinary affine weight modules with \(d\).
+\end{thm}
+
+There are no eigenvector or finiteness hypotheses on the input beyond
+simplicity and the restricted action. The statement concerns modules over
+the Lie algebra. We impose no relations for the simple affine vertex algebra.
+In the noncritical case the degree derivation also excludes nonzero commuting
+shifts in the ordinary restricted setting, as explained in
+Section~\ref{sec:boundary}.
+
+The underlying realization by two Heisenberg currents and a Virasoro or
+commutative field is classical. See Adamovi\'c
+\cite[\S3.5, Propositions~3.1--3.2]{A}, the inverse Hamiltonian
+reduction formulas of Semikhatov \cite[eqs.~(3)--(6)]{Sem}, and the
+critical embedding of Adamovi\'c, L\"u and Zhao
+\cite[Proposition~11.3]{ALZ}. We construct the additional operators from an arbitrary
+restricted simple input after localization. A vertex algebra embedding
+alone does not extend an arbitrary module. We also give the recovery of
+the opposite root operators and distinguish the ordinary simple module
+from its localization. The Virasoro argument adapts Mazorchuk and Zhao
+\cite[Theorems~1--2, \S\S2.3 and 3.4]{MZ} to a possibly nonsimple Virasoro
+restriction. Here simplicity refers to the action with all the commuting
+operators and symmetries retained.
+
+\section{The boundary root and localization}\label{sec:boundary}
+Use the normally ordered operators
+\[
+ S_m=\frac12\sum_{i\in\Z}
+ \left(:e_i f_{m-i}:+:f_i e_{m-i}:+\tfrac12:h_i h_{m-i}:\right).
+\]
+Put the first factor on the left for \(i<0\), on the right for \(i\ge0\).
+All sums are finite on each vector by restriction, and \(S_m\) kills each
+vector for all large \(m\). For the latter claim split at the ordering
+boundary. In the part with \(i\ge0\) the rightmost index \(i\) is bounded
+on a fixed vector, so one uses the cutoff for the finitely many resulting
+vectors. At \(k=-2\) all \(S_m\) commute with all currents, hence also
+with one another. For \(k\ne-2\) put \(L_m=S_m/(k+2)\). Then
+\begin{equation}\label{eq:sug}
+ [L_m,x_n]=-n x_{m+n},\qquad
+ [L_m,L_n]=(m-n)L_{m+n}+
+ \frac{3k}{k+2}\frac{m^3-m}{12}\del_{m+n,0}.
+\end{equation}
+These are the usual rank-one Sugawara formulas, with the critical case
+as in \cite[\S\S2.2, 2.5, pp.~4--5, 7--8]{FGXZ}. Every mode is homogeneous
+for \(d\) and \(G\). Each preserves every current submodule. In particular
+on a simple affine module with \(d\), without additional factors,
+\(d+L_0\) is scalar for \(k\ne-2\), by the countable-dimensional Schur
+lemma. A bijection commuting with all currents then commutes with \(d\).
+Thus at every noncritical level the commuting shift group is zero in
+this restricted class, including at level zero.
+
+Each \(e_j\) and \(f_j\) is either injective or locally nilpotent. The
+locally nilpotent locus is a submodule by adjoint local nilpotence,
+and is stable under the extra factors and rotations. In particular all
+sufficiently high such operators are locally nilpotent, since they kill
+a fixed nonzero vector. First consider the case where all these operators
+are locally nilpotent.
+
+\begin{lem}\label{l:int}
+In this case the space killed by all \(x_j\), \(j>0\), is a nonzero
+simple module for the zero modes, with the commuting algebra, the
+group and \(d\) when present. It determines the original module, given
+the level.
+\end{lem}
+\begin{proof}
+Choose the least \(R\ge0\) with nonzero space of vectors killed by all
+modes above \(R\). If \(R>0\) the three \(R\)-modes commute on it. The
+zero modes preserve it, so conjugating \(e_R\) by \(\exp(f_0)\) shows
+that \(h_R\) is a sum of commuting locally nilpotent operators there.
+Indeed the conjugate is \(e_R-h_R-f_R\). The three commuting locally
+nilpotent operators have a nonzero common kernel, contrary to minimality.
+Thus \(R=0\).
+
+Choose in this space a nonzero vector killed by \(e_0\). If \(f_0^a\)
+annihilates it, \(e_0^a f_0^a\) gives the polynomial
+\(a!\prod_{i=0}^{a-1}(h_0-i)\) on that vector. Hence we can choose it
+to have highest weight \(\lambda\in\Z_{\ge0}\). Applying the same argument
+to \(f_1,e_{-1},c-h_0\) gives \(k-\lambda\in\Z_{\ge0}\). In particular
+the level is noncritical. The module \(K\) generated by this vector
+under the zero modes and extra factors has scalar \(L_0\), by the
+horizontal Casimir formula on this space. The extra factors here and
+below include \(d\) if present. By simplicity and PBW, negative modes
+on \(K\) span the input. They raise the \(L_0\)-eigenvalue strictly,
+by \eqref{eq:sug}. Thus \(K\) is the lowest eigenspace in this grading,
+is simple for the indicated algebra, and equals the full common kernel:
+a singular vector at a higher eigenvalue could generate only higher
+levels. Components of a singular vector are singular. Finally induction
+from \(K\) with the positive modes acting trivially has a unique simple
+quotient, since the same \(L_0\)-grading makes the sum of all proper
+submodules disjoint from \(K\).
+\end{proof}
+
+Otherwise use the \(e\)-direction if some \(e_j\) is injective, and apply
+the fixed interchange \(e\leftrightarrow f,\ h\mapsto-h\) first if needed.
+Record this choice and put
+\[
+                    N=\max\{j:e_j\text{ is injective}\}.
+\]
+Let \(V\) denote this input. Take the ordinary localization
+\(M=V[e_N^{-1}]\), as in \cite[\S3.3]{FGM} for affine weight
+modules. Powers of \(e_N\) satisfy Ore by adjoint local
+nilpotence, moving a sufficiently high power past a fixed element by
+the finite binomial commutator formula. This applies also to \(d\),
+and the group normalizes these powers up to scalars. Equivalently the
+localized vector space is the union of \(e_N^{-a}V\), \(a\ge0\), with
+the injective transition \(v\mapsto e_Nv\). The action on a fraction is
+obtained by clearing a sufficiently large power on the left. These
+formulas preserve restriction since commuting a high current through
+a fixed inverse power only uses the indices \(j,j+N,j+2N\), apart
+from possible central terms at finitely many indices. Moreover \(e_i\)
+for \(i>N\) remains locally nilpotent, by commutativity.
+
+Every nonzero submodule of \(M\) for the original algebra meets \(V\)
+nontrivially, by applying a power of \(e_N\), so it contains \(V\).
+Thus \(V\) is the unique minimal nonzero submodule and \(M\) is simple
+with \(e_N^{-1}\) adjoined. Localization preserves and reflects isomorphism
+on this branch with its recorded \(N\). No claim that \(M\) is simple
+before adjoining the inverse is needed.
+
+
+\section{Two currents from the invertible mode}\label{sec:log}
+The formal variable below uses the modes \(z^{-i}\). Write
+\[
+ F(z)=\sum_i e_i z^{-i},\quad U(z)=e_N^{-1}z^N F(z),\quad
+ a(z)=\log U(z),\quad \theta=z\,\frac{d}{dz}.
+\]
+For an operator series write \([z^j]\) for coefficient extraction. Set
+\[
+ E=e_N\exp([z^0]a(z)),\qquad
+ J(z)=\sum_i J_i z^{-i}=-N+\theta a(z).
+\]
+In particular \(J_0=-N\).
+
+\begin{lem}\label{l:curr}
+All coefficients are defined by finite calculations on each vector of
+\(M\). The \(J_i\) commute with one another and with \(E^{\pm1}\). On
+each vector \(J_i=0\) for all sufficiently large \(i\). We have
+\begin{align}
+ [h_i,J_j]&=2i\del_{i+j,0}, & [h_i,E]&=2\del_{i,0}E,
+ \label{eq:h}\\
+ [L_m,J_j]&=-jJ_{m+j}+m^2\del_{m+j,0},&
+ [L_m,E]&=J_m E \qquad(k\ne-2).
+ \label{eq:l}
+\end{align}
+The degrees of \(J_i,E\) are \(i,N\) for \(d\) and the rotations.
+The operators \(e_i\) and \(e_N^{-1}\) are recovered by locally finite
+sums of products of \(J_j,E^{\pm1}\).
+\end{lem}
+\begin{proof}
+All \(e_i,e_N^{-1}\) commute. On a fixed vector, only finitely many
+\(e_i\) with \(i>N\) can act nontrivially, and for each such \(i\) a
+sufficiently high power kills it. Thus the total number of these
+factors in any nonzero product is bounded. These bounds apply on
+its entire cyclic space for the commuting operators. The factors of
+\(U-1\) with negative powers of \(z\) are exactly the terms involving
+such \(e_i\). All its other powers are strictly positive. In any product
+surviving on the vector the sum of the absolute values of the negative
+exponents is bounded. Consequently each Laurent coefficient of the
+logarithm, geometric series, or exponential used here is a finite sum,
+and the exponents are bounded below on the vector. The constant term
+of \(a\) is locally nilpotent, since every term contributing to it
+contains a factor with negative exponent. These observations justify
+the formal identities, for example by working on the cyclic space
+modulo the nilpotent ideal of high modes and then in its finite
+nilpotent filtration.
+
+For any of \(h_i,L_m,d\) the commutator with \(U\) is in this same
+commutative calculus. Taking commutators with series is justified
+coefficientwise on the initial vector and its image. The product rule
+therefore gives \([B,a]=U^{-1}[B,U]\) for these operators \(B\).
+The bracket with \(F\) is \(2z^i F\) for \(h_i\) and
+\(z^m(m+\theta)F\) for \(L_m\). Thus
+\[
+ [h_i,a]=2z^i-2e_N^{-1}e_{N+i},\qquad
+ [L_m,a]=z^m(m+J(z))+N e_N^{-1}e_{N+m}.
+\]
+Applying \(\theta\) gives the first column in
+\eqref{eq:h}--\eqref{eq:l}. Taking the constant term and including
+the commutator with the factor \(e_N\) gives the second column.
+Degrees follow term by term. Conversely
+\[
+ F(z)= z^{-N} E
+    \exp\left(-\sum_{j\ne0}\frac{J_j}{j} z^{-j}\right).
+\]
+The constant coefficient of this exponential is \(1\) plus a locally
+nilpotent operator, since every nonconstant contribution includes a
+high \(e\)-mode. Its inverse is a vectorwise finite geometric series.
+This recovers \(e_N^{-1}\) as well.
+\end{proof}
+
+At a noncritical level form the two-component Heisenberg currents
+\(X^1=h,\ X^2=J\), with matrix \(G_0\) defined by
+\[
+ [X^a_i,X^b_j]=i(G_0)_{ab}\del_{i+j,0},\qquad
+           G_0=\begin{pmatrix}2k&2\\2&0\end{pmatrix}.
+\]
+This matrix is invertible even at \(k=0\). Write
+\begin{align*}
+ Q_m&=\frac12\sum_{a,b=1}^2 (G_0^{-1})_{ab}
+                   \sum_{i\in\Z}:X^a_i X^b_{m-i}:,\qquad
+ B_m=\tfrac12(h_m-kJ_m),\\
+ A_m&=Q_m+m B_m+\tfrac{k}{4}\del_{m,0},\qquad
+ R_m=L_m-A_m .
+\end{align*}
+All these sums have the same finiteness properties as \(S_m\).
+
+\begin{lem}\label{l:vir}
+The \(R_m\) commute with \(h_i,J_i,E^{\pm1}\). They have degree \(m\)
+and satisfy the Virasoro relations with central charge
+\[
+       c_R=\frac{3k}{k+2}-2-6k.
+\]
+For each vector all sufficiently high \(R_m\) annihilate it.
+\end{lem}
+\begin{proof}
+The Heisenberg bracket gives
+\([Q_m,X^a_i]=-i X^a_{m+i}\) and \([Q_m,E]=J_m E\), the latter
+using precisely the terms with \(h_0\). Also
+\([B_m,h_i]=0\), \([B_m,J_i]=m\del_{m+i,0}\).
+Hence \(A_m\) has exactly the commutators of \(L_m\) with these
+operators. For the central term, taking the commutator with the
+two factors in \(Q_n\) gives
+\[
+ [Q_m,Q_n]=(m-n)Q_{m+n}+\tfrac16(m^3-m)\del_{m+n,0}.
+\]
+Indeed for \(m>0\) only the first index crossing the ordering boundary
+contributes a correction. The scalar is zero unless \(m+n=0\),
+when the contraction gives
+\(\tfrac12\operatorname{tr}(G_0^{-1}G_0)
+\sum_{j=1}^{m-1}j(m-j)\).
+For \(m=0\) there is no crossing and for \(m<0\) one can interchange
+the two modes if \(n>0\), with zero scalar if both are nonpositive.
+Now \([B_m,B_n]=-km\del_{m+n,0}/2\).
+Adding \(m B_m\) contributes the scalar \(km^3/2\) for \(m+n=0\).
+The constant in \(A_0\) subtracts \(km/2\) from this correction.
+Thus the central charge of \(A\) is \(2+6k\). Since \(R\) commutes
+with \(A\), subtraction gives the asserted charge. The high-mode
+vanishing follows as for \(S\).
+\end{proof}
+
+At the critical level use \(S_m\) themselves in place of \(R_m\).
+They commute with \(h_i,J_i,E^{\pm1}\), including the inverse used
+to construct the latter fields. In either case consider the operators
+\[
+    h_i,\ J_i,\ E^{\pm1},\
+    \begin{cases} R_i& k\ne-2,\\ S_i& k=-2,\end{cases}
+       \qquad i\in\Z ,
+\]
+together with the extra factors.
+
+\begin{prop}\label{p:recover}
+The module \(M\) is simple for this list of operators. On the fixed
+branch an isomorphism for this list is exactly an isomorphism for the
+localized action.
+\end{prop}
+\begin{proof}
+It remains to recover \(f_j\), both for invariance of a subspace and
+for intertwiners. We know every \(S_m\), since \(L_m=R_m+A_m\)
+off the critical level. Reordering the finite range at the boundary
+of normal ordering gives
+\begin{align}
+ S_m={}&\sum_{i\le N} e_i f_{m-i}+\sum_{i>N}f_{m-i} e_i
+       +\tfrac14\sum_i:h_i h_{m-i}:\notag\\
+     &+\tfrac{m-2N-1}{2}h_m
+             -\tfrac{k}{2}N(N+1)\del_{m,0}.\label{eq:opp}
+\end{align}
+Indeed replacing the sum of \(:f_i e_{m-i}:\) by that of
+\(:e_i f_{m-i}:\) leaves the difference \((m+1)h_m\). Moving the
+cut from \(i<0\) to \(i\le N\) contributes the signed sum of
+\([e_i,f_{m-i}]\) for \(i=0,\ldots,N\), with reversed sign and
+range \(N+1,\ldots,-1\) when \(N<-1\). This yields \eqref{eq:opp}.
+
+For a nonzero vector \(w\), first induct on the maximal length of a
+nonzero product on \(w\) of \(e_i\) with \(i>N\). This length is finite
+by Lemma~\ref{l:curr}. Within this induction descend in \(j\) from
+the vanishing of all high \(f_j w\). In \eqref{eq:opp} with \(m=N+j\)
+the terms with \(i<N\) involve larger indices of \(f\), and those
+with \(i>N\) involve shorter remaining lengths on \(e_i w\).
+The only outstanding term is \(e_N f_j w\). Applying \(e_N^{-1}\)
+recovers \(f_j w\). For a comparison of two vectors under an
+intertwiner use a common cutoff and the maximum of their two lengths.
+Thus every invariant subspace is stable under the localized action
+and every intertwiner respects it. The other implication follows from
+the definitions.
+\end{proof}
+
+
+\section{Finite-dimensional Lie algebra data}\label{sec:finite}
+Choose the least \(b\ge0\) for which
+\[
+      T=\{w\in M:h_iw=J_iw=0\text{ for all }i>b\}
+\]
+is nonzero. Such \(b\) exists by restriction and Lemma~\ref{l:curr}.
+Retain on \(T\) the operators with \(|i|\le b\) from \(h,J\), the
+operators \(E^{\pm1}\), all the extra factors, and the entire \(R\)
+or \(S\) action. These preserve \(T\).
+
+\begin{lem}\label{l:tail}
+The space \(T\) is simple for the retained operators and determines
+\(M\) for the operators of Proposition~\ref{p:recover}.
+\end{lem}
+\begin{proof}
+The high Heisenberg modes split into commuting Weyl pairs, since
+\(G_0\) is invertible. For \(i>b\) use \(X^a_{-i}\) as multiplication
+variables and the corresponding components of \(i^{-1}G_0^{-1}X_i\)
+as derivatives, where \(X_i\) is a column. The span of all polynomials
+in these variables applied to \(T\) is invariant under the whole list.
+The group and derivation preserve the modal degrees, while the other
+retained operators commute with the pairs. By simplicity the span is
+all of \(M\). It is a free polynomial space with coefficients in \(T\):
+applying derivatives in a multi-index of maximal total degree detects
+the coefficient of that monomial. The same span argument starting
+with any nonzero invariant subspace of \(T\) proves simplicity of \(T\).
+An isomorphism extends by identical monomials, retaining the derivation
+and the group action by their degrees.
+\end{proof}
+
+Denote by \(\mathcal B\) the list of retained operators other than the
+\(R_i\) or \(S_i\). These consist of a finite-dimensional Lie algebra
+and the group. Indeed the brackets of the finitely many Heisenberg
+modes use only scalars, for which we add a central generator. The
+two letters for \(E,E^{-1}\) are commuting Lie generators with
+brackets as in \eqref{eq:h}, of degrees \(N,-N\). They act as inverse
+operators on our modules, which is merely a restriction on the
+resulting Lie algebra representations. The optional \(d\) acts by
+the displayed degrees and the finite commuting algebra remains
+unchanged. This description applies to all \(k\).
+
+\subsection{The critical level}
+The normalization by a monomial of generating degree below adapts
+\cite[Lemma~7.5, p.~20]{ALZ}. There the positive quadratic modes
+vanish in a degenerate Whittaker quotient. Here nonzero modes of
+both signs are allowed, together with the other retained operators.
+
+Any nonzero \(S_i\) on \(T\) is invertible since its kernel and image
+are invariant under the retained operators. Set
+\[
+ I=\{i\in\Z:S_i\ne0\},\qquad \langle I\rangle=p\Z,\quad p\ge0 .
+\]
+If \(p=0\), \(S_0\) is scalar by simplicity, and keeping it as a
+scalar parameter suffices. Otherwise choose by a fixed enumeration
+a finitely supported integral combination \(\sum_{i\in I} a_i i=p\).
+Keep \(P=\prod_{i\in I}S_i^{a_i}\) and \(P^{-1}\). Then
+\(S_i P^{-i/p}\) for \(i\in I\) commutes with every retained operator,
+including \(d\) when present and the group. It is scalar. Keep these
+scalars and \(I\) as equality coordinates. Thus \(T\) is simple for
+\(\mathcal B\) enlarged by two commuting Lie generators of degrees
+\(p,-p\) commuting with all currents and the finite commuting
+algebra. Isomorphism of these modules with the recorded parameters
+is exactly isomorphism with the full \(S\) action.
+
+\subsection{The noncritical levels}
+Choose the least \(a\ge0\) with
+\[
+ K=\{w\in T:R_i w=0\text{ for all }i>a\}\ne0 .
+\]
+It exists by Lemma~\ref{l:vir}. This space is stable under
+\(\mathcal B\) and \(R_0,\ldots,R_a\). The latter give the
+finite-dimensional Lie algebra of nonnegative Virasoro modes modulo
+those above \(a\). They commute with the low Heisenberg modes,
+\(E^{\pm1}\) and \(\bfb\). The rotation and \(d\) act according
+to their degrees.
+
+\begin{prop}\label{p:vir}
+The module \(K\) for these operators is simple. Together with the
+recorded parameters it determines \(T\).
+\end{prop}
+\begin{proof}
+Induce \(K\) by adjoining negative Virasoro modes, using the charge
+\(c_R\), and letting \(R_i\), \(i>a\), act by zero on \(K\). By
+PBW the space is free on ordered negative monomials with coefficients
+in \(K\). The extra operators either commute with these monomials
+or act according to their degrees. This induced space maps onto
+\(T\) by simplicity.
+
+Suppose first \(a>0\). By minimality \(R_a\) acts injectively on
+\(K\). A negative monomial has weight equal to the sum of the absolute
+indices and length equal to the number of its factors. In a nonzero
+vector with largest weight \(D>0\), take the longest terms of weight
+\(D\), of length \(l\), and view them as a polynomial \(w\) in
+commuting symbols \(y_q\) for \(R_{-q}\), \(q>0\), with coefficients
+in \(K\). Choose \(q\) occurring in it. Then \(R_{a+q}\) applied to
+the vector has weight at most \(D-q\). Its part of weight \(D-q\)
+and length \(l-1\) has symbol
+\[
+                   (a+2q)R_a\,\partial_{y_q}w\ne0.
+\]
+Indeed move the positive mode to the right using commutators.
+To reach a mode at most \(a\) the negative factors consumed have
+total weight at least \(q\). If the result becomes negative, the
+weight drop is \(a+q\), which is strictly larger. A central term
+has the same larger drop. With drop exactly \(q\), one factor
+consumed is required to retain length \(l-1\), yielding the displayed
+derivative. Further reorderings of negative factors only shorten
+the monomials. This proves that every nonzero submodule in the induced
+space meets \(K\), as in \cite[\S2.3 and Lemma~3]{MZ}. Hence the map
+to \(T\) is injective. A proper nonzero invariant subspace in \(K\)
+would induce a proper nonzero submodule by PBW, a contradiction.
+
+Now \(a=0\). We include the argument producing an \(R_0\)-eigenvector
+because \(T\) is not assumed simple for the Virasoro algebra alone.
+If \(R_0\) has no eigenvector on \(K\), every nonzero polynomial in
+\(R_0\) is injective there. For a fixed positive weight \(D\), pair the
+ordered negative monomials of weight \(D\) with the opposite positive
+ones, using the result on \(K\). This is a square matrix over
+\(\C[R_0]\) of nonzero determinant. To see this, a monomial of length
+\(u\) paired with one of length \(v\) gives degree at most
+\(\min(u,v)\). Each final zero mode uses at least one input factor of
+each sign, as follows by successively commuting to PBW order. For
+equal lengths the maximal degree requires pairing only opposite
+equal indices. Thus only identical partitions attain that degree,
+with leading coefficient \(\prod_{j\ge1}(2j)^{m_j}m_j!\) for
+multiplicities \(m_j\). In the determinant the sum of row lengths
+can be reached only by pairing equal lengths in every row, hence
+only by the diagonal.
+
+If a vector in the kernel of induction to \(T\) has largest weight
+\(D>0\), applying the positive monomials of weight \(D\) kills all
+lower weights and produces exactly these equations on its weight
+\(D\) coefficients. The adjugate and injectivity force all those
+coefficients to vanish. Thus induction is injective. As before this
+would make \(K\) simple, so \(R_0\), central on \(K\), would be scalar,
+contrary to the assumption.
+
+Take therefore a nonzero \(R_0\)-eigenspace in \(K\), of eigenvalue
+\(\eta\). It is invariant under \(\mathcal B\). Its negative-mode
+span equals \(T\) and has \(R_0\)-eigenvalues in \(\eta+\Z_{\ge0}\),
+with that eigenspace at the bottom. Any higher eigenvector killed
+by all positive modes would generate only higher levels. Since each
+component of such a vector is again killed by all positive modes,
+\(K\) equals the bottom eigenspace. It is simple under the retained
+finite algebra by the same generation argument. In the induced
+space from this \(K\), the \(R_0\)-grading ensures a unique simple
+quotient since every proper submodule misses the bottom and so does
+their sum. This determines \(T\) also in this case.
+\end{proof}
+
+
+\section{Measurability and scope}\label{sec:borel}
+All tables are column-finite on algebraic bases of positive finite or
+countable dimension. Every simple module has such a basis by cyclicity.
+We take the standard Borel structures on matrix entries, using a disjoint
+union over dimensions. For a countably dimensional complex algebra the
+simple locus is Borel. Indeed the commutant of a simple module is scalar:
+otherwise all translates \(A-z\) of a nonscalar endomorphism would be
+invertible, and applying their inverses to a fixed nonzero vector would
+give an uncountable independent family by clearing denominators. A
+nonzero polynomial in \(A\) is invertible by factorization. The scalar
+commutant implies that the simultaneous action on any finite independent
+tuple reaches every target tuple. Otherwise the image is a proper
+submodule of a finite sum of copies of the simple module, and a nonzero
+map to that module vanishing on the image gives a scalar dependence.
+Conversely this assertion on the finite initial segments of the chosen
+basis implies simplicity. It is tested by membership of each elementary
+target in a finite span of algebra translates. This is Borel by row
+reduction. The restricted condition is tested on basis vectors by a
+countable union of cutoff tests for each one.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+The branch tests and the choice of \(N\) are Borel, since injectivity
+is tested on successive finite spans. At each common kernel used above
+take intersections with finite coordinate spaces. For a fixed number of
+columns the rank of any stacked matrix is the supremum of finite ranks.
+A finite initial list attaining the supremum gives the full kernel
+on that space. Extend bases successively to give a Borel basis of the
+common kernel. Inverse operators of bijections are computed by solving
+for the columns in the first finite spaces with solutions.
+
+In localization use the list \(e_N^{-a}v_j\) on the initial basis \(v_j\),
+retaining successive independent elements. A finite test is made in
+\(V\) by multiplying by a common power of \(e_N\). For translates by
+currents clear denominators by the same commutator formula as in
+Section~\ref{sec:boundary}. This gives Borel matrices. In the series
+of Section~\ref{sec:log} all coefficient operations are Borel. For
+example, on a given vector choose a high-mode cutoff, then the first
+annihilating exponent for each of the finitely many remaining \(e_i\),
+\(i>N\). This bounds the negative exponents in the proof of
+Lemma~\ref{l:curr}. Alternatively the partial coefficient sums over
+successive finite lists of terms are eventually constant on each
+basis vector, and eventual values are Borel. The same applies to all
+normally ordered sums. The selections of \(b,a\), and of \(I,p,P\)
+at critical level are countable tests. Scalars are read on the first
+nonzero basis vector.
+
+The resulting finite-dimensional Lie algebras have Borel structure
+constants and Borel group actions. Include the original parameter,
+the recorded branch choices and all additional scalar parameters as
+equality coordinates. All choices were invariant, and isomorphism
+with these coordinates is equivalent to input isomorphism by
+Lemma~\ref{l:int}, Proposition~\ref{p:recover}, Lemma~\ref{l:tail},
+the critical-level argument and Proposition~\ref{p:vir}. This gives
+the unconditional reduction. Applying \cite[Theorem~1.1]{W} gives
+the stated \(E_0\) bound. In weight applications one can require
+the chosen Cartan operators to be diagonal, or test diagonalizability
+on each cyclic span by finite-dimensionality and a square-free
+minimal polynomial.
+\end{proof}
+
+The use of a cutoff is essential in defining the logarithmic derivative
+and the Sugawara operators on algebraic vectors. The proof supplies no
+\(E_0\) upper bound for an arbitrary nonrestricted input. It also
+does not infer an ordinary simple module from arbitrary finite data:
+the unique minimal submodule argument starts with a localization
+of an existing simple module. The finite-dimensional comparison
+in \cite{W} is applied only at the end, never to the affine enveloping
+algebra itself.
+
+\Needspace{14\baselineskip}
+\begin{thebibliography}{FGXZ}
+\raggedright
+\bibitem[A]{A} D. Adamovi\'c,
+\emph{Realizations of simple affine vertex algebras and their modules:
+the cases \(\widehat{\mathfrak{sl}(2)}\) and
+\(\widehat{\mathfrak{osp}(1,2)}\)},
+\href{https://arxiv.org/abs/1711.11342v3}{arXiv:1711.11342v3},
+pp.~9--10.
+\bibitem[ALZ]{ALZ} D. Adamovi\'c, R. L\"u and K. Zhao,
+\emph{Whittaker modules for the affine Lie algebra \(A_1^{(1)}\)},
+\href{https://arxiv.org/abs/1409.5354v2}{arXiv:1409.5354v2},
+pp.~20, 30.
+\bibitem[FGM]{FGM} V. Futorny, D. Grantcharov and R. A. Martins,
+\emph{Localization of free field realizations of affine Lie algebras},
+Lett. Math. Phys. \textbf{105} (2015),
+\href{https://doi.org/10.1007/s11005-015-0752-3}{483--502}, pp.~487--488.
+\bibitem[FGXZ]{FGXZ} V. Futorny, X. Guo, Y. Xue and K. Zhao,
+\emph{Smooth representations of affine Kac--Moody algebras},
+\href{https://arxiv.org/abs/2404.03855v2}{arXiv:2404.03855v2},
+pp.~4--5, 7--8.
+\bibitem[MZ]{MZ} V. Mazorchuk and K. Zhao,
+\emph{Simple Virasoro modules which are locally finite over a positive part},
+\href{https://arxiv.org/abs/1205.5937v2}{arXiv:1205.5937v2},
+pp.~2--6.
+\bibitem[Sem]{Sem} A. M. Semikhatov,
+\emph{Inverting the Hamiltonian reduction in string theory},
+\href{https://arxiv.org/abs/hep-th/9410109v1}{arXiv:hep-th/9410109v1},
+p.~2.
+\bibitem[W]{W} \emph{Isomorphism of simple modules over the countable
+Weyl algebra}, companion manuscript, 18 December 2026,
+Theorem~1.1, finite-dimensional assertion.
+\end{thebibliography}
+\end{document}

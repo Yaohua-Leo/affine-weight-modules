@@ -1,0 +1,560 @@
+\chapter{非中性极分支}\label{ch:nonneutral}
+
+本章处理入口三分第三款中“非中性”的那一半：极锥 $\cP$ 与
+$\delta^\perp$ 的交为零。此时极锥有一个“沿虚方向”的确定符号，整个证明
+围绕这个方向展开。核心结论是命题 \ref{prop:nn-main}：要么支撑是整个
+陪集，要么存在一个被整个抛物幂零部分 $\n_\ell$ 湮灭的非零权向量
+（原始向量）。
+
+本章对应论文第 6 节。技术链条比全实根分支长，但每一步的动机都很清楚：
+\begin{enumerate}[leftmargin=2em]
+\item 极锥在 $\delta$ 上有共同符号，于是可以定义“有向次数”；
+\item $-\delta_\ell$ 落在锥的内部，于是能用有限个单射根“包住”它；
+\item 有限生成给出一个精确的半群 conductor，使所有足够大的负次数都可达；
+\item 若某条纤维向上无界，就用 conductor 填满整个陪集；
+\item 否则所有纤维有上界，于是正虚根与正实根都局部幂零；
+\item 用高次截断把“正部分”变成有限维幂零商；
+7. 在有限商上做根齐次同步化，得到被整个 $\n_\ell$ 湮灭的向量。
+\end{enumerate}
+
+\section{设定与极锥的定向}
+
+\begin{setup}[非中性极分支，论文 Setup 6.1]\label{setup:nn}
+  设 $V\ne0$ 是单权 $\g$-模，固定实际权 $\lambda_0\in\Supp V$ 使
+  $\Supp V\subseteq\lambda_0+Q$。设
+  \[
+    I=I(V)\ne\varnothing,\qquad \Z I=Q,\qquad
+    C=\cone(I)\subsetneq E,
+  \]
+  并假设负向极
+  \[
+    \cP=C^\circ=\{f\in E^{*}:f(\gamma)\le0\ \forall\gamma\in I\}
+  \]
+  非零且尖，且
+  \[
+    \cP\cap\delta^\perp=\{0\}.
+  \]
+\end{setup}
+
+最后一条就是“非中性”：极锥中没有任何非零泛函在 $\delta$ 上为零。
+等价地，每个非零 $f\in\cP$ 都在 $\delta$ 上取非零值。
+
+\begin{lemma}[$\delta$ 上的共同符号，论文引理 6.2]\label{lem:nn-common-sign}
+  每个 $0\ne f\in\cP$ 都满足 $f(\delta)\ne0$，且所有这些值的符号相同。
+\end{lemma}
+
+\begin{proof}
+  第一句正是 $\cP\cap\delta^\perp=\{0\}$。设非零 $f,g\in\cP$ 满足
+  $f(\delta)>0>g(\delta)$。由 $\cP$ 是凸锥，
+  \[
+    h=(-g(\delta))f+f(\delta)g\in\cP,
+    \qquad h(\delta)=0 .
+  \]
+  非中性假设迫使 $h=0$，即 $g$ 是 $f$ 的负倍数。于是 $-f\in\cP$
+  （正缩放），与 $\cP$ 的尖性矛盾。
+\end{proof}
+
+从现在起固定任意 $0\ne\ell\in\cP$，令
+\[
+  \eps=\sgn\ell(\delta),\qquad
+  \delta_\ell=\eps\delta,\qquad
+  a=\ell(\delta_\ell)=|\ell(\delta)|>0 .
+\]
+注意 $\delta_\ell$ 只改变“测量次数的方向”，$\ell$ 本身没有被替换为
+$-\ell$。
+
+\begin{lemma}[严格极内部，论文引理 6.3]\label{lem:nn-strict-interior}
+  \[
+    -\delta_\ell\in\Int C=\Int\overline C .
+  \]
+\end{lemma}
+
+\begin{proof}
+  需要两个有限维凸锥事实。
+
+  \textbf{事实一。} 若 $K$ 是闭、满维凸锥，则
+  \begin{equation}\label{eq:nn-int-polar}
+    \Int K=\{x\in E: f(x)<0\ \ \forall\,0\ne f\in K^\circ\}.
+  \end{equation}
+  证明：若 $x\in\Int K$ 而某 $0\ne f\in K^\circ$ 有 $f(x)=0$，取
+  $y$ 使 $f(y)>0$。对充分小的 $t>0$，$x+ty\in K$，与 $f(K)\le0$
+  矛盾。反之，若 $x\notin\Int K$：当 $x\notin K$ 时，强分离给出非零
+  $f$，其在 $K$ 上的上确界有限且小于 $f(x)$；由于 $K$ 是锥，上确界
+  只能是 $0$，故 $f\in K^\circ$ 且 $f(x)>0$。当 $x\in\partial K$ 时，
+  支撑泛函满足 $f(k)\le f(x)$ 对一切 $k\in K$；代入 $0$ 与 $x$ 的
+  正倍数得 $f(x)=0$ 且 $f(K)\le0$。两种情形都使 \eqref{eq:nn-int-polar}
+  的严格不等式失效。
+
+  \textbf{事实二。} 对有限维空间中的满维凸集 $D$，
+  \begin{equation}\label{eq:nn-int-closure}
+    \Int D=\Int\overline D .
+  \end{equation}
+  只需证反向。设 $x\in\Int\overline D$，取基 $b_1,\dots,b_N$ 与
+  $r>0$，使十字多面体 $x\pm rb_j$ 落在 $\Int\overline D$ 中。把这些
+  顶点用 $D$ 中的点充分逼近；逼近足够近时，$x$ 仍在它们凸包的内部
+  （重心坐标在中心处严格为正，这是开条件）。凸性把扰动后的凸包放进
+  $D$，故 $x\in\Int D$。
+
+  现在取 $K=\overline C$。由 $\Z I=Q$，$C$ 张成 $E$，故 $C,K$ 都满维，
+  且 $K^\circ=C^\circ=\cP$。由引理 \ref{lem:nn-common-sign}，每个
+  $0\ne f\in\cP$ 与 $\ell$ 在 $\delta$ 上同号，故
+  \[
+    f(\delta_\ell)>0,\qquad f(-\delta_\ell)<0 .
+  \]
+  由 \eqref{eq:nn-int-polar}，$-\delta_\ell\in\Int K$；再由
+  \eqref{eq:nn-int-closure}，$-\delta_\ell\in\Int C$。
+\end{proof}
+
+\begin{remark}[几何图像]
+  $\cP$ 是“单射根的对偶锥”。$-\delta_\ell$ 在 $C$ 的内部，意味着
+  虚方向 $-m\delta_\ell$ 可以被单射根的非负组合“吸收”。这正是后面
+  用有限个单射根构造 conductor 的几何基础。
+\end{remark}
+
+\section{有限单射见证与 conductor}
+
+\begin{lemma}[有限单射见证，论文引理 6.4]\label{lem:nn-finite-witness}
+  存在有限子集 $I_0\subseteq I$ 使
+  \[
+    -\delta_\ell\in\Int\cone(I_0),
+    \qquad
+    \Z I_0=Q .
+  \]
+\end{lemma}
+
+\begin{proof}
+  取 $E$ 的基 $b_1,\dots,b_N$。由引理 \ref{lem:nn-strict-interior}，
+  存在 $r>0$ 使
+  \[
+    \conv\{-\delta_\ell\pm rb_j:1\le j\le N\}\subseteq C .
+  \]
+  每个顶点都是 $I$ 中元素的有限非负实组合；把这些元素并起来，得到
+  有限集 $I_{\mathrm{int}}$。它的锥包含上述满维十字多面体，故
+  $-\delta_\ell$ 是 $\cone(I_{\mathrm{int}})$ 的内点。
+
+  再取 $Q$ 的一组整基。$\Z I=Q$ 把每个基元素写成 $I$ 中元素的有限
+  整系数组合；把出现的元素并起来，得到有限集 $I_{\mathrm{gp}}$，满足
+  $\Z I_{\mathrm{gp}}=Q$。令 $I_0=I_{\mathrm{int}}\cup I_{\mathrm{gp}}$，
+  即得两条性质。
+\end{proof}
+
+令
+\[
+  \Gamma=\Z_{\ge0}I_0,\qquad K_0=\cone(I_0),
+\]
+其中 $\Gamma$ 是 $I_0$ 生成的加法幺半群。
+
+\begin{lemma}[精确仿射半群 conductor，论文引理 6.5]\label{lem:nn-conductor}
+  存在 $\kappa_\Gamma\in\Gamma$ 使
+  \[
+    \kappa_\Gamma+(K_0\cap Q)\subseteq\Gamma .
+  \]
+\end{lemma}
+
+\begin{proof}
+  写 $I_0=\{s_1,\dots,s_r\}$，考虑有界半开 zonotope
+  \[
+    \Pi=\Bigl\{\sum_{i=1}^{r}\theta_i s_i:0\le\theta_i<1\Bigr\},
+    \qquad R_0=\Pi\cap Q .
+  \]
+  $R_0$ 有限：$Q$ 离散、$\Pi$ 有界。
+
+  任取 $x\in K_0\cap Q$，写 $x=\sum_i\lambda_i s_i$，$\lambda_i\ge0$。
+  令
+  \[
+    \gamma=\sum_i\lfloor\lambda_i\rfloor s_i\in\Gamma,
+    \qquad u=x-\gamma .
+  \]
+  则 $u=\sum_i\{\lambda_i\}s_i\in\Pi$，且 $u\in Q$（$x,\gamma\in Q$），
+  故 $u\in R_0$。注意这里没有对 $\lambda_i$ 的有理性作任何假设。
+
+  对每个 $u\in R_0$，由 $\Z I_0=Q$ 取 $u$ 的整系数表达式；把正、负
+  系数分开，得
+  \[
+    u=p_u-q_u,\qquad p_u,q_u\in\Gamma .
+  \]
+  定义
+  \[
+    \kappa_\Gamma=\sum_{u\in R_0}q_u\in\Gamma .
+  \]
+  若 $x=\gamma+u$，则
+  \[
+    \kappa_\Gamma+x
+    =p_u+\gamma+\sum_{\substack{u'\in R_0\\u'\ne u}}q_{u'}
+    \in\Gamma .
+  \]
+  这正是 conductor 包含。
+\end{proof}
+
+\begin{corollary}[有向次数中的万有尾，论文推论 6.6]\label{cor:nn-universal-tail}
+  对每个 $q\in Q$，存在整数 $M_0(q)$，使
+  \[
+    q-M\delta_\ell\in\Gamma
+    \qquad\text{对一切整数 }M\ge M_0(q).
+  \]
+\end{corollary}
+
+\begin{proof}
+  由 $-\delta_\ell\in\Int K_0$，取 $\rho>0$ 使
+  \[
+    B_E(-\delta_\ell,\rho)\subseteq K_0 .
+  \]
+  固定 $q\in Q$，取 $M_0(q)\ge1$ 充分大，使
+  \[
+    \left\|\frac{q-\kappa_\Gamma}{M}\right\|<\rho
+    \qquad(M\ge M_0(q)).
+  \]
+  于是
+  \[
+    -\delta_\ell+\frac{q-\kappa_\Gamma}{M}\in K_0,
+  \]
+  由锥性
+  \[
+    q-\kappa_\Gamma-M\delta_\ell
+    =M\left(-\delta_\ell+\frac{q-\kappa_\Gamma}{M}\right)
+    \in K_0\cap Q .
+  \]
+  加上 conductor 的 $\kappa_\Gamma$，得
+  $q-M\delta_\ell\in\Gamma$ 对一切 $M\ge M_0(q)$。注意这是对所有
+  中间整数成立，而不只是某个子序列。
+\end{proof}
+
+\section{纤维二选一}
+
+因为 $\delta_\ell=\pm\delta$，仍有 $Q=Q_0\oplus\Z\delta_\ell$。对
+$p\in Q_0$ 定义纤维
+\[
+  \Sigma_p=\{r\in\Z:\lambda_0+p+r\delta_\ell\in\Supp V\}.
+\]
+
+\begin{lemma}[无界纤维给出满支撑，论文引理 6.7]\label{lem:nn-unbounded-fiber}
+  若某个固定 $p\in Q_0$ 的 $\Sigma_p$ 向上无界，则
+  $\Supp V=\lambda_0+Q$。
+\end{lemma}
+
+\begin{proof}
+  任取目标 $\lambda_0+p'+m\delta_\ell\in\lambda_0+Q$，令
+  \[
+    q=(p'-p)+m\delta_\ell\in Q .
+  \]
+  由推论 \ref{cor:nn-universal-tail}，$q-r\delta_\ell\in\Gamma$ 对一切
+  充分大的整数 $r$ 成立。由于 $\Sigma_p$ 向上无界，可取这样的
+  $r\in\Sigma_p$，并写
+  \[
+    q-r\delta_\ell=\gamma_1+\cdots+\gamma_s,
+    \qquad \gamma_j\in I_0
+  \]
+  （允许重复，允许空和）。对每个出现的 $\gamma_j$ 取
+  $0\ne x_{\gamma_j}\in\g_{\gamma_j}$。由 $I_0\subseteq I$，每个
+  $x_{\gamma_j}$ 在 $V$ 上单射；它们的复合（按显示顺序）也单射，
+  不需要交换性。
+
+  取 $0\ne u\in V_{\lambda_0+p+r\delta_\ell}$。则
+  \[
+    x_{\gamma_s}\cdots x_{\gamma_1}u\ne0,
+  \]
+  其权为
+  \[
+    \lambda_0+p+r\delta_\ell+(q-r\delta_\ell)
+    =\lambda_0+p'+m\delta_\ell .
+  \]
+  故 $\lambda_0+Q$ 中每个权都在支撑中；反向包含来自 Setup
+  \ref{setup:nn}。
+\end{proof}
+
+从现在起假设满支撑结论不成立。则没有纤维向上无界；于是每个非空的
+$\Sigma_p$（作为 $\Z$ 的子集）都有最大值。这些最大值是逐点的，依赖
+$p$；论文没有断言关于所有 $p$ 的一致界。
+
+\section{正虚根空间的局部幂零性}
+
+\begin{lemma}[正虚根空间的局部幂零性，论文引理 6.8]\label{lem:nn-positive-imaginary}
+  对每个 $m>0$，$\g_{m\delta_\ell}=\h_0\otimes t^{\eps m}$（维数
+  $N-1$）中每个元素都在 $V$ 上局部幂零。
+\end{lemma}
+
+\begin{proof}
+  设 $x\in\g_{m\delta_\ell}$ 任意；它不必属于预先选定的基。若
+  $u\in V_{\lambda_0+p+r\delta_\ell}$ 且 $x^ku\ne0$，根齐次性给出
+  \[
+    x^ku\in V_{\lambda_0+p+(r+km)\delta_\ell} .
+  \]
+  纤维 $\Sigma_p$ 向上有界，故对充分大的 $k$，$x^ku=0$。
+
+  权模中每个向量都是有限个权向量之和；对每个权向量取所需的指数，
+  取最大值，即得 $x$ 在该向量上局部幂零。整个过程没有用权空间的
+  有限维性。
+
+  顺带验证：虚根的括号为
+  \[
+    [h\otimes t^r,h'\otimes t^s]
+    =r\delta_{r+s,0}(h,h')c .
+  \]
+  若 $r=\eps m$、$s=\eps m'$（$m,m'>0$），则 $r+s=\eps(m+m')\ne0$，
+  故正定向虚子代数是交换的，且没有中心项。
+\end{proof}
+
+令
+\[
+  \n_\ell=\bigoplus_{\substack{\alpha\in\Delta\\ \ell(\alpha)>0}}\g_\alpha .
+\]
+每个正实根加项都局部幂零：因为 $\ell(I)\le0$，正 $\ell$-次的实根不在
+$I$ 中，由实根二分它局部幂零。正虚根加项由引理
+\ref{lem:nn-positive-imaginary} 给出同样的结论。
+
+\section{高次截断}
+
+取一个非空纤维 $\Sigma_{p_0}$（$p_0=0$ 即可，因为
+$\lambda_0\in\Supp V$），令
+\[
+  r_0=\max\Sigma_{p_0},\qquad
+  \mu=\lambda_0+p_0+r_0\delta_\ell,
+\]
+并取实际非零向量 $v\in V_\mu$。对每个有限根 $\beta\in\Delta_0$，取
+$\Sigma_{p_0+\beta}$ 的一个整数上界 $U_\beta$（若纤维为空，任取整数）。
+令 $U_0=r_0$，并取
+\[
+  T>\max\Bigl(0,\ \max_{\beta\in\Delta_0\cup\{0\}}
+    \bigl(\ell(\beta)+a(U_\beta-r_0)\bigr)\Bigr).
+\]
+这个最大值只涉及 $N(N-1)$ 个有限根方向与零方向。定义
+\[
+  \mathfrak J_T=\bigoplus_{\substack{\alpha\in\Delta\\ \ell(\alpha)>T}}\g_\alpha .
+\]
+
+\begin{lemma}[截断湮灭实际最高向量，论文引理 6.9]\label{lem:nn-cutoff-annihilates}
+  上面选取的 $v$ 满足 $\mathfrak J_Tv=0$。
+\end{lemma}
+
+\begin{proof}
+  每个仿射实根唯一写成 $\alpha=\beta+k\delta_\ell$，$\beta\in\Delta_0$，
+  $k\in\Z$。若 $\ell(\alpha)>T$，则 $T$ 的选取给出
+  \[
+    \ell(\beta)+ka=\ell(\alpha)
+    >\ell(\beta)+a(U_\beta-r_0),
+  \]
+  故 $k>U_\beta-r_0$。$\g_\alpha v$ 的目标权有限坐标为 $p_0+\beta$，
+  有向次数为 $r_0+k>U_\beta$，故不在支撑中。因此整个实根空间
+  $\g_\alpha$ 湮灭 $v$。若平移后的纤维为空，同样的结论对任意选取的
+  整数 $U_\beta$ 都成立。
+
+  若 $\alpha=m\delta_\ell$ 是虚根且 $\ell(\alpha)>T>0$，则 $m>0$。
+  目标权在同一有限纤维中的次数为 $r_0+m>r_0=U_0$，也不在支撑中。
+  故 $\mathfrak J_T$ 的每个虚根加项也湮灭 $v$。
+\end{proof}
+
+\begin{lemma}[截断是正次理想，论文引理 6.10]\label{lem:nn-cutoff-ideal}
+  $[\n_\ell,\mathfrak J_T]\subseteq\mathfrak J_T$。
+\end{lemma}
+
+\begin{proof}
+  只需取根齐次元素 $x\in\g_\alpha\subseteq\n_\ell$ 与
+  $y\in\g_\beta\subseteq\mathfrak J_T$。它们的次数满足
+  \[
+    \ell(\alpha)>0,\qquad \ell(\beta)>T,\qquad \ell(\alpha+\beta)>T .
+  \]
+  若 $\alpha+\beta$ 是根，根齐次性给出
+  $[x,y]\in\g_{\alpha+\beta}\subseteq\mathfrak J_T$。这包括实--实
+  括号的和为虚根的情形，以及所有实--虚括号。若和既不是根也不是零，
+  括号为零。唯一可能产生 Cartan 或中心项的情形是 $\alpha+\beta=0$，
+  包括相反 loop 模式的中心碰撞；但 $\ell(\alpha+\beta)>T>0$ 排除了它。
+  根空间的括号不会产生 $d$-项。故理想包含成立。
+\end{proof}
+
+\section{有限商与同步化}
+
+令
+\[
+  \overline{\n}=\n_\ell/\mathfrak J_T .
+\]
+
+\begin{lemma}[有限维幂零商，论文引理 6.11]\label{lem:nn-finite-quotient}
+  $\overline{\n}$ 有限维且幂零。
+\end{lemma}
+
+\begin{proof}
+  只有次数在 $(0,T]$ 的根空间存活。对固定有限根 $\beta$，实根
+  $\beta+k\delta_\ell$ 存活当且仅当
+  \[
+    -\frac{\ell(\beta)}{a}<k\le\frac{T-\ell(\beta)}{a}.
+  \]
+  这是有界实区间，只含有限多个整数。有限根方向有 $N(N-1)$ 个，每个
+  实根空间一维。存活的虚根是 $m\delta_\ell$（$m>0$，$ma\le T$），
+  只有有限多个，每个维数 $N-1$。故有限维。这个计数没有假设
+  $\ell(Q)$ 离散或 $\ell$ 有有理系数。
+
+  幂零性：商继承正实 $\ell$-次数。若商为零，无需证。否则有限个实际
+  出现的次数有最小值 $d_{\min}>0$。长度 $r$ 的非零迭代括号次数至少
+  $rd_{\min}$；当 $rd_{\min}>T$ 时落入 $\mathfrak J_T$，在商中为零。
+  零次 Cartan 或中心例外不可能出现，因为正次数之和为正。故下中心
+  列终止。
+\end{proof}
+
+\begin{lemma}[根齐次理想旗，论文引理 6.12]\label{lem:nn-ideal-flag}
+  存在 $\overline{\n}$ 的基 $\bar x_1,\dots,\bar x_s$，每个 $\bar x_i$
+  落在单个仿射根空间的像中，它们的 $\ell$-次数非增，且每个初始张成
+  \[
+    \overline{\n}_i=\Span\{\bar x_1,\dots,\bar x_i\}
+  \]
+  是 $\overline{\n}$ 的理想。
+\end{lemma}
+
+\begin{proof}
+  在每个存活仿射根空间的像中分别取基，按 $\ell$-次数非增排序，同次数
+  内任意排序。分别取基很关键：次数相等不蕴含根相等。
+
+  设一个已在初始张成中的向量次数为 $d$，$y$ 是商的任意正次根齐次
+  元素。若它们的括号非零，其次数为 $d+\ell(y)>d$，故落在严格更早的
+  次数块中；或者次数大于 $T$ 而在商中为零。初始张成切过同次数块时
+  也一样，因为括号次数严格更大。由线性性，每个初始张成都是理想。
+\end{proof}
+
+\begin{lemma}[齐次同步化，论文引理 6.13]\label{lem:nn-synchronization}
+  存在实际权 $\mu'\in\Supp V$ 与非零向量 $w\in V_{\mu'}$，使
+  \[
+    \n_\ell w=0 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  令
+  \[
+    W=\Ann_V(\mathfrak J_T)=\{u\in V:\mathfrak J_Tu=0\}.
+  \]
+  引理 \ref{lem:nn-cutoff-annihilates} 给出 $0\ne v\in W$。并且 $W$
+  在 $\n_\ell$ 下稳定：若 $j\in\mathfrak J_T$、$x\in\n_\ell$、
+  $u\in W$，由引理 \ref{lem:nn-cutoff-ideal}，
+  \[
+    j(xu)=x(ju)+[j,x]u=0 .
+  \]
+
+  取引理 \ref{lem:nn-ideal-flag} 的基，并把每个 $\bar x_i$ 提升为
+  落在单个存活仿射根空间中的 $x_i$。每个 $x_i$ 在 $V$ 上局部幂零：
+  正实根提升由实根二分给出，正虚根提升由引理
+  \ref{lem:nn-positive-imaginary} 给出。
+
+  从非零权向量 $w_0=v$ 开始。对 $i\ge1$，令
+  \[
+    K_{i-1}=W\cap\bigcap_{j<i}\ker x_j .
+  \]
+  归纳假设 $0\ne w_{i-1}\in K_{i-1}$ 是权向量。初始张成的理想性给出
+  \[
+    [x_j,x_i]\in\Span\{x_1,\dots,x_{i-1}\}+\mathfrak J_T
+    \qquad(j<i).
+  \]
+  对 $u\in K_{i-1}$，右边湮灭 $u$，故
+  \[
+    x_jx_iu=x_ix_ju+[x_j,x_i]u=0
+    \qquad(j<i).
+  \]
+  $W$ 的 $\n_\ell$-稳定性又给出 $x_iu\in W$。于是
+  $x_iK_{i-1}\subseteq K_{i-1}$，$x_i$ 的任意幂都保持所有更早的
+  湮灭关系。
+
+  由于 $x_i$ 局部幂零，存在最大的 $r_i\ge0$ 使
+  \[
+    w_i=x_i^{r_i}w_{i-1}\ne0 .
+  \]
+  则 $x_iw_i=0$，所有 $j<i$ 的 $x_j$ 仍湮灭 $w_i$，且 $w_i\in W$。
+  因为 $x_i$ 是仿射根齐次的，非零向量 $w_i$ 落在单个权空间中。归纳
+  完成。
+
+  最终 $w=w_s$ 非零、是实际权向量，被 $\mathfrak J_T$ 与所有 $x_i$
+  湮灭；这些空间合起来张成 $\n_\ell$，故 $\n_\ell w=0$。若商
+  $\overline{\n}$ 为零，直接取 $w=v$ 即可。
+\end{proof}
+
+\begin{warning}[“无界纤维”只是判据]
+  引理 \ref{lem:nn-unbounded-fiber} 说：若某条纤维向上无界，则支撑
+  已满。它的逆否命题是：若支撑不满，则所有纤维向上有界。但“所有
+  纤维有界”并不意味着“存在统一上界”；界是逐点的。同步化论证只需要
+  逐点界，不需要一致界。
+\end{warning}
+
+\section{命题与互斥性}
+
+\begin{proposition}[非中性满支撑或原始向量，论文命题 6.14]\label{prop:nn-main}
+  在 Setup \ref{setup:nn} 下，对每个 $0\ne\ell\in\cP$，令
+  $\delta_\ell=\sgn(\ell(\delta))\delta$。下列两条恰有一条成立：
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item $\Supp V=\lambda_0+Q$；
+  \item 存在实际 $\mu\in\Supp V$ 与非零 $w\in V_\mu$，使
+    \[
+      \n_\ell w=0,\qquad
+      \n_\ell=\bigoplus_{\substack{\alpha\in\Delta\\ \ell(\alpha)>0}}\g_\alpha .
+    \]
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  若某个有向纤维 $\Sigma_p$ 向上无界，引理 \ref{lem:nn-unbounded-fiber}
+  给出 (i)。否则所有纤维向上有界，引理 \ref{lem:nn-synchronization}
+  给出 (ii)。两种情形穷尽。
+
+  互斥性需要一点前瞻：设 (ii) 成立，$w\in V_\mu$ 被 $\n_\ell$ 湮灭。
+  第 \ref{ch:pbw} 章的 PBW 出口定理说明
+  \[
+    \Supp V\subseteq\{\mu+q:q\in Q,\ \ell(q)\le0\}.
+  \]
+  特别地，$\mu+\delta_\ell\notin\Supp V$，因为
+  $\ell(\delta_\ell)=a>0$。而满支撑会包含 $\mu+\delta_\ell$。矛盾。
+  故 (i) 与 (ii) 不能同时成立。
+\end{proof}
+
+\begin{remark}[为什么不能只用“纤维无界”论证互斥]
+  论文的早期版本只用“满支撑时每个 $\Sigma_p=\Z$ 向上无界”来说明两条
+  情形不重叠；但这只说明“无界纤维”这一\emph{判据}与“有界纤维”互斥，
+  并没有排除“满支撑时也恰好存在一个原始向量”。要排除后者，必须用
+  PBW 出口：原始向量会强制某个相邻权空间为零，而满支撑不允许。这个
+  细节在修订版中已经补上，讲义在这里给出完整理由。
+\end{remark}
+
+\section{例子与讨论}
+
+\subsection{Verma 模}
+
+Verma 模 $M(\lambda)$ 的正根局部幂零、负根单射，$I=\Delta^-$，
+$C$ 是负锥，$\cP$ 是正对偶锥。取 $\ell$ 在 $\delta$ 上的值非零（例如
+$\ell(q+m\delta)=m$），则 $\cP\cap\delta^\perp=\{0\}$，属于非中性
+分支。同步化给出的原始向量就是最高权向量：它被所有正根空间湮灭。
+
+\subsection{“非中性”与“中性”的分界}
+
+若 $\cP\cap\delta^\perp\ne\{0\}$，极锥中存在在 $\delta$ 上为零的
+泛函；此时“次数方向”不能用来制造 conductor，必须改用中性塔与森林
+（第 \ref{ch:neutral}、\ref{ch:forest} 章）。这就是下一章的主题。
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{6.\arabic*}]
+\item 证明引理 \ref{lem:nn-common-sign}：若 $f(\delta),g(\delta)$ 异号，
+      则 $h=(-g(\delta))f+f(\delta)g$ 属于 $\cP$ 且在 $\delta$ 上为零。
+\item 补全引理 \ref{lem:nn-strict-interior} 中事实一、事实二的证明。
+\item 在有限见证引理中，为什么 $-\delta_\ell$ 是 $\cone(I_{\mathrm{int}})$
+      的\emph{内点}，而不只是点？
+\item 验证 conductor 证明中 $u=x-\gamma\in\Pi\cap Q$ 的每一步。
+\item 证明推论 \ref{cor:nn-universal-tail} 对\emph{所有} $M\ge M_0(q)$
+      成立，而不只是某个子序列。
+\item 在纤维二选一中，为什么复合 $x_{\gamma_s}\cdots x_{\gamma_1}$
+      单射？需要交换性吗？
+\item 证明正虚根空间的括号公式，并说明为什么正定向虚子代数没有中心项。
+\item 验证截断 $T$ 的选取使 $k>U_\beta-r_0$；若 $\Sigma_{p_0+\beta}$
+      为空，结论为何仍成立？
+\item 在同步化证明中，为什么 $x_iK_{i-1}\subseteq K_{i-1}$？写出
+      $[x_j,x_i]$ 的完整估计。
+\item （论证型）用 PBW 出口证明命题 \ref{prop:nn-main} 的互斥性，
+      并说明为什么不能用“纤维无界”直接代替。
+\end{enumerate}
+
+\section*{研究型讨论}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{conductor 的显式化。} 引理 \ref{lem:nn-conductor} 是
+      存在性的；能否从 $I_0$ 显式算出 $\kappa_\Gamma$？这关系到
+      “多快能达到满支撑”。
+\item \textbf{截断的最佳性。} $T$ 的选取依赖所有有限根方向的纤维上界；
+      能否用更小的截断达到同样的同步化？这可能改进“原始向量的次数”。
+\item \textbf{非中性到中性的过渡。} 当 $\cP$ 接近 $\delta^\perp$ 时，
+      conductor 的常数会爆炸。中性分支正是这个极限情形；两条分支能否
+      用统一的“锥 + 塔”语言描述？
+\end{enumerate}

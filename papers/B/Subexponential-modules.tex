@@ -1,0 +1,981 @@
+% !TeX program = xelatex
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Strong ergodicity and simple modules of subexponential growth},
+pdfsubject={Borel reducibility for simple modules and affine Kac--Moody algebras}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\se}{\mathrm{se}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.8em}
+\title[Strong ergodicity and simple modules]{Strong ergodicity and simple modules\\
+of subexponential growth}
+\date{18 December 2026}
+\subjclass[2020]{16D60, 16P90, 03E15, 37A20, 17B67}
+\begin{document}
+\begin{abstract}
+Let a countable group act strongly ergodically on a standard probability
+space. A Borel family of simple modules of locally subexponential growth
+that is constant up to isomorphism on each orbit has a single isomorphism
+type almost everywhere. This applies to every simple module for an
+ordinary affine Kac--Moody algebra. In particular the binary Bernoulli
+shift relation of the free group on two generators does not reduce to
+affine simple-module isomorphism at any level. The proof uses two
+finite-dimensional restrictions of cyclic modules and a common change
+of inner product for a probability distribution of subspaces.
+For algebras of locally subexponential growth we give a common
+upper bound strictly below unrestricted simple-module isomorphism
+for the free algebra on two generators. Even linear growth of
+simple modules over a fixed simple algebra of quadratic growth
+allows a reduction from eventual equality of sequences of reals.
+\end{abstract}
+\maketitle
+
+\section{The obstruction}
+Let \(B\) be a unital complex algebra of at most countable dimension.
+All modules are algebraic, unital and nonzero. A simple module \(V=Bv\)
+has \emph{locally subexponential growth} if for every finite-dimensional
+subspace \(L\subseteq B\) containing \(1\),
+\begin{equation}\label{eq:local}
+             \lim_{n\to\infty} n^{-1}\log\dim L^n v=0 .
+\end{equation}
+Here powers denote linear spans. The condition is independent of
+\(0\ne v\in V\). Indeed, to change \(v\) to \(bv\ne0\), apply the
+condition to \(L+\C b\). We say \(B\) has locally subexponential
+growth if \(\dim L^n\) satisfies the same bound.
+
+Write \(\Iso(B)\) for isomorphism of simple \(B\)-modules, and
+\(\Iso_{\loc}(B)\) for its restriction to \eqref{eq:local}. We use
+column-finite matrix codes in fixed algebraic bases. A Borel reduction
+\(E\le_B F\) preserves and reflects equivalence. A Borel homomorphism
+need only preserve it. We write \(E<_B F\) if \(E\le_B F\) and
+the reverse reduction fails.
+
+Let \(\Gamma\) be a countable group acting by nonsingular
+Borel automorphisms on a standard probability space \((X,\mu)\),
+so that each automorphism preserves the class of null sets.
+The action is \emph{strongly ergodic} if
+\[
+ \mu(gA_j\mathbin{\triangle} A_j)\longrightarrow0\quad(g\in\Gamma)
+ \quad\Longrightarrow\quad \mu(A_j)(1-\mu(A_j))\longrightarrow0
+\]
+for every sequence of Borel sets, as in \cite[pp.~1--2]{HMV}.
+In particular the action is ergodic.
+For the relation to ergodicity with a target equivalence relation see
+\cite[Definition~1.1 and the following discussion]{Shani}.
+
+\begin{thm}\label{t:main}
+Suppose the action is strongly ergodic. Let \(x\mapsto V_x\) be a
+Borel family of simple \(B\)-modules satisfying \eqref{eq:local}.
+If \(V_{gx}\simeq V_x\) for every \(g\in\Gamma\) and almost every
+\(x\), then there is a simple \(B\)-module \(V\) such that
+\(V_x\simeq V\) almost everywhere.
+\end{thm}
+
+Let \(E_0\) and \(E_1\) denote eventual equality of sequences of
+bits and of sequences of reals, respectively. Write \(E_\infty\)
+for orbit equivalence of the shift of \(\F_2\) on \(2^{\F_2}\).
+For \(F=\C\langle p,q\rangle\) put
+\[
+      E_*=\Iso(F),\qquad E_{*,\se}=\Iso_{\loc}(F).
+\]
+On this finitely generated algebra \eqref{eq:local} is equivalent
+to subexponential growth for the word filtration.
+
+\begin{cor}\label{c:bounds}
+For every \(B\) one has \(E_\infty\not\le_B\Iso_{\loc}(B)\).
+If \(B\) has locally subexponential growth, then
+\[
+                          \Iso(B)\le_B E_{*,\se}<_B E_* .
+\]
+In particular these bounds apply to \(U(\g)\) for every ordinary
+complex affine Kac--Moody algebra \(\g\), twisted or untwisted, with
+the centre and degree derivation. They pass to all Borel restrictions.
+\end{cor}
+
+We spell out the comparison with fixed support in
+Section~\ref{sec:affine}. The strict inequality in the corollary
+uses no classification of weight modules. It leaves open whether
+the upper bound \(E_1\) holds for affine simple weight modules.
+Section~\ref{sec:linear} gives an \(E_1\) lower bound over a
+single simple algebra of quadratic growth. Section~\ref{sec:graphs}
+relates the more general upper bounds to Borel graphs of
+intermediate growth.
+
+\subsection*{Idea of the proof}
+The number of lines in a finite-dimensional complex space cannot
+be bounded by its dimension. Instead, for \(W\subset V\) finite
+dimensional we record the linear conditions on a bounded piece of
+\(B\) imposed by killing \(W\). On a suitable sequence of pieces,
+the ranks of these records recover relative dimensions inside
+\(V\) and detect independent summands of distinct simple types.
+We choose \(W\) to be the span reached from a cyclic vector at a
+second scale. Subexponential growth makes the records at points
+of the same orbit almost coincide in relative dimension. A change
+of inner product makes records at independent points detectably
+different in Hilbert space if no isomorphism type has positive
+measure. Strong ergodicity rules this out.
+
+\section{Subspaces and Hilbert space}\label{sec:balance}
+For a subspace \(S\) of a finite-dimensional complex Hilbert space
+\(H\), let \(P_S\) be its orthogonal projection. Hermitian operators
+form a real Hilbert space with inner product \(\tr(PQ)\). For nonzero
+subspaces put
+\[
+       \delta(S,T)=1-\frac{\dim(S\cap T)}
+                               {\sqrt{\dim S\,\dim T}},
+       \qquad e(S)=P_S/\sqrt{\dim S}.
+\]
+For any \(A\in\GL(H)\),
+\begin{equation}\label{eq:easy}
+ \norm{e(AS)-e(AT)}_{\HS}^2\le 2\delta(S,T).
+\end{equation}
+Indeed \(\tr(P_{AS}P_{AT})\ge\dim(S\cap T)\), by using an
+orthonormal basis of \(AS\) extending one of the intersection.
+To obtain separation for independent samples we will vary \(A\).
+
+For finite systems of subspaces, changes of coordinates that
+approximately balance sums of projections appear in the
+generalization of Barthe's theorem by Dvir and Hu
+\cite[Theorems~1.4 and~3.8]{DH}. Compare also the scaling of
+Brascamp--Lieb data in \cite[\S1.3]{GGOW}. Here the input is an
+arbitrary probability law on subspaces of possibly varying ranks.
+The estimate below uses only the expected rank and pairwise
+intersection, with no admissibility assumption on a list of weights.
+
+\begin{lem}\label{l:balance}
+Let \(S,T\) be independent subspaces of \(H\) with the same Borel
+law. Then
+\[
+  \inf_{A\in\GL(H)}
+       \tr\bigl((\E P_{AS})^2\bigr)
+       \ \le\ \tfrac12\bigl(\E\dim S+\E\dim(S\cap T)\bigr).
+\]
+\end{lem}
+\begin{proof}
+Write \(r=\E\dim S\) and fix \(\eta>0\). Starting at \(A_0=1\)
+iterate
+\[
+       M_j=\E P_{A_j S},\qquad A_{j+1}=\exp(-\eta M_j)A_j .
+\]
+Since \(0\le M_j\le1\) and \(\tr M_j=r\), each \(A_j\) is a
+contraction with least singular value at least \(e^{-j\eta}\)
+and \(|\det A_j|=e^{-j\eta r}\).
+
+For an isometry \(Q\) onto \(S\) set
+\(v(A,S)=\tfrac12\log\det(Q^*A^*AQ)\), with value zero on
+the zero subspace. These logarithms of volume factors satisfy
+\(v(DA,S)=v(A,S)+v(D,AS)\) by orthonormalizing \(AQ\).
+Using \(\log t\le t-1\) on eigenvalues and
+\(e^{-2\eta t}\le1-(1-e^{-2\eta})t\) for \(0\le t\le1\), we get
+\[
+ v(\exp(-\eta M_j),A_j S)
+     \le-\tfrac{1-e^{-2\eta}}{2}\tr(M_j P_{A_j S}).
+\]
+Thus for \(m=\inf_A\tr((\E P_{AS})^2)\),
+\begin{equation}\label{eq:decrease}
+             \E v(A_j,S)\le-j\tfrac{1-e^{-2\eta}}{2}\,m.
+\end{equation}
+
+For any fixed pair \(S,T\) put \(I=S\cap T\). Extend an
+orthonormal basis of \(I\) separately to orthonormal bases of \(S,T\).
+Let \(C\) be the matrix of the combined list, taking the common
+basis just once. Its columns are independent. For any invertible
+\(A\) we have
+\begin{equation}\label{eq:volume}
+ v(A,S)+v(A,T)\ \ge\
+ v(A,I)+v(A,S+T)+\tfrac12\log\det(C^*C).
+\end{equation}
+Indeed, after applying \(A\), the volume contributed by the extra
+columns from \(T\) can only decrease when they are projected
+orthogonally off \(AS\) instead of off \(AI\). The full list
+has volume \(\exp(v(A,S+T))\det(C^*C)^{1/2}\).
+
+Since \(A_j\) is a contraction, its volume factor on any subspace
+is at least \(|\det A_j|\), by completing an orthonormal basis
+and observing that each additional height is at most one.
+On \(I\) the least singular value bound gives the lower bound
+\(v(A_j,I)\ge-j\eta\dim I\). Hence \eqref{eq:volume} yields
+\[
+ \liminf_j\frac{v(A_j,S)+v(A_j,T)}{j\eta}
+                           \ge -r-\dim I .
+\]
+The quotients are bounded below by \(-2\dim H\). Fatou's lemma
+and \eqref{eq:decrease} therefore give
+\(
+       (1-e^{-2\eta})m/\eta\le r+\E\dim I .
+\)
+In particular integrability of the logarithm of the last
+determinant in \eqref{eq:volume} is unnecessary. Let \(\eta\)
+decrease to zero.
+\end{proof}
+
+\begin{lem}\label{l:normalized}
+Let \(S_j,T_j\) be independent samples from the same law on
+nonzero subspaces of \(H_j\), where the finite dimension may vary.
+If \(\E\delta(S_j,T_j)\to1\), then
+\[
+       \sup_{A\in\GL(H_j)}
+        \E\norm{e(AS_j)-e(AT_j)}_{\HS}^2
+                         \quad\text{cannot tend to zero.}
+\]
+\end{lem}
+\begin{proof}
+Suppose the suprema tend to zero. Write \(a=\dim S_j\) and
+\(b=\dim T_j\). The inner product of the normalized projections
+is at most \(\sqrt{\min(a,b)/\max(a,b)}\), so \(a/b\to1\)
+in probability. Choose a deterministic rank \(k_j\) minimizing
+\(\E(1-\sqrt{\min(a,k)/\max(a,k)})\) over the possible ranks \(k\).
+This minimum tends to zero by averaging over \(b\), so
+\(a/k_j\to1\) in probability. Condition the
+law on \(|a/k_j-1|\le\epsilon_j\), where \(\epsilon_j\downarrow0\)
+slowly enough that the conditioning event has probability tending
+to one. For two independent samples from the conditioned law the
+same two limits hold, by boundedness and conditioning both samples.
+
+For this law \(\E a=(1+o(1))k_j\) and
+\(\E\dim(S_j\cap T_j)=o(k_j)\). Lemma~\ref{l:balance} gives
+\(A_j\) such that
+\[
+     \E\tr(P_{A_j S_j}P_{A_j T_j})
+       =\tr((\E P_{A_j S_j})^2)\le(1/2+o(1))k_j .
+\]
+Divide the nonnegative integrand by \(\sqrt{ab}\ge(1-\epsilon_j)k_j\).
+The resulting average inner product is at most \(1/2+o(1)\),
+contradicting the assumed convergence of squared distances to zero.
+\end{proof}
+
+\begin{lem}\label{l:strong}
+Suppose \(\Gamma\curvearrowright(X,\mu)\) is strongly ergodic.
+Let \(f_j\) be Borel maps to unit spheres in real finite-dimensional
+Hilbert spaces, whose dimensions may vary with \(j\). If
+\[
+        \int \norm{f_j(gx)-f_j(x)}^2\,d\mu(x)\longrightarrow0
+                        \qquad (g\in\Gamma),
+\]
+then \(\iint\norm{f_j(x)-f_j(y)}^2\,d\mu(x)\,d\mu(y)\to0\).
+\end{lem}
+\begin{proof}
+For two unit vectors \(u,w\), a hyperplane with standard Gaussian
+normal separates them with probability
+\(\theta(u,w)/\pi\), where \(\theta\) is their angle. This follows
+from rotation invariance in their plane, with the collinear case
+immediate. The probability lies between
+\(\norm{u-w}^2/(2\pi)\) and \(\norm{u-w}/2\), since
+\(\norm{u-w}=2\sin(\theta/2)\). Let \(D_j\) be the preimage
+of the positive half-space. For each \(g\) the expectation of
+\(\mu(g^{-1}D_j\triangle D_j)\) tends to zero. If the conclusion fails,
+pass to a subsequence on which the expectation of
+\(2\mu(D_j)(1-\mu(D_j))\) is bounded below by \(c>0\).
+Indeed this expectation is the separation probability averaged
+over two independent points.
+
+Choose positive weights on \(\Gamma\) of sum one. By dominated
+convergence the expectation of the weighted sum of the boundary
+measures tends to zero. By Markov's inequality the sum is \(o(1)\)
+outside events of probability \(o(1)\), taking the square root of
+its expectation as threshold. Thus we can choose deterministic
+half-spaces with sum tending to zero and
+\(2\mu(D_j)(1-\mu(D_j))\ge c/2\). This contradicts strong ergodicity.
+\end{proof}
+
+\section{Two restrictions of a cyclic module}\label{sec:ranks}
+\subsection*{Codes, growth and density}
+Fix a spanning sequence \(b_1,b_2,\ldots\) of \(B\) and put
+\(L_i=\operatorname{span}(1,b_1,\ldots,b_i)\). These \(L_i\)
+suffice in \eqref{eq:local}. Tables for an algebra basis act on a
+fixed finite or countably infinite algebraic basis in each dimension.
+Column finiteness and multiplication in \(B\) are Borel conditions.
+We recall the elementary density argument for simplicity in these
+codes, as in \cite[\S2]{Prefixes}.
+
+The endomorphisms of a simple module are scalars. Otherwise an
+endomorphism \(T\) which is not scalar has \(T-z\) invertible for
+every \(z\in\C\). For \(v\ne0\) the vectors \((T-z)^{-1}v\)
+are linearly independent, by clearing denominators and factoring
+a nonzero polynomial. This contradicts countable dimension.
+If \(V_i\) are finitely many pairwise nonisomorphic simple modules
+and \(w_{i1},\ldots,w_{i m_i}\in V_i\) are independent for each
+\(i\), then
+\begin{equation}\label{eq:dense}
+        B\longrightarrow\bigoplus_i V_i^{m_i},
+                \qquad a\longmapsto(aw_{ij})_{i,j}
+                   \quad\text{is onto}.
+\end{equation}
+Indeed a proper image in this semisimple module is killed by a
+nonzero map to one of the \(V_i\). Such a map would give a
+nontrivial scalar relation among that list of vectors.
+
+Conversely, surjectivity in \eqref{eq:dense} for successive initial
+basis segments of a single module implies simplicity. Testing
+membership of each elementary target in a finite span of columns
+gives a Borel condition. Condition \eqref{eq:local} for the first
+basis vector is Borel by finite rank tests. Isomorphism of simple
+modules is Borel as well. For first vector \(v\) of the source,
+choose a countable spanning list of \(\Ann_B(v)\) by row reduction
+on successive pieces. A nonzero vector killed by the list in
+some initial basis segment of the target gives a nonzero map
+and hence an isomorphism. This is a rank test with finitely many
+unknowns and countably many equations.
+
+\begin{lem}\label{l:filtration}
+For a Borel probability family as in Theorem~\ref{t:main}, there
+is a single increasing exhaustive filtration of \(B\) by
+finite-dimensional subspaces \(B_n\), with \(B_0=\C1\) and
+\(B_nB_t\subseteq B_{n+t}\), such that for almost every \(x\),
+\[
+        \log d_x(n)=o(n),\qquad d_x(n)=\dim B_n v_x ,
+\]
+where \(v_x\) is the first basis vector. If \(B\) has locally
+subexponential growth, one can arrange \(\log\dim B_n=o(n)\)
+independently of the family.
+\end{lem}
+\begin{proof}
+Choose strictly increasing positive integers \(N_i\) so that outside
+a set of measure at most \(2^{-i}\) one has
+\(\log\dim L_i^n v_x\le n/i\) for every \(n\ge N_i\). This is
+possible by \eqref{eq:local}. Give \(b_i\) weight \(N_i\) and
+span \(B_n\) by words of weight at most \(n\), including the empty
+word. For \(N_i\le n<N_{i+1}\) one has \(B_n\subseteq L_i^n\).
+Almost every \(x\) lies in only finitely many exceptional sets,
+which proves the first claim. In the last case choose \(N_i\) using
+\(\dim L_i^n\) itself, with no exceptional sets.
+\end{proof}
+
+For a real sequence \(a(t)\) write \(a(t)\to_{\rm av}a\) if
+\(N^{-1}\sum_{t=1}^N|a(t)-a|\to0\). If \(d(t)\ge1\) is
+nondecreasing with \(\log d(t)=o(t)\), then for every fixed integer \(h\ge0\)
+\begin{equation}\label{eq:slow}
+                  d(t-h)/d(t+h)\ \longrightarrow_{\rm av}\ 1 .
+\end{equation}
+Ignore the finitely many \(t<h\). The sum of the logarithms of
+the reciprocal ratios through \(N\) is at most
+\(2h\log d(N+h)=o(N)\), by cancellation. Use
+\(1-u\le-\log u\) for \(0<u\le1\). Equivalently, the ratios
+approach one off sets of indices of vanishing density, meaning that
+for every fixed tolerance the bad indices have density zero.
+
+\subsection*{Ranks of annihilator records}
+Fix a filtration as above. For \(W\subset V\) finite dimensional
+put
+\[
+ U_t(W)=(B_t\cap\Ann_B W)^\circ\ \subseteq B_t^*,
+ \qquad
+ \Ann_B W=\{a\in B:aW=0\},
+\]
+where the circle denotes the linear annihilator in the dual of
+\(B_t\). Thus \(\dim U_t(W)\) is the rank of simultaneous evaluation
+on a basis of \(W\). The subspace is unchanged by transporting
+\(W\) through an isomorphism. Inside one module,
+\[
+                     U_t(W)+U_t(W')=U_t(W+W').
+\]
+For different modules the sum is likewise the dual record of
+simultaneous evaluation, using the direct sum of the two spaces in
+the direct sum of the modules.
+
+\begin{lem}\label{l:rank}
+Let \(V_i=Bv_i\) be finitely many pairwise nonisomorphic simple
+modules and let \(W_i\subset V_i\) have finite positive dimensions
+\(m_i\). Write \(d_i(t)=\dim B_t v_i\). For some fixed \(h\), for
+all \(t\ge h\),
+\[
+     \sum_i m_i d_i(t-h)
+     \ \le\ \dim\sum_i U_t(W_i)
+     \ \le\ \sum_i m_i d_i(t+h).
+\]
+\end{lem}
+\begin{proof}
+Choose bases \(w_{ij}\) of \(W_i\). The upper bound follows
+by taking \(h\) large enough that \(w_{ij}\in B_h v_i\).
+For the lower bound increase \(h\) to include, for every
+\((i,j)\), an operator in \(B_h\) taking this vector to \(v_i\)
+and all other listed vectors to zero. These finitely many operators
+exist by \eqref{eq:dense}. Multiplying them on the left by independently
+chosen elements of \(B_{t-h}\) and adding proves the lower bound.
+\end{proof}
+
+\begin{prop}\label{p:compare}
+Let \(V=Bv\), \(V'=Bv'\) be simple, with
+\(\log\dim B_t v=o(t)\) and \(\log\dim B_t v'=o(t)\).
+For nonzero finite-dimensional \(W\subset V,\ W'\subset V'\),
+\[
+ \delta(U_t(W),U_t(W'))\ \longrightarrow_{\rm av}\
+ \begin{cases}
+    \delta(W,TW') &\text{if }T:V'\xrightarrow{\sim}V,\\
+    1 &\text{if }V'\not\simeq V .
+ \end{cases}
+\]
+The first expression uses only dimensions and is independent of
+the isomorphism chosen.
+\end{prop}
+\begin{proof}
+In the first case work entirely in \(V\). Apply Lemma~\ref{l:rank}
+to each of \(W,TW',W+TW'\), using the same \(v\) and a common
+\(h\). After division by \(\dim B_t v\), the three ranks approach
+the respective dimensions in density by \eqref{eq:slow}. Taking
+the difference gives the intersection dimension in the limit.
+Since \(\delta\) lies in \([0,1]\), convergence in density suffices.
+
+In the second case take common bounds for both records and their
+sum. Write \(a,b\) for their ranks and \(c\) for the dimension of
+their intersection. The ratio \((a+b-c)/(a+b)\) is bounded below
+by the smaller of the two ratios in \eqref{eq:slow} and above
+by one. Hence \(c/(a+b)\) tends to zero in density. Even when
+the ranks have different growth rates the inequality
+\[
+       c^2/(ab)\le 2c/(a+b)
+\]
+holds, since \(c\le\min(a,b)\). This proves the result.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{t:main}}
+Choose the common filtration of Lemma~\ref{l:filtration} and
+discard an invariant null set so that growth and the orbit
+condition hold everywhere. Set
+\[
+  W_n(x)=B_n v_x,\qquad S_{n,t}(x)=U_t(W_n(x))\subseteq B_t^*,
+  \qquad
+  D_{n,t}(x,y)=\delta(S_{n,t}(x),S_{n,t}(y)).
+\]
+These maps are Borel. In particular \(S_{n,t}(x)\) is calculated
+from the finite list of all \(a b v_x\) for basis elements of
+\(B_t\) and \(B_n\), by taking the annihilator of the kernel
+of simultaneous evaluation. No choice of isomorphisms is required.
+
+Suppose no single type is conull. Since each isomorphism class
+has invariant Borel preimage, ergodicity makes each preimage
+null. Thus \(V_x\not\simeq V_y\) for almost every independent pair.
+For every fixed \(n\), Proposition~\ref{p:compare} and dominated
+convergence applied to averages show
+\begin{equation}\label{eq:pairs}
+     \iint D_{n,t}(x,y)\,d\mu(x)\,d\mu(y)
+                         \longrightarrow_{\rm av}1\quad(t\to\infty).
+\end{equation}
+
+For \(g\in\Gamma\), choose for the moment any
+\(T:V_{gx}\to V_x\) intertwining isomorphism. Put
+\(D_n^g(x)=\delta(W_n(x),T W_n(gx))\). This is Borel as the
+limit of the arithmetic means over \(t\) of \(D_{n,t}(x,gx)\),
+by the same proposition. For each fixed \(x,g\) there is an
+integer \(h\) with \(Tv_{gx}\in B_h v_x\) and
+\(v_x\in B_h T v_{gx}\), by simplicity. Consequently
+\[
+       B_{n-h}v_x\ \subseteq\ W_n(x),\ T W_n(gx)
+                            \ \subseteq\ B_{n+h}v_x
+                          \qquad(n\ge h).
+\]
+Each middle space lies between the two extremes. It follows
+from \eqref{eq:slow} that \(D_n^g(x)\to_{\rm av}0\).
+By dominated convergence,
+\begin{align}
+ \int D_{n,t}(x,gx)\,d\mu(x)
+     &\longrightarrow_{\rm av}\int D_n^g(x)\,d\mu(x)
+                                                &&(t\to\infty),\label{eq:inner}\\
+ \int D_n^g(x)\,d\mu(x)&\longrightarrow_{\rm av}0
+                                                &&(n\to\infty).\label{eq:outer}
+\end{align}
+For \eqref{eq:inner} apply dominated convergence to the averages
+of the absolute errors before integration.
+
+Take increasing finite subsets exhausting \(\Gamma\). At stage
+\(j\), first use \eqref{eq:outer} to choose \(n_j\) making all
+the integrals there less than \(1/j\) on that finite subset.
+Then use \eqref{eq:pairs} and \eqref{eq:inner} with \(n=n_j\)
+to choose \(t_j\) making all the errors less than \(1/j\).
+Each choice concerns finitely many density-one sets. Thus for
+\(S_j(x)=S_{n_j,t_j}(x)\),
+\[
+ \int\delta(S_j(x),S_j(gx))\,d\mu(x)\longrightarrow0
+                                  \quad(g\in\Gamma),
+ \qquad
+ \iint\delta(S_j(x),S_j(y))\,d\mu(x)d\mu(y)\longrightarrow1 .
+\]
+Give each \(B_{t_j}^*\) any fixed Hermitian inner product.
+For \emph{every} sequence of invertible changes of coordinates
+\(A_j\) on these spaces, \eqref{eq:easy} and Lemma~\ref{l:strong}
+applied to \(x\mapsto e(A_j S_j(x))\) show that the expected
+squared distance for independent points tends to zero.
+Choosing \(A_j\) within \(1/j\) of the supremum in
+Lemma~\ref{l:normalized} gives a contradiction. This proves
+Theorem~\ref{t:main}.\qed
+
+\section{Growth-preserving comparisons}\label{sec:affine}
+\subsection*{The Bernoulli obstruction}
+For completeness the binary shift of \(\F_2\) with fair product
+measure is strongly ergodic. Compare \cite[p.~2]{Shani}.
+In its mean-zero \(L^2\) space the products of the coordinate
+signs over nonempty finite subsets give an orthonormal basis.
+This follows first for functions of finitely many coordinates
+and then by density. The group permutes the basis freely since
+every nonidentity element has infinite order. Hence this
+representation is a sum of regular representations.
+
+Let \(S\) be the four standard symmetric generators. On the
+four-regular tree orient edges away from a root. For a finitely
+supported function \(f\), on a parent-child edge \((u,v)\) use
+\[
+       2|f(u) f(v)|\le |f(u)|^2/\sqrt3+\sqrt3\,|f(v)|^2 .
+\]
+Summing gives an upper bound \(2\sqrt3\,\norm f_2^2\) for the
+absolute value of the quadratic form of the adjacency operator,
+including at the root. Thus
+\(\sum_{s\in S}\norm{sf-f}_2^2\ge(8-4\sqrt3)\norm f_2^2\)
+by density and the regular representation decomposition. Apply
+this to \(f=\mathbf1_A-\mu(A)\) to obtain strong ergodicity.
+By Theorem~\ref{t:main}, every Borel homomorphism from this
+shift to \(\Iso_{\loc}(B)\) has one type almost everywhere.
+It cannot be a reduction since every orbit is countable and null.
+
+\subsection*{An embedding with bounded cost}
+Alahmadi, Alsulami, Jain and Zelmanov \cite[Theorems~1--2]{AAJZ}
+embed the finitary matrix algebra on a countable-dimensional algebra
+of locally subexponential growth as a left ideal in a two-generator
+algebra of subexponential growth. Here we need a Borel embedding
+of simple modules and control of the growth of a cyclic vector.
+The following variation of \cite[Proposition~7.1]{Iso} also works
+when the source algebra itself has exponential growth.
+
+\begin{prop}\label{p:embed}
+Let \(B_n\) be any increasing exhaustive finite-dimensional
+multiplicative filtration with \(B_0=\C1\).
+There is a Borel assignment \(V\mapsto\widehat V\) of simple
+\(F\)-modules to simple \(B\)-modules preserving and reflecting
+isomorphism, with
+\[
+          \dim F_n\widehat v\le(n+1)\dim B_n v .
+\]
+Here \(F_n\) is the word filtration, \(v\) is the first basis vector
+and \(\widehat v\) its image in the zeroth copy.
+\end{prop}
+\begin{proof}
+Take a spanning sequence \(b_i\) of \(B\) and strictly increasing
+integers \(s_i\ge2\) with \(b_i\in B_{s_i}\). Use copies \(V_j\)
+of \(V\) indexed by \(j\ge0\) and their algebraic direct sum.
+The generator \(p\) acts by \(j\) on \(V_j\). The generator \(q\)
+sends \(w_j\) to the sum of its copies at neighboring indices,
+omitting the negative index, and if \(j=s_i\) adds \((b_i w)_0\).
+All matrices are Borel. Projection to any component of a finite
+vector is polynomial interpolation in \(p\) on its support.
+For a submodule, the neighbor maps therefore identify its
+intersections with all copies, and the additional maps make the
+common subspace a \(B\)-submodule. This proves simplicity. The same
+component comparison shows that the intertwiners are precisely
+copies of a common \(B\)-linear map.
+
+Starting at zero, each extra step \(s_i\to0\) decreases the index
+by \(s_i\). Each upward step increases it by one. Along each
+path of length at most \(n\) the sum of all the decreases \(s_i\)
+is therefore at most \(n\). Its coefficient on \(v\) belongs
+to \(B_n v\) and its final index is at most \(n\). This proves
+the bound.
+\end{proof}
+
+For locally subexponential \(B\), use Lemma~\ref{l:filtration}
+and Proposition~\ref{p:embed} to get \(\Iso(B)\le_B E_{*,\se}\).
+Also \(E_\infty\le_B E_*\), as in \cite[Proposition~7.1]{Iso}.
+Indeed, give the vector space with basis a shift orbit the four
+permutations by the generators and the diagonal indicators of
+all coordinate events. These are modules over a countably generated
+free algebra. They are Borel by listing first occurrences in the
+orbit. Products of indicators and complements isolate any term of
+a finite vector, and the permutations act transitively. This gives
+simplicity, while the joint characters recover the orbit.
+Proposition~\ref{p:embed} applies without a growth assumption to
+give the comparison with \(E_*\). Thus \(E_{*,\se}<_B E_*\).
+
+\subsection*{The affine filtration}
+In the loop realization of an ordinary affine algebra give a basis
+element of mode \(m\in\Z\) degree \(1+|m|\), and give the centre
+and the degree derivation degree one. The dimensions at each
+degree are bounded by a common integer \(C\) for this algebra,
+also in the twisted case. Brackets respect the filtration.
+By the Poincar\'e--Birkhoff--Witt theorem the dimension of the
+piece \(B_n\) of degree at most \(n\) in \(B=U(\g)\) satisfies,
+for \(s>0\),
+\[
+ \dim B_n\le e^{sn}\prod_{k\ge1}(1-e^{-s k})^{-C},
+ \qquad
+ \log\dim B_n\le sn+C\sum_{j\ge1}\frac{1}{j(e^{sj}-1)}
+               \le sn+\frac{C}{s}\sum_{j\ge1}j^{-2}.
+\]
+Taking \(s=1/\sqrt n\) gives \(\log\dim B_n=O(\sqrt n)\).
+This proves local subexponential growth, completing
+Corollary~\ref{c:bounds}. In fact let \(E_{*,1/2}\) denote
+isomorphism of simple \(F\)-modules with
+\(\log\dim F_n v=O(\sqrt n)\). Proposition~\ref{p:embed} gives
+\begin{equation}\label{eq:chain}
+       \Iso(U(\g))\le_B E_{*,1/2}\le_B E_{*,\se}<_B E_* .
+\end{equation}
+The two growth conditions are Borel by the same rank tests.
+
+For the full Cartan of \(\g\), including its centre and degree
+derivation, fix a full root-lattice coset \(\Lambda\). Let
+\(R(\Lambda,s)\) be isomorphism of simple weight modules on
+that support, all multiplicities infinite, with group of degrees
+of invertible homogeneous maps commuting with \([\g,\g]\) equal
+to \(s\Z\). Here an integer \(j\) belongs to the group if such
+a map raises the degree by \(j\). It is then an isomorphism to
+the module with degree operator replaced by \(d-j\), leaving the
+derived action unchanged. The converse holds as well. In codes
+with diagonal Cartan action these support, multiplicity and shift
+conditions are Borel by countable tests and the isomorphism test.
+The companion lower bounds and \eqref{eq:chain} give
+\begin{align*}
+      E_1&\le_B R(\Lambda,s)\le_B E_{*,1/2}
+               &&\text{at nonzero level, }s\ge0,\\
+      E_0&\le_B R(\Lambda,s)\le_B E_{*,1/2}
+               &&\text{at level zero, }s\ge1 .
+\end{align*}
+Here \(s\) is an integer. The respective lower bounds use
+\cite[Theorem~4.1]{Iso} and \cite[\S5 and Theorem~6.1]{Zero}.
+The first line also holds with the other prescribed supports of
+\cite[Theorem~4.1]{Iso}. The upper bounds are independent of those
+constructions and include \(s=0\) at level zero.
+
+\begin{cor}\label{c:characterize}
+Suppose \(E_0\le_B R\le_B \Iso_{\loc}(B)\). A nonsingular
+countable group action on a standard probability space is strongly
+ergodic if and only if every Borel homomorphism of its orbit relation
+to \(R\) maps a conull set into one class.
+\end{cor}
+\begin{proof}
+One implication follows from Theorem~\ref{t:main}. Otherwise,
+if strong ergodicity fails, take asymptotically invariant sets
+\(A_j\) with measures bounded away from zero and one. Pass to a
+subsequence so that for each \(g\) the series of
+\(\mu(g^{-1}A_j\triangle A_j)\) converges, using a finite
+exhaustion of the group. On an invariant conull Borel set the map
+\(x\mapsto(\mathbf1_{A_j}(x))_j\) is a homomorphism to \(E_0\),
+by the first Borel--Cantelli lemma and nonsingularity. Extend it
+by a constant off that set. A conull image in one \(E_0\)-class
+would give a fixed sequence with the probability of a mismatch at
+coordinate \(j\) tending to zero by dominated convergence.
+This contradicts the bounds on the measures. Compose with the
+given reduction to \(R\).
+\end{proof}
+
+\section{A lower bound at linear module growth}\label{sec:linear}
+The obstruction above is compatible with the full \(E_1\) lower
+bound even at the least possible growth of an infinite-dimensional
+simple module over a finitely generated algebra. Write \(E_{*,\rm lin}\)
+for isomorphism on the simple \(F\)-modules with
+\(\dim F_n v=O(n+1)\).
+
+\begin{thm}\label{t:linear}
+There exists a two-generator simple complex algebra of quadratic
+growth admitting a Borel reduction from \(E_1\) to isomorphism
+of its simple modules of linear growth. In particular
+\[
+        E_1\le_B E_{*,\rm lin}\le_B E_{*,1/2}\le_B E_{*,\se}<_B E_* .
+\]
+\end{thm}
+
+We use the subshift algebra construction of Nekrashevych
+\cite[Proposition~4.5 and Example~4.6]{Nek} for the
+period-doubling sequence. For the linear word complexity of that
+sequence see \cite[Theorem~1.1]{Pol}. We give direct algebra and
+growth checks to fix the realization. The point of the example is
+the family of modules. It uses variable reference factors as in
+\cite[\S3]{Iso}, and two fixed binary digits per block to control
+all carries in the action.
+
+\subsection*{The algebra}
+Write \(Y=\Z_2\setminus\Z\), where \(\Z_2\) is the ring of
+\(2\)-adic integers. Its elements have binary digits numbered from
+zero, least significant first. Points of \(Y\) have infinitely
+many digits of each kind. On all complex functions on \(Y\) let
+\[
+       (uf)(z)=f(z-1),\qquad
+       (pf)(z)=\bigl(v_2(z)\bmod 2\bigr) f(z)
+\]
+with \(v_2(z)\) the index of the first digit equal to one. Denote
+this binary coefficient by \(p(z)\). Let \(A\) be generated by
+\(u,u^{-1},p\) with the word filtration \(A_n\). Every element
+has a unique finite expression \(\sum_j f_j u^j\) with \(f_j\)
+multiplication by polynomials in the translates \(p(z+i)\).
+Uniqueness follows by evaluating on point masses. The coefficients
+are locally constant on \(Y\). The finite blocks of the translates
+are exactly the blocks of the word \(p(1),p(2),\ldots\) defined
+by the same valuation formula on positive integers. Indeed
+any finite list of nonzero arguments has its valuations fixed by
+congruence to sufficiently high order, and one may choose either
+a positive integer or a point of \(Y\) in that congruence class.
+This word satisfies \(p(2i-1)=0,\ p(2i)=1-p(i)\), the
+period-doubling substitution.
+
+For \(N=2^k\), the values \(p(z+i)\), \(0\le i<2N\),
+determine \(z\bmod N\). If \(z,z'\) first differ at digit \(j<k\),
+choose \(0\le i<2^{j+2}\) such that
+\(z+i\equiv 2^{j+1}\pmod{2^{j+2}}\). Then \(z'+i\) has
+valuation \(j\) and the two values are different. Thus the
+projection \(P_{k,b}\) onto the cylinder \(z\equiv b\bmod N\)
+belongs to \(A_{6N}\). In fact take the sum over the corresponding
+binary words of length \(2N\) of
+\(\prod_{i=0}^{2N-1}u^{-i}p_i u^i\), where each \(p_i\)
+is \(p\) or \(1-p\). Adjacent shifts cancel to a single step.
+
+For a nonzero two-sided ideal, choose a nonzero element and
+multiply by a shift so that \(f_0\ne0\). Choose a cylinder
+where \(f_0\) is a nonzero constant and whose modulus exceeds
+every \(|j|\) in the expression. Compressing on both sides by
+the cylinder projection leaves just that constant times the
+projection. Its translates sum over all residues to \(1\), proving
+simplicity.
+
+To bound \(\dim A_n\), take \(N\) the first power of two greater
+than \(2n\). A word of length at most \(n\) has shift of absolute
+value at most \(n\) and coefficient formed from \(p(z+i)\) with
+\(|i|\le n\). On each residue class modulo \(N\) at most one such
+\(i\) has \(z+i\equiv0\bmod N\). All other values are constant,
+and the possible exceptional one is binary. Thus the coefficient
+space has dimension at most \(2N\), giving \(\dim A_n=O(n^2)\).
+Conversely the \(N^2\) operators \(u^jP_{k,b}\) with \(0\le j,b<N\)
+are independent in \(A_{7N}\), for every \(N=2^k\). This gives
+the quadratic lower bound as well.
+
+\subsection*{The cyclic vectors}
+Use \(a=(a_i)_{i\ge1}\in[0,1]^\N\), with
+\(c_i(a)=1+2^{-i}a_i\). In the \(i\)-th block of three digits
+\((\epsilon_{3i-3},\epsilon_{3i-2},\epsilon_{3i-1})\) impose
+the last two digits \(0,1\), respectively. Let \(h_{a,m}(z)\)
+be zero if any block \(i>m\) fails these conditions, and otherwise
+put
+\[
+              h_{a,m}(z)=\prod_{i>m}c_i(a)^{\epsilon_{3i-3}} .
+\]
+This product converges to a finite positive value since
+\(\sum_i 2^{-i}<\infty\). It is a function of the tail only.
+Define
+\[
+   V_{a,m}=\{\,b(z\bmod 2^{3m})h_{a,m}(z):\
+               b:\Z/2^{3m}\Z\to\C\,\},
+   \qquad V_a=\bigcup_{m\ge0} V_{a,m}.
+\]
+Every prefix admits a tail satisfying the conditions, so
+\(\dim V_{a,m}=2^{3m}\). The spaces increase by appending the
+three reference vectors
+\((1,c_{m+1}(a)),(1,0),(0,1)\) as tensor factors in the digit
+bases. In particular \(v_a=h_{a,0}\) is nonzero.
+
+For \(m>k\) and \(2^{3m-2}>n\) we claim that
+\begin{equation}\label{eq:carry}
+                           A_n V_{a,k}\subseteq V_{a,m}.
+\end{equation}
+On the support of an initial function, the top two digits of
+the first \(3m\) bits are \(0,1\) in order of increasing index.
+Putting \(N=2^{3m}\), the residue therefore lies between
+\(N/2\) and \(3N/4-1\). A shift walk of at most \(n<N/4\)
+steps stays strictly between \(0\) and \(N\). No higher digit
+changes and the multiplier \(p\) along the walk can always be
+read from the lower \(3m\) digits. Hence every word acts on
+the prefix coefficients alone for these inputs, proving
+\eqref{eq:carry}. In particular \(V_a\) is an \(A\)-module.
+Taking \(k=0\) and \(m\) minimal gives \(\dim A_n v_a=O(n+1)\)
+uniformly in \(a\).
+
+The elements \(u^{b'-b}P_{l,b}\), \(0\le b,b'<2^l\), are
+matrix units on the first \(l\) digits. They replace prefix
+\(b\) by \(b'\) without changing the remaining digits. At \(l=3m\)
+they give the full endomorphism algebra on \(V_{a,m}\).
+Any two vectors of \(V_a\) lie in a common such space, so \(V_a\)
+is simple. The growth is at least \(n+1\), since equality of
+two consecutive cyclic spans would make the first one invariant
+under all generators, contradicting infinite dimension.
+
+If \(a_i=a'_i\) eventually, the two unions agree. Conversely an
+isomorphism takes \(v_a\) to a nonzero vector in some \(V_{a',m}\).
+For each \(i>m\) let \(E_{rs}^{(i)}\) be the single-digit matrix
+unit at position \(3i-3\), obtained by summing prefix matrix units
+that leave all other digits unchanged. The operator
+\[
+                   E_{01}^{(i)}-c_i(a)E_{00}^{(i)}
+\]
+kills \(v_a\). On a nonzero vector of \(V_{a',m}\) it replaces
+the reference factor at that digit by
+\((c_i(a')-c_i(a),0)\), and thus kills the vector exactly when
+\(a'_i=a_i\). This proves the required equivalence.
+
+The codes are Borel. On a finite list of words, use
+\eqref{eq:carry} to evaluate their images of \(v_a\) in one
+prefix with coefficients polynomial in finitely many \(a_i\).
+Their kernel gives the annihilator there. Taking the first
+successive words independent modulo the annihilator gives Borel
+matrices by row reduction. Eventual equality on \([0,1]^\N\)
+represents \(E_1\), by coordinatewise Borel coding.
+
+\subsection*{Two generators}
+Pass to \(M_3(A)\) on \(V_a^3\). This simple algebra is generated by
+\[
+         P=\operatorname{diag}(0,1,2),\qquad
+         Q=\operatorname{diag}(u,u^{-1},p)+E_{21}+E_{32}+E_{13}.
+\]
+Indeed polynomials in \(P\) give the diagonal matrix units and
+the off-diagonal corners of \(Q\) then give the cycle and all
+matrix units. Its diagonal corners recover the generators of \(A\).
+The new algebra has quadratic growth since its word piece of
+degree \(n\) is contained in \(M_3(A_n)\), and the first corner
+contains the generators of \(A\) at bounded cost. The matrix units
+give simplicity of the modules and recover the original modules
+by the first corner. Their cyclic growth from \((v_a,0,0)\) is
+at most \(3\dim A_n v_a\). Pullback along the surjection from
+\(F\) gives Theorem~\ref{t:linear}.\qed
+
+\section{Comparison with subexponential graph growth}\label{sec:graphs}
+We relate a further improvement of the general bound to countable
+Borel equivalence relations. For a locally finite undirected Borel
+graph \(G\) on a standard Borel space \(X\), let \(E_G\) denote
+connectedness and \(B_G(x,r)\) the ball of radius \(r\). The two
+relations are Borel by countable-section projection using the
+Luzin--Novikov theorem \cite[Theorem~14.6]{Tse}. Its uses below
+are confined to countable sets of paths and vertices.
+
+\begin{prop}\label{p:graphs}
+Suppose \(G_1\subseteq G_2\subseteq\cdots\) are such graphs on \(X\).
+\begin{enumerate}
+\item If \(\log|B_{G_k}(x,r)|=o(r)\) for each \(x,k\), then
+      \(\bigcup_k E_{G_k}\le_B E_{*,\se}\).
+\item If \(\log|B_{G_k}(x,r)|=o(\sqrt r)\) for each \(x,k\),
+      then \(\bigcup_k E_{G_k}\le_B E_{*,1/2}\).
+      For a single graph \(O(\sqrt r)\) suffices.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+For a single graph \(G\) take a Borel injection \(l:X\to\R\).
+Use each component as a basis, putting the input vertex first.
+Let the two operators be the diagonal with entries \(l(y)\)
+and adjacency, sending a basis vector to the sum over its neighbors.
+The tables are Borel by enumerating components without repetitions
+using Luzin--Novikov. Interpolation in the diagonal isolates any
+one term of a finite vector. After applying adjacency we can then
+isolate each neighbor, and connectedness proves simplicity. The
+set of diagonal eigenvalues recovers the component. The cyclic
+span at word length \(r\) is supported on \(B_G(x,r)\), so its
+dimension is at most the ball cardinality.
+
+For the increasing sequence choose integer thresholds \(R_k(x)\ge1\)
+so that for all integers \(r\ge R_k(x)\),
+\[
+           \log |B_{G_k}(x,r)|\le b_k(r),
+           \qquad b_k(r)=r/k\text{ in (1)},\quad
+                  b_k(r)=\sqrt r\text{ in (2)} .
+\]
+Use the first eligible integer, a Borel choice by counting finite
+balls. On \(X\times\Z_{\ge0}\) join consecutive heights over each
+point. For an edge \(xy\) first present in \(G_k\), join its two
+vertices horizontally at the single height
+\(\max(k,R_k(x),R_k(y))\). This is a locally finite Borel graph
+\(H\), since horizontal neighbors at height \(m\ge1\) are
+neighbors in \(G_m\). Connectedness of \((x,0)\) and \((y,0)\)
+is equivalent to \((x,y)\in\bigcup_k E_{G_k}\).
+
+Fix \(x\). Let \(k(r)\) be the largest index of a horizontal
+edge traversed by some path of length at most \(r\) from \((x,0)\),
+using zero when none is traversed. If the indices remain bounded,
+the projection of each such ball lies in \(B_{G_K}(x,r)\) for
+one fixed \(K\ge1\). Otherwise \(k(r)\to\infty\) by monotonicity.
+For \(k=k(r)>0\) choose an endpoint \((z,m)\) of a witnessing
+edge. Then \(R_k(z)\le m\le r\) and all paths under consideration
+project to walks in \(G_k\) after deleting pauses. Their endpoints
+project into \(B_{G_k}(z,2r)\) by going first from \(z\) to \(x\).
+Hence
+\[
+          |B_H((x,0),r)|\le(r+1)\exp(b_k(2r)).
+\]
+The factor \(r+1\) bounds the number of heights. In either case
+the growth is subexponential in (1) and has logarithm
+\(O(\sqrt r)\) in (2). Apply the first paragraph to \(H\) at
+the vertices \((x,0)\).
+\end{proof}
+
+Consequently \(E_{*,\se}\le_B E_1\) would imply hyperfiniteness
+of every union in Proposition~\ref{p:graphs}(1), and
+\(E_{*,1/2}\le_B E_1\) would do so for (2). Indeed pulling back
+agreement of tails gives an increasing union of smooth Borel
+subrelations. A countable Borel relation of this form is hyperfinite
+by \cite[Theorem~5.1 and \S8]{DJK}, meaning it is an increasing
+union of Borel equivalence relations with finite classes.
+For comparison, \cite[Theorem~A]{GMRS} establishes hyperfiniteness
+for increasing unions with pointwise volume growth
+\(\exp(O(r^\gamma))\) where \((1-\gamma)^3=4\gamma\) and
+\(\gamma\simeq0.1523\). Its exponent does not cover the bounds
+above. The graph reductions target modules over the free algebra.
+They give no reduction to the affine classes in
+Section~\ref{sec:affine}.
+
+\begin{thebibliography}{GGOW}
+\raggedright
+\bibitem[AAJZ]{AAJZ}
+A. Alahmadi, H. Alsulami, S. K. Jain and E. Zelmanov,
+\emph{Algebras and semigroups of locally subexponential growth},
+\href{https://arxiv.org/abs/1703.08733v1}{arXiv:1703.08733v1}.
+\bibitem[DH]{DH}
+Z. Dvir and G. Hu, \emph{Sylvester--Gallai for arrangements of subspaces},
+\href{https://arxiv.org/abs/1412.0795v1}{arXiv:1412.0795v1}.
+\bibitem[DJK]{DJK}
+R. Dougherty, S. Jackson and A. S. Kechris,
+\emph{The structure of hyperfinite Borel equivalence relations},
+Trans. Amer. Math. Soc. \textbf{341} (1994),
+\href{https://doi.org/10.1090/S0002-9947-1994-1149121-0}{193--225}.
+\bibitem[GGOW]{GGOW}
+A. Garg, L. Gurvits, R. Oliveira and A. Wigderson,
+\emph{Algorithmic and optimization aspects of Brascamp--Lieb
+inequalities, via operator scaling},
+\href{https://arxiv.org/abs/1607.06711v4}{arXiv:1607.06711v4}.
+\bibitem[GMRS]{GMRS}
+J. Greb\'ik, A. S. Marks, V. Rozho\v n and F. Shinko,
+\emph{Borel dimension growth and hyperfiniteness},
+\href{https://arxiv.org/abs/2608.22565v1}{arXiv:2608.22565v1}.
+\bibitem[HMV]{HMV}
+C. Houdayer, A. Marrakchi and P. Verraedt,
+\emph{Strongly ergodic equivalence relations: spectral gap
+and type III invariants},
+\href{https://arxiv.org/abs/1704.07326v3}{arXiv:1704.07326v3}.
+\bibitem[Iso]{Iso} \emph{The Borel complexity of isomorphism for
+simple affine weight modules}, companion manuscript, 18 December 2026.
+\bibitem[Nek]{Nek}
+V. Nekrashevych, \emph{Growth of \'etale groupoids and simple algebras},
+\href{https://arxiv.org/abs/1501.00722v1}{arXiv:1501.00722v1}.
+\bibitem[Pol]{Pol}
+M. Pol\'akov\'a, \emph{Complexity and invariant measure of the
+period-doubling subshift},
+\href{https://arxiv.org/abs/1902.08387v1}{arXiv:1902.08387v1}.
+\bibitem[Pre]{Prefixes} \emph{Isomorphism of simple modules over
+the countable Weyl algebra}, companion manuscript, 18 December 2026.
+\bibitem[Sha]{Shani}
+A. Shani, \emph{Strong ergodicity around countable products
+of countable equivalence relations},
+\href{https://arxiv.org/abs/1910.08188v1}{arXiv:1910.08188v1}.
+\bibitem[Tse]{Tse}
+A. Tserunyan, \emph{Introduction to descriptive set theory},
+\href{https://www.math.mcgill.ca/atserunyan/Teaching_notes/dst_lectures.pdf}
+{lecture notes}, 25 October 2026.
+\bibitem[Zero]{Zero} \emph{Nonsmooth isomorphism at level zero
+with prescribed commuting shifts}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

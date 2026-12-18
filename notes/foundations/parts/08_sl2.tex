@@ -1,0 +1,184 @@
+\chapter{\texorpdfstring{\(\mathfrak{sl}_2\)}{sl2} 表示与局部幂零算子}\label{ch:sl2}
+
+本章收集 \(\mathfrak{sl}_2\)-表示论与“点态局部幂零”的基本事实。
+它们是后面实根串、颜色律与指数共轭的技术基础。
+
+\section{三元组}
+
+\begin{definition}[\(\mathfrak{sl}_2\)-三元组]\label{def:sl2-triple}
+  设 \(\g\) 是李代数。元素 \(e,f,h\in\g\) 称为一个
+  \emph{\(\mathfrak{sl}_2\)-三元组}，若
+  \[
+    [h,e]=2e,\qquad [h,f]=-2f,\qquad [e,f]=h.
+  \]
+  由它们张成的子代数同构于 \(\sln(2,\C)\)。
+\end{definition}
+
+\begin{example}\label{ex:sl2-standard}
+  在 \(\sln(2,\C)\) 中取
+  \[
+    e=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad
+    f=\begin{pmatrix}0&0\\1&0\end{pmatrix},\quad
+    h=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+  \]
+  直接计算验证三元组关系。
+\end{example}
+
+\section{有限维表示}
+
+\begin{definition}[权]\label{def:sl2-weight}
+  设 \(V\) 是 \(\sln(2,\C)\)-模。若 \(v\in V\) 满足 \(hv=\lambda v\)，
+  称 \(v\) 为权 \(\lambda\) 的权向量；\(\lambda\) 为权。
+\end{definition}
+
+\begin{theorem}[有限维单模分类]\label{thm:sl2-classification}
+  设 \(V\) 是有限维 \(\sln(2,\C)\)-模。
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item \(V\) 的特征值（\(h\) 的权）都是整数，且关于 \(0\) 对称。
+  \item 若 \(V\) 单，则存在 \(d\ge0\) 使
+        \(V\cong L(d)\)，其中 \(L(d)\) 有基
+        \(v_0,\dots,v_d\)，满足
+        \[
+          hv_j=(d-2j)v_j,\quad
+          fv_j=v_{j+1},\quad
+          ev_j=j(d-j+1)v_{j-1}
+        \]
+        （约定 \(v_{-1}=v_{d+1}=0\)）。
+  \item 每个有限维模是完全可约的：它是单模的直和。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (i) 取 \(h\) 的特征向量 \(v\)，权为 \(\lambda\)。若 \(ev\ne0\)，
+  则 \(h(ev)=(\lambda+2)ev\)；若 \(fv\ne0\)，则
+  \(h(fv)=(\lambda-2)fv\)。有限维性迫使存在最高权向量 \(v_0\)
+  （\(ev_0=0\)）。由 \(\mathfrak{sl}_2\)-关系，
+  \(e f^j v_0=j(d-j+1)f^{j-1}v_0\)，其中 \(d=\lambda\)。若
+  \(d\notin\N\)，则链无限，与有限维矛盾；故 \(d\in\N\)。链
+  \(v_0,fv_0,\dots,f^dv_0\) 线性无关（权不同），且张成不变子空间。
+
+  (ii) 由上，最高权向量生成的子模形如 \(L(d)\)；若 \(V\) 单，则
+  \(V=L(d)\)。
+
+  (iii) 对 \(\dim V\) 归纳：取最高权向量生成的子模 \(L(d)\)，它是
+  直和项（因为 \(h\) 半单，且 \(L(d)\) 的权空间在 \(V\) 中有
+  \(h\)-不变补空间），对补空间用归纳。
+\end{proof}
+
+\begin{corollary}\label{cor:sl2-weights-int}
+  有限维 \(\sln(2,\C)\)-模的所有权都是整数，且权空间维数等于该权
+  在单模分解中出现的次数。
+\end{corollary}
+
+\section{点态局部幂零}
+
+\begin{definition}[点态局部幂零]\label{def:locally-nilpotent}
+  算子 \(x\colon V\to V\) 称为\emph{点态局部幂零}，若对每个 \(v\in V\)
+  存在 \(r=r(v)\ge1\) 使 \(x^rv=0\)。不要求 \(r\) 与 \(v\) 无关。
+\end{definition}
+
+\begin{example}\label{ex:derivative}
+  \(V=\C[t]\)，\(x=\dd/\dd t\)。对 \(t^d\)，\(x^{d+1}t^d=0\)，但
+  对任意固定 \(r\)，\(x^rt^r=r!\ne0\)，故没有一致指数。
+\end{example}
+
+\begin{lemma}[有限循环模]\label{lem:sl2-cyclic-finite}
+  设 \(V\) 是 \(\g\)-模，\(\gamma\) 是实根，\(\mathfrak s_\gamma\) 是对应
+  的 \(\sln(2,\C)\)-三元组。若 \(e_\gamma\) 与 \(f_\gamma\) 在 \(V\) 上
+  点态局部幂零，则对每个 \(v\in V\)，\(U(\mathfrak s_\gamma)v\) 有限维。
+\end{lemma}
+
+\begin{proof}
+  取 \(R\) 使 \(e_\gamma^Rv=0\)。对每个 \(0\le q<R\)，取 \(S_q\) 使
+  \(f_\gamma^{S_q}e_\gamma^qv=0\)。PBW 基写
+  \(f_\gamma^ah_\gamma^be_\gamma^q\)；作用在 \(v\) 上只需 \(q<R\)、
+  \(a<S_q\)，而 \(h_\gamma^b\) 只给标量。故有限个向量张成。
+\end{proof}
+
+\section{两步交换子}
+
+\begin{lemma}[两步局部幂零]\label{lem:two-step}
+  设 \(W\) 是向量空间，\(x,y,z\in\End(W)\) 满足
+  \[
+    [x,y]=\kappa z,\qquad [x,z]=[y,z]=0,\qquad \kappa\ne0.
+  \]
+  若 \(x,y\) 点态局部幂零，则 \(z\) 点态局部幂零。
+\end{lemma}
+
+\begin{proof}
+  固定 \(v\)。由 \(x\) 局部幂零，\(F=\Span\{x^jv\}\) 有限维；取 \(N\)
+  使 \(y^NF=0\)。由导子性质与 \([x,y]=\kappa z\)、\([x,z]=0\)，
+  \[
+    (\ad x)^N(y^N)=N!\kappa^N z^N.
+  \]
+  另一方面
+  \[
+    (\ad x)^N(y^N)
+    =\sum_{j=0}^N(-1)^j\binom Nj x^{N-j}y^Nx^j,
+  \]
+  作用在 \(v\) 上为零（因为 \(x^jv\in F\) 且 \(y^NF=0\)）。故
+  \(N!\kappa^Nz^Nv=0\)，即 \(z^Nv=0\)。
+\end{proof}
+
+\section{逐点指数}
+
+\begin{definition}[指数]\label{def:exponential}
+  若 \(x\) 点态局部幂零，对 \(v\in V\) 定义
+  \[
+    \exp(x)v=\sum_{q\ge0}\frac{x^q}{q!}v,
+  \]
+  这是有限和。同理定义 \(\exp(-x)\)。
+\end{definition}
+
+\begin{proposition}\label{prop:exp-inverse}
+  \(\exp(x)\exp(-x)=\exp(-x)\exp(x)=\id_V\)。
+\end{proposition}
+
+\begin{proof}
+  对每个 \(v\)，两个指数都是有限和；把乘积展开为有限和，用
+  \(\sum_{a+b=n}(-1)^b/(a!b!)=(1-1)^n/n!=0\)（\(n>0\)）即得。
+\end{proof}
+
+\begin{proposition}\label{prop:exp-conjugation}
+  设 \(\ad x\) 在 \(\g\) 上局部幂零。则对 \(z\in\g\)，
+  \[
+    \exp(x)z\exp(-x)=\exp(\ad x)(z).
+  \]
+\end{proposition}
+
+\begin{proof}
+  用恒等式
+  \[
+    x^qz=\sum_{a=0}^q\binom qa(\ad x)^a(z)x^{q-a}
+  \]
+  （对 \(q\) 归纳）。两边除以 \(q!\) 并对 \(q\) 求和；由于
+  \((\ad x)^a(z)\) 对 \(a\) 充分大为零，所有和都是有限和。
+\end{proof}
+
+\section*{习题}
+
+\begin{exercise}\label{exe:sl2-1}
+  验证例 \ref{ex:sl2-standard} 的三元组关系。
+\end{exercise}
+
+\begin{exercise}\label{exe:sl2-2}
+  证明 \(L(d)\) 的权空间都是一维，并写出 \(e,f,h\) 的矩阵。
+\end{exercise}
+
+\begin{exercise}\label{exe:sl2-3}
+  证明有限维 \(\sln(2,\C)\)-模完全可约（补全定理
+  \ref{thm:sl2-classification}(iii) 的直和项论证）。
+\end{exercise}
+
+\begin{exercise}\label{exe:sl2-4}
+  证明引理 \ref{lem:two-step} 中的恒等式
+  \((\ad x)^N(y^N)=N!\kappa^Nz^N\)。
+\end{exercise}
+
+\begin{exercise}\label{exe:sl2-5}
+  举例说明：点态局部幂零不蕴含一致幂零。
+\end{exercise}
+
+\begin{exercise}\label{exe:sl2-6}
+  证明命题 \ref{prop:exp-inverse} 的组合恒等式。
+\end{exercise}

@@ -1,0 +1,294 @@
+\chapter{仿射 Kac--Moody 代数}\label{ch:affine}
+
+本章从 loop 代数出发构造 \(\widehat{\mathfrak{sl}}_N\)，并计算它的
+Cartan 子代数、根、根空间、余根与不变型。这里的每个公式都会在后续
+章节反复使用；读者应把 \eqref{eq:affine-bracket} 与
+定理 \ref{thm:affine-roots} 的根空间分解记熟。
+
+\section{loop 代数}
+
+\begin{definition}[loop 代数]\label{def:loop-algebra}
+  设 \(L\sln=\sln\otimes_{\C}\C[t,t^{-1}]\)，其中
+  \(\C[t,t^{-1}]\) 是 Laurent 多项式环。对
+  \(A,B\in\sln\)、\(m,n\in\Z\)，定义
+  \[
+    [A\otimes t^m,B\otimes t^n]=[A,B]\otimes t^{m+n}.
+  \]
+  这使 \(L\sln\) 成为李代数，称为 \(\sln\) 的\emph{loop 代数}。
+\end{definition}
+
+\begin{proposition}\label{prop:loop-jacobi}
+  \(L\sln\) 满足 Jacobi 恒等式。
+\end{proposition}
+
+\begin{proof}
+  设 \(x=A\otimes t^m\)、\(y=B\otimes t^n\)、\(z=C\otimes t^l\)。
+  Jacobi 和中的每个括号都等于对应矩阵括号的张量积乘以
+  \(t^{m+n+l}\)，故归结为 \(\sln\) 的 Jacobi 恒等式。
+\end{proof}
+
+\section{中心扩张}
+
+\subsection{2-上闭链}
+
+定义
+\[
+  \psi\colon L\sln\times L\sln\longrightarrow\C,\qquad
+  \psi(A\otimes t^m,B\otimes t^n)
+  =m\,\delta_{m+n,0}\tr(AB).
+\]
+
+\begin{lemma}\label{lem:cocycle}
+  \(\psi\) 是反称双线性型，且满足 2-上闭链条件
+  \[
+    \psi([x,y],z)+\psi([y,z],x)+\psi([z,x],y)=0
+  \]
+  对一切 \(x,y,z\in L\sln\)。
+\end{lemma}
+
+\begin{proof}
+  反称：若 \(m+n\ne0\)，两者都为零；若 \(n=-m\)，则
+  \(\psi(Bt^{-m},At^m)=(-m)\tr(BA)=-m\tr(AB)=-\psi(At^m,Bt^{-m})\)。
+  双线性显然。
+
+  上闭链：取 \(x=At^m\)、\(y=Bt^n\)、\(z=Ct^l\)。只有当
+  \(m+n=0\)、\(n+l=0\)、\(l+m=0\) 时三项可能非零，这迫使
+  \(m=n=l=0\)，此时 \(\psi=0\)。否则设 \(l=-(m+n)\)，三项为
+  \[
+    m\tr([A,B]C),\quad n\tr([B,C]A),\quad l\tr([C,A]B).
+  \]
+  由迹的循环性，三者都等于 \(T=\tr(A[B,C])\)，故总和为
+  \((m+n+l)T=0\)。
+\end{proof}
+
+\subsection{构造}
+
+在向量空间
+\[
+  \widehat{\mathfrak{sl}}_N
+  =(L\sln)\oplus\C c\oplus\C d
+\]
+上定义括号
+\begin{align}
+  [At^m,Bt^n]&=[A,B]t^{m+n}+m\delta_{m+n,0}\tr(AB)\,c,
+  \label{eq:affine-bracket-loop}\\
+  [c,\widehat{\mathfrak{sl}}_N]&=0,\qquad
+  [d,At^m]=m\,At^m,\qquad [d,c]=0.
+  \label{eq:affine-bracket-cd}
+\end{align}
+我们把它统一写成
+\begin{equation}\label{eq:affine-bracket}
+  [At^m,Bt^n]=[A,B]t^{m+n}+m\delta_{m+n,0}\tr(AB)c,
+\end{equation}
+并约定 \(c\) 中心、\(d\) 是度数导子。
+
+\begin{theorem}\label{thm:affine-lie}
+  式 \eqref{eq:affine-bracket}--\eqref{eq:affine-bracket-cd} 定义
+  \(\widehat{\mathfrak{sl}}_N\) 上的李代数结构。
+\end{theorem}
+
+\begin{proof}
+  反称性由 \(\psi\) 的反称性与 \([d,At^m]=mAt^m\) 得到。Jacobi：
+  不含 \(c,d\) 的部分由 \(\sln\) 的 Jacobi；含 \(c\) 的部分由
+  引理 \ref{lem:cocycle}；含 \(d\) 的部分因为 \(d\) 是导子：
+  \[
+    [d,[x,y]]=[[d,x],y]+[x,[d,y]]
+  \]
+  对 \(x=At^m\)、\(y=Bt^n\) 直接验证（两边都是 \((m+n)[x,y]\)）。
+\end{proof}
+
+\begin{definition}[仿射代数]\label{def:affine-algebra}
+  称 \(\g=\widehat{\mathfrak{sl}}_N\) 为 \(A_{N-1}^{(1)}\) 型
+  \emph{非扭仿射李代数}；\(c\) 称为\emph{中心元}，\(d\) 称为
+  \emph{度数导子}。
+\end{definition}
+
+\section{Cartan 子代数与根}
+
+\begin{definition}[Cartan]\label{def:affine-cartan}
+  令
+  \[
+    \widehat{\h}=\h_0\oplus\C c\oplus\C d
+    \subseteq\widehat{\mathfrak{sl}}_N.
+  \]
+  它交换（\(\h_0\) 交换，\(c\) 中心，\([d,\h_0]=0\)），称为
+  \emph{Cartan 子代数}。
+\end{definition}
+
+\begin{definition}[\(\delta\) 与 \(\eps_i\)]\label{def:delta-eps}
+  定义 \(\delta\in\widehat{\h}^{*}\) 为
+  \[
+    \delta|_{\h_0}=0,\qquad \delta(c)=0,\qquad \delta(d)=1.
+  \]
+  对 \(i=1,\dots,N\)，令 \(\eps_i\in\widehat{\h}^{*}\) 为
+  \[
+    \eps_i(\mathrm{diag}(h_1,\dots,h_N))=h_i,\qquad
+    \eps_i(c)=\eps_i(d)=0.
+  \]
+  在 \(\h_0\) 上 \(\sum_i\eps_i=0\)。
+\end{definition}
+
+\begin{theorem}[根空间分解]\label{thm:affine-roots}
+  作为向量空间，
+  \[
+    \widehat{\mathfrak{sl}}_N
+    =\widehat{\h}\oplus
+      \bigoplus_{\substack{i\ne j\\m\in\Z}}\C E_{ij}t^m
+      \oplus\bigoplus_{m\ne0}(\h_0\otimes t^m).
+  \]
+  并且 \(E_{ij}t^m\) 的权为 \(\eps_i-\eps_j+m\delta\)；
+  \(\h_0\otimes t^m\) 的权为 \(m\delta\)。
+\end{theorem}
+
+\begin{proof}
+  任意元素写成 \(A(t)=\sum_m A_m t^m\)，把 \(A_m\) 拆成对角部分
+  （在 \(\h_0\)）与非对角部分（矩阵单位）。含 \(c,d\) 的部分单独列出。
+  权计算：
+  \[
+    [H,E_{ij}t^m]=(\eps_i-\eps_j)(H)E_{ij}t^m,\quad
+    [d,E_{ij}t^m]=mE_{ij}t^m,
+  \]
+  且 \(c\) 作用零；对 \(H'\otimes t^m\)，
+  \([H,H'\otimes t^m]=0\)、\([d,H't^m]=mH't^m\)。
+\end{proof}
+
+\begin{definition}[实根、虚根]\label{def:real-imaginary}
+  称
+  \[
+    \Dre=\{\eps_i-\eps_j+m\delta:i\ne j,\ m\in\Z\},
+    \qquad
+    \Dim=\{m\delta:m\in\Z\setminus\{0\}\}
+  \]
+  为\emph{实根}与\emph{非零虚根}；令 \(\Delta=\Dre\dot\cup\Dim\)。
+\end{definition}
+
+\begin{proposition}\label{prop:real-root-space}
+  对实根 \(\rho_{ij}(m)=\eps_i-\eps_j+m\delta\)，根空间
+  \(\g_{\rho_{ij}(m)}=\C E_{ij}t^m\) 一维。
+  对 \(m\ne0\)，\(\g_{m\delta}=\h_0\otimes t^m\)，维数 \(N-1\)。
+  另外 \(\g_0=\widehat{\h}\)。
+\end{proposition}
+
+\begin{proof}
+  由定理 \ref{thm:affine-roots} 直接读出。
+\end{proof}
+
+\section{根格与余根}
+
+\begin{definition}[根格]\label{def:affine-root-lattice}
+  令
+  \[
+    Q_0=\Bigl\{z=(z_1,\dots,z_N)\in\Z^N:\sum_i z_i=0\Bigr\},
+    \qquad Q=Q_0\oplus\Z\delta.
+  \]
+  称 \(Q\) 为\emph{仿射根格}。
+\end{definition}
+
+\begin{proposition}\label{prop:Q-generated}
+  \(Q\) 由 \(\Dre\) 生成；事实上由有限根与 \(\delta\) 生成。
+\end{proposition}
+
+\begin{proof}
+  \(\eps_i-\eps_j=\rho_{ij}(0)\in Q\)，且 \(\delta=\rho_{ij}(1)-\rho_{ij}(0)\)
+  是根的整系数差，故 \(\delta\in Q\)。反之每个根都在 \(Q_0\oplus\Z\delta\) 中。
+\end{proof}
+
+\subsection{不变型与余根}
+
+在 \(\widehat{\mathfrak{sl}}_N\) 上定义
+\begin{equation}\label{eq:affine-form}
+  (At^m|Bt^n)=\tr(AB)\delta_{m+n,0},\qquad
+  (c|d)=1,\qquad (c|c)=(d|d)=0,
+\end{equation}
+并令 \((c|At^m)=(d|At^m)=0\)。
+
+\begin{proposition}\label{prop:affine-form-invariant}
+  式 \eqref{eq:affine-form} 是对称、非退化、不变的双线性型：
+  \(([x,y]|z)+(y|[x,z])=0\)。
+\end{proposition}
+
+\begin{proof}
+  对称与非退化直接验证。不变性分三部分。loop 部分用迹的循环性。
+  含 \(c\) 的项为
+  \[
+    m\delta_{m+n,0}\tr(AB)(c|Ct^l)=0,
+  \]
+  因为 \((c|Ct^l)=0\)；\((Bt^n|[At^m,Ct^l])\) 同理。含 \(d\) 的项
+  由度数相加验证。
+\end{proof}
+
+\begin{definition}[余根]\label{def:affine-coroot}
+  对实根 \(\gamma=\alpha+m\delta\)（\(\alpha\in\Delta_0\)），定义
+  \[
+    h_\gamma=\alpha^{\vee}+mc\in\widehat{\h}.
+  \]
+  这里 \(\alpha^{\vee}\in\h_0\) 由 \((\alpha^{\vee}|h)=\alpha(h)\)
+  （\(h\in\h_0\)）确定。
+\end{definition}
+
+\begin{proposition}\label{prop:affine-pairing}
+  对一切 \(x\in\widehat{\h}\)，\((h_\gamma|x)=\gamma(x)\)。
+\end{proposition}
+
+\begin{proof}
+  分 \(x\in\h_0\)、\(x=c\)、\(x=d\) 三种情形。\(x\in\h_0\)：
+  \((\alpha^{\vee}|x)=\alpha(x)\)，\((c|x)=0\)，故等于 \(\gamma(x)\)。
+  \(x=c\)：\((\alpha^{\vee}|c)=0\)，\((c|c)=0\)，而 \(\gamma(c)=0\)。
+  \(x=d\)：\((\alpha^{\vee}|d)=0\)，\((c|d)=1\)，故为 \(m=\gamma(d)\)。
+\end{proof}
+
+\section{根系与单根}
+
+\begin{definition}[单根]\label{def:affine-simple-roots}
+  令
+  \[
+    \alpha_i=\eps_i-\eps_{i+1}\quad(1\le i\le N-1),
+    \qquad
+    \alpha_0=\delta-\eps_1+\eps_N.
+  \]
+  称它们为\emph{仿射单根}。
+\end{definition}
+
+\begin{proposition}\label{prop:affine-roots-positive}
+  每个实根可唯一写成
+  \[
+    \pm\Bigl(\sum_{i=0}^{N-1}n_i\alpha_i\Bigr)
+  \]
+  其中 \(n_i\in\N\)，不全为零。
+\end{proposition}
+
+\begin{proof}
+  对 \(m\ge0\)，\(\eps_i-\eps_j+m\delta\) 可写成
+  \(\sum_{k=i}^{j-1}\alpha_k+m(\alpha_0+\alpha_1+\cdots+\alpha_{N-1})\)
+  的形式（注意 \(\delta=\alpha_0+\alpha_1+\cdots+\alpha_{N-1}\)）。
+  负根取相反。唯一性由 \(\alpha_0,\dots,\alpha_{N-1}\) 与
+  \(\delta\) 的线性无关性得到。
+\end{proof}
+
+\section*{习题}
+
+\begin{exercise}\label{exe:affine-1}
+  验证 loop 括号的 Jacobi 恒等式。
+\end{exercise}
+
+\begin{exercise}\label{exe:affine-2}
+  证明 \(\psi\) 的上闭链条件，写出三项的迹表达式。
+\end{exercise}
+
+\begin{exercise}\label{exe:affine-3}
+  验证 \(\widehat{\mathfrak{sl}}_N\) 的 Jacobi 恒等式，特别是含 \(c\)
+  与含 \(d\) 的项。
+\end{exercise}
+
+\begin{exercise}\label{exe:affine-4}
+  证明不变型 \eqref{eq:affine-form} 非退化，并写出 \(c,d\) 的对偶关系。
+\end{exercise}
+
+\begin{exercise}\label{exe:affine-5}
+  验证 \(h_{\eps_i-\eps_j+m\delta}=E_{ii}-E_{jj}+mc\)。
+\end{exercise}
+
+\begin{exercise}\label{exe:affine-6}
+  对 \(N=3\)，写出 \(\alpha_0,\alpha_1,\alpha_2\) 并验证
+  \(\delta=\alpha_0+\alpha_1+\alpha_2\)。
+\end{exercise}

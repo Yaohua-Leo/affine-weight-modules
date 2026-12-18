@@ -1,0 +1,104 @@
+\chapter{论文定理清单与阅读路线}\label{ch:guide}
+
+本附录把论文的编号结果与笔记的对应章节列成清单，并给出三条阅读路线。
+清单中的“笔记位置”是章节号；具体定理号见目录或正文引用。
+
+\section{定理清单}
+
+\begin{center}
+\begin{tabular}{@{}p{0.18\textwidth}p{0.46\textwidth}p{0.28\textwidth}@{}}
+\toprule
+论文 & 内容 & 笔记位置 \\
+\midrule
+定理 1.1 & 主定理：稠密或锚定半空间 & 第 \ref{ch:intro} 章 \\
+引理 2.1 & 单 \(Q\)-陪集 & 第 \ref{ch:rootdata} 章 \\
+引理 3.1 & \(\ad x_\gamma\) 三次零 & 第 \ref{ch:shadow} 章 \\
+引理 3.2 & 局部幂零轨迹是子模 & 第 \ref{ch:shadow} 章 \\
+定理 3.3 & 实根算子二分 & 第 \ref{ch:shadow} 章 \\
+引理 3.4 & \(A_2\) 构型括号 & 第 \ref{ch:shadow} 章 \\
+引理 3.5 & 两步交换子 & 第 \ref{ch:shadow} 章 \\
+定理 3.6 & 颜色律 & 第 \ref{ch:shadow} 章 \\
+引理 4.1 & 第三顶点整格 & 第 \ref{ch:entry} 章 \\
+引理 4.2 & 真锥分离 & 第 \ref{ch:entry} 章 \\
+引理 4.3 & 有限精确幺半群 & 第 \ref{ch:entry} 章 \\
+定理 4.4 & 入口三分 & 第 \ref{ch:entry} 章 \\
+引理 5.1 & 有限实根循环模 & 第 \ref{ch:allreal} 章 \\
+引理 5.2 & 整根串 & 第 \ref{ch:allreal} 章 \\
+推论 5.3 & 整性与仿射 Weyl 不变 & 第 \ref{ch:allreal} 章 \\
+命题 5.4 & 全实根支撑二分 & 第 \ref{ch:allreal} 章 \\
+引理 6.1--6.13 & 非中性极分支 & 第 \ref{ch:nonneutral} 章 \\
+命题 6.14 & 满支撑或原始向量 & 第 \ref{ch:nonneutral} 章 \\
+引理 7.1--7.11 & 中性塔与投影缺失 & 第 \ref{ch:neutral} 章 \\
+推论 7.10 & 单纤维切割 & 第 \ref{ch:neutral} 章 \\
+引理 8.1--8.11 & 块商与森林 & 第 \ref{ch:forest} 章 \\
+命题 8.12 & 中性森林原始向量 & 第 \ref{ch:forest} 章 \\
+引理 9.1 & 主符号 PBW 分解 & 第 \ref{ch:pbw} 章 \\
+定理 9.2 & PBW 半空间出口 & 第 \ref{ch:pbw} 章 \\
+定理 9.3 & 全局分支穷尽 & 第 \ref{ch:pbw} 章 \\
+附录 A & 仿射 Weyl 几何 & 第 \ref{ch:appA} 章 \\
+附录 B & 森林控制器 & 第 \ref{ch:appB} 章 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{依赖图}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=7mm and 9mm,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,font=\small},
+  arr/.style={-{Stealth[length=2mm]},thick}
+]
+\node[box] (alg) {第 1 章\\代数结构};
+\node[box,right=of alg] (lin) {第 2 章\\线性代数};
+\node[box,right=of lin] (lie) {第 3 章\\李代数/PBW};
+\node[box,below=of lie] (sln) {第 4 章\\\(\mathfrak{sl}_N\)};
+\node[box,below=of sln] (aff) {第 5 章\\仿射代数};
+\node[box,left=of aff] (wt) {第 6 章\\权模/支撑};
+\node[box,left=of wt] (conv) {第 7 章\\凸几何};
+\node[box,below=of conv] (sl2) {第 8 章\\\(\mathfrak{sl}_2\)};
+\node[box,right=of sl2] (paper) {第 9--17 章\\论文正文};
+\node[box,right=of paper] (app) {第 18--28 章\\附录};
+\draw[arr] (alg)--(lin);
+\draw[arr] (lin)--(lie);
+\draw[arr] (lie)--(sln);
+\draw[arr] (sln)--(aff);
+\draw[arr] (aff)--(wt);
+\draw[arr] (wt)--(conv);
+\draw[arr] (conv)--(sl2);
+\draw[arr] (sl2)--(paper);
+\draw[arr] (paper)--(app);
+\end{tikzpicture}
+\end{center}
+
+\section{三条阅读路线}
+
+\subsection{路线一：最快到达主定理}
+
+读第 \ref{ch:intro} 章（主定理）、第 \ref{ch:shadow} 章（颜色律）、
+第 \ref{ch:entry} 章（入口三分），再读第 \ref{ch:pbw} 章（PBW 出口）。
+三条分支各读开头与结论，约六十页。
+
+\subsection{路线二：逐分支精读}
+
+\begin{itemize}[leftmargin=1.8em]
+\item 全实根分支：第 \ref{ch:allreal} 章 + 第 \ref{ch:appA} 章；
+\item 非中性分支：第 \ref{ch:nonneutral} 章；
+\item 中性分支：第 \ref{ch:neutral} 章 + 第 \ref{ch:forest} 章 +
+      第 \ref{ch:appB} 章。
+\end{itemize}
+
+\subsection{路线三：从基础补起}
+
+从第 \ref{ch:sets} 章开始顺序读；每章末做习题，遇到证明跳步时回到
+对应定义。适合只想掌握线性代数与抽象代数基础的读者。
+
+\section*{习题}
+
+\begin{exercise}\label{exe:guide-1}
+  用清单核对：论文的哪些结果在笔记中被拆成多条？为什么？
+\end{exercise}
+
+\begin{exercise}\label{exe:guide-2}
+  画出“主定理证明”的关键路径，标出三条分支的汇合点。
+\end{exercise}

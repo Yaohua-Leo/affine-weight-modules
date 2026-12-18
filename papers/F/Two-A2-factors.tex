@@ -1,0 +1,637 @@
+% !TeX program = xelatex
+% Standalone source. No external figures or bibliography database.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Simple weight modules for two factors of type A2},
+  pdfsubject={Nonsmooth isomorphism at fixed support and primitive ideal}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\GKdim}{GKdim}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\pr}{pr}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Two factors of type \(A_2\)]{Simple weight modules for two factors of type \(A_2\)\\
+at fixed support and primitive ideal}
+\date{18 December 2026}
+\subjclass[2020]{17B10, 17B35, 16S32, 03E15}
+\begin{document}
+\begin{abstract}
+For the direct sum of two copies of \(\slie_3\), we construct
+simple weight modules on every full root-lattice coset for the
+product Cartan. The modules have countably infinite multiplicities,
+injective root vectors and Gelfand--Kirillov dimension seven. They
+do not split as external tensor products. With the coset fixed,
+all members of the family have the same primitive annihilator.
+Two parameters give isomorphic modules exactly when their
+difference lies in \(\Z+\sqrt2\,\Z\), yielding a Borel reduction
+of eventual equality of binary sequences. The construction uses
+two specialized Cartan centralizers and a simple differential
+module on an open subset of a two-dimensional torus.
+\end{abstract}
+\maketitle
+
+\section{The product Cartan}\label{sec:main}
+Work over \(\C\), with algebraic vector spaces. Put
+\[
+ \s=\slie_3,\qquad \g=\s\oplus\s,\qquad
+ \h=\h_{\s}\oplus\h_{\s},\qquad U=U(\g),
+\]
+where \(\h_{\s}\) is the diagonal Cartan of \(\s\). Write \(Q\)
+for the root lattice of \(\g\) and \(\Gamma=\Z+\sqrt2\,\Z\).
+We compare modules for this fixed Lie algebra. In particular the
+two factors are distinguished.
+
+\begin{thm}\label{t:main}
+For each \(\lambda\in\h^*\) there exist a primitive ideal
+\(I_\lambda\subset U\) and a Borel family
+\((V_z)_{z\in\R}\) of simple weight modules with the following
+properties.
+\begin{enumerate}
+\item \(\Supp V_z=\lambda+Q\) and every weight multiplicity is
+\(\aleph_0\). All root vectors act injectively.
+\item \(\Ann_U V_z=I_\lambda\) and \(\GKdim_U V_z=7\).
+No \(V_z\) is an external tensor product.
+\item \(V_z\simeq V_{z'}\) if and only if \(z-z'\in\Gamma\).
+Hence eventual equality \(E_0\) of binary sequences reduces
+Borelly to isomorphism on this class.
+\end{enumerate}
+\end{thm}
+
+Here Borel families are given by column-finite matrices in a fixed
+countable basis, with Borel entries. A reduction preserves and
+reflects equivalence. The ideal in the theorem is chosen for each
+initial weight. We make no assertion for an arbitrary prescribed
+primitive ideal.
+
+For simple weight modules of a direct sum with finite weight
+multiplicities the external product conclusion holds, as in
+Britten, Lau and Lemire \cite[pp.~3, 5--6, Proposition~3.4]{BLL}.
+Theorem~\ref{t:main} concerns the full product Cartan and drops
+that finiteness assumption. It uses the single-factor Cartan
+centralizer of Grantcharov, Hartwig and Nguyen
+\cite[Propositions~2.1--2.4]{GHN}. For any prescribed weight we
+choose a central character that makes this algebra the fixed ring
+of an involution on a generalized Weyl algebra. We then construct
+one simple module over the tensor product of these two algebras. Its
+growth on the chosen weight space is cubic, whereas an external
+product would give at most quadratic growth there.
+
+The differential module comes from \cite[\S2]{Z}. We give the
+argument because restriction to the generalized Weyl algebras
+and their fixed rings will be essential. At no point do we
+assume that restriction of an arbitrary simple module stays
+simple.
+
+\section{A fixed ring at an arbitrary weight}\label{sec:fixed}
+We first work with a single copy of \(\s\).
+Write \(d_i=E_{ii}-I/3\), \(e_{ii}=d_i\), \(e_{ij}=E_{ij}\)
+for \(i\ne j\). For \(\theta\in\h_{\s}^*\) put
+\(\theta_i=\theta(d_i)\), so that \(\sum_i\theta_i=0\).
+Following \cite[(1.1)--(1.4)]{GHN}, set
+\[
+ C_2=\sum_{ij}e_{ij}e_{ji},\qquad
+ C_3=\sum_{ijk}e_{ij}e_{jk}e_{ki},\qquad
+ J_{ij}=e_{ij}e_{ji}+\frac{h_{ij}^2-2h_{ij}}4,\quad h_{ij}=d_i-d_j .
+\]
+The central elements \(C_2,C_3\) generate the centre and
+\(J_{ij}=J_{ji}\). Let \(U(\s)_0\) be the degree-zero part for
+the root grading. For a central character with values \(c=(c_2,c_3)\)
+write
+\[
+ R_{\theta,c}=U(\s)_0/
+ \langle d_i-\theta_i,\ C_2-c_2,\ C_3-c_3\rangle .
+\]
+By \cite[Proposition~2.3]{GHN} this is Boddington's algebra
+\(D(q)\), for
+\begin{align}
+ f_c(y)&=y^3-\tfrac12(c_2+2)y-\tfrac13c_3+\tfrac12c_2,\notag\\
+ q(x)&=\left(x+\frac{\theta_1-\theta_2+1}{2}\right)
+        f_c\left(x+\frac{1-\theta_3}{2}\right).
+ \label{eq:q}
+\end{align}
+The distinguished generators \(u,v,w\) correspond to
+\begin{equation}\label{eq:ghn}
+ J_{12}+\tfrac14,\qquad J_{13}-J_{23},\qquad
+ [J_{12},J_{13}]-\tfrac12(J_{13}-J_{23}),
+\end{equation}
+respectively. In particular \(J_{13}\) and \(J_{23}\) correspond
+to \((v-u)/2\) and \(-(v+u)/2\) up to additive scalars, by
+\cite[(2.4)]{GHN}. The three \(J_{ij}\) need not commute.
+
+\subsection{Choice of the central character}
+Set
+\[
+ r_0=-\frac{\theta_1-\theta_2+1}{2},\qquad
+ r_1=0,\qquad r_2=-\frac12,\qquad
+ r_3=\frac{3(\theta_3-1)}2+\frac12 .
+\]
+Use \(m_i=r_i+(1-\theta_3)/2\) for \(1\le i\le3\).
+Their sum is zero. Choose the
+central character as in \cite[Proposition~2.4]{GHN}, namely
+\[
+ c_2=\sum_i m_i^2-2,\qquad c_3=3m_1m_2m_3+\tfrac32 c_2.
+\]
+Then \(f_c(y)=\prod_i(y-m_i)\) and
+\begin{equation}\label{eq:special}
+ \begin{aligned}
+ q(x)&=x(x+\tfrac12)(x-r_0)(x-r_3),\\
+ P(x)&=\frac{q(x)q(-x-1)}{x(x+1)(1+2x)^2}\\
+     &=\tfrac14(x-r_0)(x-r_3)(x+1+r_0)(x+1+r_3).
+ \end{aligned}
+\end{equation}
+In particular \(P(-1-x)=P(x)\). Coincident roots cause no
+restriction.
+
+\subsection{The generalized Weyl algebra}
+In the ring of differential operators on the torus with coordinate
+\(t\), set
+\[
+ X=t\partial_t,\qquad a=t,\qquad b=P(X)t^{-1}.
+\]
+Write \(\A(P)\) for the algebra generated by these three elements.
+It has relations
+\begin{equation}\label{eq:gwa}
+ [X,a]=a,\qquad [X,b]=-b,\qquad
+ ba=P(X),\qquad ab=P(X-1).
+\end{equation}
+These relations give a presentation. They reduce every word to
+a sum of terms \(a^i F_i(X)\), \(i\ge0\), and \(b^j G_j(X)\),
+\(j>0\). Such normal forms are unique by the distinct Laurent
+shifts and the nonzero polynomial factors in powers of \(b\).
+The symmetry of \(P\) gives the involution
+\[
+ \iota(X)=-X,\qquad \iota(a)=b,\qquad \iota(b)=a .
+\]
+
+\begin{lem}\label{l:fixed}
+With \eqref{eq:special} the algebra \(R_{\theta,c}\) identifies
+with \(\B(P)=\A(P)^{\langle\iota\rangle}\), under
+\begin{equation}\label{eq:fixed}
+ u=X^2,\qquad v=a+b,\qquad w=(a-b)X .
+\end{equation}
+\end{lem}
+\begin{proof}
+In Boddington's construction
+\cite[Definition~2.1, Remark~2.4, Definition~4.1 and Theorem~4.3]{Bod}
+the rational parameter is precisely \(P\), and
+\(\rho=2q(-1/2)=0\). Thus the three elements in
+\eqref{eq:fixed} generate the embedded \(D(q)\). Equivalently
+one may use the embedding of \cite[Theorem~2.6]{Har}.
+The normal forms above identify the subalgebra generated by
+\(X,a,b\) in the rational skew Laurent construction with
+our \(\A(P)\). Only this subalgebra acts below. We do not
+invert polynomials in the Euler operator.
+
+Generation of the fixed ring is the even-degree reflection case
+of \cite[Theorem~3.2]{GW}. To match the normalization on p.~1
+there, choose any root \(r\) of \(P\), set
+\(\zeta=X-r,\ x=2a,\ y=2b\), and take the defining polynomial
+\(4P(\zeta+r)\), monic with a root at zero. The reflection
+parameter is \(-1-2r\), and the scaling parameter is one.
+The generators in that theorem become
+\(r^2-u,\ 2v,\ 2(w+(1-r)v)\), respectively.
+Here is the direct verification.
+The fixed normal forms are spanned over \(\C[X^2]\) on the
+right by \(1\) and
+\[
+ a^i+b^i,\qquad (a^i-b^i)X\quad(i\ge1).
+\]
+Left multiplication by \(v\) takes either expression to the
+next one plus invariant terms of strictly smaller absolute
+Laurent shift, by \eqref{eq:gwa}. Induction from \(i=1\)
+proves the assertion.
+\end{proof}
+
+\section{The joint module}\label{sec:joint}
+Write \(\lambda=(\theta,\theta')\). Use the two polynomials
+\(P_1,P_2\) given by Section~\ref{sec:fixed} and put
+\[
+ A=\A(P_1)\otimes\A(P_2),\qquad
+ B=\B(P_1)\otimes\B(P_2)=A^{G},\qquad
+ G=\langle\iota_1,\iota_2\rangle\simeq(\Z/2\Z)^2 .
+\]
+The involutions act on their respective factors. The equality
+of invariants follows by successive averaging. Use coordinates
+\(t,s\) for the two tori, with \(T=t\partial_t,\ S=s\partial_s\).
+Then \(A\) contains \(t,s,T,S\), and its other two generators
+are \(P_1(T)t^{-1},P_2(S)s^{-1}\). This realization is faithful
+by the same normal forms, now using pairs of Laurent shifts.
+
+Set \(\alpha=\sqrt2\) and
+\[
+ D=ts(1+t+s),\qquad R=\C[t,s,D^{-1}],\qquad
+ Z=T+\alpha S,\qquad f=D^{-2},\qquad H=Z+f .
+\]
+Let \(\D\) be the differential operator algebra generated by
+\(R,T,S\). For \(z\in\C\) use the module
+\[
+ M_z=\D/\D(H-z),\qquad v_z=1+\D(H-z).
+\]
+We recall the pole argument of \cite[Lemma~2.1]{Z}. Its minimal
+order step is related to \cite[Theorem~3.6]{Cou}.
+
+\begin{lem}\label{l:pole}
+The \(\D\)-module \(M_z\) is simple and faithful, with normal form
+\[
+ M_z=\bigoplus_{j\ge0} R S^j v_z .
+\]
+The point spectrum of \(H\) is \(z+\Gamma\).
+\end{lem}
+\begin{proof}
+The monomials \(S^i Z^j\) are an \(R\)-basis of \(\D\) by their
+symbols. Division on the right by \(H-z\), monic in \(Z\), gives
+the normal form. A nonzero \(Z\)-stable ideal of \(R\) contains a
+nonzero polynomial after clearing denominators. Interpolation in
+\(Z\) isolates a Laurent monomial, since distinct exponents have
+distinct eigenvalues. This monomial is a unit. Thus the ring is
+\(Z\)-simple.
+
+In a nonzero submodule take the smallest available \(S\)-degree
+\(j\). The leading coefficients in this degree, with zero
+adjoined, form a \(Z\)-stable ideal because \(H-z\) acts on
+leading coefficients by \(Z\). Take a monic vector of degree
+\(j\). Its image under \(H-z\) has smaller degree, hence vanishes.
+If \(j>0\), comparison in degree \(j-1\) gives \(Zg=j S(f)\)
+for some \(g\in R\), since \([f,S^j]\) has leading coefficient
+\(-j S(f)\) in that degree.
+
+Write \(h=1+t+s\). The right side has pole order three at \(h=0\).
+Since \(Z(h)=t+\alpha s\) is nonzero modulo \(h\), applying \(Z\)
+to a function with a pole there increases its order by one. Thus
+\(g=h^{-2}g_0\) with \(g_0\in\C[t^{\pm1},s^{\pm1}]\). Multiplying
+the equation by \(h^3\) and reducing modulo \(h\) gives
+\[
+ (t+\alpha s)g_0=j(ts)^{-2}s \pmod h .
+\]
+At \(s=1/(\alpha-1)\), \(t=-\alpha s\), this is impossible.
+Hence \(j=0\), and the submodule contains \(v_z\). Faithfulness
+follows from simplicity of the ring \(\D\). Indeed commuting a
+nonzero operator of least order in a nonzero two-sided ideal
+with \(t,s\) shows it has order zero. Clear denominators and
+differentiate a nonzero polynomial repeatedly by commutators to
+obtain a nonzero scalar.
+
+For any eigenvector of \(H\) with eigenvalue \(z'\), its leading
+coefficient is an eigenvector of \(Z\) of eigenvalue \(z'-z\).
+It generates a \(Z\)-stable ideal of \(R\), so is a unit. Such
+units have the form \(c_0 t^a s^b h^c\), with integral exponents
+and \(c_0\in\C^\times\). Only \(c=0\) gives a constant logarithmic
+derivative under \(Z\). Conversely \(t^a s^b v_z\) realizes
+the eigenvalue \(z+a+\alpha b\).
+\end{proof}
+
+\begin{prop}\label{p:joint}
+The restriction \(Y_z=M_z|_B\) is simple and faithful. We have
+\[
+ Y_z\simeq Y_{z'}\quad\Longleftrightarrow\quad z-z'\in\Gamma .
+\]
+Every \(J_{ij}\) of either factor acts on \(Y_z\) without torsion
+over the polynomial ring it generates.
+\end{prop}
+\begin{proof}
+First restrict to \(A\). We adapt the descent through powers
+of the denominator in \cite[Lemma~3.1]{Z}.
+For any nonzero \(A\)-submodule \(W\)
+of \(M_z\), \(\bigcup_{k\ge0}D^{-k}W\) is stable under \(\D\)
+by the product rule, since \(t,s,T,S\in A\). Thus \(D^k v_z\in W\)
+for some integer \(k\). The identity
+\[
+ (Z-z)D^k v_z=(kD\,Z(D)-1)D^{k-2}v_z
+\]
+and invertibility of \(kD\,Z(D)-1\) modulo \(D^2\) give
+\(D^{k-2}v_z\in W\). Iterating proves \(Rv_z\subset W\), and
+applying \(S\) gives \(W=M_z\). An \(A\)-isomorphism intertwines
+\(D\), hence \(D^{-1}\) and \(H\), so Lemma~\ref{l:pole} forces
+the indicated parameter difference. The monomial eigenvectors
+in that lemma give the converse via
+\(v_{z+a+\alpha b}\mapsto t^a s^b v_z\).
+
+For a nonzero element of \(M_z\) of \(S\)-degree \(j\) with
+leading coefficient \(g\), \(S\) and \(T=Z-\alpha S\) raise the
+degree by one with leading coefficients \(g\) and \(-\alpha g\),
+respectively. Indeed \(Z\) preserves the degree filtration.
+Thus \(P_1(T)t^{-1}\) and \(P_2(S)s^{-1}\) raise the degree by
+four with respective leading coefficients
+\(\alpha^4 t^{-1}g/4\) and \(s^{-1}g/4\). Neither operator is
+surjective. In contrast, \(t,s\) act invertibly. A twist by
+any nonidentity element of \(G\) therefore changes the
+surjectivity of at least one of these two coordinate actions.
+In particular the four twists for one parameter are pairwise
+nonisomorphic. The two sets of twists for incongruent parameters
+are disjoint up to isomorphism.
+
+Given nonzero \(y\in M_z\) and an arbitrary target \(y'\),
+there is \(a\in A\) such that \(ay=y'\) and
+\(g(a)y=0\) for all \(1\ne g\in G\). Indeed the tuple with
+component \(y\) in each of the four twisted simple modules
+generates their sum. In a finite direct sum of pairwise
+nonisomorphic simples a submodule projecting onto every summand
+must be the entire sum, by semisimplicity and Schur's lemma.
+Now \(\sum_{g\in G}g(a)\in B\) sends \(y\) to \(y'\), proving
+simplicity. For incongruent parameters use both sets of twists
+in the same argument. The resulting invariant can send \(y\)
+to itself while killing any specified nonzero vector of \(M_{z'}\).
+This excludes a \(B\)-isomorphism. Faithfulness follows by
+restriction of the faithful \(\D\)-action.
+
+Finally \eqref{eq:fixed} shows that \(u\) raises degree by two
+and \(v\) by four in each factor. It follows from
+\eqref{eq:ghn} that \(J_{12}\) raises degree by two, and
+\(J_{13},J_{23}\) by four. The leading term of any nonzero
+polynomial in any one of them therefore acts injectively in the
+associated graded space. This proves the torsion assertion.
+\end{proof}
+
+\section{Recovering the weight module}\label{sec:module}
+Write \(U=\bigoplus_{\gamma\in Q}U_\gamma\) and let \(\pr_0\)
+denote projection onto \(U_0\). Since the two root gradings are
+independent, \(U_0=U(\s)_0\otimes U(\s)_0\). Lemma~\ref{l:fixed}
+gives a surjection
+\[
+ \pi\colon U_0\longrightarrow B,\qquad J=\ker\pi .
+\]
+Use \(Y_z\) as a \(U_0\)-module via \(\pi\), and take
+\[
+ V_z=\text{the unique simple quotient of } U\otimes_{U_0}Y_z .
+\]
+For clarity, in this standard weight-space construction
+\cite[Proposition~2.1]{GHN} the induced module is a direct sum
+of spaces of weights \(\lambda+\gamma\), with \(\lambda\)-space
+exactly \(Y_z\). Any proper submodule misses this generating
+simple space. Submodules split along weights by interpolation
+on each finite set of weight components. The sum of all proper
+submodules still misses \(Y_z\), proving uniqueness. In particular
+the resulting simple modules are isomorphic exactly when their
+\(\lambda\)-spaces are isomorphic as \(B\)-modules.
+
+\begin{lem}\label{l:ann}
+All \(V_z\) have the same primitive ideal
+\[
+ I_\lambda=\{a\in U:\pr_0(bac)\in J
+                        \text{ for all }b,c\in U\}.
+\]
+Every root vector acts injectively on \(V_z\).
+\end{lem}
+\begin{proof}
+The annihilator on \(Y_z\) in \(U_0\) is exactly \(J\), by
+faithfulness. Hence any element killing \(V_z\) satisfies the
+displayed condition. If \(a\) acts nontrivially, then
+\(acy\ne0\) for some \(c\in U\) and \(y\in Y_z\), since \(Y_z\)
+generates. By simplicity some \(b\in U\) sends \(acy\) to a
+nonzero vector of \(Y_z\). Its \(\lambda\)-component equals
+\(\pr_0(bac)y\), proving the converse. The ideal is primitive
+because \(V_z\) is simple.
+
+Choose a root triple \(e=e_{ij}, f=e_{ji}, h=h_{ij}\) of either
+factor, with either orientation. If \(e\) has a nonzero kernel,
+it acts locally nilpotently on the simple module. Indeed a
+nonzero vector killed by \(e\) generates, and \(\ad e\) is
+locally nilpotent on \(U\). For \(0\ne y\in Y_z\), put
+\(a=\lambda(h)\) and take \(m>0\) with \(e^m y=0\). Since
+\(fe=J_{ij}-h(h+2)/4\) and \(J_{ij}\) centralizes this triple,
+\[
+ 0=f^m e^m y=
+ \prod_{k=0}^{m-1}
+ \left(J_{ij}-\frac{(a+2k)(a+2k+2)}4\right)y .
+\]
+This contradicts Proposition~\ref{p:joint}. The argument treats
+one Casimir at a time.
+\end{proof}
+
+Products of simple root vectors in either direction now carry
+\(Y_z\) injectively to all weights of \(\lambda+Q\).
+All multiplicities are infinite by the normal form in
+Lemma~\ref{l:pole} and at most countable by cyclicity.
+
+\section{Growth and the tensor product obstruction}\label{sec:growth}
+Write \(a_n\asymp n^k\) to mean positive lower and upper bounds
+by constant multiples of \(n^k\) for all sufficiently large \(n\).
+Use word filtrations on finitely generated algebras, including
+the identity, and the induced filtration on a cyclic module.
+Changing the finite algebra generators or the cyclic vector only
+changes the comparison by a constant rescaling and a bounded
+shift of \(n\).
+
+\begin{lem}\label{l:growth}
+The cyclic growth of \(Y_z\) over \(B\) is \(\asymp n^3\).
+Every simple module for either individual \(\B(P_i)\) has growth
+\(O(n)\).
+\end{lem}
+\begin{proof}
+Over \(A\), the independent vectors \(t^a s^b S^j v_z\) for
+\(a,b,j\ge0\) of sum at most \(n\) give a cubic lower bound.
+For the upper bound use the larger torus differential algebra
+generated by \(t^{\pm1},s^{\pm1},T,S\). Its \(n\)-th word space
+\(F_n\) has basis \(t^a s^b T^i S^j\) with
+\(|a|+|b|+i+j\le n\), \(i,j\ge0\). The nonzero element
+\(D^2(Z-z)+1\in F_d\) for some fixed \(d\) kills \(v_z\).
+Right multiplication by it is injective because the differential
+operator ring is a domain, as follows from its order symbols.
+Hence
+\[
+ \dim F_n v_z\le \dim F_n-\dim F_{n-d}=O(n^3).
+\]
+The generators of \(A\) have bounded word length in this algebra.
+
+Filter each \(\A(P_i)\) by assigning degrees \(1,2,2\) to
+\(X,a,b\), respectively. Its associated graded algebra is
+\(\C[x,y,z_0]/(yz_0-x^4/4)\), a commutative domain, by the
+normal forms of \eqref{eq:gwa}. The tensor product filtration
+on \(A\) is preserved by \(G\). By averaging,
+\(\gr B=(\gr A)^G\) for the induced filtration. The algebra
+\(\gr A\) is finite over its invariants, since every generator
+satisfies its monic orbit polynomial. Lifting a finite homogeneous
+spanning list and inducting on degree proves \(A=\sum_i B a_i\)
+for a finite list containing \(1\). Expressing \(a_i\) times each
+generator of \(A\) in this list uses only finitely many coefficients
+in \(B\). It follows by induction that words of length \(n\) lie
+in \(\sum_i B_{Cn} a_i\) for a word filtration of \(B\) and some
+constant \(C\). Each \(a_i v_z\) lies in \(B v_z\) by simplicity.
+This transfers the cubic lower bound to \(B\). The upper bound
+follows directly from \(B\subset A\).
+
+For the single-factor bound compare \cite[Proposition~2.2]{GHN}.
+Let \(F'_n\) be the induced filtration of
+\(\B(P_i)\). Its associated graded algebra is a subdomain of
+the displayed commutative domain. The normal forms give
+\(\dim F'_n-\dim F'_{n-1}=O(n)\). There are nonunits, for instance
+\(X^2\), by additivity of filtration degree. A simple module is a
+cyclic quotient by a nonzero left ideal, since otherwise the ring
+would be a division ring. Using a nonzero element of this ideal of
+degree \(d'\) gives the bound
+\(\dim F'_n-\dim F'_{n-d'}=O(n)\) for the quotient filtration.
+This bounds word growth as well.
+\end{proof}
+
+\begin{prop}\label{p:growth}
+The cyclic growth of \(V_z\) over \(U\) is \(\asymp n^7\),
+and \(V_z\) is not an external tensor product.
+\end{prop}
+\begin{proof}
+Use the PBW filtration \(U_{\le n}\) and \(0\ne y\in Y_z\).
+The part of \(U_{\le n} y\) at weight \(\lambda\) is
+\((U_{\le n}\cap U_0)y\). It has cubic growth by
+Lemma~\ref{l:growth}. To see the filtration comparison explicitly,
+the associated graded of \(U_0\) is generated by Cartan symbols
+and the root monomials for directed cycles of lengths two and
+three in either factor. Indeed the exponents of a weight-zero
+monomial balance incoming and outgoing edges at every node,
+so the edges decompose into such cycles. Lifting the finitely
+many generators gives words of length at most \(n\) spanning
+\(U_{\le n}\cap U_0\) by induction on degree. Conversely the
+generators of \(B\) have fixed finite PBW lifts in \(U_0\).
+
+As in the proof of \cite[Theorem~1.4, pp.~27--28]{GHN}, use
+injectivity of the root vectors to compare different weights.
+Each weight of \(U_{\le n}y\) differs from \(\lambda\) by a root
+lattice element of simple-root length at most \(2n\), using the
+sum of absolute simple-root coefficients. There are \(O(n^4)\)
+such weights. An opposite word of length at most \(2n\) embeds
+each contribution into \((U_{\le 3n}y)_\lambda\), giving the
+upper bound. Conversely words reaching the \(\asymp n^4\)
+distinct lattice elements of length at most \(n\) inject
+\((U_{\le n}y)_\lambda\) into distinct weight spaces of
+\(U_{\le 2n}y\). This gives the lower bound.
+
+If \(V_z\) were an external tensor product, both factors would
+be simple, since any proper nonzero submodule on one side gives
+one in the product. They would also be weight modules for their
+own Cartans. Indeed tensor any vector with a fixed nonzero vector
+on the other side, decompose into joint weight vectors and contract
+the other side by a functional taking value one on the fixed
+vector. This gives a finite weight decomposition of the original
+vector. The central characters would be
+the prescribed ones. Thus the \(\lambda\)-space would be an
+external tensor product of simple modules over \(\B(P_1)\) and
+\(\B(P_2)\), by the weight-space argument of
+Section~\ref{sec:module}. Its growth would be at most quadratic
+by Lemma~\ref{l:growth}, contradicting cubic growth.
+\end{proof}
+
+\section{Borel realization}\label{sec:borel}
+The normal form of \(M_z\) uses a fixed countable basis, obtained
+by choosing a basis of \(R\) from the monomials in \(t,s,D^{-1}\).
+On each basis vector the action of a fixed differential operator
+has finite support with entries polynomial in \(z\), by commuting
+\(Z\) to the right and using \(Z v_z=(z-f)v_z\).
+The maps \(\pi\) are fixed for the chosen \(\lambda\).
+
+Here are explicit quotient codes for \(V_z\). Take a homogeneous
+PBW basis \((u_i)\) of \(U\) and a basis \((y_j)\) of \(Y_z\).
+For each \(u_i\otimes y_j\) use the column in the product
+\(\prod_k Y_z\) given by
+\[
+ \bigl(\pi(\pr_0(u_k u_i))y_j\bigr)_k .
+\]
+This map is balanced over \(U_0\). Its joint kernel on the induced
+module consists exactly of vectors whose cyclic spans have zero
+projection to the \(\lambda\)-space. By the weight decomposition
+this is the maximal proper submodule. Thus the columns span a
+copy of the quotient. Finite lists of columns have Borel rank,
+since independence is witnessed on finitely many scalar rows.
+Select successive independent columns. For each Lie generator,
+multiply the PBW representatives and express the result in the
+first successful finite span by a nonsingular minor. These Borel
+operations give the required column-finite tables.
+
+Finally, for \(x,x'\in\{0,1\}^{\N}\), write \(x\,E_0\,x'\) if
+they agree from some index onwards. We recall the continuous
+parameter map of \cite[\S5]{Z}. Enumerate
+\(\Gamma=\{\gamma_1,\gamma_2,\ldots\}\) and put \(b_1=1\).
+After choosing positive \(b_1,\ldots,b_k\in\Gamma\), choose
+\(0<b_{k+1}<b_k/4\) in \(\Gamma\) so that \(2b_{k+1}\) is
+smaller than every positive distance from a signed sum
+\(\sum_{i\le k}\epsilon_i b_i\), \(\epsilon_i\in\{-1,0,1\}\),
+to any of \(\gamma_1,\ldots,\gamma_k\). This uses only density.
+The map \(z(x)=\sum_{i\ge1}x_i b_i\) is continuous. If
+\(z(x)-z(x')=\gamma_k\), the first \(k\) terms of the difference
+must already sum to \(\gamma_k\) because the tail has absolute
+value less than \(2b_{k+1}\). Its first nonzero term, if present,
+would dominate all later ones. Hence the tail is identically
+zero. The converse is immediate. This completes the proof of
+Theorem~\ref{t:main}.
+
+\begin{cor}\label{c:exact}
+Assume the finite-dimensional assertion of \cite[Theorem~1.1]{W}.
+On the simple weight modules for \(\g\) with support
+\(\lambda+Q\), all multiplicities \(\aleph_0\), all root vectors
+injective and annihilator \(I_\lambda\), isomorphism is Borel
+bireducible with \(E_0\).
+\end{cor}
+\begin{proof}
+The quoted assertion gives the upper bound for all simple modules
+over a finite-dimensional complex Lie algebra. The restrictions
+are Borel. For simplicity test simultaneous surjectivity on every
+initial basis segment by the countable-dimensional density
+argument of \cite[\S2]{W}. Test injectivity on all finite initial
+spaces. Compute the indicated weight spaces by kernels on those
+spaces and require them to span the module. For the annihilator,
+intersect it with each finite PBW space by imposing vanishing
+on all basis vectors. The decreasing sequence of kernels in
+each such space attains its minimum dimension after finitely
+many tests, and the minimum over all stages is Borel. Compare
+the resulting spaces with those of \(I_\lambda\). The lower
+bound is Theorem~\ref{t:main}.
+\end{proof}
+
+The argument uses the two commuting factors. It gives no
+nonsmoothness conclusion for the simple weight modules of a
+single copy of \(\slie_3\).
+
+\begin{thebibliography}{GHN}
+\raggedright
+\bibitem[BLL]{BLL} D. Britten, M. Lau and F. Lemire,
+\emph{Weight modules for current algebras},
+\href{https://arxiv.org/abs/1411.3788v1}{arXiv:1411.3788v1}.
+\bibitem[Bod]{Bod} P. Boddington,
+\emph{Deformations of type \(D\) Kleinian singularities},
+\href{https://arxiv.org/abs/math/0612853v4}{arXiv:math/0612853v4}.
+\bibitem[Cou]{Cou} S. C. Coutinho,
+\emph{\(d\)-Simple rings and simple \(\mathcal D\)-modules},
+Math. Proc. Cambridge Philos. Soc. \textbf{125} (1999),
+\href{https://doi.org/10.1017/S0305004198002965}{405--415}.
+\bibitem[GHN]{GHN} D. Grantcharov, J. T. Hartwig and K. Nguyen,
+\emph{Simple weight modules of \(\slie_3\)},
+\href{https://arxiv.org/abs/2612.00426v2}{arXiv:2612.00426v2}.
+\bibitem[GW]{GW} J. Gaddis and R. Won,
+\emph{Fixed rings of generalized Weyl algebras},
+\href{https://arxiv.org/abs/1808.01207v1}{arXiv:1808.01207v1}.
+\bibitem[Har]{Har} J. T. Hartwig,
+\emph{Galois order realization of noncommutative type \(D\)
+Kleinian singularities},
+\href{https://arxiv.org/abs/2406.20012v1}{arXiv:2406.20012v1}.
+\bibitem[W]{W} \emph{Isomorphism of simple modules over the countable
+Weyl algebra}, companion manuscript, 18 December 2026.
+\bibitem[Z]{Z} \emph{Nonsmooth isomorphism at level zero with prescribed
+commuting shifts}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,358 @@
+\chapter{根数据与支撑几何：论文第 2 节的逐条精讲}\label{ch:rootdata}\label{ch:root}
+
+本章对应论文第 2 节。论文在这一节做了四件事：
+\begin{enumerate}[leftmargin=2em]
+\item 固定仿射代数的括号与矩阵单位形式（式 (2.1)、(2.2)）；
+\item 建立根分次 $\g=\bigoplus_{q\in Q}\g_q$，并把权空间的作用写成
+      $\g_qV_\mu\subseteq V_{\mu+q}$；
+\item 证明单权模的支撑落在单个 $Q$-陪集里（引理 2.1）；
+\item 约定半空间泛函定义在 $E$ 上，并说明“真闭半空间”的含义。
+\end{enumerate}
+这些内容看似只是“搭语言”，但第 3 节以后的所有论证都在这套语言里进行。
+本章逐条重述并补全计算，最后讨论几个容易误解的细节。
+
+\section{括号与矩阵单位形式}
+
+\subsection{式 (2.1) 的复核}
+
+论文取
+\begin{equation}\label{eq:2-1}
+  [At^r,Bt^s]=[A,B]t^{r+s}+r\delta_{r+s,0}\tr(AB)c,\qquad
+  [d,At^r]=rAt^r,\qquad [c,\cdot]=0 .
+\end{equation}
+我们在第 \ref{ch:prelim} 章已经验证了 Jacobi 恒等式（命题
+\ref{prop:jacobi}）。这里补两点论文没有展开的检查。
+
+\begin{lemma}\label{lem:invariance}
+  式 \eqref{eq:2-1} 的括号与型
+  \[
+    (At^r|Bt^s)=\tr(AB)\delta_{r+s,0},\qquad
+    (c|d)=1,\qquad
+    (\h_0|\h_0)=\text{迹形式}
+  \]
+  相容：$( [x,y] | z)+(y|[x,z])=0$。
+\end{lemma}
+
+\begin{proof}
+  只需验证 loop 部分。令 $x=At^r$，$y=Bt^s$，$z=Ct^t$。则
+  \[
+    ([x,y]|z)=\tr([A,B]C)\delta_{r+s+t,0},\qquad
+    (y|[x,z])=\tr(B[A,C])\delta_{r+s+t,0}.
+  \]
+  由引理 \ref{lem:tracial-identity}，
+  $\tr([A,B]C)=\tr(A[B,C])=-\tr(B[A,C])$，故
+  $\tr([A,B]C)+\tr(B[A,C])=0$。含 $c$ 的项是
+  $r\delta_{r+s,0}\tr(AB)\,(c|z)$，而 $(c|z)=0$，故为零。
+  其余情形（$c$ 或 $d$）直接由定义验证。
+\end{proof}
+
+\subsection{式 (2.2)：矩阵单位括号}
+
+\begin{proposition}\label{prop:matrix-unit}
+  对 $i\ne j$、$k\ne l$、$r,s\in\Z$，有
+  \begin{equation}\label{eq:2-2}
+    [E_{ij}t^r,E_{kl}t^s]
+    =\delta_{jk}E_{il}t^{r+s}
+     -\delta_{li}E_{kj}t^{r+s}
+     +r\delta_{r+s,0}\delta_{jk}\delta_{li}\,c .
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  在 $\mathfrak{sl}_N$ 中，
+  \[
+    [E_{ij},E_{kl}]=\delta_{jk}E_{il}-\delta_{li}E_{kj}.
+  \]
+  这是矩阵单位的乘法规则 $E_{ij}E_{kl}=\delta_{jk}E_{il}$ 的直接推论。
+  又
+  \[
+    \tr(E_{ij}E_{kl})=\delta_{jk}\tr(E_{il})=\delta_{jk}\delta_{li}.
+  \]
+  代入式 \eqref{eq:2-1} 即得 \eqref{eq:2-2}。
+\end{proof}
+
+\begin{remark}[三个指标情形的记忆法]
+  式 \eqref{eq:2-2} 有三项。前两项是“拼接”：若 $j=k$，$E_{ij}$ 与 $E_{jl}$
+  拼成 $E_{il}$；若 $l=i$，$E_{ij}$ 与 $E_{kj}$ 拼成 $E_{kj}$，但带负号，
+  因为 $[E_{ij},E_{ki}]=E_{kj}-E_{ki}E_{ij}$ 中的第一项是 $E_{kj}$、第二项
+  才是 $E_{ii}$ 型（迹零投影后给出负号）。第三项只在 $j=k$ 且 $l=i$
+  （即两个矩阵单位互为“转置位置”）且 $r+s=0$ 时出现，是中心扩张的贡献。
+\end{remark}
+
+\section{根分次}
+
+\subsection{分次的定义}
+
+由第 \ref{ch:prelim} 章的根空间计算，
+\[
+  \g=\bigoplus_{q\in Q}\g_q,\qquad
+  \g_q=
+  \begin{cases}
+    \C E_{ij}t^m, & q=\eps_i-\eps_j+m\delta\ (i\ne j),\\
+    \h_0\otimes t^m, & q=m\delta\ (m\ne0),\\
+    \widehat{\h}, & q=0,\\
+    0, & \text{其他}.
+  \end{cases}
+\]
+论文把 $\g_0$ 扩张为 $\widehat{\h}$，于是 $c$ 与 $d$ 也在 $0$-次部分。
+这样做的好处是括号的“次数相加”在 $0$ 次也成立：
+
+\begin{lemma}\label{lem:graded-bracket}
+  对任意 $a,b\in Q$，$[\g_a,\g_b]\subseteq\g_{a+b}$，其中 $\g_{a+b}=0$
+  若 $a+b$ 既不是根也不是 $0$。
+\end{lemma}
+
+\begin{proof}
+  设 $x\in\g_a$，$y\in\g_b$ 非零。对 $h\in\widehat{\h}$，
+  由 Jacobi 恒等式
+  \[
+    [h,[x,y]]=[[h,x],y]+[x,[h,y]]=a(h)[x,y]+b(h)[x,y]=(a+b)(h)[x,y].
+  \]
+  所以 $[x,y]$ 是权为 $a+b$ 的向量（或零）。而 $\g$ 的权恰为
+  $\Delta\cup\{0\}$（引理 \ref{lem:root-spaces}），故
+  $[x,y]\in\g_{a+b}$。
+\end{proof}
+
+\begin{remark}
+  这里“$\g$ 的权恰为 $\Delta\cup\{0\}$”需要一点注意：$\g_0=\widehat{\h}$
+  的权是 $0$，而 $c,d$ 的对角作用使 $\widehat{\h}$ 作为 $\h$-模的权为 $0$
+  （因为 $c,d\in\h$，它们作用为自身，权就是 $0$）。
+\end{remark}
+
+\subsection{\texorpdfstring{$U(\g)$ 的 $Q$-分次}{U(g) 的 Q-分次}}
+
+设 $T(\g)=\bigoplus_{n\ge0}\g^{\otimes n}$ 是张量代数。把 $\g_q$ 放在
+次数 $q$，令 $T(\g)_q$ 为所有总次数为 $q$ 的张量张成。则
+$T(\g)=\bigoplus_q T(\g)_q$ 是代数分次。$U(\g)=T(\g)/(xy-yx-[x,y])$ 的
+关系是齐次的（$[x,y]$ 的次数是 $x$ 与 $y$ 的次数之和），所以商继承分次：
+\[
+  U(\g)=\bigoplus_{q\in Q}U(\g)_q .
+\]
+特别地，$U(\g)_q$ 由长度 $n$、总次数 $q$ 的单项式张成，$n$ 不限。
+
+\begin{lemma}\label{lem:U-grading-action}
+  若 $V$ 是权模、$v\in V_\lambda$、$u\in U(\g)_q$，则 $uv\in V_{\lambda+q}$。
+\end{lemma}
+
+\begin{proof}
+  对 $u$ 的长度归纳。长度 $0$：$u$ 是标量，$uv\in V_\lambda$，且 $q=0$。
+  长度 $n$：$u=x_1\cdots x_n$，$x_i\in\g_{q_i}$，$\sum q_i=q$。由归纳假设
+  $x_2\cdots x_nv\in V_{\lambda+q-q_1}$；再用引理 \ref{lem:root-grading-action}
+  得 $x_1(x_2\cdots x_nv)\in V_{\lambda+q}$。
+\end{proof}
+
+\section{权与支撑}
+
+\subsection{权的分解}
+
+一个仿射权 $\mu\in\widehat{\h}^{*}$ 由三部分组成：在 $\h_0$ 上的值、
+$\mu(c)$、$\mu(d)$。我们可以写
+\[
+  \mu=\bar\mu+\mu(c)\,\Lambda_c+\mu(d)\,\delta,
+\]
+其中 $\bar\mu=\mu|_{\h_0}\in\h_0^{*}$，$\Lambda_c$ 是“在 $c$ 上取 $1$、
+其余取 $0$”的泛函。但论文只关心同一 $Q$-陪集中的权，此时 $\mu(c)$ 是常数
+（因为 $c\in Q$ 的作用？注意 $c$ 不是根；$c$ 的“权”在根格中没有分量，
+$Q$ 中的元素在 $c$ 上取值为零，因为 $Q_0$ 与 $\delta$ 在 $c$ 上都为零）。
+所以同一陪集中，$\mu(c)$ 不变；$\mu(d)$ 相差整数（$\delta$ 的系数）。
+
+\begin{lemma}\label{lem:coset-difference}
+  若 $\mu,\lambda\in\lambda_0+Q$，则 $\mu-\lambda\in E$；更确切地，
+  \[
+    \mu-\lambda=(\bar\mu-\bar\lambda)+m\delta
+  \]
+  对某个 $m\in\Z$，且 $\bar\mu-\bar\lambda\in E_0$。
+\end{lemma}
+
+\begin{proof}
+  写 $\mu=\lambda_0+q$，$\lambda=\lambda_0+q'$，$q,q'\in Q$。则
+  $\mu-\lambda=q-q'\in Q\subseteq E$。把 $q-q'$ 分解为 $Q_0$ 部分与
+  $\Z\delta$ 部分，即得。
+\end{proof}
+
+\subsection{单陪集引理}
+
+这是论文第 2 节唯一的编号结果，也是全文的出发点。
+
+\begin{lemma}[论文引理 2.1]\label{lem:single-coset-rootdata-rootdata}
+  设 $V\ne0$ 是单权 $\g$-模。则存在实际支撑权
+  $\lambda_0\in\Supp V$ 使
+  \[
+    \Supp V\subseteq\lambda_0+Q .
+  \]
+  事实上，对每个 $\lambda_0\in\Supp V$ 都有此式。
+\end{lemma}
+
+\begin{proof}
+  取 $\lambda_0\in\Supp V$ 与 $0\ne v\in V_{\lambda_0}$。由单性，
+  $V=U(\g)v$。把 $U(\g)$ 按 $Q$ 分次（\S 2.2），则
+  \[
+    V=\sum_{q\in Q}U(\g)_qv,\qquad
+    U(\g)_qv\subseteq V_{\lambda_0+q}\quad(\text{引理 \ref{lem:U-grading-action}}).
+  \]
+  若 $V_\mu\ne0$，则存在 $q$ 与 $u\in U(\g)_q$ 使 $uv\ne0$ 且
+  $uv\in V_\mu$；于是 $\mu=\lambda_0+q\in\lambda_0+Q$。
+  这就证明了 $\Supp V\subseteq\lambda_0+Q$。
+
+  若另取 $\lambda_0'\in\Supp V$，同样的论证给出
+  $\Supp V\subseteq\lambda_0'+Q$；两式相容，因为
+  $\lambda_0'-\lambda_0\in Q$。
+\end{proof}
+
+\begin{remark}[为什么需要“单”]
+  证明中唯一使用单性的地方是 $V=U(\g)v$。若 $V$ 不是单模，取
+  $0\ne v\in V_{\lambda_0}$，$U(\g)v$ 只是子模，支撑可能跨出
+  $\lambda_0+Q$。第 \ref{ch:prelim} 章的例 \ref{ex:non-simple}
+  给出了一个反例。
+\end{remark}
+
+\begin{remark}[为什么是 $Q$ 而不是 $Q_0$]
+  $Q_0$ 只记录有限根方向的移动；$d$ 的特征值（“模式”）可以改变，对应的
+  正是 $\delta$ 方向。loop 模的支撑 $\lambda_i+n\delta$ 说明 $\delta$ 方向
+  确实会被占据；所以陪集必须是 $Q=Q_0\oplus\Z\delta$，不能缩小为 $Q_0$。
+\end{remark}
+
+\section{半空间几何}
+
+\subsection{定义与基本性质}
+
+\begin{definition}[半空间]\label{def:halfspace-again}
+  设 $\mu\in\widehat{\h}^{*}$，$f\in E^{*}$。定义
+  \[
+    H^{-}_{\mu,f}=\{\mu+x:x\in E,\ f(x)\le0\}.
+  \]
+  其边界是 $\partial H^{-}_{\mu,f}=\{\mu+x:f(x)=0\}$。
+\end{definition}
+
+\begin{lemma}\label{lem:halfspace-properties}
+  设 $f\ne0$。则
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item $H^{-}_{\mu,f}$ 是 $\mu+E$ 中的闭凸集；
+  \item 它是真子集，且边界非空、包含 $\mu$；
+  \item 它与陪集的交为
+        \[
+          (\mu+Q)\cap H^{-}_{\mu,f}=\{\mu+q:q\in Q,\ f(q)\le0\}.
+        \]
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  (i) 凸性：若 $x,y\in E$ 满足 $f(x),f(y)\le0$，则对 $t\in[0,1]$，
+  $f(tx+(1-t)y)=tf(x)+(1-t)f(y)\le0$。闭性：$f$ 连续，$(-\infty,0]$ 闭。
+  (ii) 取 $e\in E$ 使 $f(e)>0$，则 $\mu+e\notin H^{-}_{\mu,f}$；$\mu=\mu+0$
+  在边界上。
+  (iii) 由定义直接得到：$\mu+q\in H^{-}_{\mu,f}$ 当且仅当 $f(q)\le0$。
+\end{proof}
+
+\begin{remark}[“格截面”与“连续半空间”]
+  主定理第二款写成
+  \[
+    \Supp V\subseteq\{\mu+q:q\in Q,\ f(q)\le0\}\subseteq H^{-}_{\mu,f}.
+  \]
+  第一个包含是离散的、只涉及陪集；第二个包含是把离散截面放进连续半空间。
+  前者更强（它限制了哪些格点被占据），后者只是几何上的说法。论文把两者
+  都写出来，是为了同时服务“格点计数”与“几何分离”两种论证。
+\end{remark}
+
+\subsection{分离有限集}
+
+后面会反复用到一个小事实：有限个点总能被一张过其中一点的真半空间“罩住”。
+
+\begin{lemma}\label{lem:separate-finite}
+  设 $S\subseteq E$ 是有限集，$S\ne\varnothing$。则存在 $s_0\in S$ 与
+  $f\in E^{*}$，$f\ne0$，使 $f(s-s_0)\le0$ 对所有 $s\in S$ 成立。
+\end{lemma}
+
+\begin{proof}
+  取任意非零 $\ell\in E^{*}$，令 $s_0$ 为 $\ell$ 在 $S$ 上的最大值点。
+  则 $\ell(s-s_0)\le0$ 对一切 $s\in S$。若 $\ell$ 在 $E$ 上非零，取 $f=\ell$
+  即可。
+\end{proof}
+
+\begin{remark}
+  这个引理在后面用于零 level 的“有限投影有界”分支：当支撑的有限投影是
+  有限集时，直接用它把支撑罩住。真正的困难是投影无界的情形。
+\end{remark}
+
+\section{例子：支撑的三种形态}
+
+\subsection{整条陪集（稠密）}
+
+若 $V$ 的支撑等于整个 $\lambda_0+Q$，则称 $V$ 稠密。第 \ref{ch:prelim} 章
+提到，稠密单模确实存在（例如由 cuspidal 模构造的模），但本讲义不构造它们。
+这里只强调：稠密分支不是空话，主定理的第一款有实际内容。
+
+\subsection{单点的直和（非单，反例）}
+
+例 \ref{ex:non-simple} 说明：非单模的支撑可以既不满也不在半空间中。
+所以“单性”不是装饰性假设。
+
+\subsection{半空间型}
+
+最高权模 $L(\Lambda)$ 的支撑落在 $\Lambda-\N\Delta^{+}$，被高度泛函
+$f$（$f(\alpha_i)=1$，$f(\delta)=0$）罩住。loop 模的支撑
+$\lambda_i+n\delta$ 被“有限投影上的分离泛函”罩住。这两类例子说明
+半空间分支的两种典型来源：
+\begin{itemize}[leftmargin=1.8em]
+\item 最高权方向：$f$ 在正根上为正，支撑只能向负方向走；
+\item 有限投影：$f$ 在 $\delta$ 上为零，只在有限部分分离。
+\end{itemize}
+第 \ref{ch:allreal} 章会看到，零 level 的证明正是把第二种情形推广到
+“投影无界但最终仍被罩住”。
+
+\begin{warning}[半空间不是格截面]
+  主定理第二款写成
+  $\Supp V\subseteq\{\mu+q:f(q)\le0\}\subseteq H^-_{\mu,f}$。
+  第一个集合是\emph{离散}的半格，第二个是\emph{连续}的半空间。两者
+  不能互换：半空间包含很多非格点，而支撑只可能在格点上。许多错误
+  来自把“支撑在半空间中”误读成“支撑填满半个陪集”。
+\end{warning}
+
+\section{本章小结}
+
+本章的要点可以压成三句话：
+\begin{enumerate}[leftmargin=2em]
+\item 仿射代数的根分次是 $Q$-分次，$U(\g)$ 继承它，权模的作用尊重它；
+\item 单性 $\Rightarrow$ 支撑落在单个 $Q$-陪集（引理 \ref{lem:single-coset-rootdata-rootdata}）；
+\item 半空间泛函必须定义在 $E$ 上且非零，才给出真闭半空间
+      （引理 \ref{lem:halfspace-properties}）。
+\end{enumerate}
+
+下一章进入实根影子：对每个实根，证明其算子要么单射要么局部幂零，
+并建立颜色律。这是全文第一个真正使用“单性 + 局部幂零轨迹”的地方。
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{2.\arabic*}]
+\item 用矩阵单位乘法规则验证
+      $[E_{ij},E_{kl}]=\delta_{jk}E_{il}-\delta_{li}E_{kj}$。
+\item 证明 $\g$ 的权集合恰为 $\Delta\cup\{0\}$（提示：用根空间分解与
+      $\g_0=\widehat{\h}$）。
+\item 证明：若 $q\in Q$ 且 $q\ne0$ 不是根，则 $\g_q=0$。
+\item 证明 $U(\g)_q$ 由“总次数为 $q$ 的单项式”张成；并说明长度不固定。
+\item 完整写出引理 \ref{lem:single-coset-rootdata-rootdata} 的证明，指出哪一步用了单性。
+\item 证明 $(\mu+Q)\cap H^{-}_{\mu,f}=\{\mu+q:f(q)\le0\}$，并说明为什么
+      这个集合是“半格”而不是半空间。
+\item 设 $S=\{0,\eps_1,\eps_2\}\subseteq E_0$（$N=3$），显式构造 $f$ 与
+      $s_0$ 使 $f(s-s_0)\le0$。
+\item （论证型）证明：若 $V$ 是单权模且 $\Supp V$ 有限，则 $V$ 的支撑
+      落在某张真半空间中；并举一个这样的例子。
+\item （论证型）设 $f\in E^{*}$ 非零。证明存在 $q\in Q$ 使 $f(q)>0$。
+      提示：$Q$ 张成 $E$。
+\item 解释：为什么单陪集引理对 $n=1$ 也成立，而主定理却要求 $n\ge2$？
+      （提示：前者只用分次，后者用第三顶点。）
+\end{enumerate}
+
+\section*{研究型讨论}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{陪集的实现问题。} 给定一个 $Q$-陪集，哪些单模的支撑恰好是它？
+      主定理只说“支撑落在某个陪集里”，没有回答“哪些陪集能出现”。
+      在有限维情形，Mathieu 的分类给出了完整答案；仿射情形仍是开问题。
+\item \textbf{有理法向。} 主定理的半空间法向 $f$ 可以是任意实泛函。若能把
+      $f$ 取成有理系数（$f(Q)\subseteq\Z$），则半空间与根格的交互会更可控，
+      这对分类与形式化都有利。第 \ref{ch:pbw} 章会讨论这个问题。
+\item \textbf{$\delta$ 方向的作用。} 半空间可以取 $f(\delta)=0$（只分离有限部分），
+      也可以取 $f(\delta)\ne0$。两种情形的几何直觉不同：前者是“有限投影有界”，
+      后者是“模式方向也被挡住”。能否刻画哪些模属于哪一种？
+\end{enumerate}

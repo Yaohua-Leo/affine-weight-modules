@@ -1,0 +1,404 @@
+% !TeX program = xelatex
+% Draft for independent mathematical review.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Level zero beyond finite jet compression}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\bfa}{\mathfrak a}
+\newcommand{\bfb}{\mathfrak b}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\del}{\delta}
+\newcommand{\ad}{\operatorname{ad}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\title[Level zero beyond finite jets]{Level zero beyond finite jet compression}
+\date{18 December 2026}
+\subjclass[2020]{17B67, 17B10, 03E15}
+\begin{document}
+\begin{abstract}
+At level zero in every ordinary affine type of horizontal rank at
+least two, we construct simple weight modules on each full coset,
+with infinite multiplicities and any prescribed positive shift
+period. Their compressed Lie images are infinite-dimensional.
+A two-sided recurrence in the complementary Cartan character
+characterizes finite jets in the larger family. In the nonrecurrent
+case the current images of each nonzero vector in the compression
+span infinite-dimensional spaces on both tails. The isomorphism
+relation on a Borel class of such modules has degree \(E_0\),
+using a finite-dimensional comparison.
+\end{abstract}
+\maketitle
+
+\section{An extension of a rank-one input}\label{sec:outsidejets}
+Use the complex loop realization of an indecomposable ordinary
+affine Lie algebra at level zero, with the centre divided out.
+Let \(\s\) be the finite-dimensional simple parent and
+\(\sigma\) its diagram automorphism of order \(r\), including
+the identity. Put
+\[
+   \g=L\rtimes\C d,\qquad
+   L=\bigoplus_{n\in\Z}\s_{\bar n}u^n,\qquad
+       [d,Xu^n]=nXu^n ,
+\]
+where \(\s_{\bar n}\) has eigenvalue \(\exp(2\pi\mathrm i n/r)\).
+This is the integral loop degree, with \(d'\) in the twisted
+realization of \cite[Chapters~7--8]{Kac}. Use the horizontal
+Cartan \(\h_0\) and the primitive null root \(\delta\) with
+\(\delta(d)=1\). A shift of degree \(j\) is an invertible
+\(L\)-linear map \(P\) with \([d,P]=jP\). Write \(D(V)\) for
+the subgroup of these degrees. Given a positive shift,
+the compression is the \(L\)-module \(V/(P-1)V\). It has
+\emph{finite jets} if \(q(u^r)L\) kills it for some nonzero
+Laurent polynomial \(q\), equivalently if its Lie image is
+finite-dimensional by \cite[Lemma~5.1]{Jets}. We retain \(d\)
+in the original isomorphism problem.
+
+Fix horizontal rank \(l_0\ge2\), a full coset \(\Lambda=\omega+Q\)
+of the affine root lattice, a positive integer \(p\), and
+\(\ell=\operatorname{lcm}(p,r)\). We vary the final construction
+in \cite[\S6, Theorem~6.1]{Z}. The freedom to choose both tails
+of an abelian character leads to examples outside finite jets.
+
+Number the horizontal simple roots
+\(\alpha_1,\ldots,\alpha_{l_0}\) so that \(\alpha_1\) is the
+restriction of an orbit of \(r\) mutually orthogonal parent simple
+nodes. For a nontrivial diagram symmetry take the two ends in
+type \(A\), the permuted leaves in type \(D\), or the interchanged
+ends in \(E_6\). The rank hypothesis excludes the adjacent pair
+in \(A_2\). Cut by the linear function zero on \(\alpha_1,\delta\)
+and one on the other horizontal simple roots. The neutral algebra
+consists of an untwisted rank-one loop algebra, the complementary
+Cartan currents, and \(d\). Indeed parent roots restricting into
+\(\Z\alpha_1\) can involve only the selected nodes by the common
+sign of their simple coefficients. The corresponding simple
+triples commute. Their Fourier sums at each degree give the
+untwisted rank-one brackets. In the parent Cartan let
+\(\mathfrak c\) be the orthogonal complement of the span of
+the selected coroots, with diagram eigenspaces
+\(\mathfrak c_{\bar n}\). Its fixed part has dimension \(l_0-1\).
+
+For the horizontal simple coroots \(h_i\) choose parameters
+\(x_{l_0},\ldots,x_2\) in that order such that
+\[
+ b_i=\omega(h_i)-\sum_{j>i} x_j\alpha_j(h_i),\qquad
+            x_i,\ b_i-2x_i,\ b_i-x_i\notin\Z .
+\]
+Only countably many values are excluded at each step. Fix these
+choices and put \(\eta=\omega-\sum_{i\ge2}x_i\alpha_i\).
+
+For the neutral top take any simple weight module \(T\) for the
+selected untwisted affine rank-one algebra with \(d\), full support
+on the rank-one coset specified by \(\eta\), infinite multiplicities,
+least positive shift degree \(p\), and finite jets after compression.
+We identify its weights with
+\(\eta+\Z\alpha_1+\Z\delta\). Choose a shift \(P\) of degree \(p\).
+A complementary character means a two-sided sequence
+\[
+  \chi_n\in\mathfrak c_{\bar n}^{*},\quad
+  \chi_0=\eta|_{\mathfrak c_{\bar 0}},\qquad
+  \chi_n=0\quad\text{if }p\nmid n .
+\]
+There is no relation between positive and negative indices.
+For \(h\in\mathfrak c_{\bar n}\) prescribe
+\begin{equation}\label{eq:chi-action}
+       h u^n=
+       \begin{cases}
+           \chi_n(h)P^{n/p}&p\mid n,\\
+           0&p\nmid n .
+       \end{cases}
+\end{equation}
+All these operators commute with the rank-one currents and with
+one another. Their degrees are correct and \(\alpha_1\) vanishes
+on \(\mathfrak c_{\bar0}\). Conversely, on a neutral module simple
+on restriction to the rank-one algebra with \(d\), the action must
+have this form: the kernel and image of each mode are invariant
+for that restriction, and any two commuting shifts of equal degree
+are proportional. Changing \(P\) to \(cP\) replaces \(\chi_n\)
+by \(c^{-n/p}\chi_n\) for \(p\mid n\).
+
+Induce with the positive part of the cut acting trivially, take
+the unique simple quotient, then apply twisted localization at the
+horizontal lowerings \(f_i\), \(i=2,\ldots,l_0\), in increasing
+order, as in \cite[Lemma~6.4 and Theorem~6.1]{Z}.
+We use the pullback by
+\(\Theta_{x_i}(a)=\sum_{j\ge0}\binom{x_i}{j}
+(\operatorname{ad}f_i)^j(a) f_i^{-j}\) after ordinary localization.
+Let \(\mathcal X\) be the isomorphism
+saturation of these outputs. Call the character recurrent if
+there is a nonzero Laurent polynomial \(A(v)=\sum_j c_j v^j\)
+such that
+\begin{equation}\label{eq:chi-recurrence}
+              \sum_j c_j\chi_{n+\ell j}=0
+                     \qquad\text{for every }n\in\Z .
+\end{equation}
+The functionals in each sum have the same domain. The definition
+is independent of the choice of \(P\), by a rescaling of the
+polynomial variable. A Borel reduction preserves and reflects
+equivalence on standard Borel spaces. Use the column-finite matrix
+tables on countable algebraic bases from \cite[\S3]{Jets}, and
+write \(E_0\) for eventual equality on binary sequences.
+
+\begin{thm}\label{t:outsidejets}
+The class \(\mathcal X\) is Borel and consists of simple weight
+modules on \(\Lambda\), with all multiplicities \(\aleph_0\)
+and \(D(V)=p\Z\).
+\begin{enumerate}
+\item The compressed action has finite jets precisely for recurrent
+characters.
+\item For every nonrecurrent character, in the compression at the
+least degree, the span of the current images of any nonzero vector
+is infinite-dimensional on each of the two tails, however far out.
+\item The nonrecurrent part is Borel. Assuming the finite-dimensional
+bound of \cite[Theorem~1.1]{W}, isomorphism on that part is Borel
+bireducible with \(E_0\). The same holds on the Borel saturation
+obtained by fixing any one nonrecurrent character. The lower
+bounds do not use the finite-dimensional bound.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+The extended top is simple because the rank-one restriction
+already is. A degree-\(p\) shift extends, while any shift on the
+top restricts to a shift for the rank-one action. The proof of
+\cite[Theorem~6.1]{Z} applies to the cut and twists. In detail,
+the top generates the induced module, and every proper submodule
+misses it by simplicity and the weight decomposition. Their sum
+is still proper, giving the unique simple quotient with recoverable
+top. A shift preserves the top, and extends from it by induction
+and uniqueness of the maximal submodule. At each twist the unused
+raising is locally nilpotent since it initially kills the top,
+is adjoint locally nilpotent, and commutes with previously inverted
+lowerings. The coroot labels then lie in \(b_i-2x_i+\Z\), so
+\cite[Lemma~6.4]{Z} preserves ordinary simplicity and the shift
+group, adds \(x_i\alpha_i+\Z\alpha_i\) to the support and recovers
+the preceding module. Invertible lowerings transport the initial
+infinite weight spaces to every weight of \(\Lambda\).
+All the operations are Borel on tables with the specified \(P\),
+including \eqref{eq:chi-action} for negative exponents.
+
+\smallskip
+\noindent\emph{Detecting the jets.}
+For any module in this construction carrying the chosen shift,
+consider the operator relations
+\begin{equation}\label{eq:chi-operators}
+  R_A(X,n)=\sum_j c_j(Xu^{n+\ell j})P^{-\ell j/p}=0,
+               \qquad X\in\s_{\bar n},\quad n\in\Z.
+\end{equation}
+Such a relation for some \(A\ne0\) is equivalent to finite jets
+after compression. Indeed a polynomial killing the compression
+in the loop variable \(u^r\) can be replaced by a nonzero
+polynomial in \(u^\ell\), by taking the product of its rotations
+by all \((\ell/r)\)-th roots of unity in the variable \(u^r\).
+On compression \eqref{eq:chi-operators} becomes exactly the
+relation for \(A(u^\ell)\). Conversely all terms of the displayed
+operator have degree \(n\), and the quotient by \(P-1\) is
+injective on each degree, by identifying degrees along powers
+of \(P\).
+
+These relations pass in both directions through a fixed twist.
+Indeed their span is closed under commutators with currents
+because \([Yu^m,R_A(X,n)]=R_A([Y,X],m+n)\).
+The denominator calculation of \cite[Lemma~6.4]{Z} proves
+preservation in the forward direction. For the converse the inverted
+lowering is already bijective on the twisted module. Apply inverse
+twisting and restrict to the locally nilpotent part for the raising
+operator. The same commutator calculation applies there.
+
+Consequently finite jets of the output imply
+\eqref{eq:chi-operators} on the top for the complementary modes,
+which by \eqref{eq:chi-action} is \eqref{eq:chi-recurrence}.
+Conversely multiply a polynomial from \eqref{eq:chi-recurrence}
+by one annihilating the compressed rank-one action in steps
+of \(\ell\). The latter exists by the same product of rotations
+in the rank-one variable. The resulting operators kill the top for
+positive and neutral modes. For negative modes their images on the
+top span a space strictly below the cut, stable under positive and
+neutral modes by the commutator identity. Its generated submodule
+is still strictly below the top by PBW, hence zero. Commuting past
+words now gives \eqref{eq:chi-operators} on the entire simple
+quotient. This proves (1).
+
+\smallskip
+\noindent\emph{Both tails.}
+To see the stronger assertion in (2), first compress the simple
+quotient before twisting. Its top embeds after compression, degree
+by degree. Nonrecurrence gives some \(0\le a<\ell\) and some
+\(H\in\mathfrak c_{\bar a}\) for which the scalar sequence
+\((\chi_{a+j\ell}(H))_{j\in\Z}\) has no nonzero bilateral
+recurrence. Otherwise take the product of the finitely many
+polynomials needed on bases in the \(\ell\) residue classes.
+
+One can take \(H\) to be the complementary projection of a
+Fourier sum \(H_\beta\) of parent simple coroots in a different
+node orbit. Indeed all the orbit sums with the indicated
+eigenvalue span the parent Cartan eigenspace, and the selected
+orbit projects to zero. Let \(E_\beta\) be the same Fourier sum
+of the corresponding positive simple generators, and \(F_\beta\)
+the unweighted sum of their opposite generators. Then
+\[
+ E_\beta\in\s_{\bar a},\quad F_\beta\in\s_{\bar0},\qquad
+                        [E_\beta,F_\beta]=H_\beta .
+\]
+This uses \([e_i,f_j]=\delta_{ij}h_i\) for the parent simple
+generators, so it also applies to an orbit with adjacent nodes. The \(E_\beta\) modes lie in the positive part of the cut.
+On a nonzero compressed top vector \(w\) the vectors
+\[
+                       (F_\beta u^{j\ell})w,\qquad j\in\Z ,
+\]
+are linearly independent. Otherwise act on a finite dependence
+by \(E_\beta u^{a+n\ell}\) for every \(n\in\Z\). The contribution
+of \(H_\beta-H\) is a rank-one Cartan sequence with a common
+recurrence by the finite jets of the input. Apply its annihilating
+polynomial in the shift of \(n\). This leaves a nonzero polynomial
+recurrence for \(\chi_{a+n\ell}(H)w\), a contradiction.
+
+On a simple compressed module, finite span of all current images
+on one tail of one nonzero vector would give that property on
+every vector. Indeed the property propagates through one current
+by the bracket, with only a finite change of cutoff. Simplicity
+at the least shift degree follows from the general argument at
+the end of the proof of \cite[Theorem~6.1]{Z}. The all-vector property, on either tail,
+passes backwards through each twist. The inverse twist expresses
+the transformed action of a current as a sum of uniformly finitely
+many currents on fixed inverse powers of the lowering applied to
+the vector. The uniform bound follows from adjoint nilpotence
+on the finite parent algebra. The lowering has degree zero,
+commutes with \(P\), and remains invertible on compression.
+Restriction to the recovered submodule embeds on compression,
+again degree by degree. This contradicts the independence on
+the top and proves (2).
+
+\smallskip
+\noindent\emph{Recognition and comparison.}
+To recognize \(\mathcal X\), undo the prescribed twists in reverse
+order. At each stage require the indicated lowering to be bijective,
+apply the inverse twist, and take the union of kernels of the powers
+of the indicated raising. Require the recovered locally nilpotent
+part at each step to be a nonzero simple weight module. Take the part at weights
+\(\eta+\Z\alpha_1+\Z\delta\), requiring that it be a neutral top
+as specified, including simplicity, the least period and finite
+jets on its rank-one restriction. Compute a degree-\(p\) shift on
+that restriction and read off the complementary scalars by
+\eqref{eq:chi-action}. Check the action formula, repeat the forward
+construction, and require the final table to be isomorphic to the
+initial one. These tests are necessary by the recovery argument,
+and sufficient by the last check. They are Borel. Kernels, inverse
+maps and quotient bases use countably many finite rank tests.
+For the shift and compression use \cite[Lemmas~3.2 and 4.2]{Jets}.
+Two simple tables are isomorphic exactly when the annihilator
+of a fixed nonzero cyclic vector in one has a nonzero common kernel
+in the other, again a countable rank test. Condition
+\eqref{eq:chi-recurrence} is Borel by testing the ranks of finitely
+many columns of shifted sequences, with all rows on the prescribed
+bases. It suffices to test the consecutive columns from zero through
+each finite bound, since a Laurent monomial is invertible.
+
+Isomorphism of the outputs is equivalent to isomorphism of the
+extended tops by recovery. If every complementary mode of nonzero
+degree acts trivially, use the rank-one finite-jet bound
+\cite[Corollary~6.2]{Jets}. Otherwise choose the first nonzero
+value \(\chi_n(h)\) on a fixed list of bases with \(n\ne0\).
+The position is intrinsic. Replace \(P\) successively by every
+\(cP\) with \(c^{n/p}=\chi_n(h)\), adjusting the character as
+above. This finite list of shifts is independent of the initial
+choice. It is permuted by all isomorphisms. For each entry retain
+the adjusted character as an equality coordinate and compare
+rank-one tops with the shift specified exactly.
+
+For this last comparison compress at the specified shift, keeping
+the degree modulo \(p\) with a fixed origin for the common degree
+coset. Repetition is inverse to compression, with no rotation
+when the shift is specified. The compression, with its cyclic
+grading operator, is simple. It factors through a finite-dimensional
+Lie quotient of the rank-one loop algebra, together with the cyclic
+group. One can choose that quotient Borelly and invariantly:
+take the characteristic polynomial of multiplication by the loop
+variable on the finite-dimensional Lie image, as in
+\cite[\S6]{Jets}. It is defined by the Lie ideal property
+\cite[Lemma~5.1]{Jets}, computed by finite minors of columns of
+the action, and its generated ideal is stable under the cyclic
+rotation. Retain the polynomial. The quotient and the rotation
+have Borel tables by polynomial division. The finite-dimensional
+assertion of \cite[Theorem~1.1]{W} therefore gives \(E_0\) for
+each entry as an upper bound. Use \cite[Lemma~6.1]{Jets} for
+finite lists up to permutation. One matching pair already gives
+an isomorphism of the extended tops, since the specified shifts
+and adjusted characters agree under the identification. Fixing
+a particular character up to change of \(P\) is Borel by the same
+finite normalization, with the all-zero nonconstant part handled
+separately.
+
+For the lower bound take the untwisted rank-one family of
+\cite[Theorem~6.1]{Z} and any one nonrecurrent character.
+The isomorphisms in the rank-one construction respect the
+distinguished shift: they repeat the same coefficient isomorphism
+in every degree, using identical monomial maps on the cyclically
+permuted blocks. Consequently two real parameters give isomorphic
+outputs exactly when their difference belongs to
+\(\Z+\sqrt2\,\Z\), by extension and recovery. The explicit binary
+coding in \cite[\S5]{Z} gives the lower bound.
+
+For explicit nonrecurrent examples choose any nonzero
+\(\psi\in\mathfrak c_{\bar0}^*\). At indices \(n=\ell j\ne0\)
+take \(\chi_n=|j|!\,\psi\), and take zero at all remaining
+nonzero indices. No nonzero recurrence can hold even eventually
+on the positive side: translate the proposed polynomial to have
+nonnegative exponents, divide by \(j!\) and compare the highest
+power of \(j\). The same argument applies in reverse on the
+negative side. One may use this prescription on just one side
+and take zero on the other. If \(\eta|_{\mathfrak c_{\bar0}}\ne0\),
+taking all nonzero modes zero already gives a nonrecurrent
+two-sided sequence. In the reverse choice of twists this last
+nonvanishing can always be arranged, since the restrictions of
+the omitted simple roots span the dual complementary Cartan
+and only countably many values are excluded at each step.
+This completes (3).
+\end{proof}
+
+\begin{rem}\label{r:faithful}
+The preceding proof does not use a primitive ideal theorem.
+Combining it with \cite[Theorem~1.1]{Prim}, every nonrecurrent
+output satisfies
+\[
+        \operatorname{Ann}_{U(L\rtimes\C d)}V=0,
+        \qquad \operatorname{Ann}_{U(L)}V=0 .
+\]
+These enveloping algebras already impose level zero. The
+\(E_0\) upper bound concerns the recovered class \(\mathcal X\),
+and does not assert such an upper bound on all faithful modules.
+\end{rem}
+
+\Needspace{14\baselineskip}
+\begin{thebibliography}{Prim}
+\raggedright
+\bibitem[Jets]{Jets} \emph{Essential countability for finitely presented
+modules and affine jets}, companion manuscript, 18 December 2026.
+\bibitem[Kac]{Kac} V. G. Kac, \emph{Infinite-Dimensional Lie Algebras},
+3rd ed., Cambridge University Press, 1990.
+\bibitem[Prim]{Prim} \emph{Nonfaithful simple modules for loop algebras
+and their degree extensions}, companion manuscript, 18 December 2026.
+\bibitem[W]{W} \emph{Isomorphism of simple modules over the countable
+Weyl algebra}, companion manuscript, 18 December 2026.
+\bibitem[Z]{Z} \emph{Nonsmooth isomorphism at level zero with prescribed
+commuting shifts}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,108 @@
+\chapter{常见问题}\label{ch:appF}
+
+本附录收集读者在精读时最常提出的问题。每个回答尽量短，并指向正文的
+对应位置。
+
+\section*{1. 为什么半空间不是“整个空间”？}
+
+因为 $f\in E^{*}$ 非零。若 $f=0$，则 $H^-_{\mu,f}=\mu+E$，是整个
+仿射空间，不构成限制。主定理第二款的“真”正是相对 $\lambda_0+E$
+而言；第 \ref{ch:prelim} 章的引理 \ref{lem:proper-halfspace} 给出了
+证明。
+
+\section*{2. 为什么锚点必须是实际支撑权？}
+
+若 $\mu\notin\Supp V$，半空间边界不碰到支撑，就不能从边界权空间取出
+原始向量。主定理要求 $\mu\in\Supp V$，正是为了与 Bunke 的原始向量
+纲领对接：边界上的任意非零向量都被正幂零部分湮灭（第
+\ref{ch:reading} 章的命题 \ref{prop:boundary-primitive}）。
+
+\section*{3. “局部幂零”为什么不是“一致幂零”？}
+
+权空间可以无限维。例如 $\C[t]$ 上的 $\dd/\dd t$ 局部幂零，但对每个
+固定的 $r$，$t^r$ 需要 $r+1$ 次才被杀。论文的每个论证都只用点态
+版本；若误用一致指数，会在“取有限个向量的最大指数”处出错（第
+\ref{ch:prelim} 章的例 \ref{ex:shift}）。
+
+\section*{4. 为什么根格是 $Q$ 而不是 $Q_0$？}
+
+$Q_0$ 只记录有限根方向的移动；$d$ 的特征值（模式）改变的是 $\delta$
+方向。loop 模的支撑 $\lambda_i+n\delta$ 说明 $\delta$ 方向确实会被
+占据，故陪集必须是 $Q=Q_0\oplus\Z\delta$（第 \ref{ch:root} 章的
+注 \ref{lem:single-coset} 之后）。
+
+\section*{5. 颜色律为什么是单向的？}
+
+颜色律只断言 $F+F\subseteq F$，没有断言 $I+I\subseteq I$ 或
+$F+I$ 的颜色。原因是引理 \ref{lem:two-step} 的假设：$[x,y]=\kappa z$
+且 $[x,z]=[y,z]=0$。它把“$x,y$ 局部幂零”转化为“$z$ 局部幂零”，
+但不能反过来。第 \ref{ch:shadow} 章的注 3.7 之后有反例。
+
+\section*{6. 为什么第三顶点需要 $N\ge3$？}
+
+要把 $\eps_i-\eps_k$ 拆成 $\eps_i-\eps_j+\eps_j-\eps_k$，需要一个
+中间指标 $j$。$N=2$ 时只有两个指标，没有中间顶点，第三顶点引理
+（引理 \ref{lem:third-vertex}）失效。主定理因此只对 $n\ge2$ 陈述。
+
+\section*{7. 为什么零 level 需要单独处理？}
+
+$k\ne0$ 时，仿射 Weyl 平移改变次数，可以用“次数有界/无界”做文章。
+$k=0$ 时平移不改变次数，次数方向没有信息；必须改用有限投影 $A$ 的
+有界性，并用内切球把一条满纤维“放大”成整个陪集（第
+\ref{ch:allreal} 章 \S\ref{sec:ar-zero}）。
+
+\section*{8. conductor 的直觉是什么？}
+
+$\Gamma=\N I_0$ 是有限个单射根生成的半群。conductor 说：存在
+$\kappa_\Gamma\in\Gamma$，使所有“$\kappa_\Gamma$ 加上 $K_0\cap Q$
+中的元素”都还在 $\Gamma$ 中。几何上，$-\delta_\ell$ 在 $K_0$ 内部，
+故所有足够大的负次数都能被单射根吸收；conductor 把“足够大”变成
+“所有 $M\ge M_0(q)$”（第 \ref{ch:nonneutral} 章 \S 6.2）。
+
+\section*{9. 森林在做什么？}
+
+森林把“从源集合 $A$ 到吸收集合 $D$ 的矩形洞”转化为“当前向量被所有
+跨切割根湮灭”。每一步把 $K$ 中一个顶点接到已到达集合上，并保持向量
+非零；矩形洞保证所有到达 $D$ 的作用为零。终止时得到一个原始向量
+（第 \ref{ch:forest} 章 \S\ref{sec:forest-controller}）。
+
+\section*{10. PBW 出口为什么不能反过来？}
+
+PBW 出口说“原始向量 $\Rightarrow$ 半空间”。反过来“半空间
+$\Rightarrow$ 原始向量”在边界权上是对的（命题
+\ref{prop:boundary-primitive}），但若半空间不经过实际支撑权，就不能
+从边界取向量。主定理的锚点条件正是为了让逆向也成立。
+
+\section*{11. 为什么 $f$ 可以取任意实泛函？}
+
+PBW 分解只用到 $f$ 在根上的符号，不需要 $f(Q)$ 离散或有理。第
+\ref{ch:pbw} 章的引理 \ref{lem:pbw-decomposition} 因此对任意
+$f\in E^{*}$ 成立。
+
+\section*{12. 主定理能推出 Bunke 的猜想吗？}
+
+不能。主定理给出支撑二分与原始向量存在（几何前提），但 Bunke 的完整
+猜想还要求“非稠密模由抛物诱导得到”。后者是分类层面的陈述，需要额外
+工作（第 \ref{ch:outlook} 章）。
+
+\section*{13. 只关心有限重数情形，应该读哪些章？}
+
+有限重数情形下，$I(V)=\varnothing$ 分支仍可读第 \ref{ch:allreal} 章；
+$I(V)\ne\varnothing$ 时，第 \ref{ch:entry} 章的入口三分仍成立，但
+第 \ref{ch:nonneutral}、\ref{ch:neutral}、\ref{ch:forest} 章的部分
+论证可以简化（例如权空间有限维使一些“点态”论证变成“幂零”论证）。
+建议先读第 \ref{ch:prelim}、\ref{ch:root}、\ref{ch:shadow}、
+\ref{ch:entry} 章，再读第 \ref{ch:pbw} 章；三条分支可略读。
+
+\section*{14. 为什么讲义保留了很多“论文原证”的重复？}
+
+因为讲义的目标是“可自学”，不是“最省篇幅”。同一个论证在不同分支中
+出现时，讲义会重新写一遍，以便读者不必来回翻页；重复的部分通常会在
+开头注明“与第 X 章类似”。若追求紧凑，可以只读每章的“小结”与第
+\ref{ch:pbw} 章。
+
+\section*{结语}
+
+以上十四个问题覆盖了读者最常见的困惑。若还有问题，建议先回到对应
+章节的“导读”与“小结”；大多数困惑来自“不知道这一步在整条证明中
+的位置”，而不是来自计算本身。

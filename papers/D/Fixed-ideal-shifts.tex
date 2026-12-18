@@ -1,0 +1,1074 @@
+% !TeX program = xelatex
+% Standalone source. Local proof draft. All algebras and modules are over C.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Primitive ideals and commuting shifts for simple rank-one loop modules},
+pdfsubject={Joint prescription of rotation data, support, primitive ideal and growth}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\s}{\mathfrak{sl}_2}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\GK}{GKdim}
+\DeclareMathOperator{\Ann}{Ann}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.7em}
+\title[Primitive ideals and commuting shifts]{Primitive ideals and commuting shifts\\
+for simple rank-one loop modules}
+\date{18 December 2026}
+\subjclass[2020]{17B67, 17B10, 16P90, 03E15}
+\keywords{Loop algebra, primitive ideal, commuting shift, weight module, growth}
+\begin{document}
+\begin{abstract}
+We prescribe both a nonzero primitive ideal and a least commuting
+shift for simple weight modules of the degree extension of the
+loop algebra of \(\mathfrak{sl}_2\). On a full coset with infinite
+multiplicities, every rotation preserving the primitive data is realized
+as a generator of the rotation group of a compression at minimum
+growth. We realize every growth dimension in the allowed interval
+if a higher jet occurs, if there are at least two active orbits, or
+if the one remaining orbit has a half-integral shifted character.
+The realizations have injective real roots. On the indicated
+strata isomorphism has the degree of equality of reals at the
+minimum and of eventual equality of binary sequences above it.
+\end{abstract}
+\maketitle
+
+\section{Two simultaneous prescriptions}
+Work over \(\C\), with algebraic modules. Write
+\[
+ L=\s\otimes\C[t,t^{-1}],\qquad
+ \g=L\rtimes\C d,\qquad [d,Xt^j]=jXt^j .
+\]
+This is the level-zero quotient. We retain \(d\) in isomorphisms.
+Use the standard triple \([h,e]=2e,[h,f]=-2f,[e,f]=h\).
+A commuting shift of degree \(j\) is a bijective \(L\)-linear
+map \(T\) with \([d,T]=jT\). If \(s>0\) is the least positive
+degree, call \(V/(T-1)V\) for such a \(T\) a compression.
+
+Fix a nonzero primitive ideal of \(U(\g)\) with nontrivial
+current action. We recall how to read the data of this ideal
+from \cite[Proposition~5.1 and Theorems~5.2, 6.2]{P} and
+\cite[Lemma~2.1 and Theorem~6.1]{D}. Choose a representative of
+the ordinary primitive data up to common rotation. At distinct
+nonzero points \(a\) take the shortest positive lengths \(m_a\)
+of the nonzero factors, using the local coordinate \(t/a-1\).
+The finite Lie quotient is the direct sum of
+\(\s\otimes\C[u]/(u^{m_a})\). A length-one factor may have a
+matrix quotient, labeled by its positive highest weight. All
+other factors are called active and carry the central reductions
+of \cite[(2.1)]{D}. At length one the label on an active point
+is the value of \(h^2+2h+4fe\), even when this happens to be the
+value on a finite-dimensional simple module. Always distinguish
+the two ideals. Put
+\[
+ N=\sum_{a\ {\rm active}}m_a,\qquad
+ \mu_\ell=\{z\in\C^\times:\ a\mapsto za
+        \text{ preserves the entire labeled set}\}.
+\]
+Here \(\mu_j\) denotes the group of \(j\)-th roots of unity.
+The use of centered coordinates \(t/a-1\) makes a rotation just
+a permutation of the labels, including the higher central values.
+
+Fix horizontal and degree labels \(\lambda,\tau\) modulo
+\(2\Z,\Z\), respectively. Consider simple weight modules with the
+given annihilator, support
+\((\lambda+2\Z)\times(\tau+\Z)\) and all multiplicities infinite.
+The bounds of \cite[Theorem~6.1]{D} imply \(N\ge2\), existence
+of a least positive shift \(s\), and
+\begin{equation}\label{eq:range}
+          s\mid\ell,\qquad \GK V=N+r,\qquad 1\le r\le N-1
+                \quad (r\in\Z).
+\end{equation}
+Indeed nonfaithfulness gives polynomial growth by
+\cite[Theorem~1.1]{G}. The compression has rotation stabilizer
+of order \(s\) by \cite[Theorems~1.1 and~4.1]{L}, preserving the ordinary
+ideal. In particular \(s\mid N\). The coefficient has growth
+dimension \(N+r-1\).
+
+We use column-finite action matrices on countable algebraic bases,
+with the Borel structure of their entries. A reduction is Borel
+and preserves and reflects equivalence. We say that a problem
+has degree \(E\) if there are reductions in both directions.
+Write \(E_0\) for eventual equality on binary sequences.
+
+\begin{thm}\label{t:both}
+Let \(N\ge2\), fix any \(s\mid\ell\) and take \(r\) in
+\eqref{eq:range}. Prescribe least positive shift \(s\) and
+growth dimension \(N+r\) in addition to the fixed ideal, full
+coset and infinite multiplicities.
+\begin{enumerate}
+\item For \(r=1\) there exist such modules and their isomorphism
+problem has the degree of equality on \(\R\).
+\item For \(r>1\) there exist such modules and their isomorphism
+problem has degree \(E_0\) in each of the following cases:
+\begin{enumerate}
+\item Some active length is at least two.
+\item The active points form at least two \(\mu_s\)-orbits.
+\item The active points form a single \(\mu_s\)-orbit of length-one
+factors with common label \((k+\tfrac12)^2-1\), \(k\in\NN\).
+\end{enumerate}
+\end{enumerate}
+Every conclusion holds also with injectivity of all real roots
+imposed.
+\end{thm}
+
+Thus every divisor of \(\ell\) occurs at the minimum. For fixed
+data, the only case left here for the higher growth dimensions
+is a single orbit of ordinary evaluation factors with \(s=N\ge3\)
+and a character outside \textup{(c)}.
+The theorems for variable shifts at one primitive ideal in
+\cite[Theorem~6.1]{D} and for chosen oscillator ideals at one
+shift in \cite[Theorem~1.1]{C} supply different parts of this
+comparison. The necessary bounds and the upper comparisons
+in Theorem~\ref{t:both} follow from the former. The additional
+condition on root injections is Borel by testing independence
+of finite lists of columns. Sections~\ref{sec:higher}--\ref{sec:eval-translation}
+supply the matching lower comparisons in the stated cases.
+
+
+\section{An orbit of higher jets}\label{sec:higher}
+
+\begin{prop}\label{p:higher}
+Suppose the prescribed ordinary primitive data are invariant under
+\(\mu_s\) and some active length is at least two. Fix any full
+level-zero coset and an integer \(1\le r\le N-1\), where \(N\) is the sum of
+the active lengths. There is a Borel family of simple affine
+weight modules with these compression data, least positive shift
+\(s\) and growth dimension \(N+r\). Every weight of the coset
+has countably infinite multiplicity and every real root acts
+injectively. Equality of reals for \(r=1\), and \(E_0\) for
+\(r>1\), reduce to isomorphism in the family.
+\end{prop}
+
+We give a single construction for all the lengths and central
+values in this proposition. We use the localized coordinates of
+\cite[Proposition~2.2]{D}. The ordinary multiplier below permits
+the same orientation at all points. To vary the growth we use a
+differential equation on a coordinate subspace and retain all
+derivatives normal to that subspace.
+
+\subsection*{A rotation-invariant multiplier}
+Remove the matrix factors as in \cite[Lemma~2.1]{D} and adjust the
+horizontal representative \(\lambda\) by subtracting their highest
+weights. Let \(A\) be the tensor of the active central reductions.
+Write \(U\) for an active orbit, \(a_{U,j}=a_U\xi^j\) for its points,
+\(j\in\Z/s\Z\), \(\xi=\exp(2\pi\mathrm i/s)\), and \(m_U=b_U+1\)
+for their common length. Use the local coordinate \(t/a_{U,j}-1\).
+Take \(q_{U,j}=e_{b_U}^{(U,j)}\). Inverting these operators embeds
+\(A\) in the differential operator algebra with Laurent coordinates
+\(q_{U,j}\) and polynomial coordinates \(h_i^{(U,j)}\),
+\(1\le i\le b_U\), and generates that algebra. Indeed the latter
+derivatives are \(-v_i^{(U,j)}/2\) in \cite[(2.2)]{D}.
+The half-Cartan is \(\Theta=\sum q_{U,j}\partial_{q_{U,j}}\).
+
+Distinguish one orbit \(\Omega\) with \(b=b_\Omega\ge1\). Put
+\[
+ d_j=c_0-(h_b^{(\Omega,j)})^2
+       =4q_{\Omega,j} f_b^{(\Omega,j)},\qquad D=\prod_j d_j ,
+\]
+using its first central value in \cite[(2.1)]{D}.
+Take Fourier coordinates
+\[
+ Q_{U,\ell}=s^{-1}\sum_j\xi^{j\ell}q_{U,j},\qquad
+ y_{U,i,\ell}=s^{-1}\sum_j\xi^{j\ell}h_i^{(U,j)},\qquad
+ Q_U=Q_{U,0},\quad Q=Q_\Omega .
+\]
+On \(Q\ne0\) use the ratios and translated ratios
+\[
+ x_{U,\ell}=Q_{U,\ell}/Q\quad(1\le\ell<s),\qquad
+ x_U=Q_U/Q-2\quad(U\ne\Omega).
+\]
+The translation by two will distinguish \(\Omega\) from the other
+orbits. The permutation \(j\mapsto j-1\) acts on Fourier index
+\(\ell\) by \(\xi^\ell\) and fixes \(Q,x_U\). It implements
+\(Xt^n\mapsto\xi^n Xt^n\) since the mode coefficients are
+\(a_{U,j}^n\binom ni\). Write
+\[
+ p_{U,j}=q_{U,j}/Q,\qquad
+ P_*=\prod_jp_{\Omega,j},\qquad
+ P'=\prod_{U\ne\Omega,j}p_{U,j},\qquad P=P_*P'.
+\]
+Each \(p_{U,j}\) is affine linear in the \(x\)'s with constant
+term one on \(\Omega\) and two elsewhere.
+
+Order the \(k=N-1\) coordinates \(x,y\) with \(y_{\Omega,b,0}\)
+first and, if \(s>1\), \(x_{\Omega,1}\) second. Call the first
+\(r\) coordinates \(t_1,\ldots,t_r\) and the others \(z\).
+Denote restriction to \(z=0\) by a subscript \(0\).
+Then \(D_0P_0\ne0\), since setting all coordinates except \(t_1\)
+to zero gives \(D=(c_0-t_1^2)^s\) and \(P\) a nonzero constant.
+Let \(a\) be the number of active orbits and put
+\[
+ \begin{gathered}
+ T=\prod_{i=1}^r t_i^s,\qquad
+ H=\begin{cases}1,&r=1,\\
+      1+\sum_{i=1}^r\beta_i t_i^s,&r>1,\end{cases}
+ \qquad L=a(s+1),\\
+ F=D^{L+1} T H P'/P_*^L,\qquad S=\C[t_1,\ldots,t_r,z,(DPTH)^{-1}].
+ \end{gathered}
+\]
+The nonzero \(\beta_i\) will be chosen below. All the displayed
+multipliers are invariant.
+
+\begin{lem}\label{l:higher-chart}
+We have \(F\in A\) and, writing \(\D\) for the algebra generated by
+the indicated coefficients and their coordinate derivations,
+\[
+ \mathcal B=A[F^{-1}]
+   =\D(\C[Q^{\pm1}])\otimes\D(S),\qquad \Theta=Q\partial_Q .
+\]
+Both left and right denominator expressions in \(F\) exist.
+Growth on a common cyclic vector agrees over the two algebras.
+\end{lem}
+\begin{proof}
+The degree of \(TH\) in the projective coordinates \(x\) is at
+most \(as^2\). Substituting the ratios leaves at least
+\(sL-s(a-1)-as^2=s\) powers of \(Q\) in the numerator. The only
+remaining denominators are the \(q_{\Omega,j}^L\), cleared by
+\(D^L\) since \(d_j/q_{\Omega,j}=4f_b^{(\Omega,j)}\).
+Thus \(F,F/D,F/Q\) and \(F/q_{U,j}\) for \(U\ne\Omega\) all belong
+to the commutative algebra generated by the \(q_{U,j}\), the
+\(f_b^{(\Omega,j)}\) and all \(h_i^{(U,j)}\) with \(i>0\).
+Here commutativity uses \(b\ge1\).
+
+Inverting \(F\) gives \(D^{-1},Q^{-1}\) and every \(q_{U,j}^{-1}\),
+using \(q_{\Omega,j}^{-1}=4 f_b^{(\Omega,j)}d_j^{-1}\).
+The change of variables and its inverse \(q_{U,j}=Qp_{U,j}\)
+with inverse Fourier transform on the Cartans give the derivatives
+by the chain rule. Now \(P_*,P'\) are units and
+\((TH)^{-1}=D^{L+1}P' P_*^{-L} F^{-1}\). This proves the formula.
+
+For \(c=\max(\{3\}\cup\{m_U\}_U)\), \((\ad F)^c X=0\) on every Lie generator
+\(X\). Indeed the product rule leaves just iterated brackets of
+the commuting letters above with \(X\), multiplied on either side
+by such letters. At a point of length at least two, each bracket raises
+the current index. At length one only one raising operator can
+contribute and its third adjoint power vanishes. Hence the finite commutator expansions
+move powers of \(F\) in either direction. In particular
+\[
+ F^j X=\sum_{i=0}^{c-1}\binom ji(\ad F)^i(X)F^{j-i}
+ \qquad(j\ge c).
+\]
+Multiplication on the left by \(F^{cn}\) clears all words of
+length at most \(n\) in Lie letters and \(F^{-1}\) with ordinary
+length \(O(n)\). Each letter spends at most \(c\) powers and adds
+bounded length. The same holds on the right. The common left
+multiplier is injective, which gives the growth assertion as in
+\cite[Lemma~4.1]{D}.
+\end{proof}
+
+\subsection*{The equation on the coordinate subspace}
+Take positive reals \(1=\alpha_1,\ldots,\alpha_r\) linearly
+independent over \(\mathbb Q\). Write
+\[
+ S_i=t_i\partial_{t_i},\qquad Z=\sum_i\alpha_i S_i,\qquad
+ \Gamma=\sum_i\Z\alpha_i,\qquad
+ R=\C[t_1,\ldots,t_r,(D_0P_0TH)^{-1}].
+\]
+We adapt \cite[Proposition~5.1]{H}, \cite[Lemma~2.1]{C} and
+the extra-factor argument of \cite[proof of Proposition~5.3, p.~9]{D}.
+The minimum-order argument for polynomial derivations appears in
+\cite[Theorem~3.6 and (3.7), pp.~412--413]{Cou} and
+\cite[Theorem~4.1 and (11)--(12), pp.~282--283]{LLS}.
+Here we need arbitrary additional factors \(D_0,P_0\) as above
+and a pole order chosen after the coordinates are fixed.
+
+\begin{lem}\label{l:higher-pole}
+One can choose the \(\beta_i\) so that, for every integer \(p\ge1\)
+and every \(\gamma\in\R\), the module
+\[
+ C_\gamma=\D(R)/\D(R)(Z+G-\gamma),\qquad
+ G=F_0^{-p},\qquad v=[1]
+\]
+is simple, free over \(R\) on the monomials in \(S_2,\ldots,S_r\)
+applied to \(v\), and has \(Z+G\) point spectrum \(\gamma+\Gamma\).
+For \(\gamma-\gamma'=\sum_i n_i\alpha_i\) the assignment
+\(v_\gamma\mapsto t^n v_{\gamma'}\) gives an isomorphism.
+\end{lem}
+\begin{proof}
+For \(r>1\) choose \(t^\circ\) in the torus off \(D_0P_0=0\)
+and choose \(u^\circ\) with all entries nonzero on
+\[
+              \sum_i u_i=-1,\qquad \sum_i\alpha_i u_i=0 .
+\]
+Indeed any two indices support a solution nonzero at both, so
+the affine space lies in no coordinate hyperplane. Set
+\(\beta_i=u_i^\circ/(t_i^\circ)^s\).
+For each nonzero tuple \((b_2,\ldots,b_r)\) there is a point with
+\begin{equation}\label{eq:higher-avoid}
+ H=ZH=0,\qquad D_0P_0T\ne0,\qquad
+                   \sum_{i>1} b_i\beta_i t_i^s\ne0 .
+\end{equation}
+In \(u_i=\beta_i t_i^s\) the two equations give
+\(\sum_{i>1}(\alpha_i-1)u_i=1\), with \(u_1\) determined.
+No nonzero homogeneous linear form in the remaining entries
+vanishes on this hyperplane. Near \(u^\circ\) lift by local
+\(s\)-th roots through \(t^\circ\), keeping \(D_0P_0T\ne0\).
+This also works for \(r=2\), when the hyperplane is one point.
+
+The \(t_i\) are units. Ordering the Euler basis as
+\(S_2,\ldots,S_r,Z\) and dividing on the right by the monic
+equation gives the asserted normal form. Every nonzero
+\(Z\)-stable ideal of \(R\) contains a nonzero polynomial by
+clearing denominators, then a monomial unit by interpolation in
+the distinct \(Z\)-weights. Rational eigenfunctions of \(Z\)
+are scalar Laurent monomials. Indeed a coprime numerator and
+denominator each divide their own \(Z\)-derivative, so by degree
+each is a polynomial eigenfunction.
+
+In a nonzero submodule take the least leading transverse monomial
+in graded lexicographic order. The leading coefficients there
+with zero form a \(Z\)-stable ideal, since \(Z+G-\gamma\) acts
+on coefficients by \(Z\) up to lower order. A vector with leading
+coefficient one is therefore available and is killed by
+\(Z+G-\gamma\) by minimality. Its top-order coefficients \(c_\nu\)
+are constants. Positive order would give, one order lower,
+\[
+        Zg=\sum_{i>1}b_i S_i G,\qquad
+        b_i=(\kappa_i+1)c_{\kappa+e_i},
+\]
+for some coefficient \(g\in R\) and multi-index \(\kappa\) with
+the \(b_i\) not all zero. In particular \(r>1\).
+
+The polynomial \(H\) is irreducible by Eisenstein in \(t_1\)
+at a prime factor of \(1+\sum_{i>1}\beta_i t_i^s\), squarefree
+by differentiation. It divides none of \(D_0P_0T\) by
+\eqref{eq:higher-avoid}, and \(ZH\) is nonzero modulo \(H\).
+Write \(G=H^{-p}U\) with \(U\) a unit after inverting \(D_0P_0T\).
+The right side has pole order \(p+1\) along \(H\), since
+\(\sum b_i S_iH\) is nonzero modulo \(H\).
+The derivation \(Z\) raises any positive pole order there by
+one and preserves regularity. Thus \(g=H^{-p}g_0\) with \(g_0\)
+regular after inverting \(D_0P_0T\). Multiplying by \(H^{p+1}\)
+and reducing gives
+\[
+                    (ZH)g_0=U\sum_{i>1}b_i S_iH\pmod H ,
+\]
+contrary to \eqref{eq:higher-avoid}. Hence the submodule contains
+\(v\), also immediate for \(r=1\) with no transverse letters.
+Finally the leading coefficient of an eigenvector is a rational
+\(Z\)-eigenfunction of eigenvalue reduced by \(\gamma\).
+The Laurent monomials on \(v\) realize all claimed eigenvalues
+and give the isomorphisms by simplicity.
+\end{proof}
+
+\subsection*{Ordinary simplicity and growth}
+Fix the above choices. Regard \(Z\) on the full chart as holding
+\(z,Q\) fixed. By Lemma~\ref{l:higher-chart} choose \(l\ge0\)
+with \(F^l Z,F^l[Z,F]\in A\) and take \(p\ge l+2\).
+Use the module
+\[
+ B_\gamma=C_\gamma\otimes\C[\partial_z]\delta,\qquad
+ z_i\partial_z^\nu\delta=-\nu_i\partial_z^{\nu-e_i}\delta ,
+\]
+where the normal derivatives act by multiplication and a term
+with \(\nu_i=0\) on the right is zero. This carries
+an action of \(\D(S)\). Indeed \(DPTH\) is the sum of its
+invertible restriction to \(z=0\) and commuting terms lowering
+normal order. The inverse acts by a finite geometric series on
+each vector, with the derivative identities obtained by commuting
+with the product of the multiplier and its inverse.
+Every nonzero submodule meets the joint kernel \(C_\gamma\delta\)
+by applying a \(z\)-monomial matching a term of highest total
+normal order. On this kernel the coefficients restrict onto \(R\)
+and the tangential derivatives act. Lemma~\ref{l:higher-pole}
+and normal differentiation give simplicity.
+
+With \(Q\) acting by translation take the simple \(\mathcal B\)-module
+\[
+ W_\gamma=\bigoplus_{n\in\Z}Q^n B_\gamma,\qquad
+ \Theta|_{Q^nB_\gamma}=(\lambda/2+n)\operatorname{id}.
+\]
+Indeed \(\Theta\) separates the summands and \(Q^{\pm1}\) connect
+them. Put \(v_*=v\delta\) in the zeroth summand. Then
+\((Z+F^{-p}-\gamma)v_*=0\).
+For the descent compare \cite[Lemma~3.1]{Z} and
+\cite[Lemma~5.2]{D}. For any nonzero \(A\)-submodule \(Y\),
+\(\bigcup_{i\ge0}F^{-i}Y\) is a \(\mathcal B\)-submodule by
+left denominator expressions. Hence \(F^jv_*\in Y\) for some \(j\).
+For any integer \(j\) with this property,
+\[
+ F^{p-1}(Z-\gamma)F^jv_*
+        =j F^{p-2}[Z,F]F^jv_* - F^{j-1}v_* .
+\]
+By the choice of \(p\) both operators applied to \(F^jv_*\) are
+ordinary, so \(F^{j-1}v_*\in Y\). Thus every \(F^{-i}v_*\),
+\(i\ge0\), lies in \(Y\). Right denominator expressions now
+give \(\mathcal Bv_*\subseteq Y\). This proves ordinary simplicity
+at the prescribed annihilator. Indeed \(\mathcal B\) is simple
+since a nonzero ideal meets the Weyl algebra by clearing coefficient
+denominators, and \(A\) embeds in it.
+
+The growth dimension of \(B_\gamma\) over \(\D(S)\) is
+\(r+(r-1)+(k-r)=k+r-1\). For the lower bound use the independent
+vectors
+\[
+       t^\eta S_2^{\nu_2}\cdots S_r^{\nu_r}\partial_z^\kappa v_*,
+              \qquad \eta,\nu,\kappa\ \text{nonnegative}.
+\]
+For the upper bound filter \(R\) by word length in the \(t_i\)
+and \(L_0^{-1}\), where \(L_0=D_0P_0TH\). Clearing \(L_0^n\)
+gives dimension \(O((n+1)^r)\) through length \(n\).
+Add \(C|\nu|+C'|\kappa|\) to coefficient length.
+Each \(S_i\) differentiates coefficients at bounded extra cost
+by the product rule on the generators. In using \(Z v=(\gamma-G)v\),
+spending \(j\) transverse letters on \(G\) costs at most
+\(C_0+Cj\) in coefficients for fixed sufficiently large \(C\).
+Thus \(S_1\) and all tangential derivatives have bounded extra
+cost. In the expansion of \((DPTH)^{-1}\) around \(L_0\),
+a term lowering normal order by \(j\) uses at most \(j\) factors
+of \(DPTH-L_0\), so costs at most \(C_1+C'j\) in coefficients.
+This bounds the cost of every generator and proves the upper
+estimate. Adding the \(Q\)-powers and using
+Lemma~\ref{l:higher-chart} gives
+\(\GK_A W_\gamma=k+r=N+r-1\).
+
+\subsection*{Recovering the distinguished orbit}
+Let \(J\) act by the Fourier characters on the coordinates and the
+inverse characters on derivatives, fixing \(Q^n\) and \(v_*\).
+The equation and the subspace \(z=0\) are invariant. This
+implements the required rotation with \(J^s=1\).
+At every \(Q\)-weight the powers of \(t_1\) give infinitely many
+independent vectors of character zero on \(Q^n v_*\).
+For \(s>1\) obtain every character by multiplying these vectors by
+powers of \(t_2=x_{\Omega,1}\) if \(r>1\), or by powers of the
+normal derivative \(\partial_{x_{\Omega,1}}\) if \(r=1\).
+
+Restore the finite simples with identical models at equally
+labeled points, extending \(J\) by permutation of their factors.
+The tensor of highest vectors is fixed. Matrix units preserve
+simplicity and reflect isomorphism, and the growth dimension is
+unchanged. Continue to denote the coefficient by \(W_\gamma\).
+
+\begin{lem}\label{l:higher-rotation}
+Every rotation identifying two members of this family belongs
+to \(\mu_s\). All \(et^n,ft^n\), \(n\in\Z\), act injectively.
+\end{lem}
+\begin{proof}
+Any such rotation permutes the labeled active orbits by the
+annihilator. The choice of local coordinate makes it permute
+the \(Q_U\) without scalar factors. For \(U\ne\Omega\) compare
+\[
+       R_U=Q_U-2Q=Qx_U,\qquad B_U=Q-2Q_U=Q(-3-2x_U).
+\]
+If \(x_U\) is tangential, \(R_U\) is bijective since \(T\) is a
+unit. If it is normal, \(R_U\) is locally nilpotent.
+The operator \(B_U\) is never locally nilpotent. For a normal
+coordinate it is invertible by a finite geometric series, and
+for a tangential one the coefficient is a nonzero polynomial
+on a free \(R\)-module.
+
+In the tangential case \(B_U\) is also not surjective. Indeed
+\(-3-2x_U\) is a nonunit of \(R\). On the slice \(z=0\),
+\(x_U=-3/2\), setting the remaining projective coordinates to
+zero makes every \(p_{V,j}\) one of \(1,2,1/2\).
+None of \(D_0,T,H\) vanishes identically there, since \(t_1\)
+is free and \(H\) contains \(\beta_1t_1^s\) in this case.
+Thus the product \(D_0P_0TH\) is nonzero somewhere on that
+slice. Freeness over \(R\) gives the assertion.
+
+If the permutation \(g\) moves \(\Omega\), put \(U=g\Omega\),
+\(V=g^{-1}\Omega\). Then \(g^{-1}R_U=B_V\), so \(x_U\) must be
+tangential. But \(gR_V=B_U\) would identify a bijective or
+locally nilpotent operator with one having neither property.
+Hence \(g\) preserves \(\Omega\), forcing the rotation into \(\mu_s\).
+
+Fix \(j\) on \(\Omega\) and \(\rho^2=c_0\). Since \(d_j\) is
+invertible, so are \(B=h_b^{(\Omega,j)}-\rho\) and
+\(f_b^{(\Omega,j)}\). For \(X\) the action of \(et^n\) or \(ft^n\)
+we have \([X,[X,B]]=0\), with \([X,B]\) respectively
+\(-2a_{\Omega,j}^n q_{\Omega,j}\) or
+\(2a_{\Omega,j}^n f_b^{(\Omega,j)}\), both invertible.
+If \(X\) had nonzero kernel, it would act locally nilpotently
+since its adjoint is locally nilpotent and a kernel vector
+generates. Then for \(w\ne0\)
+\[
+ p(u)=\exp(uX)B^{-1}\exp(-uX)w,\qquad
+                  (B+u[X,B])p(u)=w .
+\]
+The first expression is a nonzero vector-valued polynomial by
+local nilpotence on finitely many coefficients. The second has
+a nonzero term of degree \(1+\deg p\) on the left, a contradiction.
+\end{proof}
+
+\begin{proof}[Completion of Proposition~\ref{p:higher}]
+Take the summand \(\bigoplus_{n\in\Z}\ker(J-\xi^n)v_{\rm loop}^n\)
+with the prescribed degree offset, normalized once for the family.
+By \cite[Theorems~1.1 and~4.1]{L} it is simple with least positive
+shift \(s\) and compression \(W_\gamma\). The preceding character
+calculation gives the simultaneous multiplicities. The root
+injections restrict to the loop summand. The growth dimension
+is \(N+r\) by \cite[Proposition~4.2]{G}, and the annihilator is
+the prescribed one by \cite[Proposition~5.1 and Theorem~5.2]{P}.
+
+An ordinary intertwiner respects \(F^{-1}\). After removing the
+matrix factors, take the zeroth \(Q\)-weight and there the joint
+kernel of the \(z_i\). Lemma~\ref{l:higher-pole} forces
+\(\gamma-\gamma'\in\Gamma\). Conversely, for
+\(\gamma-\gamma'=\sum_i n_i\alpha_i\), its monomial intertwiner
+extends by identity on normal derivatives, \(Q\)-powers and
+finite factors, respecting all coefficient inverses.
+Writing \(w_i\) for the character residue of \(t_i\), this map
+\(T_n\) satisfies
+\[
+                 J'T_n=\xi^{\sum_i n_iw_i}T_n J
+\]
+by evaluation on the cyclic vector. By the countable-dimensional
+Schur lemma it is unique up to scalar. In the affine isomorphism
+test of \cite[Theorem~4.1]{L}, every allowed rotation can be
+removed by a power of \(J'\) by Lemma~\ref{l:higher-rotation}.
+The exact affine criterion is therefore
+\[
+ \gamma-\gamma'\in
+ \Gamma_J=\left\{\sum_i n_i\alpha_i:n_i\in\Z,\
+                        \sum_i n_iw_i=0\bmod s\right\}.
+\]
+
+Choose a basis of \(R\) from a maximal independent sublist of
+monomials in its displayed generators, all \(J\)-eigenvectors.
+The normal forms and a fixed weight and character basis of the
+finite tensor give Borel tables by finite reductions in the
+equation and the geometric series. For \(r=1\) use
+\(\gamma\in(0,1)\) since \(\Gamma=\Z\). For \(r>1\) we have
+\(s\Gamma\subseteq\Gamma_J\subseteq\Gamma\), with \(s\Gamma\)
+dense. The signed-sum map of \cite[\S5, pp.~8--9]{C} on binary sequences
+therefore gives the reduction, sending eventual equality to
+differences in \(s\Gamma\) and all other pairs to differences
+outside \(\Gamma\).
+\end{proof}
+
+\section{Several orbits of ordinary evaluations}\label{sec:multi}
+We now keep only ordinary points. For the mixed signs and
+products of opposite weights compare \cite[Lemma~5.1(2), p.~7]{D}.
+Here we choose a sign for each entire orbit.
+
+\begin{prop}\label{p:multi}
+Suppose the labeled primitive data are \(\mu_s\)-invariant,
+all active lengths are one and the active points form at least
+two \(\mu_s\)-orbits. The conclusions of Proposition~\ref{p:higher}
+hold with an arbitrary common label on each active orbit.
+\end{prop}
+
+\subsection*{The signs and the multipliers}
+Remove the matrix factors as before and distinguish one active
+orbit \(\Omega\). Use \(q_a=e_a\) there and \(q_a=f_a\) on every
+other orbit. For the negative choices use the triple
+\((f_a,-h_a,e_a)\). Let \(\theta_a=q_a\partial_{q_a}\) in the
+localized algebra of \cite[Proposition~2.2]{D} and let
+\(\epsilon_a\) be the sign. Then
+\[
+ h_a=2\epsilon_a\theta_a,\qquad
+ q_a^{\rm opp}=q_a^{-1}\big(c_a/4-\theta_a(\theta_a-1)\big),
+ \qquad
+ \Theta=\sum_a\epsilon_a\theta_a ,
+\]
+where \(q_a^{\rm opp}\) is the opposite root operator and \(c_a\)
+the prescribed scalar. Use \(Q_{U,\ell},Q_U,Q\) for the Fourier
+coordinates and averages of these \(q\)'s as in Section~\ref{sec:higher}.
+Distinguish one negative orbit \(U_*\). Take the \(k=N-1\)
+weight-zero coordinates
+\[
+ \begin{array}{ll}
+ Y=Q Q_{U_*},\qquad z_U'=Q Q_U-Y-1 & (U\ne\Omega,U_*),\\
+ x_\ell=Q_{\Omega,\ell}/Q,\qquad y_{U,\ell}=Q Q_{U,\ell}
+          & (U\ne\Omega,\ 1\le\ell<s).
+ \end{array}
+\]
+There is only one \(x_\ell\) for each \(\ell\).
+Order the coordinates with \(Y\) first and, if \(s>1\),
+\(x_1\) second. Again take the first \(r\) to be the \(t_i\) and
+call the rest \(z\). In these coordinates \(\Theta=Q\partial_Q\).
+Write
+\[
+ p_a=\begin{cases} q_a/Q,&a\in\Omega,\\ Qq_a,&a\notin\Omega,\end{cases}
+ \qquad P=\prod_a p_a,\qquad F=Y^lPTH,\qquad
+ l=s(N+2).
+\]
+Use the previous formulas for \(T,H\). With all but \(Y\) set
+to zero the \(p_a\) are \(1,Y,Y+1\), according to the orbit.
+In particular \(P_0\ne0\).
+
+\begin{lem}\label{l:multi-chart}
+Let \(A\) be the tensor of the prescribed central reductions.
+Then \(F\in A\) and
+\[
+ A[F^{-1}]=\D(\C[Q^{\pm1}])\otimes
+             \D\big(\C[t_1,\ldots,t_r,z,(PTH)^{-1}]\big).
+\]
+The construction by the equation and normal derivatives of
+Section~\ref{sec:higher} gives a simple ordinary \(A\)-module
+of growth dimension \(N+r-1\) with these primitive data.
+\end{lem}
+\begin{proof}
+All negative-orbit coordinates are polynomial in the \(q_a\).
+The only denominators come from the \(s\) factors on \(\Omega\)
+and the at most \(s(s-1)+s\) powers of \(Q^{-1}\) in \(TH\).
+As \(l>s+s^2\), the polynomials \(F,F/Q,F/q_a\) all belong to
+\(\C[q_a:a\ {\rm active}]\). Inverting \(F\) recovers all the
+inverses, and \(P,T,H,Y\) are units on the displayed chart.
+The coordinate changes and their inverses give all derivations.
+The third adjoint power of \(F\) vanishes on each Lie generator,
+since the only letter in its factor is a single chosen root.
+This proves all the denominator and growth assertions of
+Lemma~\ref{l:higher-chart} here.
+
+In Lemma~\ref{l:higher-pole} use \(P_0\) in place of \(D_0P_0\).
+Indeed \(F_0=Y^lP_0TH\) and \(Y=t_1\). Thus the factor besides
+\(H^{-p}\) in \(F_0^{-p}\) is a unit upon inverting \(P_0T\).
+This is the only restriction on that factor in the proof.
+Take the exponent \(p\) large enough to clear \(Z\) and \([Z,F]\)
+as before. The normal derivatives, the descent identity for
+\(F^jv_*\), and the growth proof apply with \(PTH\) in place of
+\(DPTH\). The localized algebra is simple and contains \(A\)
+faithfully. All character spaces at all horizontal weights are
+infinite dimensional by \(Y,x_1\) and the same character argument.
+\end{proof}
+
+\subsection*{Detecting the signs}
+Compare the use of surjectivity to recognize a direction in
+\cite[Lemma~3.2]{C}. Here the individual root operators detect
+the orientation of each evaluation factor.
+\begin{lem}\label{l:multi-sign}
+At every active point \(q_a\) is bijective and \(q_a^{\rm opp}\)
+is injective and not surjective. Every affine real root acts
+injectively.
+\end{lem}
+\begin{proof}
+The assertion about \(q_a\) follows from the chart. We show that
+\(\theta_a-c\) is injective and not surjective for every scalar
+\(c\). Work on a fixed \(Q\)-weight and filter by the sum of the
+normal and transverse orders, that is, the total degree of
+\[
+                S_2^{\nu_2}\cdots S_r^{\nu_r}\partial_z^\kappa v_* .
+\]
+The associated graded space is a polynomial ring in the displayed
+operator symbols over \(R\). In particular it is a domain.
+A first-order vector field preserving weight raises order by at
+most one. Its symbol of degree one acts by multiplication by
+its vector of coefficients at \(z=0\), modulo \(Z\) and
+\(Q\partial_Q\). Indeed normal coordinates lower normal order,
+\(Q\partial_Q\) acts by a scalar, and the defining equation
+eliminates \(S_1\) using the other \(S_i\) and lower terms.
+The product rule gives precisely the asserted multiplication.
+
+For \(k\ge2\) this symbol is nonzero for every \(\theta_a\).
+Here are all cases, with equations evaluated at \(z=0\) whenever
+we compare to \(Z\). A normal coordinate is zero there and its
+\(Z\)-derivative is zero.
+\begin{itemize}
+\item On a negative orbit other than \(U_*\), \(\theta_a Y=0\)
+but \(\theta_a z'_U=p_a/s\ne0\) on its own orbit. Since \(ZY=Y\)
+there can be no proportionality.
+\item On \(U_*\), \(\theta_a Y=p_a/s\). For \(s>1\) its value
+on \(y_{U_*,1}\) is \(\xi^j p_a/s\), with \(j\) the point index.
+After division by \(p_a/s\) this is a nonzero constant, whereas
+the corresponding ratio to \(ZY\) for \(Z\) is zero or a nonzero
+multiple of \(y_{U_*,1}/Y\).
+For \(s=1\) another negative orbit exists since \(k\ge2\).
+Its \(z'_U\) has derivative \(-Y\), giving the same contradiction
+by independence of \(Y,z'_U\) or by setting \(z'_U=0\).
+\item On \(\Omega\), \(\theta_a Y=p_a Y/s\), and for \(s>1\)
+\(\theta_a x_1=p_a(\xi^j-x_1)/s\).
+A nonzero constant term in \(\xi^j-x_1\) excludes a multiple
+of \(Z\) after comparing on \(Y\). For \(s=1\) use
+\(\theta_a z'_U=z'_U+1\) on any orbit other than \(\Omega,U_*\).
+\end{itemize}
+Thus \(\theta_a-c\) raises the order of every nonzero vector by
+exactly one, giving both assertions.
+
+For \(k=1\) we have \(s=r=1\), just two points and
+\(F=Y^{l+2}\). The module on a weight is \(\C[Y^{\pm1}]v_*\).
+Each \(\theta_a-c\) there acts as
+\(Y\partial_Y+c'-Y^{-p(l+2)}\) for some scalar \(c'\).
+The least exponent gives injectivity. To see nonsurjectivity
+choose a monomial of exponent greater than \(\Re(-c')\).
+The least input exponent would have to be strictly larger,
+so its highest term survives as well. This is impossible.
+Factoring the quadratic in \(\theta_a\) proves the assertions
+about \(q_a^{\rm opp}\) in every case.
+
+Finally suppose the action \(X\) of \(et^n\) has a kernel.
+Then \(X\) is locally nilpotent as in Lemma~\ref{l:higher-rotation}.
+Take a negative point and \(B=f_a\), which is bijective. Now
+\[
+ e^{uX} B e^{-uX}=B+u a^n h_a-u^2 a^{2n}e_a .
+\]
+Its leading coefficient is injective. Applying the polynomial
+argument of that lemma to \(e^{uX}B^{-1}e^{-uX}w\), \(w\ne0\),
+gives a contradiction. For \(ft^n\) use a positive point instead.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:multi}]
+The positive orbit is intrinsically the set of active points
+where \(e_a\) acts bijectively. Thus every identifying rotation
+preserves \(\Omega\) and lies in \(\mu_s\). The Fourier action
+implements this entire group since \(F\), \(Z\) and the coordinate
+subspace are invariant. Restore the finite tensor factors.
+Real-root injectivity is preserved by adding the commuting
+nilpotents on these factors, as follows by raising a kernel
+identity to a sufficiently high power on each side.
+Now the argument completing Proposition~\ref{p:higher} applies
+unchanged, including the exact congruence for \(\Gamma_J\),
+the Borel choices and the affine growth shift.
+\end{proof}
+
+\section{One orbit of evaluation points at the minimum}
+\label{sec:eval-minimum}
+
+\begin{prop}\label{p:eval-minimum}
+Suppose the active points form a single orbit of size \(s=N\ge2\)
+under \(\mu_s\), all of length one. Prescribe the same arbitrary
+value \(c\) of \(h^2+2h+4fe\) at these points. Allow additional
+matrix factors invariant with their labels under \(\mu_s\).
+On every full level-zero coset there is a Borel family of simple
+affine weight modules with these primitive data, least shift \(s\),
+growth dimension \(N+1\) and every multiplicity countably infinite.
+Every real root acts injectively. The parameter \(u\in\R_{>0}\)
+distinguishes the isomorphism types.
+\end{prop}
+
+Remove the matrix factors and subtract their total highest weight
+from the prescribed horizontal representative, obtaining \(\nu\).
+Write the active points as \(a_j=a\xi^j\) with
+\(\xi=\exp(2\pi\mathrm i/N)\) and \(j\in\Z/N\Z\). In this section
+\(e_j,h_j,f_j\) refer to the individual copies of \(\s\).
+Choose \(\rho\) with \(2N\rho\in\nu+2\Z\) and
+\[
+ \Re(2N\rho)>N\max\{\Re\kappa:\ \kappa^2+2\kappa=c\}.
+\]
+On \(M_u=\C[q_0^{\pm1},\ldots,q_{N-1}^{\pm1}]v\) set
+\[
+  \theta_j=q_j\partial_{q_j},\qquad
+  \Phi_u=u\sum_j q_{j+1}/q_j,\qquad
+  \Theta_j(gv)=\big(\theta_jg+(\rho+\theta_j\Phi_u)g\big)v .
+\]
+The localized coordinates of \cite[Proposition~2.2]{D} give
+\begin{equation}\label{eq:eval-minimum}
+ e_j=q_j,\qquad h_j=2\Theta_j,\qquad
+ f_j=q_j^{-1}\big(c/4-\Theta_j(\Theta_j-1)\big).
+\end{equation}
+Indeed the \(\Theta_j\) commute by equality of mixed derivatives.
+After inverting all \(q_j\) the action is simple, since subtracting
+the multiplication terms recovers the Euler derivations. These
+separate the Laurent monomials, which are units.
+
+\begin{lem}\label{l:eval-descent}
+Write \(U=U(\s^{\oplus N})\). For \(n\in\Z^N\) with
+\(\sum_j n_j\ge0\) the ordinary module \(Uq^n v\) is simple.
+All these modules coincide.
+\end{lem}
+\begin{proof}
+If there is a nonzero proper submodule, take a maximal proper
+submodule containing it, using cyclicity. Let \(w\) be the image
+of \(q^n v\) in the simple quotient. The maximal submodule
+localizes to \(M_u\), so some product of nonnegative powers of
+the \(q_j\) kills \(w\). Each \(q_j\) on the quotient is either
+injective or locally nilpotent, by adjoint local nilpotence.
+Thus the set \(B\) of locally nilpotent indices is nonempty.
+
+If every index belongs to \(B\), choose \(q^\beta w\ne0\) of
+maximal total degree in nonnegative exponents. This vector is
+killed by every \(e_j\). On its span under the commuting \(h_j\),
+each \(h_j^2+2h_j=c\), so the span is finite dimensional and
+contains a joint eigenvector. The total Cartan weight on it is
+\(2N\rho+2\sum_j n_j+2|\beta|\), contradicting the choice of
+\(\rho\).
+
+Take a maximal nonempty consecutive block \(I=[a',b']\) of
+\(B\) in cyclic order. The exterior indices \(a'-1,b'+1\)
+lie outside \(B\) and may coincide. Sum the Euler equations on
+\(q^n v\) over \(I\). The interior terms of the potential cancel.
+After clearing the two remaining denominators we obtain the
+ordinary relation
+\[
+ q_{a'-1}q_{b'}\Big(\sum_{j\in I}(\Theta_j-\rho-n_j)\Big)w
+       =u\big(q_{a'}q_{b'}-q_{a'-1}q_{b'+1}\big)w .
+\]
+Choose a product \(Q\) of the \(q_j\), \(j\in I\), of maximal
+degree with \(Qw\ne0\). The maximum exists since these operators
+commute and are locally nilpotent on \(w\). Multiply the relation
+by \(Q\) on the left. Commuting the Euler sum past \(Qq_{b'}\)
+shows that the left side vanishes, as does the first term on the
+right. The other term is nonzero since both exterior operators
+are injective. This contradiction proves simplicity.
+Any two such cyclic modules contain a common monomial by taking
+coordinatewise larger exponents, so they coincide.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:eval-minimum}]
+Put \(W_u=Uv\). By \cite[Lemmas~2.1 and~4.1]{D},
+the last raisings being injective gives the prescribed active
+ideal and the growth dimension is \(N\). Indeed on \(M_u\)
+word length \(k\) gives absolute Laurent exponents \(O(k+1)\)
+and the ordinary polynomial monomials give the lower bound.
+
+Let \(J\) fix \(v\) and substitute \(q_j\mapsto q_{j-1}\).
+The potential is invariant, so \(J\) implements rotation by
+\(\xi\) on the evaluation module. At horizontal weight \(2N\rho\)
+the vectors \(q_0^kq_1^{-k}v\), \(k>0\), belong to \(W_u\) by
+Lemma~\ref{l:eval-descent}. Their disjoint free cyclic orbits
+give infinitely many copies of every character. Every nonzero
+linear combination of the \(e_j\) is injective by multiplication.
+For a nonzero linear combination of the \(f_j\), fix \(j\)
+with nonzero coefficient and use the least \(q_j\)-exponent
+of a nonzero input. The \(j\)-th summand lowers it by exactly
+three, with leading multiplier \(-u^2 q_{j+1}^2q_j^{-3}\)
+before the scalar coefficient. All other summands lower it
+by at most two. Hence every such combination is injective.
+In particular the two invariant sums of raisings and lowerings
+propagate each character to all weights of the coset.
+
+An ordinary isomorphism extends to the localization and there
+intertwines multiplication by every coordinate. It must take \(v\)
+to a unit times the corresponding generator, hence to a scalar
+times a Laurent monomial times that generator. Intertwining the
+Euler actions makes every \(\theta_j(\Phi_u-\Phi_{u'})\)
+constant. These constants vanish by comparing Laurent terms,
+and \(u=u'\). Any rotation intertwining two members must preserve
+the active points by the annihilator. It thus lies in \(\mu_N\)
+and is already implemented by a power of \(J\).
+
+Restore the matrix factors by tensoring, letting \(J\) permute
+equal models. Their highest tensor is fixed. Matrix units preserve
+simplicity and reflect isomorphisms. A real-root mode adds to the
+active action a commuting nilpotent on the finite tensor, which
+preserves injectivity. For the \(\xi^i\)-eigenspaces \(W_i\)
+of the resulting \(J\), use the loop module
+\(\bigoplus_{k\in\Z} W_{\bar k}z^k\) with the prescribed degree
+offset. Apply \cite[Theorems~1.1 and~4.1]{L},
+\cite[Theorem~5.2]{P} and \cite[Proposition~4.2]{G}.
+They give the stated simplicity, period, isomorphism separation,
+ideal and growth. Each multiplicity is exactly \(\aleph_0\)
+by the character calculation and countability.
+
+For Borel tables enumerate homogeneous ordinary words on \(v\)
+in the Laurent basis, tensor with finite weight bases and project
+to the cyclic characters by averaging. Successive independence
+and coordinate recovery are Borel by finite minors, since every
+column has finite support and the entries in
+\eqref{eq:eval-minimum} are polynomial in \(u\). The chosen
+columns give bases for the loop construction. Finally
+\(u=\exp(x)\) embeds equality on \(\R\).
+\end{proof}
+
+\section{Translation of the oscillator character}
+\label{sec:eval-translation}
+
+We use the classical translation principle. Compare
+Bernstein and Gelfand \cite[Theorem~4.1 and Remark~4.2(a),
+pp.~268--269]{BG} for dominant parameters differing by an integral
+weight and with the same stabilizer. The calculation below proves
+the needed rank-one version directly on scalar central characters,
+including the natural inverse needed for the cyclic grading.
+
+\begin{lem}\label{l:eval-translation}
+Write \(C=h^2+2h+4fe\) and let \(\mathcal M_\mu\) be the category
+of \(\s\)-modules on which \(C=\mu^2-1\). If
+\(\mu(\mu+1)\ne0\), tensoring with the two-dimensional simple
+module and taking the summand at \(C=(\mu+1)^2-1\) gives an
+equivalence \(\mathcal M_\mu\to\mathcal M_{\mu+1}\).
+The reverse construction is its inverse. These operations commute
+with additional Lie algebra actions commuting with \(\s\).
+\end{lem}
+\begin{proof}
+Let \(E=\C^2\) have the standard ordered weight basis. On
+\(M\otimes E\), \(M\in\mathcal M_\mu\), put
+\[
+ A=\begin{pmatrix} h+1&2f\\ 2e&1-h\end{pmatrix}.
+\]
+Direct multiplication gives \(A^2=\mu^2\), and the diagonal
+Casimir is \(\mu^2+2A\). For \(\epsilon=\pm1\) the projection
+\(P_\epsilon=(1+\epsilon A/\mu)/2\) therefore selects character
+\((\mu+\epsilon)^2-1\). Denote its image by
+\(T^\epsilon_\mu M\).
+
+Assume \(\mu(\mu+\epsilon)\ne0\). In \(M\otimes E\otimes E\)
+write \(\sigma\) for interchange of the last two factors. The
+operator for the second translation equals
+\[
+             A_{13}+2\sigma-1,\qquad
+             A_{13}=\sigma A_{12}\sigma .
+\]
+Indeed the contribution of the middle \(E\) is
+\(h\otimes h+2f\otimes e+2e\otimes f=2\sigma-1\) on the two
+standard copies. The composite
+\(T^{-\epsilon}_{\mu+\epsilon}T^\epsilon_\mu M\) is the space
+of vectors \(w\) satisfying
+\[
+   A_{12}w=\epsilon\mu w,\qquad
+   (A_{13}+2\sigma-1)w=-\epsilon(\mu+\epsilon)w .
+\]
+Projection to \(M\otimes\bigwedge^2 E\) is injective there.
+In its kernel \(\sigma w=w\), so the equations imply
+\(2(\epsilon\mu+1)w=0\).
+
+For surjectivity take the inclusion of the alternating summand
+and then apply \(P_\epsilon\) on the first two factors. This
+preserves the total Casimir \(\mu^2-1\), hence lands in the
+composite above. Following by alternating projection gives
+\((1+\epsilon/\mu)/2\) times the identity, since the normalized
+partial trace of \(A\) over \(E\) is \(1\). This scalar is
+nonzero. Identifying \(\bigwedge^2E\) with the trivial module
+gives a natural isomorphism to \(M\). Both choices of sign give
+the two inverse identities, and all formulas commute with extra
+actions.
+\end{proof}
+
+\begin{prop}\label{p:eval-translation}
+Suppose the active points are a single orbit of size \(s=N\ge2\),
+all of length one, with prescribed common character
+\[
+                   c=(k+\tfrac12)^2-1,\qquad k\in\NN .
+\]
+Allow further matrix factors invariant with their labels under
+\(\mu_s\). For every integer \(d_0\) with
+\(N+1\le d_0\le 2N-1\) and every full
+level-zero coset the simple affine weight modules with these
+primitive data, least positive shift \(s\), growth dimension
+\(d_0\) and all multiplicities infinite have isomorphism degree
+equality of reals at \(d_0=N+1\) and \(E_0\) otherwise.
+This holds also with injectivity of every real root imposed.
+\end{prop}
+\begin{proof}
+The upper bounds follow from \cite[Theorem~6.1]{D}.
+For the lower bounds take the coefficient family of
+\cite[Theorem~1.1]{C} at growth \(d_0-1\) on the given active
+points. Its character \(-3/4\) corresponds to \(\mu=1/2\).
+Subtract from the desired horizontal representative the sum
+of the highest weights of the matrix factors and \(Nk\).
+Use this adjusted coset for the starting family. Keep the degree
+offset fixed.
+
+At every active point apply \(k\) positive translations of
+Lemma~\ref{l:eval-translation}. At each step use the same standard
+model at all points. The projections at different points commute.
+The equivalence preserves simplicity, and each standard tensor
+changes the horizontal coset by one modulo \(2\Z\).
+It also preserves growth. Indeed in a tensor with a fixed
+finite-dimensional module words of length \(n\) applied to any
+fixed finite list of vectors lie in the original word span of
+length \(n\) on their finitely many coefficients, tensored with
+the finite space. This bounds growth from above on the simple
+summand. The inverse translations give the reverse bound.
+
+Each single raising or lowering and each active real-root mode
+is injective on the initial coefficient by
+\cite[Theorem~1.1]{C}. On a standard tensor such an operator
+becomes \(X\otimes1+1\otimes Y\) with \(X\) injective and \(Y\)
+nilpotent. Any kernel vector would be killed by
+\(X^m\otimes1\) for \(Y^m=0\). This proves injectivity on the
+tensor and its translated summand. In particular all active
+points remain active, with the prescribed ordinary ideal by
+\cite[Lemma~2.1]{D}.
+
+Extend the initial rotation \(J\) by permuting the new standard
+copies with their points. The product of the projections
+commutes with the extended rotation. Thus the translated
+coefficient \(W\) carries the same cyclic action, with \(J^s=1\).
+Every rotation intertwining two such coefficients must preserve
+the active point set, so belongs to \(\mu_s\). This also proves
+that the stabilizer is exactly \(\mu_s\). An intertwiner
+respecting \(J\) extends by tensoring and restriction to the
+images. The inverse construction recovers it up to the natural
+identifications of Lemma~\ref{l:eval-translation}. Those
+identifications commute with rotation, since the alternating
+contractions are identical at all points. A twist in \(\mu_s\)
+can always be removed by a power of the target \(J\).
+
+At least one horizontal weight of \(W\) has infinite dimension.
+Otherwise all horizontal weights would remain finite on the
+inverse finite tensors and their summands, contradicting the
+starting family. Some eigenvalue of \(J\) occurs infinitely
+often there. The injective operators \(et^j,ft^j\) shift
+horizontal weight by \(2,-2\), respectively, and the cyclic
+residue by \(j\). Choosing \(j\) arbitrarily, and taking two
+opposite horizontal steps when necessary, gives infinite
+multiplicity at every weight in every residue.
+
+Restore the finite matrix factors with their permutation action.
+The highest tensor is fixed by \(J\), and taking its simultaneous
+highest space recovers the active module with its \(J\)-action.
+Matrix units give simplicity. The same commuting nilpotent
+argument preserves real-root injectivity. The loop summand
+with degree \(n\) taken from the \(J\)-eigenspace of eigenvalue
+\(\exp(2\pi\mathrm i n/s)\) now has the required support and
+multiplicities. Apply \cite[Theorems~1.1 and~4.1]{L},
+\cite[Theorem~5.2]{P} and \cite[Proposition~4.2]{G}.
+This gives the prescribed ideal, period and growth. The
+intertwiner comparison above and \cite[Theorem~4.1]{L}
+give exactly the original affine isomorphism test.
+
+Both directions use Borel operations on coefficient tables with
+the cyclic operator. Each projection is a fixed polynomial in
+action matrices with fixed scalar denominators. In a fixed
+enumeration of its columns retain successive independent
+columns and recover coordinates by finite minors. For bases
+adapted to weights and characters use homogeneous input vectors
+and project also by the cyclic averages. The inverse projections,
+the common highest space of the matrix factors and the
+alternating contractions use the same finite linear algebra.
+Thus the reductions of \cite[Theorem~1.1]{C} transfer to the
+new loop families.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{t:both}]
+Apply Proposition~\ref{p:higher} if there is a higher jet
+and Proposition~\ref{p:multi} for several ordinary orbits.
+For one ordinary orbit use Proposition~\ref{p:eval-minimum}
+at the minimum and Proposition~\ref{p:eval-translation}
+in case \textup{(c)}. The upper comparisons were recorded in
+Section~1.
+\end{proof}
+
+\begin{thebibliography}{LLS}
+
+\bibitem[BG]{BG} J. N. Bernstein and S. I. Gelfand,
+\emph{Tensor products of finite and infinite dimensional
+representations of semisimple Lie algebras},
+Compositio Math. \textbf{41} (1980),
+\href{https://www.numdam.org/item/CM_1980__41_2_245_0/}{245--285}.
+\bibitem[C]{C} \emph{Fixed periods and growth for simple rank-one
+loop modules}, companion manuscript, 18 December 2026.
+\bibitem[Cou]{Cou} S. C. Coutinho,
+\emph{\(d\)-Simple rings and simple \(\mathcal D\)-modules},
+Math. Proc. Cambridge Philos. Soc. \textbf{125} (1999),
+\href{https://doi.org/10.1017/S0305004198002965}{405--415}.
+\bibitem[D]{D} \emph{Diagonal weight modules for truncated
+\(\mathfrak{sl}_2\) currents}, companion manuscript, 18 December 2026.
+\bibitem[G]{G} \emph{A growth gap for modules over loop and affine
+Lie algebras}, companion manuscript, 18 December 2026.
+\bibitem[H]{H} \emph{Holonomic modules and the isomorphism problem
+for Weyl algebras}, companion manuscript, 18 December 2026.
+\bibitem[LLS]{LLS} Y. Lequain, D. Levcovitz and J. C. de Souza Junior,
+\emph{\(D\)-simple rings and principal maximal ideals of the Weyl algebra},
+Glasgow Math. J. \textbf{47} (2005),
+\href{https://doi.org/10.1017/S001708950500248X}{269--285}.
+\bibitem[L]{L} \emph{Loop modules with finite jet support},
+companion manuscript, 18 December 2026.
+\bibitem[P]{P} \emph{Nonfaithful simple modules for loop algebras
+and their degree extensions}, companion manuscript, 18 December 2026.
+\bibitem[Z]{Z} \emph{Nonsmooth isomorphism at level zero with prescribed
+commuting shifts}, companion manuscript, 18 December 2026.
+
+\end{thebibliography}
+\end{document}

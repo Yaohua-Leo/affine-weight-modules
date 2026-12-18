@@ -1,0 +1,1555 @@
+% !TeX program = xelatex
+% Self-contained source. No external bibliography or figures.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Tail Hankel determinants and localization for the loop algebra of sl2},
+  pdfsubject={Level-zero real-root kernels, localized simple modules and ordinary subquotients}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\borel}{\mathfrak b}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\Weyl}{\mathcal W_\infty}
+\newcommand{\R}{\mathcal R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\ol}[1]{\overline{#1}}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Ind}{Ind}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Tail Hankel determinants and localization]{Tail Hankel determinants and localization\\
+for the loop algebra of \(\mathfrak{sl}_2\)}
+\date{18 December 2026}
+\subjclass[2020]{17B67, 17B10, 16S32, 03E15}
+\keywords{Loop algebra, weight module, Hankel determinant, localization, Borel reducibility}
+\begin{document}
+\begin{abstract}
+We give a necessary condition for a simple horizontal weight module
+of affine type \(A_1^{(1)}\) at level zero to have a nonzero vector
+killed by all sufficiently high currents of one real-root direction.
+If the horizontal weights are unbounded in that direction, every
+vector is killed by sufficiently far out Hankel minors of the Cartan
+currents. Both the order and the threshold may depend on the vector.
+We also construct simple modules over the enveloping
+algebra of the centreless loop algebra with one lowering operator
+inverted. Isomorphism of arbitrary simple modules over the countable
+Weyl algebra reduces to isomorphism of these localized modules.
+Every real-root current acts injectively. Nevertheless, on restriction
+to the ordinary loop algebra these modules have neither simple
+submodules nor simple quotients. We compute the successive quotients
+of their filtration by horizontal weights. With a suitable choice of
+oscillators we also obtain the reduction for the localized affine
+algebra with the degree derivation. The ordinary affine restrictions
+remain reducible.
+\end{abstract}
+\maketitle
+
+\section{Two questions at level zero}
+
+Work over \(\C\) with algebraic vector spaces. Write
+\[
+ L=\mathfrak{sl}_2\otimes\C[t,t^{-1}],\qquad
+ \g=L\rtimes\C d,\qquad B=U(L)[f_0^{-1}].
+\]
+Our convention is \(x_i=x\otimes t^i\), with
+\[
+ [d,x_i]=ix_i,\quad [e_i,f_j]=h_{i+j},\quad
+ [h_i,e_j]=2e_{i+j},\quad [h_i,f_j]=-2f_{i+j}.
+\]
+Thus \(\g\) is the quotient of the affine algebra by its centre.
+The \(e_i\)'s commute among themselves, as do the \(f_i\)'s and
+the \(h_i\)'s. The localization defining \(B\) is the ordinary Ore
+localization. Indeed \(\ad f_0\) is locally nilpotent on \(U(L)\),
+so commuting sufficiently large powers of \(f_0\) past each element
+gives both Ore conditions. The PBW filtration shows there are no
+zero divisors. Giving a \(B\)-module amounts to making \(f_0\)
+bijective on an \(L\)-module.
+
+We first ask what the existence of a vector killed by a tail of
+the \(e_i\)'s entails. By a horizontal weight we mean an eigenvalue
+of \(h_0\). In a coset of \(2\Z\) we use the order transported from
+\(\Z\). We require no bound on the dimensions of the weight spaces.
+
+\begin{thm}\label{thm:tail}
+Let \(V\) be a simple \(h_0\)-weight module for \(L\) or for \(\g\),
+with horizontal weights unbounded above. If \(e_m v=0\) for all
+sufficiently large \(m\) on some nonzero \(v\), then for every
+\(w\in V\) there are \(r,M\ge1\) such that
+\begin{equation}\label{eq:tail}
+ \det(h_{M+a_i+c_j})_{1\le i,j\le r}\,w=0
+             \qquad(a_i,c_j\in\NN).
+\end{equation}
+For \(f_m\) in place of \(e_m\), assume the weights unbounded below.
+Both assertions have a negative-tail version.
+\end{thm}
+
+In particular the theorem applies on every full affine weight coset.
+The minors in \eqref{eq:tail} act on the module itself. Vanishing
+after specialization at scalar characters of the Cartan currents
+would give less information. We will also need a version that tests
+the kernels only near a prescribed sequence of positive integers.
+
+Our second question is whether a construction with unrestricted
+oscillator input and injective real-root operators can be transferred
+from \(B\) to ordinary simple modules. We first omit the derivation.
+Write \(\Weyl\) for the complex Weyl algebra on countably many pairs,
+using only finite words and sums.
+
+\Needspace{10\baselineskip}
+\begin{thm}\label{thm:model}
+For each \(\lambda\in\C\) there is a Borel assignment
+\(M\mapsto V(M)\) from simple \(\Weyl\)-modules to simple
+\(B\)-modules such that
+\begin{enumerate}
+\item the horizontal support is \(\lambda+2\Z\), every multiplicity
+is \(\aleph_0\), and every \(e_i,f_i\) is injective,
+\item \(V(M)\simeq V(M')\) if and only if \(M\simeq M'\),
+\item the restrictions to \(L\) have no simple submodules and no
+simple quotients.
+\end{enumerate}
+In particular eventual equality of sequences of real numbers
+reduces to isomorphism of the localized simple modules.
+\end{thm}
+
+The three assertions are closely related. Vanishing of lowering
+minors on a simple localized quotient would force their orders
+to grow too quickly under a quadratic polynomial in a coefficient
+variable. This proves localized simplicity. For the ordinary
+restriction we compute the subquotients between consecutive
+horizontal cuts in Theorem~\ref{thm:layers}. They are induced
+from explicit modules for the commuting Cartan currents. This
+computation and a variant of Theorem~\ref{thm:tail} enter the proof
+of part~(3).
+
+\begin{thm}\label{thm:graded}
+Let \(B_d=U(\g)[f_0^{-1}]\) and fix \(\lambda,\eta\in\C\).
+The reduction from simple \(\Weyl\)-modules in
+Theorem~\ref{thm:model} also holds for simple \(B_d\)-modules
+with weight support
+\[
+                (\lambda+2\Z)\times(\eta+\Z)
+\]
+on \((h_0,d)\), all weight multiplicities \(\aleph_0\), and
+all real-root currents injective. The resulting modules restrict to
+\(\g\)-modules which
+are reducible and have no simple submodules.
+\end{thm}
+
+Theorem~\ref{thm:graded} requires a separate proof of simplicity.
+We give it in Section~\ref{sec:graded} using homogeneous quadratic
+expressions in the currents. Neither reduction gives an \(E_1\)
+lower bound for ordinary simple affine weight modules at level zero.
+
+\subsection*{Comparison with earlier constructions}
+Futorny's imaginary Verma module is free on its negative PBW
+part, and is irreducible precisely at nonzero level
+\cite[Proposition~1 and Theorem~1(i), pp.~214, 216]{F}.
+For induction from Heisenberg modules of nonzero level, see
+Bekkert, Benkart, Futorny and Kashuba
+\cite[Lemma~5.3 and Theorem~5.6]{BBFK} and the general result
+of Guerrini, Kashuba, Morales, de Oliveira and Santos
+\cite[Theorem~3.3]{GKM}. In particular the high-mode argument of
+\cite[Lemma~3.4, p.~8]{GKM} uses nonzero central charge. Our
+Cartan currents commute. A relation among large translates now
+produces the determinantal condition of Theorem~\ref{thm:tail}.
+For a scalar rank computation on a prescribed imaginary top,
+compare \cite[Corollary~15.7]{Supp}.
+
+The differential operators below extend the first free field
+formulas in \cite[Proposition~3.2 and Theorems~3.3, 3.5,
+pp.~486--487]{FGM}. For twisted localization of the reduced
+imaginary Verma module at level zero compare
+\cite[\S6.2, p.~501]{FGM}. We specify the parameter convention
+and check the ordinary simplicity criterion for that model in
+Section~\ref{sec:reduced}. Our input
+has a nontrivial action of the positive horizontal root currents
+on the coefficient space and a polynomial variable in the
+zero-mode derivative. We use no twisting functor. The strict
+filtration in Theorem~\ref{thm:layers} concerns this particular
+realization.
+
+\section{A relation among translates}\label{sec:tail}
+
+For a sequence of commuting operators \(A_i\), write
+\[
+       \Delta_A(m;\mathbf a,\mathbf c)
+          =\det(A_{m+a_i+c_j})_{1\le i,j\le r}.
+\]
+The order is \(r\). An empty determinant is the identity. In each
+of the two versions of the next lemma, vanishing at one order
+implies vanishing at every larger order by Laplace expansion.
+
+\begin{lem}\label{lem:adj}
+Suppose a finite list of vectors \(u_0,\ldots,u_{r-1}\) satisfies
+\[
+                      \sum_{j=0}^{r-1} A_{m+j}u_j=0.
+\]
+If this holds for all \(m\ge M\), then
+\(\Delta_A(M;\mathbf a,\mathbf c)\) kills every \(u_j\) for
+all nonnegative lists of length \(r\).
+Alternatively, fix \(b_k\to+\infty\). If the relation holds for
+\(m=b_k+i\) eventually in \(k\) for each fixed \(i\in\Z\), then
+\(\Delta_A(b_k;\mathbf a,\mathbf c)\) kills every \(u_j\)
+eventually for each pair of fixed integer lists of length \(r\).
+\end{lem}
+\begin{proof}
+Take the indicated row shifts and multiply the equations by the
+adjugate matrix. This proves the assertion for columns
+\(0,\ldots,r-1\). For arbitrary nonnegative columns,
+\(\det(z_i^{c_j})\) is a polynomial multiple of
+\(\det(z_i^{j-1})\), since it vanishes on every diagonal \(z_i=z_l\)
+with \(i\ne l\). Apply this identity with \(z_i\) the forward shift
+in row \(i\), acting on \(\prod_i A_{m+a_i}\) as a function of
+the row indices. Only finitely many shifts occur. For integer
+columns one may first add a common constant to the columns and
+subtract it from the rows.
+\end{proof}
+
+\begin{prop}\label{prop:block}
+In Theorem~\ref{thm:tail} one may fix any \(b_k\to+\infty\) and
+ask only that \(e_{b_k+i}v=0\) eventually for each fixed \(i\in\Z\).
+The conclusion becomes the following condition. For each \(w\)
+there is \(r\ge1\) such that
+\begin{equation}\label{eq:block}
+      \Delta_h(b_k;\mathbf a,\mathbf c)w=0
+           \quad\text{eventually for each fixed pair of integer
+           lists of length } r.
+\end{equation}
+The threshold may depend on the lists. The version with \(f\)
+and a lower unboundedness assumption holds as well.
+\end{prop}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail} and Proposition~\ref{prop:block}]
+Let \(T\) consist of all vectors with the prescribed kernel
+property. It is stable under the subalgebra generated by all
+\(e_i,h_i\), together with \(d\) when present. Indeed a fixed
+Cartan current shifts the index occurring in the kernel test by
+a fixed integer, and \([e_n,d]=-ne_n\). Denote this subalgebra
+by \(\borel^+\). Induction gives a surjection
+\[
+        \Ind_{\borel^+} T
+         =\C[f_i:i\in\Z]\otimes T\longrightarrow V .
+\]
+Here and below induction is to the algebra under consideration.
+The horizontal weights of \(T\) are unbounded above since only
+lowerings are added. The sum of the weight spaces of \(T\) above
+a threshold separating two of its weights is a proper nonzero
+\(\borel^+\)-submodule. By PBW its induction is still a proper
+nonzero submodule. Thus the surjection to the simple \(V\) has
+nonzero kernel, disjoint from \(T\).
+
+Choose a nonzero kernel element \(w\) of least maximal polynomial
+degree \(p\ge1\). Let \(w_p\) be its leading part and \(I\) the
+finite set of all lowering indices occurring in \(w\).
+For a test index \(m\) sufficiently
+far out, \(e_m\) kills all coefficients of \(w\). Commuting to
+the right gives
+\begin{equation}\label{eq:pbw}
+ e_m w=\sum_{i\in I}h_{m+i}\partial_i w
+      -\sum_{i,j\in I} f_{m+i+j}\partial_i\partial_j w ,
+\end{equation}
+where \(h_{m+i}\) acts on coefficients and \(\partial_i\) is
+differentiation in \(f_i\). The second sum uses ordered pairs.
+Both sums have degree at most \(p-1\), so \(e_mw=0\). The second
+sum can still have degree \(p-1\), but its displayed lowering
+indices lie outside \(I\). Projecting onto the monomials in \(I\)
+of degree \(p-1\) gives
+\[
+                    \sum_{i\in I} h_{m+i}\partial_i w_p=0.
+\]
+This use of a fresh variable is related to the separation in
+\cite[Lemma~5.8, p.~494]{FGM}. Some derivative is nonzero. Read
+one monomial coefficient of the list of derivatives, translate
+the least index to zero and fill any gaps with zero vectors.
+Lemma~\ref{lem:adj} gives the desired determinants on a nonzero
+vector of \(T\).
+
+The vectors satisfying the determinantal condition form a linear
+subspace, by increasing orders and thresholds. It is stable under
+all \(h_i\), and under \(d\) when present, since each determinant
+is homogeneous in loop degree. To commute an order \(r+1\)
+determinant past \(e_j\) or \(f_j\), place the root operator on
+the left. A set of selected rows contributes an iterated
+commutator with index \(j\) plus the sum of the selected entries'
+indices. For two or more selected rows, interchanging the columns
+assigned to the first two of them preserves that sum and reverses
+the sign. These terms cancel. The remaining terms have on the
+right either the full determinant or a minor of order \(r\).
+They kill a vector satisfying the condition at order \(r\).
+Thus the subspace is a nonzero submodule, proving the result.
+The other cases follow from the automorphisms interchanging
+\(e,f\) and negating \(h\), or reversing the loop indices and
+negating \(d\).
+\end{proof}
+
+\begin{cor}\label{cor:pulse}
+Suppose a simple \(L\)-module with horizontal weights has a nonzero
+vector \(v\) and a sequence \(b_k\to+\infty\) such that for every
+fixed \(i\in\Z\), eventually
+\[
+              f_{b_k+i}v=0,\qquad h_{b_k+i}v=-\delta_{i0}v .
+\]
+Then the horizontal weights are bounded below.
+\end{cor}
+\begin{proof}
+Otherwise Proposition~\ref{prop:block} applies. For any order,
+take the rows \(0,1,\ldots,r-1\) and columns \(0,-1,\ldots,1-r\).
+The determinant takes \(v\) to \((-1)^r v\) for large \(k\).
+\end{proof}
+
+\section{Currents with an oscillator coefficient space}\label{sec:action}
+
+\subsection*{The Weyl input}
+Use generators \(D_j,X_j\) for \(j\ge1\) with
+\([D_i,X_j]=\delta_{ij}\) and all other brackets zero. In the
+construction fix positive integers \(b_k\to+\infty\) and a simple
+\(\Weyl\)-module \(N\) satisfying
+\begin{equation}\label{eq:mark}
+     2D_{b_k+i}v=\delta_{i0}v
+        \quad\text{eventually in }k\quad(v\in N,\ i\in\Z).
+\end{equation}
+Here the threshold may depend on \(v,i\).
+By choosing the sequence we can encode any simple Weyl input.
+We adapt the shifted polynomial factors of
+\cite[Proposition~3.1]{Iso}, reserving growing blocks.
+For example choose \(b_k=10^k\), and on the union of the intervals
+\([b_k-k,b_k+k]\) use the polynomial module with
+\[
+      X_j=x_j,\qquad D_j=\frac{\partial}{\partial x_j}
+                       +\tfrac12\mathbf1_{\{b_k:k\ge1\}}(j).
+\]
+Use the infinitely many remaining indices, in order, for any
+simple \(\Weyl\)-module \(M\). Take the tensor product of these
+two spaces as \(N=N(M)\). Differentiating a maximal monomial in
+the added variables isolates a nonzero constant with coefficient
+in \(M\). Simplicity of \(M\) and multiplication by the added
+variables then give simplicity of \(N\). Condition~\eqref{eq:mark}
+holds since only finitely many variables occur in each polynomial.
+The joint kernel of the added derivatives after subtraction of
+their constants recovers \(M\). In particular
+\[
+                  N(M)\simeq N(M')\quad\Longleftrightarrow\quad
+                  M\simeq M'.
+\]
+There is no simultaneous diagonalizability assumption on the
+number operators. The classification in \cite[\S3.1 and
+Theorem~5]{FGMZ} concerns Weyl modules with such weight
+decompositions.
+
+\subsection*{The coefficient representation}
+Set \(A=\C[u_1,u_2,\ldots]\otimes N\) and \(W=\C[s]\otimes A\).
+Define
+\[
+ H_j=2D_j,\qquad H_{-j}=u_j\quad(j>0),\qquad H_0=\lambda+2s .
+\]
+Let \(T\) shift a polynomial \(P(s)\) to \(P(s-1)\).
+Define commuting polynomials \(p_n\) in the \(X_j\)'s by
+\[
+ \sum_{n\ge0}p_n x^n=\exp\!\left(\sum_{j\ge1}X_jx^j\right),
+                 \qquad p_n=0\quad(n<0).
+\]
+The coefficient of each power is a finite polynomial. With
+\(\mathrm{wt}(\alpha)=\sum_{j\ge1}j\alpha_j\), put
+\begin{equation}\label{eq:J}
+ J_i=\sum_\alpha\frac{(-2)^{|\alpha|}}{\alpha!}
+               p_{\mathrm{wt}(\alpha)-i}\partial_u^\alpha ,
+                  \qquad K_i=TJ_i .
+\end{equation}
+Here \(\alpha\) ranges over finitely supported multi-indices of
+nonnegative integers. Only finitely many terms act on any vector.
+
+\begin{lem}\label{lem:coeff}
+The \(H_i,K_j\) give a simple representation of
+\(\borel^+=\langle h_i,e_i:i\in\Z\rangle\) on \(W\), by
+\(h_i\mapsto H_i,\ e_i\mapsto K_i\). Moreover \(J_0\) is bijective and
+\[
+ \bigcap_{i>0}\ker K_i=\C[s]\otimes N,\qquad
+ \ker(K_0-1)\cap\bigcap_{i>0}\ker K_i=N .
+\]
+\end{lem}
+\begin{proof}
+All \(J_i\) commute. For \(j>0\), differentiating the exponential
+gives \([D_j,p_n]=p_{n-j}\). Commuting \(u_j\) through the
+derivatives gives \([H_{-j},J_i]=2J_{i-j}\). Together with
+\([s,T]=T\) these identities yield \([H_j,K_i]=2K_{i+j}\)
+for all \(j\). Also \(J_0-1\) lowers the \(u\)-degree, so \(J_0\)
+has an inverse on finite polynomials.
+
+On the \(u\)-free part, \(J_i=p_{-i}\). For a polynomial of positive
+maximal \(u\)-degree \(q\), choose the greatest index \(l\) occurring
+in its degree \(q\) part. The degree \(q-1\) component of \(J_l\)
+on it is \(-2\partial_{u_l}\) of that leading part. Terms with
+one derivative in a smaller index have zero coefficient, and
+terms with more derivatives have lower degree. This proves the
+first kernel assertion and shows that every nonzero submodule
+meets that kernel. There \(K_0-1=T-1\) lowers positive polynomial
+degree in \(s\) by one, with nonzero leading coefficient.
+We obtain the second assertion and a nonzero constant in \(N\).
+On these constants \(K_{-i}=p_i\), \(i>0\). The coefficients of
+the formal logarithm recover each \(X_i\) from \(p_1,\ldots,p_i\).
+The positive \(H_i\) supply the derivatives \(D_i\). Simplicity
+of \(N\), followed by multiplication by \(s\) and the \(u_i\),
+proves the claim.
+\end{proof}
+
+\subsection*{A Laurent variable}
+Consider
+\[
+       V=\C[y_i:i\in\Z\setminus\{0\}]
+                        \otimes\bigoplus_{n\in\Z}z^n W .
+\]
+Write \(Z\) for the shift \(z^n\mapsto z^{n+1}\). Use
+\[
+ F_0=Z,\qquad \partial_0(z^n w)=z^{n-1}(s+n)w,\qquad
+ F_i=y_i,\qquad \partial_i=\partial_{y_i}\quad(i\ne0).
+\]
+The operators \(F_i,\partial_i\) satisfy the Weyl relations.
+Every \(H_j\) and every \(Z^{-1}K_j\) commutes with every
+\(F_i,\partial_i\). Indeed, moving \(\partial_0\) past
+\(Z^{-1}K_j\) changes the exponent by \(-1\) on one side and
+shifts \(s\) by \(-1\) on the other.
+
+\begin{prop}\label{prop:action}
+The following formulas define a \(B\)-module on \(V\).
+\begin{equation}\label{eq:action}
+ \begin{split}
+ f_m&=F_m,\\
+ h_m&=H_m-2\sum_{i\in\Z}F_{m+i}\partial_i,\\
+ e_m&=Z^{-1}K_m+\sum_{i\in\Z}H_{m+i}\partial_i
+                    -\sum_{i,j\in\Z}F_{m+i+j}\partial_i\partial_j .
+ \end{split}
+\end{equation}
+On a monomial of \(y\)-degree \(q\) at exponent \(n\), the
+horizontal weight is \(\lambda-2(n+q)\). Every \(e_i,f_i\)
+is injective.
+\end{prop}
+\begin{proof}
+Every sum in \eqref{eq:action} is finite on each vector. We
+explain why the PBW formulas hold with these choices of operators.
+First take ordinary polynomial variables in all indices, including
+zero, and coefficients in the left regular module of
+\(U(\borel^+)\). In the induced \(L\)-module, commuting the currents
+to the right gives \eqref{eq:action} with the coefficient generators
+\(h_m,e_m\) in place of \(H_m,Z^{-1}K_m\). In particular the
+second-order term is the one in \eqref{eq:pbw}.
+
+In each bracket, after placing the derivatives on the right, the
+coefficient of a fixed derivative monomial is a finite polynomial
+in the multiplication operators with coefficients in
+\(U(\borel^+)\). Indeed every contraction in a product of two
+summands differentiates the unique possible multiplication
+variable of the second summand and forces the contracted index.
+The remaining indices belong to the fixed derivative monomial.
+The coefficient identities follow by applying the bracket to
+polynomial monomials with coefficient \(1\), in increasing order
+of degree. They therefore hold for the commuting Weyl and
+coefficient actions used here. Since \(F_0\) is bijective the
+action extends to \(B\).
+
+The formula for \(h_0\) gives the weight assertion. Injectivity
+of the lowerings is immediate. In polynomial degree in \(s\),
+the largest increase in \(e_m\) is two. For \(m\ne0\) the leading
+map is \(-F_m Z^{-2}\) from the term \(-F_m\partial_0^2\).
+For \(m=0\), the terms \(H_0\partial_0-F_0\partial_0^2\) give
+leading map \(Z^{-1}\). All other terms increase the degree by
+at most one. These leading maps are injective.
+\end{proof}
+
+In particular \(f_0e_0\) increases the \(s\)-degree by two on
+every nonzero vector. There is no nonzero vector with finite
+orbit span under this single operator. In examples where the
+operator is locally finite and invertible, polynomial interpolation
+on a finite orbit span gives stability under its inverse, and
+hence under \(f_0^{-1}=e_0(f_0e_0)^{-1}\). The calculation above
+explains why that argument is unavailable here.
+
+Since a simple module for a countable-dimensional algebra is
+cyclic, \(N\) has at most countable dimension. Each horizontal
+label in \(\lambda+2\Z\) occurs with multiplicity \(\aleph_0\),
+already by the powers of \(s\).
+
+\section{Simplicity after adjoining the inverse}\label{sec:local}
+
+For \(0\ne v\in N\) and \(P\in\C[s]\), write \(v_n(P)=z^n P(s)v\).
+One has
+\begin{equation}\label{eq:zero}
+   e_0 v_n(P)=v_{n-1}\big((s+n)(s+\lambda+1-n)P(s)+P(s-1)\big).
+\end{equation}
+For each fixed \(i\), \(m=b_k+i\) and \(k\) sufficiently large,
+put \(\epsilon=\delta_{i0}\). Formula~\eqref{eq:action} gives
+\begin{equation}\label{eq:high}
+ \begin{split}
+ h_m v_n(P)&=\epsilon v_n(P)-2 F_m v_{n-1}((s+n)P),\\
+ e_m v_n(P)&=\epsilon v_{n-1}((s+n)P)
+                   -F_m v_{n-2}((s+n)(s+n-1)P).
+ \end{split}
+\end{equation}
+
+\begin{lem}\label{lem:cyclic}
+Every \(v_0(1)\) with \(0\ne v\in N\) generates \(V\) over \(B\).
+\end{lem}
+\begin{proof}
+All \(v_n(1)\) are available by \(Z^{\pm1}\). Fix a sufficiently
+large \(m=b_k\). The first line of \eqref{eq:high} gives
+\(F_m v_{n-1}(s+n)\). Formula~\eqref{eq:zero} gives a monic
+quadratic coefficient, which we may multiply by \(F_m\).
+Together with \(F_m v_n(1)\) and shifts by \(Z^{\pm1}\) these
+vectors supply \(F_m v_j(P)\) for all polynomials of degree at
+most two and every \(j\). Subtracting the correction in the
+second line of \eqref{eq:high} now gives a linear coefficient
+without \(F_m\). Formula~\eqref{eq:zero} gives all polynomials
+by degree induction.
+
+Consider the \(w\in A\) for which every \(z^n\C[s]w\) belongs
+to the generated module. This subspace is stable under \(H_i\)
+for \(i\ne0\), by subtracting the \(\partial_0\) term in \(h_i\).
+It is stable under \(J_i\) by subtracting the derivative terms
+in \(e_i\), since translation of polynomials is bijective.
+Starting with \(v\), the positive \(H_i\) and negative \(J_i\)
+generate \(N\) as in Lemma~\ref{lem:coeff}. The remaining
+variables are obtained by multiplication.
+\end{proof}
+
+\subsection*{Orders of lowering determinants}
+In a \(B\)-module let \(r(w)\) be the smallest order \(r\ge0\)
+such that
+\begin{equation}\label{eq:r}
+        \Delta_F(b_k;\mathbf a,\mathbf c)w=0
+       \quad\text{eventually for every fixed pair of integer
+       lists of length }r .
+\end{equation}
+If no such order exists put \(r(w)=\infty\). Thus \(r(w)=0\)
+exactly when \(w=0\). By Laplace expansion the order of a sum is
+at most the maximum of the orders, with equality if they differ.
+
+\begin{lem}\label{lem:order}
+The finite-order vectors form a \(B\)-submodule. For fixed \(m\)
+one has
+\[
+ r(Z^{\pm1}w)=r(w),\qquad r(h_mw)\le r(w),\qquad
+                         r(e_mw)\le r(w)+1 .
+\]
+\end{lem}
+\begin{proof}
+All lowerings commute, and \(Z\) is invertible. The commutator
+of \(h_m\) with a determinant replaces one row at a time by its
+translate by \(m\), with coefficient \(-2\).
+For a polynomial \(P\) in the \(F_i\) put \(P_i=\partial P/\partial F_i\)
+and similarly \(P_{ij}\). For a determinant \(P=\Delta_F\) one has
+\begin{equation}\label{eq:cofactor}
+ [e_m,P]=\sum_i P_i h_{m+i}-\sum_{i,j}F_{m+i+j}P_{ij}
+        =\sum_i P_i h_{m+i}=\sum_i h_{m+i}P_i .
+\end{equation}
+Indeed the double sum vanishes by interchanging the columns of
+the two differentiated rows. The two selected indices have the
+same sum after the interchange. This also allows moving the
+Cartan operators to the left. In that last ordering the cofactors
+act first, so a determinant of order \(r(w)+1\) kills \(e_mw\)
+eventually. No uniform bound for the moving vector \(h_{m+i}w\)
+is required.
+\end{proof}
+
+\begin{prop}\label{prop:noorder}
+In any nonzero simple \(B\)-quotient \(Q\) of \(V\), every nonzero
+vector has infinite order.
+\end{prop}
+\begin{proof}
+Otherwise Lemma~\ref{lem:order} gives finite order on all of \(Q\).
+Use a bar for the image of a specified source vector. We claim
+that for \(w=v_n(P)\) with \(\ol w\ne0\),
+\begin{equation}\label{eq:growth}
+                  r(\ol{\partial_0 w})>r(\ol w).
+\end{equation}
+Here \(\partial_0\) acts only before projection. Suppose instead
+\(r(\ol{\partial_0 w})\le r=r(\ol w)\). For every sufficiently
+large fixed \(m=b_p\), \eqref{eq:high} gives
+\[
+                    e_m w=\tfrac12(1+h_m)\partial_0 w .
+\]
+Thus \(r(e_m\ol w)\le r\). For an order \(r\) determinant
+\(D=\Delta_F(b_k;\mathbf a,\mathbf c)\) both terms of
+\([e_m,D]\ol w\) vanish for large \(k\). In \eqref{eq:cofactor}
+use the ordering with the Cartan currents on the right.
+At the entry of index \(j=b_k+a_i+c_l\), one has
+\[
+        h_{m+j}\ol w=\mathbf1_{\{m+a_i+c_l=0\}}\ol w
+                         -2F_{m+j}\ol{\partial_0 w}.
+\]
+The sum of the correction terms is a sum of order \(r\)
+determinants with one row translated by \(m\), applied to
+\(\ol{\partial_0 w}\). It vanishes for large \(k\).
+
+Given any two lists of length \(r-1\), append a column \(c_*\)
+distinct from all existing columns. Choose the fixed marked \(m\)
+large enough to avoid the finitely many equalities involving
+an old row. Append the row \(a_*=-m-c_*\). Only the new corner
+now has scalar coefficient one. Its cofactor on \(\ol w\)
+vanishes eventually. This contradicts minimality of \(r\),
+including when the cofactor is the empty determinant.
+This proves \eqref{eq:growth}.
+
+Since \(Z\partial_0v_n(P)=v_n((s+n)P)\) and \(Z\) preserves order,
+multiplication of the displayed coefficient by \(s\) strictly
+increases the order whenever the previous image was nonzero.
+By Lemma~\ref{lem:cyclic}, \(\ol{v_0(1)}\ne0\). The images of
+\(v_0(1),v_0(s),v_0(s^2)\) therefore have strictly increasing
+orders. Any monic quadratic coefficient increases the first
+order by at least two. But \(Z e_0\) gives such a quadratic by
+\eqref{eq:zero} and increases order by at most one.
+\end{proof}
+
+\begin{thm}\label{thm:local}
+The \(B\)-module \(V\) is simple. With \(\lambda\) and the sequence
+\((b_k)\) fixed, the construction preserves and reflects isomorphisms
+of inputs satisfying \eqref{eq:mark}.
+\end{thm}
+\begin{proof}
+By cyclicity a proper submodule lies in a maximal one \(S\).
+For \(w\in S\), every fixed \(a\in\Z\) and all large \(k\),
+the equation for \(h_{b_k+a}\) gives in the simple quotient
+\[
+              \sum_j F_{b_k+a+j}\ol{\partial_j w}=0 .
+\]
+Indeed \(H_{b_k+a}\) acts as \(\delta_{a0}\) on all coefficients
+in \(w\). There are only finitely many \(j\) for this fixed \(w\).
+Lemma~\ref{lem:adj}, after translating the first index and filling
+gaps, gives finite order for every displayed coefficient.
+Proposition~\ref{prop:noorder} makes all of them zero. Thus the
+derivatives preserve \(S\). Formula~\eqref{eq:action} now gives
+stability under \(H_i\) and \(K_i\), using \(Z\) for the latter.
+If \(S\ne0\), differentiate in a maximal \(y\)-monomial and use
+\(h_0\) to isolate one exponent. Lemma~\ref{lem:coeff} gives the
+whole copy of \(W\). The powers of \(Z\) and multiplication by
+the \(F_i\) then give \(S=V\), a contradiction.
+
+For an intertwiner \(G\) between two models, the same calculation
+in the target gives
+\[
+        \sum_j F_{b_k+j}(G\partial_j-\partial_jG)w=0
+                                         \quad(k\gg0).
+\]
+The finite list of coefficients is independent of \(k\), so the
+distinct fresh multiplication variables separate them. It follows
+that \(G\) respects the derivatives and all coefficient operators.
+The common kernel of the \(\partial_i\), \(i\ne0\), at horizontal
+label \(\lambda\) recovers \(W\) at Laurent exponent zero.
+Lemma~\ref{lem:coeff} recovers the constants \(N\), with their
+actions of \(D_i\) and \(X_i\). Conversely a Weyl intertwiner extends
+coefficientwise. Every \(L\)-isomorphism between the restrictions
+already respects \(Z^{-1}\), so it gives the same criterion.
+\end{proof}
+
+\section{The ordinary subquotients}\label{sec:layers}
+
+For the rest of the paper use the integer subscript \(a\) on \(V\)
+for the horizontal label \(\lambda-2a\). Let
+\[
+ S_b=U(L)\sum_{a>b}V_a,\qquad
+ \hh=\bigoplus_{i\in\Z}\C h_i,\qquad
+ \borel^-=\hh\oplus\bigoplus_{i\in\Z}\C f_i .
+\]
+Define the \(\borel^-\)-module
+\[
+ \R_b=\C[c_{-1},c_{-2},\ldots]\otimes N,\qquad
+ f_i=0,\quad h_i=c_i ,
+\]
+where for \(j>0\) the operator \(c_{-j}\) is multiplication,
+\(c_j=-2D_j\), and \(c_0=\lambda-2b\).
+
+\begin{thm}\label{thm:layers}
+For every \(b\in\Z\),
+\begin{equation}\label{eq:layer}
+        S_{b-1}/S_b\simeq \Ind_{\borel^-}^{L}
+                              (\R_b\oplus\R_b).
+\end{equation}
+The \(S_b\) form a strictly decreasing chain of nonzero proper
+ordinary submodules, with union \(V\) and intersection zero.
+The formula for the successive quotients and strictness hold even
+if the Weyl input is only assumed nonzero.
+\end{thm}
+
+To compute the lowest horizontal space of \(V/S_b\) put
+\[
+                C_b=V_b\big/\sum_{j\in\Z} e_j V_{b+1}.
+\]
+Indeed the denominator equals \(S_b\cap V_b\). In PBW order with
+the \(e_i\)'s on the left, a word taking any \(V_a\) for \(a>b\)
+to \(V_b\) must involve a raising. The converse inclusion is
+immediate. The denominator is stable under \(\hh\).
+
+\subsection*{Generators of the lowest space}
+Write \(q(w)\) for the class of \(z^b w\) in \(C_b\), \(w\in W\).
+Put
+\[
+                     \tau=s+b+1,\qquad \rho=s+\lambda-b .
+\]
+We first show that the two copies of \(N\) represented by
+\(q(v),q(sv)\) generate \(C_b\) under the negative Cartan currents.
+
+\begin{lem}\label{lem:upper}
+There is a surjection of \(\hh\)-modules
+\(\R_b\oplus\R_b\to C_b\) taking the two constant copies of \(N\)
+to \(q(v)\) and \(q(sv)\), respectively.
+\end{lem}
+\begin{proof}
+First generate under all of \(\hh\). Use induction on \(y\)-degree
+to see that \(q(W)\) generates. Let \(Y\) be a monomial of degree
+\(p>0\) and take a factor \(y_i\) of \(Y\). Modulo the
+\(\hh\)-submodule generated by lower degrees,
+\[
+    h_i\big((Y/y_i) z^{b+1-p} w\big)
+       \equiv -2Yz^{b-p}(s+b+1-p)w.
+\]
+The left side belongs to that submodule. In
+\(e_0(Yz^{b+1-p}w)\), the terms still of degree \(p\) are
+\[
+       Yz^{b-p}\big(K_0 w+
+                (s+b+1-p)(s+\lambda-b-p)w\big).
+\]
+Here the two mixed derivative terms contribute
+\(-2p(s+b+1-p)w\) inside the parentheses before collecting
+coefficients. The whole expression has zero class. The terms
+divisible by \(s+b+1-p\) have just been handled, and \(K_0=TJ_0\)
+is bijective. This proves the first generation assertion.
+
+For \(w\in W\), the equations for \(e_j z^{b+1}w\) and
+\(h_j z^b\tau w\) in \eqref{eq:action} give
+\begin{equation}\label{eq:basic}
+  2q(K_j w)+q(\tau H_jw)+h_j q(\tau w)=0,\qquad
+                    q(K_0 w)+q(\tau\rho w)=0.
+\end{equation}
+The second equality is the case \(j=0\) of the first.
+We reduce by \(u\)-degree. For \(i>0\) the first equality at
+\(j=-i\) expresses \(q(\tau u_i w)\) through coefficients of
+degree at most that of \(w\), since \(J_{-i}\) never increases
+\(u\)-degree. The second equality applied to \(u_i w\) handles
+\(q(K_0u_iw)\). Because
+\(K_0u_i=u_iK_0-2K_{-i}\) and \(K_0\) is bijective with inverse
+preserving the degree bound, this handles every \(q(u_iw)\).
+It remains to generate from \(q(\C[s]\otimes N)\).
+
+On the latter space, for \(j>0\) the first equation gives
+\(h_j q(\tau w)=-q(\tau H_jw)\), since \(J_j\) kills the
+\(u\)-free part. The second equation expresses
+\(q(Tw)=-q(\tau\rho w)\) there. As \(T\) commutes with these
+\(H_j\), it follows that \(h_jq(w)=-q(H_j w)\) on the entire
+\(u\)-free part. Finally
+\[
+             q\big((\tau\rho P(s)+P(s-1))v\big)=0
+                       \qquad(v\in N).
+\]
+The polynomial in parentheses has degree \(\deg P+2\) and the
+same leading coefficient as any nonzero \(P\). This leaves
+the generators \(q(v),q(sv)\) and proves the lemma.
+\end{proof}
+
+\subsection*{Two separating maps}
+For the reverse inequality we extend polynomial coefficients
+temporarily to the ring
+\[
+          \K=\C[s,(s+n)^{-1}:n\in\Z]\subset\C(s).
+\]
+Both translations by one preserve this ring. Thus the formulas
+of Section~\ref{sec:action} apply with
+\(W^\circ=\K\otimes A\) in place of \(W\), giving a module
+\(V^\circ\) containing \(V\). No infinite sum in the variables
+\(y_i,u_j\) is introduced.
+
+\begin{lem}\label{lem:projection}
+Put \(R_i=J_0^{-1}J_i\). There exists a \(\K\)-linear map
+\(\pi_s:W^\circ\to\K\otimes\R_b\), equal to the natural inclusion
+on \(\K\otimes N\), such that
+\begin{equation}\label{eq:projection}
+       \pi_s H_i+c_i\pi_s=2\rho\,\pi_s R_i,\qquad
+                  \pi_s J_0=\pi_{s-1}.
+\end{equation}
+In the last identity the index \(s-1\) means substitution into
+the coefficient map on \(A\), followed by \(\K\)-linear extension.
+\end{lem}
+\begin{proof}
+All \(R_i\) commute, \(R_0=1\), and for \(j\ne0\)
+\[
+              [H_j,R_i]=2(R_{i+j}-R_iR_j).
+\]
+Append polynomial variables \(c_{-j}\), \(j>0\), to the source
+as well. The operators
+\[
+              U_j=u_j+c_{-j}-2\rho R_{-j}\qquad(j>0)
+\]
+commute by the symmetry of this bracket. Their leading terms in
+\(u\)-degree are multiplication by \(u_j\). Hence the spaces
+\(U^\alpha(\K\otimes\R_b)\), with the coefficient space placed in
+degree zero in the \(u\)'s, form a direct sum equal to the enlarged
+source. Indeed their leading monomials give independence and
+finite downward elimination gives spanning. Project onto the
+summand for \(\alpha=0\) and restrict to the original source.
+This proves the negative-index equations of \eqref{eq:projection}.
+For \(i>0\), \(H_i-2\rho R_i\) commutes with all \(U_j\) and acts
+on the \(u\)-free part by \(2D_i=-c_i\). The zero-index equation
+is \(H_0+c_0=2\rho\). Finally
+\[
+ J_0\big(u_j+c_{-j}-2(\rho-1)R_{-j}\big)
+                 =\big(u_j+c_{-j}-2\rho R_{-j}\big)J_0.
+\]
+Since \(J_0\) is the identity on the \(u\)-free part, the two
+projections give the last identity of \eqref{eq:projection}.
+\end{proof}
+
+\begin{lem}\label{lem:lower}
+The surjection in Lemma~\ref{lem:upper} is an isomorphism.
+\end{lem}
+\begin{proof}
+The image of the linear map
+\[
+        \K\longrightarrow\K,\qquad P\longmapsto
+                            \tau\rho P(s)+P(s-1)
+\]
+meets \(\C+\C s\) only in zero. If \(P\) has a pole, take its
+rightmost one. Its translate by \(+1\) is a pole of \(P(s-1)\)
+which the first term cannot cancel. For a nonzero polynomial,
+the degree goes up by two. We can therefore choose two linear
+functionals \(\mu_0,\mu_1\) on \(\K\), vanishing on the image
+and dual to \(1,s\) on their span. Extend them coefficientwise
+to \(\K\otimes\R_b\).
+
+For any horizontal index \(a\), \(V^\circ_a\) is freely generated
+over the polynomial algebra in \(h_j\), \(j\ne0\), by the vector
+space \(z^a W^\circ\). To see this, the highest \(y\)-degree
+component of a product \(h_{j_1}\cdots h_{j_p}\) on \(z^a w\)
+is
+\[
+        (-2)^p y_{j_1}\cdots y_{j_p} z^{a-p}
+                     \prod_{l=0}^{p-1}(s+a-l)w .
+\]
+The coefficient product is a unit in \(\K\). Distinct monomials
+separate leading components, and finite degree induction proves
+spanning. This is a statement over \(\C\) with the whole space
+\(W^\circ\) used for generators.
+
+For either \(\mu\), prescribe \(\ell(z^b w)=\mu\pi_s w\) and
+extend to \(V^\circ_b\) by \(\ell h_j=c_j\ell\). This is possible
+by freeness and commutativity. For \(w\in W^\circ\), eliminate
+the \(F_j\)-term of \(e_j z^{b+1}w\) using \(h_j z^b\tau w\).
+The result is
+\begin{align*}
+ \ell(e_j z^{b+1}w)
+ &=\mu\big(\pi_s K_j w+
+           \tfrac12\tau(\pi_s H_j w+c_j\pi_s w)\big)\\
+ &=\mu\big(P(s-1)+\tau\rho P(s)\big)=0,\qquad
+                          P(s)=\pi_s R_j w .
+\end{align*}
+The last line uses \(K_j=TJ_0 R_j\) and
+\eqref{eq:projection}, with the translation applied also to the
+coefficients of \(w\). Now commute \(e_j\) past any product of
+Cartan currents using \([e_j,h_i]=-2e_{i+j}\). The same vanishing
+holds on all of \(V^\circ_{b+1}\), by the generation just proved.
+Restricting to polynomial coefficients gives two \(\hh\)-maps
+from \(C_b\) to \(\R_b\). Their pair takes \(q(v)\) to \((v,0)\)
+and \(q(sv)\) to \((0,v)\). It is the required left inverse.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:layers}]
+The image of \(V_b\) in \(V/S_b\) is \(C_b\), killed by every
+\(f_j\), and generates \(S_{b-1}/S_b\). Thus the calculation of
+\(C_b\) gives a surjection from the induced module in
+\eqref{eq:layer}. It is injective on the inducing space.
+If there were a nonzero kernel, take a nonzero element of least
+maximal degree in the PBW variables \(e_i\). This degree is
+positive. Apply \(f_m\) with \(m\) sufficiently negative. It
+lowers the degree and therefore kills the element by minimality.
+As in \eqref{eq:pbw}, project the part of degree one less onto
+the monomials using only the original indices. The result is
+\[
+                     -\sum_i c_{m+i}\partial_{e_i}w_{\rm top}.
+\]
+The negative \(c_{m+i}\) here are distinct multiplication
+variables absent from all original coefficients. Thus every
+derivative of the leading part is zero, a contradiction.
+
+Every successive quotient is nonzero. The union is \(V\)
+because vectors have finite horizontal support. For the
+intersection, now use the marked simple input.
+For every nonzero \(L\)-submodule \(S\) one has
+\begin{equation}\label{eq:saturation}
+                    \bigcup_{k\ge0}F_0^{-k}S=V .
+\end{equation}
+Indeed the union is a \(B\)-submodule by Ore localization, and
+Theorem~\ref{thm:local} applies. If the intersection of the
+\(S_b\)'s were nonzero, it would contain \(z^k v\) for some
+\(k\ge0\) and fixed \(0\ne v\in N\), by \eqref{eq:saturation}.
+This contradicts its nonzero image in \(C_k\).
+\end{proof}
+
+\section{Simple submodules and simple quotients}\label{sec:none}
+
+\begin{thm}\label{thm:none}
+With the marked simple input, the restriction of \(V\) to \(L\)
+has neither a simple submodule nor a simple quotient. In particular
+it is not finitely generated over \(U(L)\).
+\end{thm}
+\begin{proof}
+Every nonzero submodule meets every \(S_b\), by applying a
+sufficiently large power of the injective \(F_0\) to one of its
+nonzero vectors. A simple submodule would lie in their intersection.
+
+Suppose \(Q=V/S\) is a nonzero simple \(L\)-quotient.
+Since \(V\) is reducible, \(S\ne0\), and \eqref{eq:saturation}
+implies that \(F_0\) acts locally nilpotently on \(Q\).
+Choose \(v\in N\) such that some \(v_n(P)\) survives in \(Q\).
+Such a choice is possible. If all these vectors for all \(v,n,P\)
+vanished, the formulas for \(h_{-i}\) would yield all the
+\(u\)-variables by subtracting the \(F_{-i}\partial_0\) corrections
+on the known vectors. The \(f_i\)'s would then give all of \(V\).
+
+The spaces
+\[
+                   I_n=\{P\in\C[s]:v_n(P)\in S\}
+\]
+increase with \(n\), since \(F_0=Z\). Their union contains \(1,s\).
+Once both are present, \eqref{eq:zero} followed by \(F_0\)
+gives all polynomials by degree induction. Let \(b\) be the
+greatest \(n\) with \(I_n\ne\C[s]\) and write \(q_P=\ol{v_b(P)}\)
+in \(Q\). Put \(\tau=s+b+1\) and \(\rho=s+\lambda-b\).
+By \eqref{eq:zero} on \(v_{b+1}(P)\),
+\[
+                      q_{P(s-1)}=-q_{\tau\rho P}.
+\]
+Thus the \(q_{\tau P}\) span the same nonzero space as all \(q_P\).
+For \(m=b_k+i\) with \(i\) fixed and \(k\) sufficiently large,
+apply both equations of \eqref{eq:high} to \(v_{b+1}(P)\).
+As that vector has zero image, they give
+\[
+  f_m q_{\tau P}=0,\qquad
+  F_m\ol{v_{b-1}((s+b)\tau P)}=\delta_{i0} q_{\tau P}.
+\]
+Using the first line of \eqref{eq:high} at \(b\) now yields
+\(h_m q_{\tau P}=-\delta_{i0} q_{\tau P}\).
+Corollary~\ref{cor:pulse} forces the horizontal weights of \(Q\)
+to be bounded below.
+
+Let the lowest horizontal label of \(Q\) be \(\lambda-2l\).
+Its space is a simple module over the commuting \(h_i\). In fact
+it is killed by all \(f_i\), so PBW returns any vector in it to
+that space using just the Cartan currents. It is therefore
+one-dimensional. To see this last fact, a simple module for a
+commutative algebra of countable complex dimension is a field
+quotient. A transcendental element \(x\) in the field would make
+the family \(1/(x-a)\), \(a\in\C\), linearly independent.
+The field must be \(\C\), as in \cite[Lemma~1]{FGMZ}.
+
+The lowest space is a quotient of \(C_l\simeq\R_l\oplus\R_l\)
+by Lemma~\ref{lem:lower}. Yet \(\R_l\) has no one-dimensional
+Cartan quotient. Any such quotient gives a linear functional
+nonzero on some constant \(w\in N\), since multiplication by
+the negative \(c_i\)'s generates \(\R_l\) from those constants.
+Choose \(m=b_k\) with \((2D_m-1)w=0\). The character of \(h_m\)
+would be \(-1\) since \(h_m=-2D_m\) there. The functional would
+then kill \((2D_m-1)X_m w=2w\), a contradiction.
+This excludes simple quotients. Every nonzero finitely generated
+module has a maximal proper submodule, proving the last assertion.
+\end{proof}
+
+\section{The parameter and its Borel coding}
+
+\begin{proof}[Proof of Theorem~\ref{thm:model}]
+Use \(N=N(M)\) from Section~\ref{sec:action} and take the
+corresponding \(V\). Proposition~\ref{prop:action} and
+Theorems~\ref{thm:local} and~\ref{thm:none} give the algebraic
+claims. For measurability, code representations in a fixed
+countable basis by the column-finite matrices of countably many
+generators. Each column belongs to the countable union of
+finite-dimensional coordinate spaces, with its usual Borel
+structure. The defining relations are Borel in these codes.
+Simplicity is a Borel condition as well, as in
+\cite[Lemma~2.1]{Iso}.
+
+For completeness, a nonzero simple module over a countable-dimensional
+complex algebra has scalar commutant. Its endomorphism division
+algebra embeds linearly in the cyclic module by evaluation at a
+cyclic vector, and the preceding argument with \(1/(x-a)\) applies
+to each endomorphism. For independent \(v_1,\ldots,v_p\), the
+algebra orbit of \((v_1,\ldots,v_p)\) in the direct sum of \(p\)
+copies is the whole sum. Otherwise this finite semisimple sum
+would admit a nonzero homomorphism to the simple module killing
+the orbit, contradicting independence. Conversely this property
+on initial basis segments implies simplicity. For each such
+segment test whether each elementary target belongs to the span
+of its images under finite words. These are countably many
+finite-rank tests and countable unions of such tests.
+
+Give the added variables, the \(u_i,y_i\) and \(s\) their
+monomial bases and use the Laurent basis indexed by \(n\).
+Every column of \eqref{eq:J} and \eqref{eq:action} requires only
+finite operations on columns of the input. The fixed choices of
+indices and bases give a Borel map.
+
+To see the stated lower bound explicitly we recall the family
+of \cite[Lemma~3.3]{Iso}. For \(a=(a_i)_{i\ge1}\in\C^\N\)
+take the direct limit \(M_a\) of
+\(\C[x_1,\ldots,x_n]\) under multiplication by
+\(1+a_{n+1}x_{n+1}\) at the next step. Use ordinary
+multiplication and differentiation. Each nonzero vector and
+each target lie in a common finite prefix, which is simple over
+the corresponding finite Weyl algebra. Equal tails identify the
+limits. Conversely an isomorphism takes the reference tensor
+to a nonzero vector with only finitely many changed factors in
+the target. For \(i\) beyond that prefix,
+\[
+                   (1+a_i x_i)\partial_{x_i}-a_i
+\]
+kills the source tensor and gives the constant \(a'_i-a_i\)
+on the target reference factor \(1+a'_ix_i\). Thus
+\[
+              V(M_a)\simeq V(M_{a'})
+                       \quad\Longleftrightarrow\quad
+              a_i=a'_i\text{ for all sufficiently large }i .
+\]
+Use the basis \(1+a_ix_i,x_i,x_i^2,\ldots\) in the \(i\)-th
+factor. The tensor basis is indexed by finitely supported choices
+and the entries are Borel in \(a\). Restricting to real parameters
+proves the assertion.
+\end{proof}
+
+Embedding each binary sequence in the Cantor set by ternary
+digits \(0,2\) gives the usual equivalence relation \(E_1\)
+on \((2^\N)^\N\), which compares the entries for eventual
+equality. By Kechris and Louveau \cite[Theorem~4.2,
+p.~239]{KL}, isomorphism on the indicated localized class
+cannot reduce to the orbit relation of a Borel action of a
+Polish group.
+
+\section{Adjoining the degree derivation}\label{sec:graded}
+
+Use the repetition
+\[
+ \widehat V=\bigoplus_{l\in\Z} V\,t^l,\qquad
+ x_i(w\,t^l)=(x_i w)t^{l+i},\qquad d(w\,t^l)=(\eta+l)w\,t^l .
+\]
+This is the loop construction of Elduque and Kochetov
+\cite[Definition~3.1]{EK} for the trivial quotient of \(\Z\).
+For the additional issue of graded simplicity see
+\cite[Proposition~3.9 and Example~3.10]{EK}.
+The inverse of \(f_0\) preserves each exponent. The horizontal
+filtration persists in this construction. We will choose the oscillator input
+so that, on each fixed \(w\), high positive homogeneous elements
+can move \(w\,t^l\) to \(w\,t^{l+n}\) for every sufficiently
+large \(n\). In the evaluation setting of \cite[Lemma~4.1]{Zero},
+a row Casimir gives shifts on the whole space. Here the operators
+will depend on a bound for the polynomial degrees in a finite
+list of vectors.
+
+\subsection*{Matrix power sums}
+
+For scalar generalized power sums, Etingof and Rains
+\cite[Proposition~3.1]{ER} characterize finite generation by a
+common-zero condition. In the scalar case of the next lemma
+the condition follows by grouping equal nonzero coordinates
+and using a Vandermonde matrix. We need matrix coefficients
+which need not commute, and a Noetherian module assertion.
+
+\begin{lem}\label{lem:matrix}
+Let \(A_1,\ldots,A_p\) be complex \(d_0\times d_0\) matrices such
+that every nonempty subset sum is invertible. For
+\(R=\C[x_1,\ldots,x_p]\), let \(D\) be the unital algebra generated
+by
+\[
+                    M_m=\sum_{i=1}^p x_i^m A_i\qquad(m\ge1).
+\]
+Then \(R^{d_0}\) is Noetherian as a left \(D\)-module.
+The same conclusion holds over a quotient of \(R\) with the
+induced matrices.
+\end{lem}
+\begin{proof}
+It suffices to prove the assertion over the coordinate ring of
+each closed algebraic subset of \(\C^p\), by Noetherian induction
+on closed subsets. For a reducible set the coordinate ring embeds
+in the direct sum of the coordinate rings of its components.
+Assume then that the set is irreducible and use \(R\) for its
+coordinate ring. Discard coordinates identically zero and merge
+equal coordinates, adding the corresponding matrices. Denote
+the distinct remaining coordinate functions by
+\(\beta_1,\ldots,\beta_l\) and their matrices by \(A'_i\).
+The assertion is immediate for \(l=0\). The ring \(R\) is a
+finite module over its subring \(S\) generated by the elementary
+symmetric polynomials in the \(\beta_i\), since each \(\beta_i\)
+is integral over \(S\) and these elements generate \(R\).
+
+We first find a matrix \(P\) with nonzero determinant such that
+\(SP\subset D\) on this set. Choose a point where the \(\beta_i\)
+are pairwise distinct and nonzero. There are one-variable
+polynomials \(g_j\) taking the value \(\delta_{ij}\) at the
+chosen value of \(\beta_i\). For positive integers \(m_j\),
+alternate over the assignments of the exponents in the product
+\[
+ \sum_{\sigma\in\mathfrak S_l}\mathrm{sgn}(\sigma)
+      \prod_{j=1}^{l}
+          \left(\sum_i g_j(\beta_i)\beta_i^{m_{\sigma(j)}} A'_i\right).
+\]
+Every factor is a linear combination of positive power sums.
+In the expansion only assignments of distinct indices survive,
+so this expression equals
+\[
+ \det(\beta_i^{m_j})_{i,j}\,
+ \sum_{\pi\in\mathfrak S_l}\mathrm{sgn}(\pi)
+                    \prod_{j=1}^l \big(g_j(\beta_{\pi(j)}) A'_{\pi(j)}\big) .
+\]
+All matrix products keep the indicated order. At the chosen point
+the second factor is \(A'_1\cdots A'_l\), which is invertible.
+Take \(m_j=j\) to obtain \(P\). Multiplying the first determinant
+by any symmetric polynomial gives a linear combination of
+alternants with positive exponents, by expanding in monomials and
+alternating. Thus \(SP\subset D\).
+
+Let \(U\subset R^{d_0}\) be a \(D\)-submodule. The \(S\)-module
+\(W=SU\) is finite, so choose generators \(u_1,\ldots,u_k\)
+from \(U\). Then
+\[
+     DPW\ \subseteq\ \sum_i D u_i\ \subseteq\ U\ \subseteq\ W .
+\]
+The first inclusion uses \(SP\subset D\). Scalar multiplication
+by \(S\) commutes with \(D\), so \(W\) is stable under \(D\)
+and \(DPW\) under \(S\). Since \(P\) acts injectively on \(W\),
+it acts bijectively over the fraction field of \(S\). Hence a
+nonzero \(f\in S\) satisfies \(fW\subseteq DPW\). If \(f\) is
+a unit there is nothing further to show. Otherwise the ascending
+chain of \(S\)-submodules
+\(\{v\in R^{d_0}:f^j v\in W\}\) stabilizes, say at \(j=a\).
+Consequently
+\[
+               W\cap f^{a+1} R^{d_0}\subseteq f W .
+\]
+It follows that \(W/DPW\) is a \(D\)-subquotient of
+\((R/(f^{a+1}))^{d_0}\).
+
+This last module is Noetherian over \(D\) by induction. Indeed
+the zero set of \(f\) is proper. The radical of the ideal
+\((f^{a+1})\) has a power contained in that ideal, by finite
+generation. Filter the quotient by powers of its nilradical.
+Each factor before taking \(d_0\) copies is finite over the
+coordinate ring of the zero set. With \(d_0\) copies it is
+therefore a quotient of a finite sum of the modules in the
+induction hypothesis, because scalar multiplication commutes
+with every matrix. This also explains the assertion about
+arbitrary quotient rings. Now \(U/\sum_i D u_i\) is Noetherian
+and \(U\) is finitely generated over \(D\), as required.
+\end{proof}
+
+\subsection*{A finite identity on symmetric polynomials}
+
+Fix \(r=1\) or \(2\) and an upper bound \(Q\) on the number of
+variables. For \(0\le q\le Q\), on symmetric Laurent polynomials
+in \(x_1,\ldots,x_q\) let
+\begin{equation}\label{eq:omega}
+ \Omega_m p=
+  2\sum_{i<j}\big((x_i x_j^r)^m+(x_j x_i^r)^m\big)
+              \big(2p-p_{i\to j}-p_{j\to i}\big).
+\end{equation}
+Here \(p_{i\to j}\) denotes substitution of \(x_j\) for \(x_i\)
+in \(p\).
+
+\begin{lem}\label{lem:omega}
+For every sufficiently large \(n\) there is an identity
+\[
+      \Omega_n=\sum_{\mathbf m} a_{\mathbf m}
+                          \Omega_{m_1}\cdots\Omega_{m_k},
+      \qquad k\ge2,\quad m_j>0,\quad \sum_j m_j=n,
+\]
+simultaneously for \(0\le q\le Q\). The sum is finite.
+For any positive integer \(c\) the same identity holds after
+multiplying all the subscripts by \(c\).
+\end{lem}
+\begin{proof}
+Record the values of \(p\) at lists formed by repeating the
+\(q\) indeterminates with multiplicities
+\(\nu=(\nu_1,\ldots,\nu_q)\), \(\nu_i\ge0,\ \sum\nu_i=q\).
+The list with all multiplicities one records \(p\) itself.
+Formula~\eqref{eq:omega} acts on this finite vector of values
+by a polynomial matrix \(M_m\). In row \(\nu\), sum over
+ordered pairs of distinct indices \(i,j\) in
+\(I=\{i:\nu_i>0\}\). The summand on a column of values \(v\) is
+\begin{equation}\label{eq:row}
+    2(x_i x_j^r)^m\nu_i\nu_j
+       (2v_\nu-v_{\nu-\varepsilon_i+\varepsilon_j}
+                    -v_{\nu+\varepsilon_i-\varepsilon_j}),
+\end{equation}
+where \(\varepsilon_i\) is the \(i\)-th coordinate vector.
+Only subsets of \(I\) occur as column supports.
+
+In the diagonal block on the rows with support exactly \(I\),
+each ordered pair has a constant matrix coefficient of
+\((x_i x_j^r)^m\) which is positive definite for the same
+weighted inner product, with row weights
+\(\prod_{l\in I}\nu_l^{-1}\).
+Indeed, fix all other multiplicities and put \(a=\nu_i+\nu_j\).
+Let \(\nu_i\) run from \(1\) to \(a-1\).
+After multiplication by the row weights the form in
+\eqref{eq:row} is a positive multiple of the tridiagonal form
+with diagonal \(2\), adjacent entries \(-1\) and zero boundary
+values. This form is a sum of squared successive differences.
+Terms that lose an index belong to smaller supports and give
+the zero boundary convention in this block.
+
+Take the block sum of the matrices for all \(q\le Q\) and let
+\(D\) be their unital algebra. Consider matrices whose entries
+in a row with support \(I\) belong to
+\[
+             R_I=\C[x_i x_j^r:i,j\in I,\ i\ne j].
+\]
+These form a left \(D\)-module since the supports of the
+columns used in that row are subsets of \(I\). Filter it by
+requiring the rows on successively larger support sizes to
+vanish, beginning with the smallest. On the successive factors
+left multiplication uses only the diagonal blocks just described.
+Each column in such a block is Noetherian by
+Lemma~\ref{lem:matrix}, applied first with independent variables
+for the ordered pairs and then with their images in \(R_I\).
+For at most one occupied index the row ring is just \(\C\).
+The finite filtration proves that this left module is
+Noetherian, and so is its submodule \(D\).
+
+Now the ascending chain of left ideals generated by
+\(M_1,\ldots,M_j\) stabilizes. Every later \(M_n\) belongs to
+the left ideal generated by the earlier matrices. Taking the
+homogeneous part of polynomial degree \((1+r)n\) gives a sum
+of products as asserted, with at least two factors. The
+matrix identity applies to the recorded vectors of values.
+Substituting \(x_i^c\) for \(x_i\) in the matrix identity proves
+the last assertion, since this replaces every \(M_j\) by \(M_{cj}\).
+\end{proof}
+
+\subsection*{Homogeneous operators which translate the degree}
+We now specify a wider set of added oscillators for \(N=N(M)\).
+Alternate \(r_k=1,2\), put \(n_k=(1+r_k)^k\), and choose powers
+\(c_k\) of \(1+r_k\) successively so large that
+\[
+             c_k>10(b_{k-1}+1),\qquad
+             b_k=(1+r_k)c_k n_k,\qquad b_0=0 .
+\]
+Here \(c_k\) is a positive integer, independent of the Cartan
+operators used in Section~\ref{sec:layers}. On the integer intervals
+\[
+         [\,c_k/2,\ b_k+c_k/2\,]
+\]
+use \(X_i=x_i,\ D_i=\partial_{x_i}+\frac12\delta_{i,b_k}\).
+At each additional index \(l_k=2b_k\) use
+\(D_{l_k}=-x_{l_k},\ X_{l_k}=\partial_{x_{l_k}}+1\).
+These indices lie strictly between the intervals. Use \(M\) on the
+remaining infinite set of indices. As in Section~\ref{sec:action},
+the joint kernel of all added derivatives after subtracting their
+constants recovers \(M\), and the tensor product is simple.
+Condition~\eqref{eq:mark} holds.
+
+\begin{prop}\label{prop:translate}
+Fix \(w\in V\). For all sufficiently large \(k\) there is a
+homogeneous element of \(U(L)\) of loop degree \(b_k\) that
+acts on \(w\) as the identity. The same element can be used for
+any prescribed finite list of vectors, even from different models
+with these same added indices.
+\end{prop}
+\begin{proof}
+For \(r=r_k\) take the two modes \(m,rm\) of the invariant
+quadratic tensor for \(\mathfrak{sl}_2\), in the normalization
+\[
+       A_m=h_mh_{rm}+2f_m e_{rm}+2 f_{rm}e_m+2h_{(1+r)m}.
+\]
+We use \(m=c_k n_k\), and also products of these expressions
+where the \(m\)'s are positive multiples of \(c_k\) with sum
+\(c_k n_k\). To justify their action choose \(Q\) bounding the
+\(y\)-degrees of the vectors in the list. Choose a bound \(C\)
+on the sum of the absolute values of the \(y\)-indices in any
+one monomial, counted with multiplicity. Increase \(k\) so that
+\(C<c_k/2\), none of the added variables from interval \(k\)
+occurs in any coefficient, and \(c_k\) exceeds the weighted
+\(u\)-degree of every coefficient, with \(u_j\) of weight \(j\).
+
+Consider a factor \(A_m\) after factors of total loop degree
+\(d'\) have acted, starting with \(d'=0\). We verify inductively
+that the same \(y\)-degree bound holds, the sum of absolute
+indices is at most \(C+d'\), and the coefficients in \(z^n W\)
+stay unchanged up to scalar combinations. For an active
+derivative index \(i\), including zero, we have \(i\ge-C\)
+and \(i\le C+d'\). Negative indices can only come from the
+initial monomials. Since
+\(d'+(1+r)m\le b_k\), every \(m+i\) and \(rm+i\) in
+\eqref{eq:action} lies in the added interval strictly below
+\(b_k\). Thus their coefficient Cartan operators act by zero.
+Also \(K_m,K_{rm}\) vanish by \eqref{eq:J}.
+
+Expanding \(A_m\) in \eqref{eq:action}, the single derivatives
+from \(h_mh_{rm}\) cancel those from \(2h_{(1+r)m}\).
+The result is
+\begin{align}
+ A_m&=2\delta_{(1+r)m,b_k}\,\mathrm{Id}\notag\\
+ &\quad+2\sum_{i,j}
+ \big(2F_{m+i}F_{rm+j}-F_m F_{rm+i+j}
+                     -F_{rm}F_{m+i+j}\big)\partial_i\partial_j .
+                                                               \label{eq:quad}
+\end{align}
+The terms with \(i=0\) or \(j=0\) cancel after symmetrizing in
+the two derivative indices. The new indices in the remaining
+terms are positive, and their total contribution to the bound
+on absolute indices is at most the old one plus \((1+r)m\).
+This proves the induction assertions.
+
+Identify a monomial \(y_{i_1}\cdots y_{i_q}\) with the average
+of \(x_1^{i_1}\cdots x_q^{i_q}\) over all permutations of its
+positions. This is an injection into the symmetric Laurent
+polynomials, since the exponents distinguish the monomials
+up to permutation. The second line of \eqref{eq:quad} acts
+exactly as \(\Omega_m\) in \eqref{eq:omega}. Indeed for each
+unordered pair of positions the first term shifts the two
+exponents separately, in both orders. The other terms first
+combine the old exponents at one position and then shift the
+two positions. These are the two substitutions in
+\eqref{eq:omega}. The calculation counts positions also when
+the old exponents coincide.
+
+Apply Lemma~\ref{lem:omega} to \(n_k\) with the scaling
+\(c=c_k\). The identity holds on every \(q\le Q\) for \(k\)
+large. In the single factor \(A_{c_k n_k}\) the scalar in
+\eqref{eq:quad} is two. Every factor occurring in a product of
+length at least two has scalar zero. Writing \(l(\mathbf m)\)
+for the number of entries of \(\mathbf m\), we conclude that
+\[
+        \tfrac12\left(A_{c_k n_k}
+             -\sum_{\mathbf m}a_{\mathbf m}
+                      \prod_{j=1}^{l(\mathbf m)} A_{c_k m_j}\right)
+\]
+is homogeneous of degree \(b_k\) and fixes the prescribed vectors.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graded}]
+Every \(B_d\)-submodule \(U\) of \(\widehat V\) splits along
+the eigenspaces of \(d\), by polynomial interpolation on
+finite sums. If \(0\ne w\,t^a\in U\),
+Proposition~\ref{prop:translate} gives \(w\,t^{a+b_k}\in U\)
+for every sufficiently large \(k\). Fix two consecutive such
+indices. Their \(b_k\)'s are a power of two and a power of three.
+Repeated application of the same two elements gives \(w\,t^n\in U\)
+for all large \(n\), since two coprime positive integers generate
+all sufficiently large integers by nonnegative sums. The space
+\[
+        \{w\in V:w\,t^n\in U\text{ for all sufficiently large }n\}
+\]
+is a \(B\)-submodule, by the degrees of its generators, including
+the degree-zero inverse \(F_0^{-1}\). It is all of \(V\) by
+Theorem~\ref{thm:local}.
+
+To pass from large exponents to all exponents, take a nonzero
+\(v\in N\) constant in the added variables. At every sufficiently
+large exponent \(n\), the space \(U\) contains \(v_0(1)t^n\)
+and \(v_0(s)t^n\). Formula~\eqref{eq:zero} and \(Z^{\pm1}\)
+give all \(v_j(P)t^n\) at that same exponent, for every \(j,P\).
+Whenever \(z^j\C[s]w\,t^n\) is available for all \(j\) and
+\(w\in N\) fixed, the equation for \(h_{-i}\) with its known
+\(F_{-i}\partial_0\) correction gives all
+\(z^j\C[s]H_{-i}w\,t^{n-i}\). Subtracting this and the
+second-derivative term in \(e_{-i}\) gives all
+\(z^j\C[s]p_i w\,t^{n-i}\). In each subtraction the term using
+\(F_{-i}\) is obtained from exponent \(n\) and has the correct
+target exponent. These operations can be iterated.
+The coefficients of the logarithm expressing \(X_l\) in the
+\(p_i\)'s are homogeneous of total index \(l\). Thus we get
+\(z^j\C[s]X_l v\,t^{n-l}\) for every \(l>0\). In particular
+\(X_{l_k}v=v\) gives the desired vectors at all integer exponents
+by choosing \(l_k\) arbitrarily large and \(n\) accordingly.
+Generation over \(B\) by \(v_0(1)\) now yields the full repetition,
+since every word is a sum of homogeneous words. This proves
+simplicity over \(B_d\).
+
+For character twists in the setting of loop modules equipped with
+a specified maximal graded subfield compare
+\cite[Theorem~4.14(iii)]{EK}. Here the common translations give
+an isomorphism test directly.
+An isomorphism of two repetitions has coefficient maps \(G_a\)
+at the individual exponents. For any two exponents \(a,a'\) and
+any \(w\), apply Proposition~\ref{prop:translate} simultaneously
+to \(w,G_aw,G_{a'}w\). The same two positive translations as
+above give \(G_n w=G_a w=G_{a'}w\) for all sufficiently large
+\(n\). Thus the maps give a single \(B\)-isomorphism. Conversely
+each \(B\)-isomorphism extends coefficientwise. Theorem~\ref{thm:local}
+and the recovery of \(M\) give the criterion. Repetition and the
+additional polynomial factors are Borel in the coding of Section~7.
+The support and multiplicities are immediate.
+
+Finally every \(S_b\otimes\C[t,t^{-1}]\) is an ordinary
+\(\g\)-submodule. These form a strict chain with zero intersection
+by Theorem~\ref{thm:layers}. Every nonzero ordinary submodule
+meets every member of the chain by taking a high power of \(f_0\).
+Thus there is no ordinary simple submodule.
+\end{proof}
+
+The distinction between localization and ordinary action is
+essential in both versions. On ordinary simple affine modules
+\cite[Theorem~4.1]{Iso} gives an \(E_1\) lower bound at nonzero
+level. At level zero \cite[Theorem~6.1]{Zero} gives an \(E_0\)
+lower bound, where the entries compared for eventual equality
+are single bits. The \(E_1\) question at level zero with the
+degree derivation remains open here.
+
+\section{The reduced polynomial model and its twist}\label{sec:reduced}
+We include this comparison to distinguish the preceding
+restriction problem from a parameter issue for a different
+realization. The zero-level discussion in
+\cite[Theorem~3.5, p.~487 and \S6.2, p.~501]{FGM}
+uses the reduced module \(M'(\lambda)\). The irreducibility
+sentence in Theorem~6.5(ii) there prints \(M(\lambda)\)
+without the prime, while the subsequent sentence about support
+and multiplicities prints \(M'(\lambda)\). We work directly with
+the reduced model and do not use that irreducibility sentence.
+
+Write \(J=\lambda(h_0)\). For \(a\in\C\) use the Laurent
+exponent convention
+\[
+       P_{a,J}=x_0^a\C[x_0^{\pm1},x_i:i\ne0].
+\]
+With \(\partial_i=\partial/\partial x_i\), the action is
+\begin{align*}
+ f_m&=x_m,\qquad
+ h_m=J\mathbf1_{m=0}-2\sum_i x_{m+i}\partial_i,
+      \qquad d=\sum_i i x_i\partial_i,\\
+ e_m&=J\partial_{-m}
+                -\sum_{i,j} x_{m+i+j}\partial_i\partial_j .
+\end{align*}
+These are the operators on p.~487, applied to formal Laurent
+powers. Pullback by \(\Theta_z\) as defined in
+\cite[(3.1), p.~488]{FGM}, for \(g=f_0\), replaces
+\(\partial_0\) by \(\partial_0-z/x_0\). Thus it gives exponent
+\(a=-z\) under the identification by formal powers, also seen
+from \(\Theta_z(h_0)=h_0+2z\). We distinguish this parameter
+from the exponent in the polynomial notation on p.~499.
+
+\begin{prop}\label{p:reduced}
+As an ordinary loop module, with or without \(d\), \(P_{a,J}\)
+is simple exactly when
+\[
+                J\ne0,\qquad a\notin\Z,\qquad a-J\notin\Z .
+\]
+In that case all real-root currents act injectively, and all
+weights in \((J-2a+2\Z)\times\Z\) occur with multiplicity
+\(\aleph_0\).
+\end{prop}
+\begin{proof}
+For integral \(a\) the ordinary polynomial space is a proper
+submodule. For \(J=0\), send a monomial of total exponent \(q\)
+and weighted degree \(n\) to \(X^q t^n\). The three current
+actions descend to \(t^m X,\ -2t^m X\partial_X,\)
+and \(-t^m X\partial_X^2\), respectively, and \(d\) descends to
+\(t\partial_t\). The map is nonzero, and its kernel contains
+\(x_0^a(x_1x_{-1}-x_0^2)\). Thus the condition \(J\ne0\)
+cannot simply be dropped from the reduced criterion.
+If \(a\notin\Z\) and \(a-J\in\Z\), use
+\[
+            e_0 x_0^q=q(J+1-q)x_0^{q-1}.
+\]
+The vector \(x_0^{J+1}\) is killed and \(x_0^J\) is not locally
+nilpotent for \(e_0\). The locally nilpotent vectors form a
+submodule since \(\ad e_0\) is locally nilpotent.
+
+For \(J\ne0\) the ordinary polynomial representation is simple.
+Indeed choose a nonzero homogeneous polynomial \(P\) of least
+total degree in a nonzero submodule, using \(h_0\) to separate
+degrees. If the degree is positive then \(e_mP=0\) for all
+\(m\). For large \(m\) the variables \(x_{m+i+j}\) are fresh,
+so \(\sum_{i+j=l}\partial_i\partial_j P=0\) at each \(l\).
+Returning to arbitrary \(m\) gives \(J\partial_{-m}P=0\),
+a contradiction. A constant generates by multiplication.
+Inverting \(f_0\) preserves simplicity over the localized algebra
+since a power takes every nonzero vector into the polynomial
+space. Pullback by the localization automorphism preserves this
+simplicity.
+
+At fixed total exponent \(q\in a+\Z\) filter by the total
+polynomial degree \(p\) in variables other than \(x_0\).
+On its \(p\)-th graded piece \(f_0e_0\) acts by
+\[
+                      (q-p)(J+1-q-p).
+\]
+Indeed the terms involving only \(\partial_0\), and the two
+mixed terms with one \(\partial_0\), give that scalar.
+All other terms lower \(p\). Under the stated conditions the
+scalars are nonzero. Every vector is killed by a polynomial
+in \(f_0e_0\) with nonzero constant term, by taking products
+over its finitely many degrees and lower filtration pieces.
+Thus every ordinary submodule is stable under
+\(f_0^{-1}=e_0(f_0e_0)^{-1}\), proving simplicity.
+For \(m\ne0\) the highest filtration term of \(e_m\) on
+the same piece is multiplication by
+\(-(q-p)(q-p-1)x_m x_0^{-2}\), which is injective.
+All \(f_m\) are injective. The monomials
+\(x_0^{q-2}x_i x_{n-i}\) for arbitrarily large \(i\)
+give the multiplicity assertion.
+\end{proof}
+
+For inversion at any \(f_i\), translate the indices by \(i\) on
+the lowerings and by \(-i\) on the raisings. The Cartan modes
+are unchanged, and replacing \(d\) by \(d+i h_0/2\) gives the
+corresponding grading convention up to a scalar shift. This is
+an automorphism of the centreless algebra. The same criterion
+in terms of the formal exponent follows.
+
+\Needspace{20\baselineskip}
+\begin{thebibliography}{FGMZ}
+\raggedright
+\bibitem[BBFK]{BBFK}
+V. Bekkert, G. Benkart, V. Futorny and I. Kashuba,
+\emph{New irreducible modules for Heisenberg and affine Lie algebras},
+\href{https://arxiv.org/abs/1107.0893v2}{arXiv:1107.0893v2}.
+\bibitem[EK]{EK}
+A. Elduque and M. Kochetov,
+\emph{Graded simple modules and loop modules},
+\href{https://arxiv.org/abs/1601.03008v2}{arXiv:1601.03008v2}.
+\bibitem[ER]{ER}
+P. Etingof and E. Rains, with an appendix by M. Feigin,
+\emph{On Cohen--Macaulayness of algebras generated by generalized
+power sums}, \href{https://arxiv.org/abs/1507.07485v1}{arXiv:1507.07485v1}.
+\bibitem[F]{F}
+V. M. Futorny, \emph{Imaginary Verma modules for affine Lie algebras},
+Canad. Math. Bull. \textbf{37} (1994),
+\href{https://doi.org/10.4153/CMB-1994-031-9}{213--218}.
+\bibitem[FGM]{FGM}
+V. Futorny, D. Grantcharov and R. A. Martins,
+\emph{Localization of free field realizations of affine Lie algebras},
+Lett. Math. Phys. \textbf{105} (2015),
+\href{https://doi.org/10.1007/s11005-015-0752-3}{483--502}.
+\bibitem[FGMZ]{FGMZ}
+V. Futorny, D. Grantcharov and V. Mazorchuk,
+\emph{Weight modules over infinite dimensional Weyl algebras},
+\href{https://arxiv.org/abs/1207.5780v2}{arXiv:1207.5780v2}.
+\bibitem[GKM]{GKM}
+M. Guerrini, I. Kashuba, O. Morales, A. de Oliveira and
+F. J. Santos, \emph{Generalized imaginary Verma and Wakimoto modules},
+\href{https://arxiv.org/abs/2201.07617v1}{arXiv:2201.07617v1}.
+\bibitem[Iso]{Iso}
+\emph{The Borel complexity of isomorphism for simple affine weight
+modules}, companion manuscript, 18 December 2026.
+\bibitem[KL]{KL}
+A. S. Kechris and A. Louveau,
+\emph{The classification of hypersmooth Borel equivalence relations},
+J. Amer. Math. Soc. \textbf{10} (1997),
+\href{https://doi.org/10.1090/S0894-0347-97-00221-X}{215--242}.
+\bibitem[S]{Supp}
+\emph{Supports of simple weight modules over affine Kac--Moody
+algebras}, companion manuscript, 17 December 2026.
+\bibitem[Z]{Zero}
+\emph{Nonsmooth isomorphism at level zero with prescribed commuting
+shifts}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

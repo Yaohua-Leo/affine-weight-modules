@@ -1,0 +1,1223 @@
+% !TeX program = xelatex
+% Independent source. No external images or bibliography files.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The Borel complexity of isomorphism for simple affine weight modules},
+  pdfsubject={Commuting shift groups, Polish group orbits and countable-dimensional algebras}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\z}{\mathfrak z}
+\newcommand{\Levi}{\mathfrak l}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\Wt}{S_{\rm fin}}
+\newcommand{\Weyl}{\mathcal W_\infty}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\bp}{\overline p}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ad}{ad}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+
+\title[Isomorphism of simple affine weight modules]{The Borel complexity of isomorphism\\
+for simple affine weight modules}
+\date{18 December 2026}
+\subjclass[2020]{17B67, 17B10, 03E15}
+\keywords{Affine Kac--Moody algebra, weight module, Borel reducibility, localization}
+\begin{document}
+\begin{abstract}
+Fix a complex affine Kac--Moody algebra with its centre and
+degree derivation. On every full root-lattice coset of nonzero
+level, isomorphism of simple weight modules with all multiplicities
+infinite admits a Borel reduction from eventual equality of
+sequences of reals. We can prescribe the entire group of shifts
+commuting with the derived algebra. The construction embeds the
+isomorphism problem for arbitrary simple modules over the countable
+Weyl algebra. We also give upper bounds valid for every unital
+complex algebra of at most countable dimension. Simple-module
+isomorphism lies strictly below the complete \(K_\sigma\) relation,
+and any Polish group orbit relation reducible to it is essentially
+countable. The upper bound applies equally at level zero.
+\end{abstract}
+\maketitle
+\section{Fixed support and fixed multiplicities}\label{sec:intro}
+Let \(\g\) be an indecomposable ordinary affine Kac--Moody algebra
+over \(\C\), twisted or untwisted. We use the loop grading with
+primitive null root \(\delta\), \(\delta(d)=1\), and full Cartan
+\(\h=\h_0\oplus\C c\oplus\C d\). Here \(\h_0\) is the horizontal
+Cartan, \(c\) the centre generator in the loop realization, and
+\(d\) the degree derivation, denoted by \(d'\) in the twisted
+realization of \cite[Chapters~7--8]{Kac}. Set
+\(\g'=[\g,\g]\), \(U=U(\g)\). Use the invariant form on the
+parent algebra and its restriction for horizontal pairings,
+with central term \(m(X,Y)c\) in the bracket of \(Xu^m,Yu^{-m}\).
+All vector spaces and actions are algebraic.
+For a simple weight module \(V\) define
+\[
+ S=\Supp V,\qquad
+ \Wt=\{\nu\in S:0<\dim V_\nu<\infty\}.
+\]
+Write \(D(V)\) for the subgroup of those \(j\in\Z\) for which
+there exists a bijective \(\g'\)-linear shift by \(j\delta\).
+The support consists of the weights occurring in the direct sum
+decomposition into simultaneous \(\h\)-eigenspaces. It lies in a
+coset of the root lattice \(Q=Q_0\oplus\Z\delta\), where \(Q_0\)
+is the horizontal root lattice. Every infinite multiplicity is
+\(\aleph_0\), since a simple module is cyclic. All isomorphisms
+include \(d\) unless restriction is specified.
+
+A Borel reduction from \(E\) to \(F\) is a Borel map preserving
+and reflecting equivalence. Write \(E\le_B F\) for existence of
+such a map, \(E<_B F\) for strict reducibility and \(E\sim_B F\)
+for mutual reducibility. The relation \(E_1\) on \((2^\N)^\N\)
+means equality from some index onwards, each entry being a binary
+sequence. A real, or a complex number, can equivalently be used as
+one entry. A relation is smooth if it reduces to equality on a
+standard Borel space. A Polish group is a separable completely
+metrizable topological group.
+
+\begin{thm}\label{t:boundary}
+\leavevmode
+\begin{enumerate}
+\item On the class \(\Wt\ne\varnothing\), isomorphism is smooth.
+\item Fix \(\lambda(c)\ne0\) and \(s\in\NN=\Z_{\ge0}\). Among
+simple weight modules with
+\[
+             S=\lambda+Q,\qquad \Wt=\varnothing,\qquad D(V)=s\Z
+\]
+there is a Borel reduction from \(E_1\) to isomorphism.
+Consequently isomorphism there admits no Borel reduction to the
+orbit relation of a Borel action of any Polish group on a
+standard Borel space.
+\item For every unital complex algebra \(B\) of at most countable
+dimension, isomorphism of simple \(B\)-modules is Borel and is
+strictly below the complete \(K_\sigma\) relation under Borel
+reducibility. Every Polish group orbit relation as in (2)
+that reduces to simple \(B\)-module isomorphism is essentially
+countable, that is, reducible to a Borel equivalence relation
+with countable classes.
+\end{enumerate}
+\end{thm}
+
+The second assertion excludes classification by countable
+structures in a fixed countable language, by the permutation
+group action on the space of structures. It imposes no restriction
+on a parametrization whose equivalence relation is itself more
+complicated. The third assertion puts a restriction on reductions
+in the other direction. Section~\ref{sec:universal} shows that,
+among simple-module problems, every essentially countable
+relation can already be accommodated by one fixed two-generator
+algebra. These are statements about Borel invariants.
+
+The working note \cite[\S\S2--4]{Iso} contains the obstruction
+in (2), the trace test and the choice of horizontal directions.
+We include proofs. Theorem~\ref{t:hard} extends the construction
+with arbitrary simple Weyl input to \(s=0\) as well as positive
+periods. We also recover a Borel class
+on which the oscillator upper bound applies, and separate the
+zero-level construction in Section~\ref{sec:zero}.
+The general upper bound of Section~\ref{sec:borel} uses only
+countable dimension, the scalar commutant of a simple module,
+and a finite-dimensional subspace selected on open subsets of
+a Polish group. No classification of supports is needed.
+
+\section{Matrix codes and a finite weight}\label{sec:trace}
+For a unital complex algebra \(B\) of at most countable dimension
+use column-finite matrices for a fixed countable algebra basis,
+on a fixed algebraic basis of each nonzero finite or countably
+infinite dimension. Use the Borel structure generated by entries
+and take the disjoint union over dimensions. The product identities
+and the identity action of \(1\) are Borel conditions. For
+\(B=U(\g)\) it suffices to give matrices on a Lie algebra basis
+and check the brackets. For weight modules take the Cartan
+diagonal. These conventions give standard Borel spaces.
+
+\begin{lem}\label{l:coding}
+Simplicity and isomorphism of simple tables are Borel.
+In particular \(D(V)=s\Z\) is a Borel condition.
+A simple affine weight module remains simple on restriction
+to \(\g'\) if and only if \(D(V)=0\).
+\end{lem}
+\begin{proof}
+On a simple module every endomorphism is scalar. Otherwise
+all \(T-z\), \(z\in\C\), for a nonscalar endomorphism \(T\)
+would be invertible and the vectors \((T-z)^{-1}v\) for
+\(v\ne0\) would be independent, by clearing denominators in
+a finite relation. This contradicts countable dimension.
+For independent \(v_1,\ldots,v_m\), the image of
+\(a\mapsto(av_1,\ldots,av_m)\) is all of \(V^m\).
+A proper submodule of that finite semisimple sum would be
+annihilated by a nonzero module map to \(V\), contradicting
+independence. Conversely this prescription of images just
+on initial basis segments implies that every nonzero vector
+generates. For each elementary target tuple test membership in
+successive finite spans of the images of the algebra basis.
+
+For two simple tables \(V,W\) compute a spanning set for the
+annihilator of the first vector in \(V\) by elimination on
+finite algebra spans. An isomorphism exists precisely when
+this annihilator has a common nonzero kernel vector in \(W\).
+This is a countable rank test. On some initial segment of
+\(n\) basis vectors, the stacked matrix must have all \(n\)-row
+minors zero. A nonzero kernel vector gives the image of the
+cyclic vector under an isomorphism, uniquely up to scalar.
+Comparison with the same table with \(d\) replaced by \(d-j\)
+detects \(j\in D(V)\).
+
+If \(P\) is a commuting shift of degree \(s>0\), then \((P-1)V\)
+is a proper nonzero \(\g'\)-submodule, since \(V\) is free over
+\(\C[P,P^{-1}]\) on bases in representative degrees. Conversely
+let \(U'=U(\g')\) and take a nonzero vector \(\sum_i v_i\) in a
+\(\g'\)-submodule having as few degree components as possible.
+Every homogeneous element killing \(v_1\) kills all the \(v_i\)
+by minimality. Thus \(av_1\mapsto av_i\) extends to a well-defined
+homogeneous \(U'\)-endomorphism, since \(U'v_1=V\) by graded
+simplicity. A nonzero such map is invertible. If \(D(V)=0\)
+there can be only one component, and it generates.
+This is also the cyclic grading case of the graded commutant
+argument in \cite[\S\S2--4]{EK}.
+\end{proof}
+
+\begin{rem}\label{r:test}
+The isomorphism test above gives a Borel choice of a normalized
+intertwiner on isomorphic pairs. Take the first finite coordinate
+segment with nonzero kernel and normalize the first nonzero
+coordinate of its unique line. Images of all remaining basis
+vectors follow by expressing them in the cyclic span, using
+the first witnessing finite minors. In the case of simple tables
+we denote the equivalence relation of isomorphism by
+\(\operatorname{Iso}(B)\).
+\end{rem}
+
+\begin{proof}[Proof of Theorem~\ref{t:boundary}(1)]
+Let \(U=U(\g)=\bigoplus_{\gamma\in Q}U_\gamma\) in the root
+grading, and \(A=U_0\). For a fixed \(\nu\in S\), the
+\(A\)-module \(E=V_\nu\) is simple by taking the root-degree
+zero part of \(Uv=V\) for any \(0\ne v\in E\).
+The unique simple quotient of \(U\otimes_A E\) recovers \(V\).
+Indeed the induced module splits into weights with
+\(\nu\)-space \(E\), so every proper submodule misses this
+generating weight and their sum is proper.
+
+If \(E\) is finite dimensional, the trace \(\theta\) on it
+determines \(E\). The image of \(A\) is the full matrix algebra
+by the density argument above. Its trace pairing is nondegenerate,
+so the kernel is \(\{a:\theta(ba)=0\ \forall b\in A\}\).
+The quotient has a unique simple module. For these
+correspondences compare \cite[Lemmas~2.2--2.3]{Mat}.
+Take the least weight in \(\Wt\) in order of squared Euclidean
+norm with lexicographic tie breaking in fixed real coordinates.
+The affine root lattice has finite intersection with every
+bounded set, so a least weight exists. The chosen weight, its
+multiplicity and the trace values on a countable basis of \(A\)
+are Borel in the diagonal Cartan tables. They give the claimed
+complete invariant. See \cite[\S13]{One} for range and multiplicity
+formulas.
+\end{proof}
+
+\section{A family of simple oscillator modules}\label{sec:osc}
+Here and through Section~\ref{sec:hard} let \(k\ne0\).
+Write \(\Pi=\{\alpha_1,\ldots,\alpha_l\}\) for the simple roots
+of the horizontal algebra. Every nonzero integral multiple of
+\(\delta\) is a root, and opposite imaginary spaces pair
+nondegenerately. At level \(k\) choose bases of their actions
+in Weyl pairs
+\[
+  [D_j,X_j]=1,\qquad \deg D_j=b_j,\qquad \deg X_j=-b_j .
+\]
+Distinct pairs commute and the sign of \(b_j\) can be chosen
+in each pair. For each \(n>0\) there is at least one pair of
+absolute degree \(n\) and only finitely many. These facts
+follow from the loop bracket, including in the twisted cases
+\cite[Chapters~7--8]{Kac}. The horizontal Cartan acts on the
+top below by a prescribed weight \(p\) and the derivation has
+spectrum in \(\tau+\Z\).
+
+Let \(\Weyl\) be the complex Weyl algebra on countably many
+pairs of generators, with only finite words and sums. We allow
+arbitrary simple \(\Weyl\)-modules, with no diagonal condition on
+the number operators. Compare \cite[Theorem~5]{Weyl} for the
+subclass of weight modules for those operators. For mixed
+signs see \cite[\S3]{BBFK}. We recall the shifted polynomial
+actions of \cite[\S3]{Iso}, reserving infinitely
+many pairs for an unrestricted module.
+
+\begin{prop}\label{p:osc}
+Fix an integer \(s\ge1\). To every simple \(\Weyl\)-module \(N\) one can
+assign a simple module \(T_s(N)\) of the imaginary Levi
+\(\h\oplus\bigoplus_{n\ne0}\g_{n\delta}\) such that
+\begin{enumerate}
+\item the support consists of all degrees \(\tau+\Z\) at
+finite part \(p\), with multiplicity \(\aleph_0\) at each weight,
+\item \(T_s(N)\simeq T_s(N')\) if and only if \(N\simeq N'\),
+\item the degrees of its homogeneous automorphisms commuting
+with all currents form exactly \(s\Z\).
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Reserve one pair at each absolute degree \(3sn\), \(n\ge1\),
+to act on \(N\). At each of the two absolute degrees
+\(s(3n+1)\), \(s(3n+2)\), \(n\ge1\), mark one further pair,
+with \(b_j=s(3n+1)\) and \(b_j=-s(3n+2)\), respectively.
+On the polynomial ring \(F\) in the nonreserved variables set
+\[
+   D_j=\partial_j+\epsilon_j,\qquad X_j=x_j,\qquad
+   \epsilon_j=\mathbf 1_{\{j\ {\rm marked}\}} .
+\]
+First ignore degrees. This makes \(W=N\otimes F\) simple over
+the oscillators. In any nonzero finite polynomial with coefficients
+in \(N\), differentiating in a multi-index of maximal total degree
+isolates a nonzero constant. The reserved algebra and multiplication
+then generate \(W\).
+
+Give \(N\) degree zero modulo \(s\) and each \(x_j\) degree
+\(-b_j\bmod s\). With \(W_{\bar m}\) denoting this residue space,
+put
+\[
+     T_s(N)=\bigoplus_{m\in\Z}W_{\bar m} z^m,\qquad
+     d=\tau+z\,d/dz .
+\]
+An oscillator of degree \(a\) acts by the indicated operator
+times \(z^a\). The constant part of a marked derivative and
+both operators of a reserved pair have degree zero modulo \(s\).
+Powers of a variable of absolute degree one give all residues,
+and a marked variable gives infinitely many monomials at each
+residue. Countability follows from cyclicity of \(N\).
+
+If a submodule contains \(wz^m\), choose a marked pair of
+indices corresponding to a common large \(n\) so that both
+variables are absent from \(w\). The two derivatives plus one
+act on this coefficient as the identity. Their degrees generate
+\(s\Z\) as a monoid, since \(3n+1\) and \(3n+2\) are consecutive
+and the signs are opposite. Thus the submodule contains every
+\(wz^{m+js}\). It is graded by \(d\) and is determined by its
+image at \(z=1\), because the residues form a direct sum.
+Simplicity of \(W\) proves simplicity of the graded module.
+
+For an isomorphism write its coefficient maps as \(F_m\).
+For fixed \(w,m\) take both marked variables absent from
+\(w\) and \(F_m(w)\). The same two shifts imply
+\(F_{m+js}(w)=F_m(w)\) for all \(j\). Thus the maps give one
+ungraded isomorphism of coefficient modules. In these modules
+the common kernel of \(D_j-\epsilon_j\) over all nonreserved
+indices is \(N\otimes1\). This recovers \(N\). Conversely a
+map of the inputs extends by the identity on all other factors.
+
+Multiplication by \(z^s\) is a commuting shift. Any homogeneous
+commuting bijection sends \(N\otimes1\) at exponent zero into
+the joint kernel of the unmarked, nonreserved derivatives.
+The remaining variables have degree zero modulo \(s\).
+The new exponent must therefore be a multiple of \(s\).
+\end{proof}
+\begin{prop}\label{p:zero-osc}
+The conclusion of Proposition~\ref{p:osc} also holds for \(s=0\).
+In that case the oscillator action alone is simple.
+\end{prop}
+\begin{proof}
+We include the part of \cite[Theorem~1.1]{H} needed here.
+For each \(i\ge1\) put \(a_i=4^i\) and choose one pair in each
+absolute degree \(a_i,2a_i,3a_i\). These degrees are distinct
+and leave degree one available. Denote the pairs of the input
+\(N\) by \(p_i,q_i\), with \([q_i,p_i]=1\).
+On \(N\otimes\C[t_i^{\pm1},r_i:i\ge1]\), omitting \(i\), put
+\[
+ \begin{array}{lll}
+ U=t,& V=t^{-2}(1+\partial_r),& P=t^3p,\\
+ Y=t^{-1}(t\partial_t-3PQ+2VW),&
+ W=-t^2r,& Q=t^{-3}q .
+ \end{array}
+\]
+Each column is a Weyl pair with derivative second. To check
+commutation between columns, \(t\partial_t\) has commutator
+coefficients \((-2,2)\) on \(V,W\) and \((3,-3)\) on \(P,Q\),
+canceled by \(2VW,-3PQ\), respectively. The first entries have
+degrees \(a_i,-2a_i,3a_i\) with \(\deg t_i=a_i\) and \(r_i,N\)
+in degree zero. Tensor with the polynomial module in all remaining
+variables, taken of positive degree, and add \(\tau\) to total
+degree for the action of \(d\).
+
+A submodule for the oscillators alone is stable under
+\[
+ \Delta=U^2V-1=\partial_r,\qquad
+ t^{-1}=(1+\Delta)^{-1}UV,\qquad
+ r=-U^{-2}W,\qquad t\partial_t=UY+3PQ-2VW .
+\]
+The inverse of \(1+\Delta\) is a finite geometric sum on each
+vector. Intertwiners respect the same operators. Interpolation
+in the Laurent degrees, translation to degree zero in those
+variables, and differentiation in a multi-index of maximal
+polynomial degree give a nonzero element of \(N\otimes1\)
+from any nonzero vector in a submodule. On this space one
+recovers \(p_i,q_i\). Thus simplicity of \(N\) gives simplicity
+without \(d\). The space \(N\otimes1\) is the common kernel of
+all \(t_i\partial_{t_i},\partial_{r_i}\) and remaining derivatives,
+so it recovers the input. The countable Schur lemma excludes
+nonzero commuting shifts. A Laurent variable and a degree-one
+polynomial variable give every degree in infinitely many ways.
+\end{proof}
+
+\subsection*{Eventual equality}
+For a sequence \(a=(a_j)_{j\ge1}\in\C^\N\) take the restricted
+tensor product of the polynomial modules \(\C[x_j]\) with
+reference vectors \(v_j(a)=1+a_jx_j\). Equivalently, the
+inclusion of the first \(n\) factors into the first \(n+1\)
+multiplies by \(v_{n+1}(a)\). Denote the direct limit by \(N_a\).
+
+\begin{lem}\label{l:tail}
+Each \(N_a\) is simple over \(\Weyl\), and
+\[
+                       N_a\simeq N_b
+          \quad\Longleftrightarrow\quad
+                  a_j=b_j\quad\text{for all large }j .
+\]
+\end{lem}
+\begin{proof}
+Any nonzero vector and any prescribed target lie in a common
+finite prefix, which is simple for the corresponding finite
+Weyl algebra. Coincidence of the tails identifies the direct
+limits. Conversely an isomorphism sends the reference tensor
+to a nonzero vector differing from the target reference tensor
+in only a finite prefix of factors. The operator
+\((1+a_jx_j)\partial_j-a_j\) kills the source reference tensor.
+Outside the prefix it sends the target reference factor to
+the constant \(b_j-a_j\), so these constants must vanish.
+\end{proof}
+
+\section{Transport to an arbitrary dense coset}\label{sec:hard}
+For \(H\subseteq\Pi\) set
+\[
+       S(\lambda,H)=\lambda+\Z H-\NN(\Pi\setminus H)+\Z\delta ,
+\]
+where \(\NN B\) denotes the additive monoid generated by \(B\).
+Fixing \(D(V)\) is an additional restriction on the module.
+
+\begin{thm}\label{t:hard}
+Fix \(\lambda(c)\ne0\), \(H\subseteq\Pi\), and \(s\in\NN\).
+There is a Borel reduction from isomorphism of arbitrary
+simple \(\Weyl\)-modules to isomorphism of simple weight modules
+with
+\[
+       \Supp V=S(\lambda,H),\qquad
+       \dim V_\nu=\aleph_0\quad(\nu\in S(\lambda,H)),\qquad
+       D(V)=s\Z .
+\]
+In particular \(E_1\) reduces to this relation, and
+\(H=\Pi\) allows any full coset at the given nonzero level.
+The restriction to \(\g'\) is simple precisely for \(s=0\).
+\end{thm}
+\subsection*{The initial module}
+Choose an initial weight \(\eta\) with level \(k=\lambda(c)\)
+and degree \(\tau=\lambda(d)\). We specify its finite part
+below. Use \(T=T_s(N)\) with horizontal
+weight \(\eta|_{\h_0}\). Induce from the parabolic whose
+positive radical consists of the currents with positive
+finite gradient, acting by zero. Its Levi is precisely the
+imaginary Levi. Denote the simple quotient by \(M\).
+PBW gives the unique simple quotient and recovers \(T\)
+as the top, by the finite height grading. More explicitly, the induced module
+has top \(T\), every proper submodule has zero projection there
+by the weight decomposition, and their sum is proper.
+For the irreducibility theorem for induction in this setting
+see \cite[Theorem~3.3]{GKM}. We only need the quotient argument.
+
+We claim
+\begin{equation}\label{eq:initial}
+         \Supp M=\eta-\NN\Pi+\Z\delta,\qquad
+         \dim M_\nu=\aleph_0\quad(\nu\in\Supp M).
+\end{equation}
+Recall that a real root operator on a simple module is injective
+or locally nilpotent. Its locally nilpotent vectors form a
+submodule by ad-local nilpotence. At the top all positive
+simple modes vanish. If all opposite modes of a given simple
+gradient were locally nilpotent, the coroot labels on a fixed
+top vector would be nonnegative integers in every allowed
+mode by the \(\slie_2\)-strings. These labels form a two-sided
+arithmetic progression with nonzero increment, since
+\[
+             \eta(h_{\alpha+m\delta})
+          =\frac{2((\eta,\alpha)+mk)}{(\alpha,\alpha)} .
+\]
+This is impossible. One injective lowering per finite simple
+root suffices to reach every claimed weight from an infinite
+top space, by adjusting the starting degree. PBW gives the
+upper bound.
+
+An isomorphism of the tops induces one of the quotients, and
+the top is recovered by its finite part. Every commuting
+homogeneous shift of \(T\) extends on the PBW tensor factor
+of induction and descends by uniqueness of the maximal proper
+submodule. Conversely any such shift on \(M\) preserves \(T\).
+In particular \(D(M)=s\Z\).
+
+\subsection*{One localization step}
+For a horizontal simple triple \(e_i,h_i,f_i\), let
+\(U_{f_i}\) be the Ore localization at the powers of \(f_i\).
+Use the pullback by
+\begin{equation}\label{eq:theta}
+ \Theta_x(u)=\sum_{j\ge0}\binom{x}{j}(\ad f_i)^j(u) f_i^{-j}
+\end{equation}
+on \(U_{f_i}\otimes_U M\). Write the result as \(D_i^x M\).
+This is generalized conjugation as in \cite[\S1.6]{DG}.
+For isomorphism reflection under ordinary localization compare
+\cite[Proposition~3.36]{DG}.
+For affine rank-one precedents see \cite[\S3.4 and \S6]{FGM}.
+In our convention a vector written \(f_i^m w\) in a highest
+string has effective Laurent exponent \(m-x\) after twisting.
+The Ore property follows by commuting a sufficiently large
+power past a fixed element using ad-local nilpotence, on
+either side. The sums are finite on each element. Multiplicativity
+and \(\Theta_x\Theta_y=\Theta_{x+y}\) follow by polynomial
+continuation from integral powers. In particular
+\(\Theta_x(h)=h+x\alpha_i(h)\) for Cartan elements \(h\).
+No derived twisting functor or quotient bimodule is involved.
+
+\begin{lem}\label{l:twist}
+Suppose \(M\) is simple, \(e_i\) acts locally nilpotently and
+all \(h_i\)-labels are in \(a+\Z\), with \(a\notin\Z\).
+If \(x,a+x\notin\Z\), then \(D_i^xM\) is simple, its support is
+\[
+               \Supp M+x\alpha_i+\Z\alpha_i ,
+\]
+and \(M\) is recovered by inverse twisting and taking the
+\(e_i\)-locally nilpotent part. The step preserves \(D(M)\)
+and preserves simplicity on restriction to \(\g'\) when that
+restriction is simple.
+\end{lem}
+\begin{proof}
+Omit \(i\). The operator \(f\) is injective, since otherwise
+both signs would be locally nilpotent and force integral labels.
+There is a direct sum of strings \(f^m w\), \(m\ge0\), indexed
+by a weight basis of \(\ker e\). Indeed, if \(v\) is a weight
+vector with \(e^{j+1}v=0\) and \(e^jv\ne0\), subtract a
+multiple of \(f^je^jv\)
+to reduce the exponent. The coefficient of \(e^jf^j\) on
+the highest vector \(e^jv\) is nonzero by nonintegrality.
+The largest exponent in a finite dependence likewise proves
+independence. Localization extends these strings to \(m\in\Z\).
+On the string with top label \(b\in a+\Z\), the twisted action is
+\[
+          e\cdot f^m w=(m-x)(b-m+x+1) f^{m-1}w .
+\]
+This follows from \eqref{eq:theta} and holds also for negative
+\(m\). Both factors are nonzero. Thus \(fe\) is diagonal with
+nonzero eigenvalues. Every submodule is stable under \((fe)^{-1}\)
+by polynomial interpolation on the finite list of eigenvalues
+occurring in each vector. It is therefore stable under
+\(f^{-1}=e(fe)^{-1}\).
+
+The localized module is simple over \(U_f\) since multiplication
+by a power of \(f\) takes every nonzero vector into \(M\)
+nontrivially. Twisting by an automorphism preserves this
+simplicity, proving simplicity over \(U\). The same proof works
+over \(U(\g')\) if the original restriction is simple.
+The shift of the support follows from the strings. After
+inverse twisting, precisely their nonnegative exponents
+are \(e\)-locally nilpotent. Every intertwiner commutes with
+the bijection \(f\) and its inverse. In particular a commuting
+shift can be extended through the localization and recovered
+by the inverse process, since \(f\) has degree zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:hard}]
+Order \(H\) as \(\alpha_1,\ldots,\alpha_h\), relabelling
+temporarily. Choose \(x_i\) in reverse order. Put
+\[
+ b_i'=\lambda(h_i)-\sum_{j>i}x_j\alpha_j(h_i),\qquad
+ x_i,\ b_i'-2x_i,\ b_i'-x_i\notin\Z .
+\]
+Only countably many values are excluded at each step. Use
+\(\eta=\lambda-\sum_{i=1}^h x_i\alpha_i\) in \eqref{eq:initial}
+and perform the localizations in forward order.
+Before the \(i\)-th step the labels at \(h_i\) belong to
+\(b_i'-2x_i+\Z\). Each unused \(e_i\) is still locally
+nilpotent, since \([e_i,f_j]=0\) for \(i\ne j\).
+Initially \(e_i\) kills the top. Lemma~\ref{l:twist} applies
+successively, without any commutativity assumption on distinct
+lowerings. The final support is \(S(\lambda,H)\). Every weight
+space contains the image of an infinite initial weight space
+transported by the successive invertible shifts along the
+localized roots. Reversing the steps recovers \(M\), then \(T\).
+This proves the isomorphism statements and preserves the group
+of degrees. The assertion on restriction follows from
+Lemma~\ref{l:coding}.
+
+It remains to check Borel dependence. The two constructions
+of \(T_s(N)\) use fixed monomial bases with finite supports and
+Borel entries in the table of \(N\). In Lemma~\ref{l:tail}
+take the basis \(1+a_jx_j,x_j,x_j^2,\ldots\) in each factor.
+The restricted tensor bases are indexed by finitely supported
+choices, independently of \(a\), and every matrix entry is
+polynomial in finitely many \(a_j\).
+Induction on a PBW basis preserves Borel dependence.
+
+For passage to the simple quotient use the kernel of the map
+\[
+              w\longmapsto \bigl(\operatorname{pr}_T(vw)\bigr)_v
+\]
+over a countable PBW basis \(v\) of \(U\). This is exactly the
+maximal proper submodule by the top argument. Independence
+of finitely many image columns is detected by nonvanishing
+of some finite minor. Take the first successive independent
+columns in a fixed enumeration and solve coordinates using
+the first witnessing minor. These are countable Borel tests.
+The selected columns come from homogeneous vectors.
+For \(f^{-n}v\) in a localization, test a finite relation by
+clearing denominators on the left by a common power of \(f\).
+The action matrices use the same test. For
+\((\ad f)^{J+1}u=0\), \(u\in U\), and \(R\ge n+J\), we have
+\[
+  f^R\Theta_x(u)f^{-n}=\Theta_{R+x}(u)f^{R-n}
+    =\sum_{j=0}^J\binom{R+x}{j}(\ad f)^j(u)f^{R-n-j}\in U .
+\]
+This proves Borel dependence. By Lemma~\ref{l:coding}
+the prescribed shift group also defines a Borel class.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:boundary}(2)]
+Take \(H=\Pi\). The relation \(E_1\) on \((2^\N)^\N\)
+is equality of all but finitely many entries, each entry
+itself an infinite binary sequence. Embed each entry in
+the Cantor subset of \(\R\) by ternary digits \(0,2\).
+Theorem~\ref{t:hard} gives a Borel reduction of \(E_1\)
+to isomorphism in the indicated class. Kechris and Louveau
+\cite[Theorem~4.2, p.~239]{KL} prove that \(E_1\) does not
+reduce to the orbit equivalence relation of a Borel action
+of any Polish group. Composition gives the desired obstruction.
+Countable structures in a fixed countable language are covered
+by the action of the Polish group of permutations of \(\N\).
+\end{proof}
+\begin{cor}[A Borel family of exact degree \(E_1\)]\label{c:exact}
+Use the companion results \cite[Theorem~1.1]{H} and
+\cite[Theorem~1.1]{W}. In each class of Theorem~\ref{t:hard}
+there is an isomorphism-invariant Borel subclass on which
+isomorphism is Borel bireducible with \(E_1\). For
+\(H=\varnothing\) this holds on the whole class.
+\end{cor}
+\begin{proof}
+Allow all graded simple imaginary tops with all degrees present,
+all multiplicities infinite, the fixed horizontal label and
+degree coset, and the prescribed shift group. Use the same
+induction, quotient and fixed twists as before. The support
+argument used only these hypotheses. The Borel equivalence
+degree of this space of tops is \(E_1\) by the two cited
+theorems: the first compares it in both directions with
+unrestricted simple Weyl modules, and the second identifies
+the latter degree.
+
+We verify that the saturation of the constructed objects is
+Borel. On a candidate table reverse the indicated twists in
+reverse order, checking that the current \(f_i\) is invertible.
+This is Borel by finite spans, as is computing the inverse on
+each basis vector. After each inverse twist take the union of
+the kernels of powers of \(e_i\). These kernels are obtained by
+finite elimination on increasing coordinate spaces. Choose
+a homogeneous basis in their union by taking independent
+vectors successively. This part is stable by adjoint local
+nilpotence. Require the resulting table to be simple and
+nonzero. Extract the proposed top at the fixed horizontal
+label and test the stated conditions. Finally repeat the
+forward construction and apply Lemma~\ref{l:coding} to the two
+complete tables. These Borel tests succeed exactly on the
+saturation. The reverse procedure there reduces isomorphism
+to the problem for the tops.
+
+If \(H=\varnothing\), the support has a unique maximal horizontal
+weight. Its space of all degrees is annihilated by the positive
+radical. It is a simple imaginary top: by PBW, any nonzero
+homogeneous vector in it generates it under the neutral Levi,
+since it generates the full module and strictly negative
+words cannot return to the maximal weight. The shift group
+is recovered by the same extension argument as before. Thus
+every module under consideration is accounted for.
+\end{proof}
+
+\section{A family at level zero}\label{sec:zero}
+The preceding coroot progression loses its nonzero increment
+when the level vanishes. There is nonetheless a construction
+in every type and for every shift group. For the rank-one
+precedent compare \cite[Theorem~6.5 and Remark~6.6]{FGM}.
+The following proposition distinguishes continuum many modules
+even for a simple restriction to \(\g'\). It asserts a reduction
+of equality. For positive commuting periods the different
+construction in \cite[Theorem~6.1]{Z} gives the stronger lower
+bound \(E_0\), eventual equality of binary sequences.
+\begin{prop}[Level zero with a prescribed group of commuting shifts]\label{p:zero-shifts}
+Let $\lambda(c)=0$, let $s\geq 0$ be an integer, and take any ordinary
+affine type, including twisted types.  There is a Borel family of
+pairwise nonisomorphic simple weight modules, parametrized by a real
+open interval, for which
+\[
+ \Supp V=\lambda+Q,\qquad \dim V_\nu=\aleph_0\quad(\nu\in\lambda+Q),
+ \qquad D(V)=s\Z .
+\]
+Their restrictions to $\g'$ are simple for $s=0$ and reducible for
+$s>0$.
+\end{prop}
+\begin{proof}
+Write $r$ for the order of the diagram automorphism, with $r=1$ in
+the untwisted case. Order the simple horizontal roots so that the parent
+orbit of the first has length $r$. Such an orbit exists since in the
+twisted cases $r$ is prime. Denote its simple currents by $E(a),F(a)$
+and its Cartan currents by $K(a)$, $a\in\Z$. In particular
+$K(0)=h_1$. Use Fourier sums with factors \(\exp(-2\pi\mathrm i ja/r)\)
+over the numbered parent orbit in degree \(a\). As in
+\cite[Section~6]{One}, normalize the degree-zero pair as a
+horizontal simple triple. At level zero we have
+\[
+ [E(a),F(b)]=K(a+b),\qquad
+ [K(rj),F(b)]=-2F(rj+b).
+\]
+For the folded diagrams see \cite[Chapter~8]{Kac}.
+The first identity follows from the brackets of opposite parent simple
+generators, with the positive Fourier sum scaled by $2$ for an adjacent
+pair and by $1$ otherwise. The second uses the horizontal coroot in
+degree $rj$. Neither identity assumes that arbitrary lowerings commute.
+
+As in the proof of Theorem~\ref{t:hard}, choose the twists
+$x_l,\ldots,x_2$ in reverse order. Put
+\[
+ \beta=\lambda-\sum_{j=2}^l x_j\alpha_j,\quad b=\beta(h_1),\quad
+ x=x_1=\mathrm i t,\quad
+ t\in(|\operatorname{Im} b|+1,|\operatorname{Im} b|+2).
+\]
+Then $x$, $b-x$ and $p=b-2x$ are nonintegral. Put
+$\eta=\beta-x\alpha_1$.
+
+For the imaginary Levi take a basis $v_j$, $j\in s\Z$, of weights
+$\eta+j\delta$, where $0\Z=\{0\}$. For $s>0$ prescribe
+$K(\pm s)v_j=v_{j\pm s}$. Set all remaining nonzero Cartan modes
+to zero on a homogeneous basis extending the displayed modes.
+For $s=0$ all nonzero Cartan modes act as zero. This is a representation
+at level zero. It is graded simple and its commuting shift group is
+$s\Z$. Induce from the positive finite-gradient parabolic and take
+the unique simple quotient $M$ as above. The top survives and is
+exactly the part of horizontal weight $\eta|_{\h_0}$.
+
+For every $n\in\Z$ the weight
+$\eta-2\alpha_1+n\delta$ has infinite multiplicity in $M$. Choose
+infinitely many integers $m$ in one residue modulo $r$, all larger
+than $|n|+s+1$, separated by gaps greater than $s$. On the top write
+$v=v_0$. For $m,m'$ in this list the two displayed brackets give
+\[
+ E(-m')F(m)F(n-m)v
+   =p\,\mathbf 1_{\{m=m'\}} F(n-m)v-2 F(n-m')v.
+\]
+Indeed $K(m-m')v=p\,\mathbf 1_{\{m=m'\}}v$ and
+$K(n-m-m')v=0$. Acting next by $E(m'-n)$ gives
+\[
+ E(m'-n)E(-m')F(m)F(n-m)v
+       =(p^2\mathbf 1_{\{m=m'\}}-2p)v .
+\]
+On any initial $N$ rows and columns the determinant is
+$(p^2)^{N-1}p(p-2N)$, nonzero by the choice of $p$. This proves
+independence in the simple quotient itself. In particular the argument
+also works in $A_1^{(1)}$ and $A_2^{(2)}$.
+
+Apply Lemma~\ref{l:twist} in the order $1,\ldots,l$. The first step
+transports this infinite weight space at each degree along the whole
+$\alpha_1$-line by the invertible lowering. The later steps transport
+it along all the other simple directions. The inclusion of the
+original vector space at each step shifts its weights by the indicated
+twist. Thus the final support and multiplicities are as asserted.
+The unused simple raisings remain locally nilpotent by the same
+commutator argument as in Theorem~\ref{t:hard}.
+The top recovers the commuting shifts of $M$, and localization
+preserves them. Lemma~\ref{l:coding} gives the restriction
+statements.
+
+To distinguish the parameters first undo the fixed steps $l,\ldots,2$.
+On the weight $\beta$ after the first step the operator $f_1e_1$
+has eigenvalue
+\[
+              -x(b+1-x)
+\]
+on the image of $v$. Every eigenvalue at this weight is of the form
+\[
+              -(x+j)(b+1-x-j),\qquad j\in\NN .
+\]
+Indeed in the string decomposition before the first step a string
+contributing here must start at $\eta-j\alpha_1$, by the upper
+bound on the horizontal weights. Its top label is $p-2j$ and its
+Laurent exponent is $-j$ in the convention of Lemma~\ref{l:twist}.
+If the first displayed eigenvalue occurs for a second parameter $x'$,
+either $x=x'+j$ or $x+x'+j=b+1$. The first forces $x=x'$, and the
+second is excluded by imaginary parts. This proves pairwise
+nonisomorphism. The PBW projection and localization rank tests in
+Theorem~\ref{t:hard} apply with the same basis for the top throughout
+and with coefficients Borel in $t$.
+\end{proof}
+
+\section{An upper bound and a restriction on orbit relations}\label{sec:borel}
+We now bound isomorphism from above. Let \(B\) be any unital complex
+algebra of at most countable dimension. Write \(E_B\) for isomorphism
+of nonzero simple left \(B\)-modules in the matrix coding of
+Section~\ref{sec:trace}, so \(E_B=\operatorname{Iso}(B)\).
+
+Recall that a relation is \(K_\sigma\) if its graph is a countable
+union of compact sets. On \(\prod_{n\ge1}\{0,\ldots,n\}\) put
+\[
+              x\,E_{\rm bd}\,y
+       \quad\Longleftrightarrow\quad \sup_n |x_n-y_n|<\infty .
+\]
+This is the complete \(K_\sigma\) relation of
+\cite[Definition~18 and Proposition~19, pp.~1334--1335]{Ros},
+with the initial singleton factor omitted. On \(\R^\N\) write
+\(x\,E_{\ell^1}\,y\) if \(\sum_n|x_n-y_n|<\infty\).
+An equivalence relation is \emph{essentially countable} if it Borel
+reduces to a Borel equivalence relation with countable classes.
+
+\begin{thm}\label{t:borel}
+For every such algebra \(B\),
+\[
+          E_B<_B E_{\rm bd},\qquad E_{\ell^1}\not\le_B E_B .
+\]
+Moreover, if the orbit relation of a Borel action of a Polish group
+on a standard Borel space reduces to \(E_B\) by a Borel map, that
+orbit relation is essentially countable.
+\end{thm}
+
+In particular take \(B=U(\g)\) and let \(E\) denote isomorphism on
+any one of the classes of Theorem~\ref{t:hard}. We obtain
+\[
+                     E_1\le_B E<_B E_{\rm bd}.
+\]
+As in the proof of Theorem~\ref{t:boundary}(2), the lower bound excludes
+reductions \emph{to} orbit relations of Polish groups on those classes.
+The last assertion of Theorem~\ref{t:borel}
+restricts reductions in the opposite direction. These results leave
+open whether \(E\le_B E_1\) for arbitrary nonempty \(H\)
+beyond the subclass of Corollary~\ref{c:exact}.
+
+\subsection*{A compact space of ideal data}
+Choose an exhaustive increasing filtration by finite-dimensional
+subspaces \(B_i\), \(i\in\NN\), with \(1\in B_0\) and
+\(B_iB_j\subseteq B_{i+j}\). For instance, give a sequence of
+algebra generators increasing positive integral weights and take
+spans of words of bounded weight. Use Euclidean norms from an adapted
+basis. Inside the compact metrizable space
+\[
+              \prod_{i\ge0}\ \bigsqcup_{r=0}^{\dim B_i}
+                                      \operatorname{Gr}_r(B_i)
+\]
+take the closed subspace \(X\) given by
+\[
+              L_i\subseteq L_{i+1},\qquad B_jL_i\subseteq L_{i+j}
+                         \qquad(i,j\in\NN).
+\]
+We allow \(L_i\) to be strictly smaller than \(L_{i+1}\cap B_i\).
+This keeps the conditions closed.
+
+For \(L,M\in X\) put \(L\,R_n\,M\) if there are \(a,b\in B_n\),
+both of norm at most \(n\), with
+\begin{equation}\label{eq:ideal-witness}
+ \begin{gathered}
+       L_i a\subseteq M_{i+n},\qquad M_i b\subseteq L_{i+n}
+                                      \qquad(i\in\NN),\\
+                ab-1\in L_{2n},\qquad ba-1\in M_{2n}.
+ \end{gathered}
+\end{equation}
+Each \(R_n\) is compact. Indeed the incidence conditions are closed
+by continuity of multiplication on finite pieces, and the witnesses
+range over compact balls. For example, with orthogonal projections,
+the first condition reads \((1-P_{M_{i+n}})R_aP_{L_i}=0\) for
+right multiplication \(R_a\colon B_i\to B_{i+n}\).
+The union \(R=\bigcup_{n\ge1}R_n\) is
+reflexive and symmetric. For \(L\,R_n\,M\,R_m\,N\) with witnesses
+\((a,b),(c,d)\), use \((ac,db)\). For example,
+\[
+          acdb-1=a(cd-1)b+(ab-1)\in L_{2m+2n}
+\]
+since \((cd-1)b\in L_{2m+n}\). Likewise \(dbac-1\in N_{2m+2n}\).
+Enlarging \(m+n\) to accommodate both norms proves transitivity.
+
+Send a module with first vector \(v\) to
+\((\operatorname{Ann}_B(v)\cap B_i)_i\), a Borel map by finite
+rank tests. For two chains coming from ideals \(I,J\), the witnesses
+in \eqref{eq:ideal-witness} express mutually inverse maps
+\(B/I\rightleftarrows B/J\) by right multiplication by \(a,b\).
+Conversely the images of \(1\) under any such maps have representatives
+in a common bounded piece. This reduces \(E_B\) to \(R\). Here
+cyclicity with a specified generator suffices, even though the
+isomorphisms may move that generator.
+
+For completeness, any \(K_\sigma\) equivalence relation on a compact
+metrizable space reduces to \(E_{\rm bd}\). Write it as an increasing
+union of symmetric compact sets \(K_m\), \(m\ge1\). At stage \(k\)
+choose a finite Borel partition into cells of diameter at most \(1/k\).
+Join two cells by an edge of length the least \(m\le k\) for which
+their product meets \(K_m\), omitting the edge if no such \(m\)
+exists. Truncate shortest path distances at \(k\), also using \(k\)
+for disconnected cells. Record all distances from the cell of the
+input to the cells of the partition, using fresh coordinates \(n\ge k\)
+and filling unused coordinates with zero. The maximum difference at
+stage \(k\) is exactly the distance between the two input cells.
+For a pair in \(K_m\) it is at most \(m\) at every stage. Conversely,
+given a uniform integral bound \(D\ge1\), for \(k>D\) the cells are
+connected by paths of at most \(D\) edges witnessed in \(K_D\).
+Pass to a subsequence of fixed length and take simultaneous limits
+of the witnesses by compactness. Since cell diameters tend to zero
+we get a \(K_D\)-chain between the inputs, or equal inputs for paths
+of length zero. This proves \(E_B\le_B E_{\rm bd}\).
+
+\subsection*{Moving the first vector}
+Suppose that a Borel map \(x\mapsto V_x\) reduces the orbit relation
+of a Borel action of a Polish group \(G\) to \(E_B\). Write \(v_x\)
+for the first vector of \(V_x\). For \(g\in G\) let \(u_x(g)\) be
+the image of \(v_{gx}\) in \(V_x\) under an isomorphism, normalized
+at its first nonzero coordinate. The countable Schur lemma makes it
+unique. The line it spans is the common kernel in \(V_x\) of
+\(\operatorname{Ann}_B(v_{gx})\), since every nonzero vector in
+that kernel defines an isomorphism. Taking the first finite coordinate
+segment with nonzero kernel and solving by minors gives a jointly
+Borel choice, as in Remark~\ref{r:test}. We pad finite vectors by
+zeroes. For any isomorphism \(T\colon V_{ax}\to V_x\), composition gives
+\begin{equation}\label{eq:line-change}
+                T(\C u_{ax}(g))=\C u_x(ga).
+\end{equation}
+
+For a nonempty open \(U\subseteq G\), let \(W_x(U)\) denote the
+smallest finite-dimensional subspace containing \(u_x(g)\) for
+comeagre many \(g\) in \(U\), when one exists. Call \(U\)
+\emph{stable at \(x\)} if this space exists and is unchanged on
+every nonempty open subset of \(U\).
+
+\begin{lem}\label{l:stable-open}
+For each \(x\), every nonempty open set contains an open set stable
+at \(x\). For fixed \(U\), existence of \(W_x(U)\), the subspace
+when defined, and stability are Borel in \(x\).
+\end{lem}
+\begin{proof}
+We use the Baire property and Kuratowski--Ulam
+\cite[Propositions~9.6, 9.8 and Theorem~9.20]{Tse}.
+For a Borel family of sets, nonmeagreness in a fixed open set is a
+Borel test on the parameter. This holds for rectangles and passes
+to countable unions. For complements, a complement is nonmeagre in
+the open set precisely when the original set is meagre on some
+nonempty basic open subset.
+
+For \(d\ge1\) test whether the independent tuples
+\((u_x(g_1),\ldots,u_x(g_d))\) occur on a nonmeagre subset of \(U^d\).
+A subspace of dimension \(r\) containing comeagre many values
+forces all tests with \(d>r\) to fail. The first test always succeeds.
+Conversely,
+if \(d\) is the largest such index, the independent \((d+1)\)-tuples
+form a meagre set. By Kuratowski--Ulam we can choose an independent
+\(d\)-tuple whose span contains comeagre many values on \(U\).
+Intersecting with any other subspace containing comeagre many values
+cannot lower its dimension, by the \(d\)-tuple test. Thus this is
+\(W_x(U)\). Outside a meagre set every independent \(d\)-tuple has
+this span. To test whether it belongs to a given Borel set of
+subspaces, test for nonmeagre many independent tuples with span in
+that set. We code subspaces in the Grassmannians of their least
+finite coordinate segments.
+
+In any given open set some finite coordinate segment contains the
+values on a nonmeagre subset, hence on a comeagre subset of a
+smaller open set. Minimize the finite dimension on further open
+subsets. Monotonicity gives stability, which can be tested on a
+countable basis of subopens.
+\end{proof}
+
+For each stable open set record the left ideal
+\[
+                     I_x(U)=\operatorname{Ann}_B(W_x(U)),
+\]
+coded by its intersections with the \(B_i\). These intersections
+depend Borelly on \(x\) for fixed \(U\), by evaluation on a basis
+chosen by row reduction. Equal records imply
+isomorphic modules. Indeed, evaluation on a basis of \(W_x(U)\)
+embeds \(B/I_x(U)\) as a nonzero submodule of a finite direct sum
+of copies of \(V_x\). Any simple constituent recovers \(V_x\).
+By \eqref{eq:line-change} right translation carries stable open
+sets at \(ax\) to stable open sets at \(x\) with the same records.
+
+\subsection*{The strict upper bound}
+Suppose there were such a reduction for \(G=\ell^1\) acting by
+translations on \(\R^\N\), with the norm topology on the group and
+the product topology on the space. Write \(D_j\) for the set of
+\(x\) at which the ball of radius \(1/j\) about zero is stable and
+put \(D=\bigcup_{j\ge1}D_j\). For every \(x\), the set
+\(\{a:x+a\in D\}\) is the union of the open sets stable at \(x\),
+hence open dense. Kuratowski--Ulam and the homeomorphism
+\((x,a)\mapsto(x+a,a)\) show that \(D\) is comeagre. Indeed the
+preimage of \(D\times\ell^1\) under this homeomorphism has comeagre
+vertical sections, so \(D\times\ell^1\) and then \(D\) are comeagre.
+
+For \(x\in D\) let \(p(x)\) be the common record on sufficiently
+small balls about zero. This is Borel, and for \(x\in D_j\),
+\[
+             \|a\|_1<1/j\quad\Longrightarrow\quad
+                    x+a\in D,\qquad p(x+a)=p(x).
+\]
+Choose \(j\) and a nonempty convex open cylinder \(O\) on which
+\(D_j\) is comeagre. There is a comeagre subset \(C\) of \(O\)
+contained in \(D_j\) on which \(p\) is continuous. Choose \(x\in C\)
+such that all its finitely supported rational translates in \(O\)
+belong to \(C\). This excludes only countably many translates of
+a meagre set. Divide each such translation into equal rational steps
+of norm less than \(1/j\). The intermediate points stay in \(O\)
+by convexity and hence belong to \(C\). Thus \(p\) is constant on
+a dense subset of \(C\), and therefore on \(C\). This contradicts
+separation of orbits, since every \(\ell^1\)-coset is meagre, being
+a countable union of closed sets of bounded \(\ell^1\)-distance
+with empty product interior.
+
+Finally send \(t\in\R\) to
+\((\max(0,\min(1,t-j)))_{j\in\Z}\). The sum of absolute differences
+of two images is the distance between the inputs, by splitting the
+intervening interval at the integers. Applying this in each coordinate
+reduces \(E_{\ell^1}\) to \(\ell^1\)-difference on the compact cube
+\([0,1]^{\N\times\Z}\), a \(K_\sigma\) relation by bounded partial
+sums. Hence \(E_{\ell^1}\le_B E_{\rm bd}\), proving strictness.
+
+\subsection*{Arbitrary Polish groups}
+Return to the general action. Take all records of basic open sets
+stable at \(x\), for a fixed countable basis of \(G\). This gives a
+nonempty countable set \(P(x)\) with a Borel enumeration. Stable open
+sets can be shrunk to basic ones without changing records. Thus
+\eqref{eq:line-change} gives \(P(ax)=P(x)\), and sets for distinct
+orbits are disjoint. Let \(f(x)\) be the first record in the enumeration.
+
+We detail the passage from these records to a countable Borel
+equivalence relation. Proper left ideals form a standard Borel
+space \(Z\), since the extra conditions \(1\notin L_0\) and
+\(L_{i+1}\cap B_i=L_i\) in \(X\) are Borel. On \(Z\) consider
+\[
+             I\,F\,J
+        \quad\Longleftrightarrow\quad \Hom_B(B/I,B/J)\ne0 .
+\]
+For a Borel test, put
+\[
+        H_n(I,J)=\{a\in B_n:(I\cap B_i)a\subseteq J\cap B_{i+n}
+                                  \text{ for every }i\}.
+\]
+The condition is \(\dim H_n(I,J)>\dim(J\cap B_n)\) for some \(n\),
+a countable rank test. Indeed a map is given by the image \(a+J\)
+of the cyclic generator, and \(H_n(I,J)\) contains \(J\cap B_n\).
+On the analytic range \(Y\) of \(f\), the relation \(F\)
+is an equivalence relation, since each quotient is a positive finite
+sum of copies of a single simple module. The class of \(f(x)\) in
+\(Y\) lies in \(P(x)\), hence is countable.
+
+By the first reflection theorem \cite[\S1.2 and Theorem~2.27]{Mar}
+(compare also \cite[Theorem~0.1]{KL})
+there is a Borel \(Y'\supseteq Y\) in \(Z\) on which \(F\) is still
+an equivalence relation with countable classes. We verify the required
+hypothesis. For an analytic family \(Y_t\), failure of this property
+is analytic in \(t\). Failure of an equivalence axiom has finitely
+many witnesses in \(Y_t\). The other failure requires some
+\(z\in Y_t\) for which \(\{w\in Y_t:z\,F\,w\}\) is uncountable.
+Represent this analytic family of sections as projections of closed
+sets in variables \((w,\xi)\), with \(\xi\) in Baire space and with
+compatible Polish topologies on the parameter spaces. Uncountability
+is witnessed by a continuous map from Cantor space into the closed
+section with injective \(w\)-coordinate. Indeed, recursively choose
+pairs of open subsets of shrinking diameter in a complete metric,
+with closures inside the preceding open set, disjoint projected
+closures and uncountable projected intersections with the section.
+At each step one can discard the countably many basic open sets
+whose intersections have countable projection and still choose
+two points with distinct projections. The converse is immediate.
+For maps on a compact domain, containment in a closed section is
+closed and injectivity is \(G_\delta\), by testing pairs of arguments
+at distance at least \(1/n\). This proves the reflection hypothesis.
+
+For clarity, the reflection argument in this case is short.
+Represent \(Y\) by a Borel family of rooted trees \(T_z\) on \(\N\),
+so that \(z\in Y\) exactly when \(T_z\) has an infinite branch.
+This is the closed-set representation of analytic sets, using the
+tree of finite prefixes after Borel coding in Baire space
+\cite[Proposition~17.6 and its proof]{Tse}.
+For a rooted tree \(S\), let \(Y_S\) consist of the \(z\) admitting
+a map \(S\to T_z\) taking root to root and each child to a child
+of its parent's image. The map need not be injective. This is an
+analytic family and \(Y\subseteq Y_S\) by mapping every level to
+the corresponding point of a branch. For ill-founded \(S\), equality
+holds. For well-founded \(S\), the set \(Y_S\) is Borel by recursion
+from the leaves, since each child must have some possible image
+among countably many children. If every well-founded \(S\) failed
+the desired property for \(Y_S\), well-foundedness would be analytic
+by the preceding paragraph. This contradicts analytic completeness
+of the ill-founded trees \cite[Proposition~17.6]{Tse}. We may thus take
+\(Y'=Y_S\) for a successful well-founded \(S\). Now \(f\) reduces
+the orbit relation to \(F\) on \(Y'\), completing the proof of
+Theorem~\ref{t:borel}.
+
+This also proves Theorem~\ref{t:boundary}(3).
+
+\section{A universal simple-module comparison}\label{sec:universal}
+The restriction in Theorem~\ref{t:borel} on Polish group actions
+has a converse if one is allowed to choose the algebra.
+Write \(F=\C\langle x,y\rangle\), the free associative algebra
+on two generators, and \(E_*=\operatorname{Iso}(F)\).
+Let \(E_\infty\) be orbit equivalence of the shift action of
+the free group on two generators on its binary shift space.
+
+\begin{prop}\label{p:universal}
+For every countable-dimensional unital complex algebra \(B\),
+\(\operatorname{Iso}(B)\le_B E_*\). A Polish group orbit relation
+as in Theorem~\ref{t:boundary} reduces to \(E_*\) if and only if
+it is essentially countable. Moreover
+\[
+              E_1<_B E_1\times E_\infty\le_B E_*<_B E_{\rm bd}.
+\]
+\end{prop}
+\begin{proof}
+Choose a sequence \(b_i\), \(i\in\Z\), spanning \(B\).
+To a module \(M\) assign the direct sum of copies \(M_i\)
+of \(M\), with \(x\) scalar \(i\) on \(M_i\) and
+\[
+          y(v_i)=(b_i v)_i+v_{i-1}+v_{i+1}.
+\]
+Polynomial interpolation in \(x\) separates components.
+The two adjacent components of \(y\) identify the subspaces
+of a submodule in all copies, while its middle component
+imposes invariance under every \(b_i\). The same argument
+identifies the intertwiners. This construction is Borel, exact
+and preserves simplicity.
+
+Let \(R\) be a countable Borel equivalence relation on a standard
+Borel space \(X\). By the Feldman--Moore theorem
+\cite[Theorem~23.2]{Tse} choose countably many Borel involutions
+generating it. Fix also countably many Borel sets separating
+the points of \(X\). For \(z\in X\) use a basis indexed by
+its \(R\)-class. Give one operator for each generating permutation
+of that class and one diagonal indicator for each separating set.
+These define modules over a countably generated free algebra.
+They are Borel in \(z\): enumerate the orbit by words in the
+generators, keeping first occurrences. A product of indicators
+and their complements isolates any one term of a finite sum.
+Transitivity gives simplicity, and the set of joint indicator
+characters recovers exactly the class. Compose with the preceding
+construction. The converse for Polish group actions is
+Theorem~\ref{t:borel}.
+
+Tensor the last construction for \(R=E_\infty\) with \(N_a\)
+of Lemma~\ref{l:tail}, over the tensor product of the two
+algebras. Indicators isolate a single term with coefficient
+in \(N_a\). The Weyl algebra and the permutations then give
+simplicity. The joint characters recover the orbit, and the
+space for any such character carries precisely \(N_a\).
+The matrices are Borel. This proves the product reduction.
+
+For completeness recall why \(E_\infty\not\le_B E_1\).
+Compare the hyperfiniteness results in
+\cite[Theorems~5.1 and 7.1, and p.~210]{DJK}.
+Otherwise the orbit relation would be an increasing union of
+smooth Borel subrelations \(R_j\), by pulling back agreement
+of tails starting at \(j\). Restrict the fair product measure
+to the conull free part: invariance under any fixed nonidentity
+element requires a constant sequence on an infinite cyclic
+subgroup. Each \(R_j\) has a Borel transversal by applying
+Luzin--Novikov \cite[Theorem~14.6]{Tse} to the reversed graph
+of its complete invariant, which has countable fibers.
+The representatives of infinite \(R_j\)-classes have measure
+zero. Indeed, in an infinite class let each member send one
+unit of mass to its representative. The integral of total
+outgoing mass equals that of incoming mass, by summing over
+group elements and changing variables using freeness and
+invariance of the measure. The incoming mass is infinite at
+such representatives, so they are null. The same equality now
+shows that the infinite classes themselves form a null set.
+All these tests and counts are Borel by the orbit enumeration.
+
+For almost every point the corresponding finite \(R_j\)-class
+induces a finite forest in the four-regular Cayley tree.
+Its mean internal degree is at most two. Replacing the internal
+degree by its class average preserves its integral by the same
+mass calculation. But the internal degrees increase to four
+as \(j\) increases, a contradiction. This proves the first
+strict inequality, and Theorem~\ref{t:borel} gives the last one.
+\end{proof}
+
+The free algebra comparison explains a limitation of arguments
+using countable dimension alone. For a fixed affine algebra
+at nonzero level the whole dense class has the bounds
+\[
+ E_1\ \le_B\ \text{isomorphism on the prescribed class}\
+               \le_B\ E_*\ <_B\ E_{\rm bd}.
+\]
+The exact calculation in Corollary~\ref{c:exact} concerns the
+recovered subclass. Neither the free algebra example nor the
+orbit obstruction proves the upper bound \(E_1\) on the entire
+dense class.
+
+\Needspace{15\baselineskip}
+\begin{thebibliography}{FGMZ}
+\raggedright
+\bibitem[BBFK]{BBFK} V. Bekkert, G. Benkart, V. Futorny and I. Kashuba,
+\emph{New irreducible modules for Heisenberg and affine Lie algebras},
+\href{https://arxiv.org/abs/1107.0893v2}{arXiv:1107.0893v2}.
+\bibitem[DG]{DG} I. Dimitrov and D. Grantcharov,
+\emph{Classification of simple weight modules over affine Lie algebras},
+\href{https://arxiv.org/abs/0910.0688v1}{arXiv:0910.0688v1}.
+\bibitem[DJK]{DJK} R. Dougherty, S. Jackson and A. S. Kechris,
+\emph{The structure of hyperfinite Borel equivalence relations},
+Trans. Amer. Math. Soc. \textbf{341} (1994),
+\href{https://doi.org/10.1090/S0002-9947-1994-1149121-0}{193--225}.
+\bibitem[EK]{EK} A. Elduque and M. Kochetov,
+\emph{Graded simple modules and loop modules},
+\href{https://arxiv.org/abs/1601.03008v2}{arXiv:1601.03008v2}.
+\bibitem[FGM]{FGM} V. Futorny, D. Grantcharov and R. A. Martins,
+\emph{Localization of free field realizations of affine Lie algebras},
+Lett. Math. Phys. \textbf{105} (2015),
+\href{https://doi.org/10.1007/s11005-015-0752-3}{483--502}.
+\bibitem[FGMZ]{Weyl} V. Futorny, D. Grantcharov and V. Mazorchuk,
+\emph{Weight modules over infinite dimensional Weyl algebras},
+\href{https://arxiv.org/abs/1207.5780v2}{arXiv:1207.5780v2}.
+\bibitem[GKM]{GKM} M. Guerrini, I. Kashuba, O. Morales, A. de Oliveira
+and F. J. Santos, \emph{Generalized imaginary Verma and Wakimoto modules},
+\href{https://arxiv.org/abs/2201.07617v1}{arXiv:2201.07617v1}.
+\bibitem[H]{H} \emph{Graded oscillators and unrestricted Weyl modules}, companion manuscript, 18 December 2026.
+\bibitem[Iso]{Iso} \emph{From support to isomorphism for simple affine weight modules}, companion manuscript, 17 December 2026.
+\bibitem[KL]{KL} A. S. Kechris and A. Louveau,
+\emph{The classification of hypersmooth Borel equivalence relations},
+J. Amer. Math. Soc. \textbf{10} (1997),
+\href{https://doi.org/10.1090/S0894-0347-97-00221-X}{215--242}.
+\bibitem[Kac]{Kac} V. G. Kac, \emph{Infinite-Dimensional Lie Algebras},
+3rd ed., Cambridge University Press, 1990.
+\bibitem[Mar]{Mar} A. Marks,
+\emph{Effective descriptive set theory},
+\href{https://math.berkeley.edu/~marks/notes/edst_notes3.pdf}{lecture notes},
+21 August 2024, pp.~5, 23.
+\bibitem[Mat]{Mat} O. Mathieu, \emph{Classification of irreducible weight modules},
+Ann. Inst. Fourier \textbf{50} (2000),
+\href{https://doi.org/10.5802/aif.1765}{537--592}.
+\bibitem[One]{One} \emph{Simple affine weight modules with one finite weight space}, companion manuscript, 18 December 2026.
+\bibitem[Ros]{Ros} C. Rosendal,
+\emph{Cofinal families of Borel equivalence relations and quasiorders},
+J. Symbolic Logic \textbf{70} (2005),
+\href{https://doi.org/10.2178/jsl/1129642127}{1325--1340}.
+\bibitem[Tse]{Tse} A. Tserunyan,
+\emph{Introduction to descriptive set theory},
+\href{https://www.math.mcgill.ca/atserunyan/Teaching_notes/dst_lectures.pdf}{lecture notes},
+25 October 2026, pp.~28--29, 33, 54, 66, 89--90.
+\bibitem[W]{W} \emph{Isomorphism of simple modules over the countable Weyl algebra}, companion manuscript, 18 December 2026.
+\bibitem[Z]{Z} \emph{Nonsmooth isomorphism at level zero with prescribed commuting shifts}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

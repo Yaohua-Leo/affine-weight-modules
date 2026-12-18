@@ -1,0 +1,1189 @@
+% !TeX program = xelatex
+% Standalone research draft.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=28mm,bottom=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,array,xcolor,needspace}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{navy}{HTML}{194E67}
+\usepackage[unicode,colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+  bookmarksnumbered=true,linktoc=all]{hyperref}
+\hypersetup{pdftitle={Simple current algebra modules with one finite weight space},
+pdfsubject={Levi characters, evaluation and finite multiplicities}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.7em}
+\setcounter{tocdepth}{1}
+\widowpenalty=5000
+\clubpenalty=5000
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\salg}{\mathfrak s}
+\newcommand{\ba}{\mathfrak a}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\lev}{\mathfrak l}
+\newcommand{\bz}{\mathfrak z}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb Z_{\geq0}}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\Xa}{\mathcal X}
+\newcommand{\Sf}{\mathcal F}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\pr}{\operatorname{pr}}
+
+\title[One finite weight for current algebras]{Simple current algebra modules\\
+  with one finite weight space}
+\date{18 December 2026}
+\subjclass[2020]{17B10, 17B35}
+\keywords{Current algebra, weight module, Levi subalgebra, generalized evaluation}
+\begin{document}
+\begin{abstract}
+Let \(\g\) be a finite-dimensional complex reductive Lie algebra
+and \(S\) a finitely generated commutative unital complex algebra.
+We classify the simple \(\g\otimes S\)-modules that are weight modules
+for \(\h\otimes1\) with at least one nonzero finite-dimensional weight
+space. The parameters consist of evaluation data on the semisimple
+part of a Levi subalgebra and a linear character on its central
+currents. A rank test on this character specifies precisely which
+weights have finite multiplicity. They form a face of the support,
+and we determine the coefficient ideal of the derived Levi acting
+on that face. For Harish--Chandra modules we decompose the action
+of the derived currents over local Artin algebras and give a
+criterion for ordinary evaluation.
+A simple Verma module over the dual numbers shows why ordinary
+evaluation alone does not exhaust these modules.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+All vector spaces are algebraic over \(\C\). Put
+\(\ba[S]=\ba\otimes_\C S\) with
+\([x(a),y(b)]=[x,y](ab)\), where \(x(a)=x\otimes a\).
+We fix a finite-dimensional reductive Lie algebra \(\g\), a Cartan
+subalgebra \(\h\) and a nonzero finitely generated commutative unital algebra
+\(S\). Write \(\Ga=\g[S]\). We use the Cartan \(\h(1)\) and include
+no degree derivation. The algebra, the Cartan and all evaluation
+points are fixed when comparing modules. Write
+\[
+ V=\bigoplus_{\lambda\in X}V_\lambda,\qquad
+ X=\Supp V,\qquad
+ \Sf(V)=\{\lambda\in X:\dim V_\lambda<\infty\}.
+\]
+Throughout, \(V\) is nonzero and simple. The term Harish--Chandra
+means \(\Sf(V)=X\). Multiplicities may be unbounded.
+
+The distinction between finite and uniformly bounded multiplicities
+appears already for the dual numbers. Let
+\(\g=\slie_2,\ S=\C[u]/(u^2)\), and put \(x_j=x(u^j)\).
+Use \([e,f]=h,\ [h,e]=2e,\ [h,f]=-2f\).
+Induce from the character
+\begin{equation}\label{eq:tak}
+ e_0v=e_1v=0,\qquad h_0v=0,\qquad h_1v=v .
+\end{equation}
+The vectors \(f_0^i f_1^{n-i}v\), \(0\le i\le n\), form a basis
+at weight \(-2n\). A nonzero submodule contains a nonzero vector
+\(w=\sum_{i=0}^n c_i f_0^i f_1^{n-i}v\) at some such weight.
+For \(r=\max\{i:c_i\ne0\}\),
+\[
+ (h_1-1)^r w=(-2)^r r!c_r f_1^n v,\qquad
+ e_0^n f_1^n v=n!v .
+\]
+This proves simplicity. The example belongs to the classical
+truncated Verma family \cite[Corollary~7.4]{Wilson}, also
+\cite[Proposition~6.1]{BL}, \cite[Proposition~1]{MS}.
+Every ordinary evaluation kills \(\g\otimes u\), whereas
+\eqref{eq:tak} does not. Even for the reduced ring \(\C[t,t^{-1}]\)
+one can pull back by \(t\mapsto1+u\). The resulting coefficient
+annihilator contains \((t-1)^2\) and excludes \(t-1\). A tensor
+product at distinct ordinary points with nontrivial simple factors
+has radical coefficient annihilator, by interpolation.
+
+This gives a counterexample to the exhaustion assertion in
+\cite[Proposition~4.1 and Theorem~4.3(ii), pp.~1027--1028]{Lau}.
+The evaluation maps there use \(S/\m\). On pp.~1024 and 1026
+the argument uses the bounded classification of Britten, Lau and
+Lemire \cite{BLL} on a Levi subalgebra which may have a centre.
+For a simple base Lie algebra their theorem applies. On a central
+summand every linear functional on its currents gives a one-dimensional
+module, including the character in \eqref{eq:tak}. This distinction
+also affects the converse direction of parabolic induction, as
+Example~\ref{ex:infinite} below shows. We retain the reduction to
+a bounded Levi module in the forward direction.
+
+\begin{thm}[Description of the parameters]\label{t:summary}
+Suppose \(\Sf(V)\ne\varnothing\).
+There is a standard Levi \(\lev\), relative to a suitable base,
+and a simple \(\lev[S]\)-module \(T\) on a full Levi root-lattice
+coset with constant finite multiplicity, such that \(V\) is the
+unique simple quotient induced from \(T\). The inputs are as follows.
+\begin{enumerate}
+\item For each simple factor of \([\lev,\lev]\), choose one
+simple cuspidal module with finite weight spaces at one point of \(\Max S\)
+and finitely many nontrivial finite-dimensional simple modules at
+other distinct points. Different simple factors may use the same point.
+\item Choose an arbitrary linear functional on \(Z(\lev)[S]\).
+The restriction to \(Z(\g)[S]\) is independent of all multiplicity
+conditions.
+\end{enumerate}
+Every such input yields a simple module with a nonzero finite weight.
+Theorem~\ref{t:parameters} gives a rule for choosing the base
+without repetitions. Proposition~\ref{p:matrix} gives matrix parameters
+for the cuspidal input.
+\end{thm}
+
+For \(\chi\in S^*\) put
+\begin{equation}\label{eq:rank}
+ I(\chi)=\{a\in S:\chi(aS)=0\},\qquad
+ r(\chi)=\dim_\C S/I(\chi).
+\end{equation}
+This is the rank of the pairing \((a,b)\mapsto\chi(ab)\).
+For each simple coroot outside the Levi, write \(\chi_i\) for the
+functional on its central projection along the derived Cartan.
+
+\begin{thm}[Finite multiplicities]\label{t:summary2}
+For a module in Theorem~\ref{t:summary}, a supported weight
+has finite multiplicity exactly when its descent
+from the top has zero coefficient at every outside node with
+\(r(\chi_i)=\infty\). In particular \(V\) is Harish--Chandra
+exactly when each of these ranks is finite. In that case the
+derived currents act through a finite-dimensional quotient of the
+coefficient algebra. Ordinary evaluation on the derived currents
+is equivalent to every \(\chi_i\) being a finite linear combination
+of point evaluations.
+\end{thm}
+
+Below we give the support inequalities, determine the exact ideals
+on all intermediate faces, and express each finite multiplicity as
+the rank of a finite matrix. One coefficient quotient suffices
+throughout the finite locus.
+
+\subsection*{Related results}
+Fernando's cuspidal theory and Mathieu's classification describe the
+ordinary simple factors, see \cite[Corollaries~1.4--1.5, Proposition~1.6,
+Sections~4--5 and~8--12]{Mat}. For current algebras with a simple
+base Lie algebra the uniformly bounded case, including its
+evaluation parameters, is due to
+Britten, Lau and Lemire \cite[Theorems~3.14, 4.5--4.6]{BLL}.
+Their Proposition~4.3 already proves cofiniteness of the coefficient
+ideal under finite multiplicities. For the simple highest weight
+case see Savage \cite[Lemma~4.15 and Theorem~4.16]{Sav}.
+When every weight space is finite dimensional, the general
+parabolic reduction appears in
+\cite[Theorem~2.9]{Lau}. Calixto, Futorny and Rocha give a bounded
+cuspidal top in the setting of map superalgebras
+\cite[Theorem~3.12, Example~3.14 and Remark~3.15]{CFR}, and
+separate the cuspidal evaluation problem in their Theorem~4.4.
+For highest weight loop modules and polynomial data see also
+\cite[Section~6]{CHZ}.
+
+Our support argument follows the finite-root part of the method in
+the companion affine manuscript \cite[Sections~2--3, 5 and~8]{One}.
+Here a constant root triple suffices to detect all missing steps.
+The rank test replaces the recurrence calculation in
+\cite[Sections~10 and~12]{One} by multiplication in \(S\).
+The arguments below are independent of the affine classification.
+
+\section{The support and its top}\label{sec:shape}
+Write \(\Delta\) for the finite root system, \(Q=\Z\Delta\) and
+\(E=\R\Delta\) with its Weyl invariant Euclidean structure.
+For a set of roots \(Y\) we write \(\NN Y,\Z Y,\R Y\) for the
+monoid, group and real span generated by \(Y\), respectively,
+where \(\NN=\{0,1,\ldots\}\).
+All weights lie in one \(Q\)-coset by cyclicity.
+Linear forms on \(E\) are compared on weights by taking differences.
+For a root \(\alpha\), choose a normalized triple
+\(e_\alpha,h_\alpha,f_\alpha\), with \(f_\alpha=e_{-\alpha}\)
+up to a nonzero scalar. Operators without an argument use coefficient
+\(1\). Every submodule of a weight module decomposes into its weight
+spaces by polynomial interpolation on the finite support of each vector.
+
+Compare the string argument of \cite[Lemma~2.1 and
+Proposition~2.2, p.~1017]{Lau} for Harish--Chandra modules and
+its one-space version in \cite[Section~2]{One}.
+\begin{lem}[A single finite space]\label{l:step}
+Put
+\[
+ J=\{\alpha\in\Delta:X+\alpha\subseteq X\}.
+\]
+If \(\Sf(V)\ne\varnothing\), then \(\alpha\in J\) exactly when
+\(e_\alpha(1)\) is injective.
+If neither sign lies in \(J\), the constant triple acts locally
+finitely, its reflection preserves \(X\), and
+\(f_\alpha(1)\) is injective on any weight space of positive
+\(h_\alpha\)-label.
+\end{lem}
+\begin{proof}
+For \(e=e_\alpha(1)\), the union of the kernels of its positive
+powers is a submodule, by the binomial commutation identity and
+local nilpotence of \(\ad e\). Hence \(e\) is injective or locally
+nilpotent. This dichotomy uses no finiteness assumption.
+Injectivity gives translation. Conversely fix a finite nonzero
+\(V_\nu\) and suppose \(\alpha\in J\) and \(e\) locally nilpotent.
+Raising from \(\nu+n\alpha\) gives nonzero highest vectors
+\(w_m\in V_{\nu+m\alpha}\) for arbitrarily large \(m\).
+Writing \(a=\nu(h_\alpha)\), \(f=f_\alpha(1)\), we have
+\[
+ e^m f^m w_m=m!\prod_{j=0}^{m-1}(a+2m-j)w_m\ne0
+ \quad(m>|a|).
+\]
+This contradicts uniform nilpotence on \(V_\nu\).
+If both operators are locally nilpotent, PBW puts each weight
+vector in a finite-dimensional module for the triple. The finite
+strings give integral labels, reflection symmetry and the asserted
+injectivity. The reflection of weight spaces is implemented by
+\(\exp(e)\exp(-f)\exp(e)\).
+\end{proof}
+
+\begin{lem}[Finitely many starting weights]\label{l:pbw}
+There exists a finite subset \(F\subseteq X\) such that \(X=F+\NN J\).
+Consequently a form nonpositive on \(J\) attains its maximum on \(X\).
+\end{lem}
+\begin{proof}
+Fix \(\alpha\notin J\). At a missing step there is a nonzero weight
+vector \(u\) killed by the entire space \(\g_\alpha[S]\).
+Any \(c+1\) successive adjoints from this space kill \(\Ga\)
+for some \(c\) depending only on the finite set
+\(\Delta\cup\{0\}\), since every adjoint adds \(\alpha\).
+If all products of \(b\) such operators kill \(v\), all products of
+\(b+cm\) kill \(y_1\cdots y_m v\), \(y_i\in\Ga\).
+Indeed each letter \(y_i\) can absorb at most \(c\) adjoints.
+Applying this observation to \(u\) gives a bound \(b_\alpha(v)\)
+for each \(v\) by simplicity.
+
+Order a PBW basis with the \(J\)-blocks first, the Cartan currents
+next, and one block for each root outside \(J\) last.
+On a fixed cyclic weight vector \(v\), read the last blocks from
+the right. After a suffix of length \(m\) the next block in a
+nonzero word has length at most \(b_\alpha(v)-1+cm\).
+There are finitely many blocks, so their products on \(v\)
+have only finitely many weights. Use those weights for \(F\).
+The middle block preserves weights and the left blocks add \(\NN J\).
+The reverse inclusion follows from the definition of \(J\).
+Compare \cite[Lemma~3.1 and Proposition~3.2]{DMP} for
+finite-dimensional root spaces.
+\end{proof}
+
+For a base \(\Pi\) and \(A\subseteq\Pi\) set
+\(\Delta_A=\Delta\cap\Z A\) and \(\h_A=\sum_{i\in A}\C h_i\). Write
+\[
+ \salg_A=\h_A\oplus\bigoplus_{\alpha\in\Delta_A}\g_\alpha,\quad
+ \bz_A=\bigcap_{i\in A}\ker(\alpha_i:\h\to\C),\quad
+ \lev_A=\salg_A\oplus\bz_A .
+\]
+We identify nodes with their roots. Denote the sums of the positive
+and negative root spaces outside \(\Delta_A\) by \(\n_A^\pm\).
+The height for this parabolic is zero on \(A\) and one on
+\(\Pi\setminus A\).
+
+\begin{lem}[Taking the top]\label{l:top}
+If this height attains a maximum, the sum \(T\) at that maximum
+is \(V^{\n_A^+[S]}\) and is simple over \(\lev_A[S]\).
+Conversely, induction from any simple weight module \(T\)
+over \(\lev_A[S]\), with \(\n_A^+[S]\) trivial, has a unique simple
+quotient \(L_A(T)\). It retains the entire top. In the first
+assertion \(V\simeq L_A(T)\).
+\end{lem}
+\begin{proof}
+A nonzero weight vector killed by the positive radical generates
+only weights of lesser or equal height by PBW. In a simple module
+it therefore lies at the maximum and generates that entire part
+under the Levi. The converse inclusion follows from height.
+In the induced module, PBW identifies the maximal part with \(T\).
+Every proper submodule has zero projection to it by weight
+decomposition and simplicity of \(T\). Their sum is still proper.
+This gives the quotient and uniqueness. Compare
+\cite[Proposition~1.9]{DFG} and \cite[Proposition~2.8]{Lau}.
+\end{proof}
+
+\begin{prop}[A base determined up to a finite choice]\label{p:base}
+If \(\Sf(V)\ne\varnothing\), there is a base
+\(\Pi=H\sqcup D\sqcup O\), with \(H\perp D\),
+such that
+\begin{equation}\label{eq:colour}
+ J=\Delta_H\ \sqcup\
+    \{-\beta:\beta\in\Delta^+,\ \beta\text{ has a coefficient on }O\}.
+\end{equation}
+For any such base the height for \(H\) is bounded above on \(X\).
+\end{prop}
+\begin{proof}
+Let \(K=\cone J\) and let \(L=K\cap(-K)\) be its lineality space.
+Every root in \(L\) belongs to \(J\) together with its negative.
+Indeed positive multiples of both signs belong to \(\NN J\),
+by rationality of the finite generating set. The long-string
+argument of Lemma~\ref{l:step} applies in both directions from a
+finite weight.
+
+Let \(W_0\) be generated by reflections in roots with neither sign
+in \(J\). It is finite and preserves \(X,J,K,L\).
+Choose a form \(b\) zero on \(L\) and strictly negative on
+\(K\setminus L\), by separation of the pointed polyhedral cone
+in \(E/L\). This includes \(b=0\) for \(K=L\).
+Average over \(W_0\), preserving these properties.
+The resulting form vanishes on all roots with neither sign in \(J\).
+Thus every root of strictly negative value lies in \(J\), since
+its opposite cannot belong to \(J\).
+
+Choose a base with \(b\ge0\) on it. Take \(H=\Pi\cap L\),
+\(D=(\Pi\cap\ker b)\setminus H\) and \(O=\Pi\setminus(H\cup D)\).
+Each root of \(D\) has neither sign in \(J\), so its reflection
+preserves \(L\). As the root is outside \(L\) it is orthogonal
+to \(L\). Every member of \(J\cap\ker b\) lies in \(L\) and
+is supported on \(H\cup D\). Orthogonality and positive
+definiteness on \(\R D\) eliminate its \(D\)-coordinates.
+This proves \eqref{eq:colour}. For any base satisfying that identity,
+the height for \(H\) is nonpositive on \(J\), so the assertion
+follows from Lemma~\ref{l:pbw}.
+\end{proof}
+
+Fix an order on the finitely many bases and always use the first
+one satisfying \eqref{eq:colour} and \(H\perp D\) for the given \(J\).
+The partition at such a base is forced by the signs of its simple
+roots in \(J\). In particular this choice uses only the support.
+
+\begin{thm}[Support and transport]\label{t:shape}
+Suppose \(\Sf(V)\ne\varnothing\) and take a base as in
+Proposition~\ref{p:base}. For any weight \(p\) of its \(H\)-top \(T\)
+we have
+\[
+ \Supp T=p+\Z H,\qquad p(h_i)\in\NN\quad(i\in D).
+\]
+Every space in \(T\) has the same finite dimension. Moreover
+\begin{equation}\label{eq:shape}
+ X=\Xa(p;H,D):=\bigcap_{w\in W_D}
+     w\bigl(p+\Z H-\NN(\Pi\setminus H)\bigr),
+\end{equation}
+where \(W_D\) is generated by the reflections in \(D\).
+For every \(\nu\in X\) write uniquely
+\begin{equation}\label{eq:coord}
+ \nu=p+z-\sum_{i\notin H}d_i(\nu)\alpha_i,\qquad
+ z\in\Z H,\quad d_i(\nu)\in\NN .
+\end{equation}
+An injection from \(T_{p+z}\) to \(V_\nu\) can be made by
+first taking the \(d_i(\nu)\) constant lowerings for \(i\in O\)
+in any order, then taking suitable lowerings for \(D\)
+and a Weyl group operator.
+\end{thm}
+\begin{proof}
+Lemma~\ref{l:top} gives a simple top. PBW bounds its support
+by \(p+\Z H\), and translations in both signs give equality.
+The constant triples on \(D\) are integrable by Lemma~\ref{l:step}.
+Their positive operators kill the top, proving the label condition.
+PBW and reflection symmetry give inclusion in the right side
+of \eqref{eq:shape}.
+
+Conversely take \(\nu\) in that intersection. Move it by \(W_D\)
+to a \(D\)-dominant weight \(y\). The \(D\)-labels are integral
+and these reflections change only \(D\)-coordinates. Thus
+\[
+ y=x-\sum_{i\in D}n_i\alpha_i,\qquad
+ x=p+z-\sum_{i\in O}d_i(\nu)\alpha_i,\qquad n_i\in\NN .
+\]
+The constant lowerings for \(O\) are injective, so we reach \(x\)
+in any order. At a current point \(x'=y+a\) with
+\(a=\sum_{i\in D}a_i\alpha_i\ne0\), \(a_i\in\NN\), we have
+\[
+ \sum_{i\in D}a_i\frac{(\alpha_i,\alpha_i)}2\,x'(h_i)
+  =\sum_{i\in D}a_i\frac{(\alpha_i,\alpha_i)}2\,y(h_i)+(a,a)>0.
+\]
+Choose \(i\) with \(a_i>0\) and \(x'(h_i)>0\).
+Lowering is injective there by the finite strings.
+Repeating this step and undoing the reflection reaches \(\nu\).
+This proves the support and the transport assertion.
+In particular a finite nonzero weight receives a top space.
+Both signs in \(H\) are injective, so all top spaces have the
+same finite dimension.
+\end{proof}
+
+\begin{rem}\label{r:converse}
+The sandwich and descent proof of \eqref{eq:shape} only needs
+the full coset on the top, integrability on \(D\), and injective
+constant lowerings on \(O\). Conversely the set of roots
+translating the displayed intersection into itself is precisely
+\eqref{eq:colour}.
+Indeed \(\Z H\) gives periods. For \(\beta>0\) with an
+\(O\)-coefficient every \(w\beta\), \(w\in W_D\), remains
+positive with such a coefficient. Thus \(-\beta\) gives
+translation and \(+\beta\) violates the bound at \(p\).
+For \(\beta\in\Delta_D^+\), \(+\beta\) violates the same bound,
+and the reflection \(s_\beta\) excludes \(-\beta\) as well.
+\end{rem}
+
+\section{The finite top and ordinary parameters}\label{sec:top}
+Central currents act by scalars on a simple module with a nonzero
+finite weight space. Each preserves that space, and any one of its
+eigenspaces in the whole module is a nonzero submodule.
+This applies to \(Z(\g)[S]\) on \(V\) and to \(\bz_H[S]\) on \(T\).
+
+\begin{lem}[Tensor factors]\label{l:tensor}
+For a direct sum of finitely many Lie algebras with chosen abelian
+weight subalgebras, let a simple module have a decomposition into
+finite-dimensional joint weight spaces for their direct sum.
+Assume each Lie algebra is spanned by homogeneous operators.
+The module is an external tensor product of simple weight modules
+with finite weight spaces, unique factor by factor.
+\end{lem}
+\begin{proof}
+For two summands write \(U_1,U_2\) for their enveloping algebras
+and fix a nonzero vector \(v\) of joint weight \((\lambda,\mu)\).
+Every nonzero \(U_1\)-submodule \(M\) of \(U_1v\) meets \(V_{\lambda,\mu}\),
+since \(U_2M=V\) and \(U_2\) preserves the first weight.
+Choose one minimizing the dimension of this intersection.
+The \(U_1\)-submodule \(A\) generated by the intersection is simple,
+since each nonzero submodule contains that entire intersection.
+It has finite weight spaces and \(\End_{U_1}A=\C\) by the eigenvalue
+argument. Now \(V=U_2 A\) is a sum of copies of \(A\), hence
+\[
+ A\otimes\operatorname{Hom}_{U_1}(A,V)\longrightarrow V
+\]
+is an isomorphism by semisimplicity over \(U_1\).
+The second factor is simple over \(U_2\). Its weight decomposition
+and finite multiplicities follow by tensoring with the fixed line
+of any nonzero weight vector of \(A\) in this isomorphism.
+The restriction to either algebra recovers its simple factor.
+Iteration proves the result. Conversely a tensor product of simple
+modules with scalar commutants is simple for the direct sum, by the
+density theorem. Compare \cite[Proposition~3.4]{BLL} and
+\cite[Theorem~2.7 and Remark~2.8]{CFR}.
+\end{proof}
+
+\subsection*{The bounded evaluation theorem on a full coset}
+We give the special case of \cite[Theorem~4.6]{BLL} needed
+here. We first recall their cofinite-ideal argument
+\cite[Lemmas~4.1--4.2 and Proposition~4.3]{BLL}.
+Let \(\ba\) be semisimple and \(M\) a simple Harish--Chandra
+module for \(\ba[S]\). For a nonzero weight vector \(v\),
+both \(W=\C v+\ba[S]v\) and \(\ba[S]W\) lie in finite sums of
+finite weight spaces. Choose a finite-codimensional linear subspace
+\(D'\subseteq S\) such that \((\ba\otimes D')W=0\).
+Bracketing with \(\ba[S]\) and using perfectness gives
+\((\ba\otimes SD')v=0\). This Lie ideal kills \(M\).
+The argument makes no assertion about additional central currents.
+
+\begin{prop}\label{p:top}
+For each connected component \(C\) of \(H\), the
+\(\salg_C[S]\)-factor of \(T\) has the form
+\begin{equation}\label{eq:topdata}
+  N_C(\m_C)\ \otimes
+    \bigotimes_{\m\in P_C\setminus\{\m_C\}} F_{C,\m}(\m).
+\end{equation}
+Here \(P_C\) is a finite set of distinct maximal ideals,
+\(N_C\) is a simple cuspidal \(\salg_C\)-module with finite
+weight spaces, and \(F_{C,\m}\) are nontrivial finite-dimensional
+simple \(\salg_C\)-modules. Parentheses denote ordinary evaluation.
+These data and the scalar character of \(\bz_H[S]\) determine
+\(T\) without repetition. Conversely all these data give such a top.
+\end{prop}
+\begin{proof}
+Remove the scalar centre and apply Lemma~\ref{l:tensor} to the
+components of \(H\). Joint weights for their Cartans determine
+the original weights since central labels are fixed.
+Each factor has a full coset and bounded multiplicities by
+Theorem~\ref{t:shape}, fixing the other weights.
+Write \(M\) for one factor, \(\ba=\salg_C\), and \(d\) for
+its constant weight multiplicity. The largest ideal \(I\) with
+\(\ba[I]M=0\) has finite codimension by the preceding argument.
+
+\emph{Removing nilpotents.}
+We adapt the square-zero argument of
+\cite[Proposition~4.4]{BLL}. If \(R=S/I\) is not reduced, the
+last nonzero power \(B\) of its nilradical is a nonzero ideal
+with \(B^2=0\). For a root triple and \(a\in B\) put
+\(D'=h_\alpha(a)\), \(P=e_\alpha(1)\), \(Z=e_\alpha(a)\).
+Then \([D',P]=2Z\), and \(Z\) commutes with \(P,D'\).
+For a weight vector \(u\) with \(D'u=bu\),
+\[
+ (D'-b)^dP^du=2^d d!\,Z^du,\qquad (D'-b)^{d+1}P^du=0 .
+\]
+Since the target weight space has dimension \(d\), the first
+expression vanishes. The same conclusion holds for \(f_\alpha(a)^d u\)
+by the opposite triple. Each such root current is therefore
+locally nilpotent, by simplicity and adjoint nilpotence.
+
+The root currents in \(\ba\otimes B\) commute and span a
+finite-dimensional space. Their common kernel is nonzero by
+successive applications of local nilpotence. It is stable under
+the constant Cartan and the Cartan currents with coefficients
+in \(B\). Choose a nonzero common eigenvector \(w\) in a weight
+space in that kernel. If \(D'w=bw\), then \(D'P^jw=bP^jw\)
+for every \(j\), since \(Zw=0\). Using \([f_\alpha(a),P]=-D'\)
+gives
+\[
+ 0=f_\alpha(a)^d P^dw=(-b)^d d!\,w .
+\]
+Here the first equality uses the same weight-space bound at the
+eigenvector \(P^dw\). Thus every such \(b\) is zero.
+The ideal \(\ba\otimes B\) kills \(w\) and hence \(M\), contrary
+to the choice of \(I\).
+
+\emph{The unique infinite factor.}
+As \(R\) is finite dimensional and reduced, the action is by
+ordinary evaluations. The separate Cartans preserve each finite
+diagonal weight space. A common eigenvector in one such space
+generates \(M\), so PBW gives a joint weight decomposition with
+finite spaces. By Lemma~\ref{l:tensor} the module splits over the
+points. The point set is determined by \(I\), and each point
+acts nontrivially by the choice of \(I\).
+
+Every root acts injectively on at least one factor, since otherwise
+its constant operator would be a sum of commuting locally nilpotent
+operators. Opposite roots cannot act injectively on different
+factors, since simultaneous opposite steps would give infinitely
+many distinct joint weights at one diagonal weight. Hence each
+pair of opposite roots belongs to a unique factor in this sense.
+For neighbouring simple roots \(\alpha,\beta\), suppose their
+factors differ. If \(\alpha+\beta\) belongs to the first,
+translations by \(\alpha+\beta\) and \(-\alpha\) make \(\beta\)
+injective there by Lemma~\ref{l:step}. The second factor is
+excluded in the same way. A third factor would allow arbitrarily
+many simultaneous steps by \(\alpha,\beta,-(\alpha+\beta)\),
+again contradicting finite diagonal multiplicity.
+Connectivity puts all simple roots in a single factor. Its support
+is a full coset, so every root is injective by Lemma~\ref{l:step}.
+On every other factor all root vectors act locally nilpotently.
+Such a factor is finite dimensional by applying the finitely many
+ordered root blocks of PBW successively to a cyclic weight vector.
+This proves the required factorization and uniqueness.
+
+Conversely the evaluation map is onto the direct sum at the
+specified points by the Chinese remainder theorem. Simplicity
+follows by the tensor product argument. On \(N_C\), opposite
+root injections imply constant finite multiplicity on a full coset.
+Adding the weights of the finite-dimensional tensor factors
+preserves the full-coset property and multiplies this multiplicity by
+the product of their dimensions, since differences of their weights
+belong to the root lattice. Multiplying over \(C\) proves the assertion.
+For \(H=\varnothing\) the top consists of one character line.
+\end{proof}
+
+The ordinary inputs can be taken from the cuspidal components of
+Mathieu's irreducible semisimple coherent families
+\cite[Propositions~4.8 and~5.4, Sections~8--12]{Mat}.
+Only components of type \(A\) or \(C\) admit them.
+Here is an alternative specification using finite matrices.
+It uses the reconstruction of a simple module from one weight
+space in \cite[Lemmas~2.1--2.2, pp.~545--546]{Mat}.
+
+\begin{prop}[Matrix parameters]\label{p:matrix}
+Let \(\ba\) be an ordinary finite-dimensional simple Lie algebra
+with Cartan \(\h'\). Choose one weight \(\lambda\) in each root-lattice
+coset, for instance by least Euclidean norm and a fixed lexicographic
+tie break. Let \(U=U(\ba)\), \(U_0\) its Cartan centralizer, and put
+\[
+ A_\lambda=U_0/(h-\lambda(h):h\in\h').
+\]
+This algebra has a finite presentation. For each \(d\ge1\) use
+unital matrix representations \(\rho:A_\lambda\to\Mat_d(\C)\)
+with full image satisfying
+\begin{equation}\label{eq:det}
+   \det\rho(f_\alpha^n e_\alpha^n)\ne0
+        \qquad(\alpha\text{ any root},\ n\ge1).
+\end{equation}
+Their simultaneous conjugacy classes, over all \(d,\lambda\),
+parametrize the cuspidal simple weight modules with finite weight
+spaces. In particular the input consists of finite matrices
+subject to a countable family of tests.
+\end{prop}
+\begin{proof}
+The associated graded algebra of \(U_0\) is the weight-zero
+part of \(S(\ba)\), by a homogeneous PBW basis.
+Its monomials form a finitely generated monoid. Indeed the
+coordinatewise minimal nonzero exponent vectors of weight zero
+are finite in number by Dickson's lemma, and subtraction generates
+the monoid. Lift these monomials in PBW order.
+For clarity, assign each lift its PBW degree. Include relations for
+each commutator as a polynomial of lower filtered degree, and
+lift a finite homogeneous generating set of relations of the
+commutative monomial algebra, correcting each lift by lower
+degree terms. The required corrections exist by filtered induction.
+The associated graded of the presented algebra is then a quotient
+of the monomial algebra and maps back onto it identically on
+generators. This proves the claimed presentation on adjoining
+the Cartan specialization.
+
+For a simple \(A_\lambda\)-module \(W\), the induced module
+\(U\otimes_{U_0}W\) is graded by the root lattice with weight
+\(\lambda+\gamma\) in degree \(\gamma\). Its degree zero is
+exactly \(W\), since \(U_0\) is a right-module direct summand.
+As in Lemma~\ref{l:top} there is a unique simple quotient retaining
+\(W\). In that quotient \eqref{eq:det} prevents any \(e_\alpha\)
+from being locally nilpotent. Hence every root acts injectively,
+so all weights of the coset occur and all have dimension \(d\)
+by injections in opposite directions.
+Conversely in a simple cuspidal module the operators are bijective,
+and \(V_\lambda\) is simple over \(U_0\) by projecting any
+generating word to weight zero. Its image algebra is the full
+matrix algebra by Burnside's theorem. Induction recovers the
+original module. A change of basis is exactly simultaneous conjugacy.
+\end{proof}
+
+For example, for \(\slie_2\) one may use
+\[
+ hv_j=(a+2j)v_j,\quad ev_j=v_{j+1},\quad
+ fv_j=(c-j(a+j-1))v_{j-1}\qquad (j\in\Z).
+\]
+Choose \(a\) modulo \(2\Z\) once, and exclude
+\(c=j(a+j-1)\) for all \(j\in\Z\). Indeed \(U_0\) is generated by
+\(h,fe\), so the weight spaces are lines. Normalizing \(e\)
+then gives exactly the displayed recurrence.
+
+\section{Boundary characters and isomorphism}\label{sec:boundary}
+Start now with any base \(\Pi\), any \(H\subseteq\Pi\),
+and the data of Proposition~\ref{p:top}. Denote the character on
+\(\bz_H[S]\) by \(\chi\). The splitting
+\(\h=\h_H\oplus\bz_H\) gives, for \(i\notin H\),
+\begin{equation}\label{eq:projection}
+ h_i=h_i^H+z_i,\qquad h_i^H\in\h_H,\quad z_i\in\bz_H,\qquad
+ \chi_i(a)=\chi(z_i(a)).
+\end{equation}
+The \(z_i\) form a basis of the complement
+\(\bz_H\cap[\g,\g]\) to \(Z(\g)\) in \(\bz_H\).
+In particular the \(\chi_i\) can be chosen independently.
+For the simple quotient \(V=L_H(T)\), let \(p\in\Supp T\).
+PBW gives \eqref{eq:coord} for every supported weight without
+any prior determination of \(D\).
+
+\begin{lem}[Intermediate faces]\label{l:face}
+For \(H\subseteq A\subseteq\Pi\) put
+\[
+ V^A=\bigoplus_{\substack{\nu\in X\\d_i(\nu)=0\ (i\notin A)}}V_\nu.
+\]
+Then \(V^A\) is a simple \(\lev_A[S]\)-module. Within this
+module the \(H\)-top is \(T\), so it is the simple quotient
+induced there from \(T\).
+\end{lem}
+\begin{proof}
+The height for \(A\) is maximal exactly on this sum by
+\eqref{eq:coord}. Apply Lemma~\ref{l:top} first in \(\Ga\)
+and then in \(\lev_A[S]\).
+\end{proof}
+
+For a point \(\m\in\Max S\), write
+\(\ev_\m:S\to S/\m=\C\) for its character.
+We call \(\psi\in S^*\) dominant integral at the points if
+\begin{equation}\label{eq:point}
+ \psi=\sum_{\m\in P} n_\m\ev_\m,\qquad
+ |P|<\infty,\quad n_\m\in\Z_{>0}.
+\end{equation}
+The empty sum is allowed. No positivity is imposed on the
+coefficients of an arbitrary finite-rank character.
+
+\begin{lem}[Rank one]\label{l:sl2}
+Let \(L(\psi)\) be the simple highest weight module for
+\(\slie_2[S]\) on a highest line \(\C v\) with
+\(h(a)v=\psi(a)v\). The constant triple acts locally finitely
+if and only if \eqref{eq:point} holds.
+\end{lem}
+\begin{proof}
+This is the rank-one integrable highest weight criterion. See
+\cite[Sections~4.4--4.6, 5.2 and~6.1--6.2]{CFK} for the Weyl-module
+approach and the parametrization by points. We compute the required
+straightening identity directly with ordinary powers.
+
+Suppose first the constant triple acts locally finitely.
+Put \(m=\psi(1)\in\NN\). Then \(f(1)^{m+1}v=0\).
+For \(a\in S\), apply \(e(a)^m\) to this relation. Commuting
+one \(e(a)\) past a product \(\prod_j f(b_j)\) on \(v\) gives
+two kinds of terms. Removing one factor gives \(\psi(ab_j)\)
+times the remaining product. Replacing two factors by one
+gives \(-2 f(ab_jb_k)\) for each unordered pair.
+Starting at \(b_j=1\), a merger at every step gives the single
+leading term
+\[
+ (-1)^m (m+1)!\,m!\, f(a^m)v .
+\]
+Every other term is a scalar times \(f(a^j)v\) with \(j<m\),
+as each deletion spends at least one factor \(a\).
+Consequently there is a monic polynomial \(P_a\) of degree \(m\)
+with \(f(P_a(a))v=0\). This includes \(m=0\) with \(P_a=1\).
+Applying \(e(b)\) for all \(b\in S\) gives \(P_a(a)\in I(\psi)\).
+Taking \(a\) among finitely many algebra generators shows that
+\(S/I(\psi)\) is finite dimensional.
+
+The ideal \(\slie_2[I(\psi)]\) kills the highest line. For the
+negative part this follows since \(f(c)v\), \(c\in I(\psi)\),
+is killed by every \(e(b)\) and cannot be highest below the top.
+An ideal killing a generator kills the whole module.
+The constant reflection bounds the weights between \(-m\) and \(m\).
+PBW in the finite quotient now gives finite dimension.
+The ordinary finite-dimensional evaluation theorem gives
+\eqref{eq:point}, see \cite[Theorem~4.5]{BLL}.
+Indeed the square-zero argument of Proposition~\ref{p:top}
+only needs a common upper bound for the weight dimensions.
+It gives a reduced coefficient quotient, and the highest
+weights of its separate simple factors are nonnegative integers.
+Conversely the tensor product of the simple
+finite-dimensional modules of highest weights \(n_\m\) at those
+points is simple by interpolation and has the required highest
+line. This proves the criterion.
+\end{proof}
+
+\begin{thm}[Parameters without repetition]\label{t:parameters}
+For the data above, compute
+\[
+ D=\{i\notin H:i\perp H\text{ and }\chi_i
+          \text{ satisfies \eqref{eq:point}}\},\qquad
+ O=\Pi\setminus(H\cup D).
+\]
+Then the support of \(L_H(T)\) is \(\Xa(p;H,D)\).
+Compute \(J\) by \eqref{eq:colour} and keep the data only when
+\(\Pi\) is the fixed first compatible base of
+Proposition~\ref{p:base}. The retained parameters classify,
+up to isomorphism, all simple weight modules with
+\(\Sf(V)\ne\varnothing\). The point sets are unordered and
+trivial evaluation factors are omitted. No choice of \(p\)
+within the top is part of the parameters.
+\end{thm}
+\begin{proof}
+All \(e_i(1)\) for \(i\notin H\) kill \(T\), so are locally
+nilpotent. If \(f_i(1)\) fails to be injective, the constant
+triple acts locally finitely, hence every top label on \(h_i\)
+is a nonnegative integer. For a neighbour of \(H\) the variation
+along \(p+\Z H\) rules this out.
+
+If \(i\perp H\), set \(A=H\cup\{i\}\). Then
+\(\salg_A=\salg_H\oplus\slie_2^{(i)}\) and \(h_i=z_i\).
+On the derived currents the module \(V^A\) identifies with
+\[
+                  T|_{\salg_H[S]}\otimes L(\chi_i).
+\]
+Indeed the tensor product is simple by scalar commutants,
+the remaining centre \(\bz_A[S]\) acts by \(\chi\), and its
+\(H\)-top is the given \(T\). Apply Lemma~\ref{l:face}.
+Now Lemma~\ref{l:sl2} detects integrability. In the integral
+case \(f_i(1)\) has nonzero kernel already on \(V^A\), hence
+acts locally nilpotently throughout \(V\). In the other case
+the whole module cannot be integrable for the triple, so the
+lowering is injective.
+
+The top is finite at every weight and its support is a full coset.
+The converse in Remark~\ref{r:converse} gives the exact support
+and \(J\). For a given simple module, Theorem~\ref{t:shape}
+applied with the prescribed base gives a top of the stated kind,
+and the tests just proved recover its partition. The base and top
+are intrinsic. An isomorphism must identify the tops, and
+Proposition~\ref{p:top} gives equality of all their labels.
+Conversely equal labels yield isomorphic quotients by
+Lemma~\ref{l:top}. This proves Theorem~\ref{t:summary}.
+\end{proof}
+
+\section{Coefficient ideals and the finite locus}\label{sec:finite}
+For a Lie algebra \(\ba\) and an \(\ba[S]\)-module \(M\) let
+\[
+ I_\ba(M)=\{a\in S:(\ba\otimes aS)M=0\}.
+\]
+For perfect \(\ba\) the condition is equivalent to
+\((\ba\otimes a)M=0\), by taking brackets. The use of \(aS\)
+matters in the presence of a centre.
+Write \(P_C\) for the point sets of \eqref{eq:topdata} and put
+\[
+ I_H=\bigcap_C\bigcap_{\m\in P_C}\m,\qquad
+ I_i=I(\chi_i)\quad(i\notin H).
+\]
+An empty intersection of ideals in \(S\) means \(S\).
+
+\begin{thm}[Exact ideals on faces]\label{t:ideals}
+For each \(H\subseteq A\subseteq\Pi\) the coefficient ideal of
+the derived currents on \(V^A\) is
+\begin{equation}\label{eq:ideal}
+ I_{\salg_A}(V^A)=K_A:=I_H\cap\bigcap_{i\in A\setminus H} I_i .
+\end{equation}
+For an outside simple root, the ideal detected by its first
+lowering on the entire top satisfies
+\begin{equation}\label{eq:lower}
+ \{a\in S:f_i(a)T=0\}
+     = I_i\cap\bigcap_{C\text{ adjacent to }i}
+                    \ \bigcap_{\m\in P_C}\m .
+\end{equation}
+\end{thm}
+\begin{proof}
+The coefficient ideal for \(\salg_H[S]\) on \(T\) is \(I_H\).
+Indeed multiplying a coefficient by a function supported at just
+one of the finitely many points of its component isolates a
+nontrivial simple factor. Thus an element of the ideal on the
+left of \eqref{eq:ideal} lies in \(I_H\). Subtracting \(h_i^H\)
+from \(h_i\) for \(i\in A\setminus H\) shows that it lies in
+each indicated \(I_i\).
+
+Conversely, put \(\mathfrak j=\salg_A\otimes K_A\).
+In the parabolic grading relative to \(H\) inside \(A\), its
+positive and zero parts kill \(T\). Indeed, the latter is spanned
+by \(\salg_H\otimes K_A\) and the \(z_i\otimes K_A\) for
+\(i\in A\setminus H\). Induct on the absolute height of a
+negative homogeneous \(y\in\mathfrak j\).
+Bracketing with any strictly positive current gives an element
+of \(\mathfrak j\) of higher signed height, which kills \(T\)
+by induction. Thus \(yT\) is annihilated by the positive radical.
+By simplicity of \(V^A\) and Lemma~\ref{l:top} there is no such
+nonzero vector below the top. The ideal kills \(T\), hence
+all of \(V^A\). This extends the highest-line argument of
+\cite[Lemma~4.15]{Sav}.
+
+For \eqref{eq:lower}, if \(f_i(a)T=0\), then
+\(h_i(ab)T=e_i(b)f_i(a)T=0\) for every \(b\).
+Bracketing with a neighbouring simple root operator inside
+a component \(C\) of \(H\) shows that
+\(e_j(ab)T=0\) for a node \(j\) of \(C\) adjacent to \(i\).
+Interpolation gives \(a\in\m\) for all \(\m\in P_C\), since a
+nonzero root vector acts nontrivially in every nontrivial
+representation of a simple Lie algebra. The projection \(h_i^H\)
+has components only on these adjacent factors, so
+\(\chi_i(aS)=0\).
+
+For the converse consider a positive radical root \(\gamma\).
+In \([e_\gamma(b),f_i(a)]\) the only possible terms outside
+the positive radical are \(h_i(ab)\) up to scalar, or a
+root vector of weight \(\gamma-\alpha_i\in\Delta_H^+\) with
+coefficient \(ab\). In the second case the component is adjacent
+to \(i\), by connectedness of the support of \(\gamma\).
+All these terms kill \(T\) by the right side of \eqref{eq:lower}.
+Thus \(f_i(a)T\) is primitive below the top and is zero.
+\end{proof}
+
+\begin{thm}[The face of finite multiplicities]\label{t:face}
+Put \(B=\{i\notin H:r(\chi_i)=\infty\}\) and \(A=\Pi\setminus B\).
+Then \(B\subseteq O\), and
+\begin{equation}\label{eq:finitelocus}
+ \Sf(V)=\{\nu\in X:d_i(\nu)=0\text{ for every }i\in B\}.
+\end{equation}
+Thus the sum of the finite weight spaces is the simple
+\(\lev_A[S]\)-module \(V^A\). All infinite multiplicities are
+countably infinite.
+\end{thm}
+\begin{proof}
+The point condition \eqref{eq:point} implies finite rank, proving
+\(B\subseteq O\). The quotient \(S/K_A\) is finite dimensional
+by \eqref{eq:ideal}. The derived currents on \(V^A\) act through
+\(\salg_A\otimes S/K_A\), and the remaining centre acts by scalars.
+Negative radical words reaching a fixed weight have length bounded
+by its height below the top. In the finite coefficient quotient
+there are only finitely many such basis words. Each starts in
+a finite-dimensional top space. This proves finiteness on \(V^A\).
+
+Suppose \(d_i(\nu)>0\) for \(i\in B\).
+In the transport of Theorem~\ref{t:shape}, take that lowering first,
+starting at \(\eta=p+z\). For any \(0\ne v\in T_\eta\)
+and \(\ell\in T_\eta^*\) with \(\ell(v)=1\) we have
+\begin{equation}\label{eq:hankel}
+ \ell(e_i(b)f_i(a)v)
+     =\chi_i(ab)+\ell(h_i^H(ab)v).
+\end{equation}
+The last summand has finite rank in \((a,b)\) since the action of
+\(\h_H[S]\) on the top factors through its finite point set.
+The first summand has infinite rank. The left side factors through
+\(V_{\eta-\alpha_i}\), so this entire weight space is infinite
+dimensional. Every subsequent step in the transport is injective
+on its source space, whence \(\dim V_\nu=\infty\).
+Countability follows from cyclicity and finite generation of \(S\).
+\end{proof}
+
+\begin{cor}[First layers]\label{c:layer}
+For \(i\perp H\), \(i\notin H\), and \(\eta\in\Supp T\),
+\[
+ \dim V_{\eta-\alpha_i}=(\dim T_\eta)\,r(\chi_i)
+\]
+with dimension zero for a missing weight.
+\end{cor}
+\begin{proof}
+Use \(V^{H\cup\{i\}}\) as in Theorem~\ref{t:parameters}.
+In the rank-one highest factor the map
+\(a\mapsto f(a)v\) spans its first layer by PBW.
+Its kernel is \(I(\chi_i)\) by pairing with \(e(b)\) and
+excluding a primitive vector below the top.
+\end{proof}
+
+\begin{prop}[One coefficient quotient for all finite ranks]\label{p:finite-rank}
+Put \(A=\Pi\setminus B\) and \(R=S/K_A\).
+Fix bases of \(R\) and of the top weight spaces.
+For \(\nu\in\Sf(V)\) take columns indexed by negative radical
+basis words in \(\salg_A\otimes R\) applied to basis vectors
+of \(T\) so that the resulting weight is \(\nu\). Take rows
+indexed by positive radical basis words returning \(\nu\) to
+the top, followed by a coordinate of the target top space.
+The entries obtained by parabolic PBW projection of each product
+form a finite matrix of rank \(\dim V_\nu\).
+\end{prop}
+\begin{proof}
+Both lengths are bounded by \(\sum_{i\in A\setminus H}d_i(\nu)\).
+Only the gradients of the finitely many words determine the
+source and target weights. The columns span by PBW.
+If every row kills a vector \(v\in V_\nu\), the submodule it
+generates inside \(V^A\) has zero projection to \(T\).
+Indeed order a word with negative factors on the left and
+positive factors on the right. A strict negative factor
+precludes return to the maximum, and a word with no such factor
+can only use a positive return followed by Levi operators.
+Simplicity now forces \(v=0\). Thus the rows separate.
+This is the return test of \cite[Lemma~3.1 and (3.3),
+pp.~1023, 1025]{Lau}. Here finiteness follows directly from
+the coefficient algebra \(S/K_A\).
+Reordering the products leaves only Levi terms on the top,
+whose action is given by \eqref{eq:topdata} and \eqref{eq:projection}.
+At height zero use empty words. This prescription assumes the
+finite quotient and the relevant top matrices are given.
+\end{proof}
+
+\section{Harish--Chandra modules and evaluation}\label{sec:HC}
+For clarity, the ordinary evaluation property below means that
+the action factors through the direct sum at finitely many
+distinct maximal ideals. By the Nullstellensatz \(S/\m=\C\).
+For higher powers the maps to \(S/\m^k\) are the generalized
+evaluation maps of \cite[Definition~5.1]{Sav}. We allow
+infinite-dimensional simple modules over the local quotients.
+
+\begin{thm}[Local factors and the ordinary evaluation test]\label{t:hc}
+For the simple modules in Theorem~\ref{t:parameters} the following
+conditions are equivalent.
+\begin{enumerate}
+\item Every weight space is finite dimensional.
+\item \(r(\chi_i)<\infty\) for all \(i\notin H\).
+\item The ideal \(I_{[\g,\g]}(V)\) has finite codimension.
+\end{enumerate}
+When they hold, write \(K=I_{[\g,\g]}(V)\).
+On the derived currents the module is the external tensor product
+of simple modules over the local factors of
+\([\g,\g]\otimes S/K\). These factors are determined by \(V\).
+The following are equivalent.
+\begin{enumerate}
+\item[(a)] The derived currents act by ordinary evaluation.
+\item[(b)] \(K\) is radical.
+\item[(c)] Each \(\chi_i\) is a finite linear combination of
+point evaluations with complex coefficients.
+\end{enumerate}
+For ordinary evaluation of \(\g[S]\) one must in addition require
+the same point condition on the character of \(Z(\g)[S]\),
+coordinate by coordinate.
+\end{thm}
+\begin{proof}
+The first two conditions are equivalent by Theorem~\ref{t:face}.
+In fact \(p-\alpha_i\) occurs for each \(i\in B\) by injectivity.
+The equivalence with the third follows from
+\eqref{eq:ideal} for \(A=\Pi\). This also gives
+Theorem~\ref{t:summary2} once the evaluation test is proved.
+
+Write \(S/K=\prod_{\m} R_\m\) as the canonical product of
+local Artin algebras, each a quotient of \(S/\m^{k_\m}\).
+Each \(\h_{\Pi}\otimes 1_{R_\m}\) preserves the finite weight
+spaces of the diagonal Cartan. Choose a common eigenvector
+inside one of them. PBW in the direct sum of local Lie algebras
+shows that its cyclic span is a sum of joint weight spaces for
+all these Cartans, since each root vector in a single summand
+is homogeneous for them. The joint spaces are finite dimensional.
+Lemma~\ref{l:tensor} gives the tensor product and uniqueness.
+The case \(K=S\) corresponds to the trivial derived action.
+Each nonzero local factor is itself Harish--Chandra, although
+arbitrary tensor products of Harish--Chandra factors need not
+have finite diagonal multiplicities.
+
+If the action factors through ordinary evaluations, \(K\) contains
+an intersection of finitely many maximal ideals. Every quotient
+of a finite product of copies of \(\C\) is reduced. Conversely,
+radical \(K\) of finite codimension gives just such a product.
+If \(K\) is radical then all the \(\chi_i\) factor through
+this product by \eqref{eq:ideal}, giving (c). Conversely in (c)
+the intersection of the finitely many maximal ideals used in
+the \(\chi_i\) and in the top evaluations is contained in \(K\).
+This proves the equivalences. The centre acts independently
+by scalars, giving the last assertion.
+\end{proof}
+
+\subsection*{Nonredundant local character data}
+For a Harish--Chandra module the characters \(\chi_i\) in
+Theorem~\ref{t:parameters} admit a finite description.
+For each \(i\notin H\) specify finitely many distinct points
+\(\m\) and, at each of them, a positive integer \(k_{i,\m}\)
+and a linear form
+\[
+ \psi_{i,\m}\in (S/\m^{k_{i,\m}})^*,\qquad
+ \psi_{i,\m}|_{\m^{k_{i,\m}-1}/\m^{k_{i,\m}}}\ne0 .
+\]
+The sum of the pullbacks is \(\chi_i\).
+Use no points for the zero functional. Keep the character of
+the original centre arbitrary.
+
+Indeed, finite rank gives a functional on the finite-dimensional
+algebra \(S/I_i\). Decomposing it into local factors and taking
+the least possible order at each point yields exactly these data.
+Conversely \(S/\m^k\) is finite dimensional, since \(\m\) is
+finitely generated and \(S/\m=\C\). A finite sum therefore has
+finite rank. Uniqueness follows by applying the Chinese remainder
+theorem at the union of the point sets with the larger of the
+orders at each point. In particular \eqref{eq:point} requires
+order one and positive integral coefficients. The ordinary
+evaluation test in Theorem~\ref{t:hc} requires order one alone.
+For a simple module outside the Harish--Chandra class, the
+same description applies on the finite face to precisely the
+finite-rank outside characters. No truncation is inferred for
+the others.
+
+\begin{cor}[A test for arbitrary inducing data]\label{c:arbitrary}
+Fix any base and \(H\subseteq\Pi\). Let \(W\) be a simple
+Harish--Chandra module for \(\lev_H[S]\), with no boundedness
+or cuspidality assumption. Use its central character to define
+\(\chi_i\) by \eqref{eq:projection}. Then
+\begin{equation}\label{eq:general}
+ I_{[\g,\g]}(L_H(W))=
+ I_{\salg_H}(W)\cap\bigcap_{i\notin H}I(\chi_i).
+\end{equation}
+The simple quotient \(L_H(W)\) is Harish--Chandra if and only if
+every \(r(\chi_i)\) is finite. Equivalently, for one fixed
+\(\eta\in\Supp W\), all the spaces of weights
+\(\eta-\alpha_i\), \(i\notin H\), are finite dimensional,
+allowing zero spaces.
+\end{cor}
+\begin{proof}
+The centre acts by scalars on \(W\), and the finite-codimension
+argument before Proposition~\ref{p:top} applied to the derived Levi gives
+\(\dim S/I_{\salg_H}(W)<\infty\). Indeed the restriction to the
+derived Levi is simple, and its weight spaces are still finite
+dimensional. The proof of \eqref{eq:ideal} only used the action
+on the top and parabolic height, once its derived coefficient
+ideal was given. It gives \eqref{eq:general} with that ideal.
+If all ranks are finite, the quotient in \eqref{eq:general} is
+finite dimensional on the coefficient side. PBW then gives
+finite multiplicities as in Theorem~\ref{t:face}. Conversely,
+an infinite rank gives an infinite-dimensional first layer at
+every \(\eta\) by \eqref{eq:hankel}, since the derived Cartan
+contribution still factors through a finite quotient.
+\end{proof}
+
+In particular, for a simple uniformly bounded inducing module
+this supplies the condition missing in \cite[Theorem~3.2]{Lau}.
+For an arbitrary simple weight module \(W\), the full criterion
+is that \(W\) itself be Harish--Chandra and the indicated ranks
+be finite, since the top embeds.
+
+\begin{ex}[A single finite highest weight]\label{ex:infinite}
+Let \(S=\C[t]\), \(\g=\slie_2\), and take the highest character
+\(\psi(a)=\int_0^1 a(t)\,dt\). The product pairing is
+nondegenerate, by testing a nonzero polynomial against the
+polynomial with conjugate coefficients. Thus \(I(\psi)=0\).
+The highest space is a line, the first lower space is infinite
+dimensional, and every subsequent lower space is infinite
+dimensional. This is the rank-one instance of the example in
+\cite[Example~3.14]{CFR}. It also shows why the converse in
+\cite[Theorem~3.2 and Theorem~4.3(i)]{Lau} needs a restriction
+on the central currents of the Levi. The inducing module over
+\(\h[S]\) is one-dimensional.
+\end{ex}
+
+\begin{ex}[A proper finite face of positive dimension]
+Take \(\g=\slie_3\) and \(S=\C[t]\), with \(H=\varnothing\).
+On the simple coroots use \(\chi_1(a)=a'(0)\) and
+\(\chi_2(a)=\int_0^1a(t)\,dt\). Neither passes \eqref{eq:point}.
+Thus \(X=p-\NN\alpha_1-\NN\alpha_2\), and the finite locus
+is \(p-\NN\alpha_1\). Its derived coefficient ideal is \((t^2)\).
+By \eqref{eq:tak} the multiplicity at \(p-n\alpha_1\) is \(n+1\).
+Changing the second functional to \(\chi_2(a)=a'(1)\)
+preserves the support and makes every multiplicity finite,
+with exact ideal \((t^2(t-1)^2)\).
+\end{ex}
+
+\begin{ex}[The ambient centre]
+Take \(\g=\mathfrak{gl}_2\) and let the scalar matrix currents
+act by the integral functional of Example~\ref{ex:infinite}.
+Extend any ordinary simple finite-dimensional evaluation module
+of \(\slie_2[S]\) in this way. The resulting module is even
+finite dimensional, but no cofinite coefficient ideal kills
+the entire current algebra action. This explains the restriction
+to the derived currents in Theorem~\ref{t:hc}.
+\end{ex}
+
+\begin{thebibliography}{CFR}
+\bibitem[BL]{BL}
+V.~V. Bavula and T. Lu,
+\emph{Prime ideals of the enveloping algebra of the Euclidean
+algebra and a classification of its simple weight modules},
+J. Math. Phys. \textbf{58} (2017),
+\href{https://doi.org/10.1063/1.4973378}{011701}.
+
+\bibitem[BLL]{BLL}
+D. Britten, M. Lau and F. Lemire,
+\emph{Weight modules for current algebras},
+J. Algebra \textbf{440} (2015),
+\href{https://doi.org/10.1016/j.jalgebra.2015.05.025}{245--263}.
+Numbering as in \href{https://arxiv.org/abs/1411.3788v1}{arXiv:1411.3788v1}.
+
+\bibitem[CFR]{CFR}
+L. Calixto, V. Futorny and H. Rocha,
+\emph{Harish-Chandra modules for map and affine Lie superalgebras},
+Israel J. Math. \textbf{269} (2025),
+\href{https://doi.org/10.1007/s11856-025-2763-9}{731--760}.
+Numbering as in \href{https://arxiv.org/abs/2104.07517v3}{arXiv:2104.07517v3}.
+
+\bibitem[CFK]{CFK}
+V. Chari, G. Fourier and T. Khandai,
+\emph{A categorical approach to Weyl modules},
+\href{https://arxiv.org/abs/0906.2014v1}{arXiv:0906.2014v1} (2009).
+
+\bibitem[CHZ]{CHZ}
+F. Chen, X. Huang and R. Zhou,
+\emph{Parabolic induction for Takiff algebras and character formulas
+in Chari's category \(\widetilde{\mathcal O}\)},
+\href{https://arxiv.org/abs/2610.02787v1}{arXiv:2610.02787v1} (2026).
+
+\bibitem[DFG]{DFG}
+I. Dimitrov, V. Futorny and D. Grantcharov,
+\emph{Parabolic sets of roots}, in \emph{Groups, Rings and Group Rings},
+Contemp. Math. \textbf{499} (2009),
+\href{https://doi.org/10.1090/conm/499/09791}{61--73}.
+Numbering as in \href{https://arxiv.org/abs/0904.0041v2}{arXiv:0904.0041v2}.
+
+\bibitem[DMP]{DMP}
+I. Dimitrov, O. Mathieu and I. Penkov,
+\emph{On the structure of weight modules},
+Trans. Amer. Math. Soc. \textbf{352} (2000),
+\href{https://doi.org/10.1090/S0002-9947-00-02390-4}{2857--2869}.
+
+\bibitem[L]{Lau}
+M. Lau, \emph{Classification of Harish-Chandra modules for current algebras},
+Proc. Amer. Math. Soc. \textbf{146} (2018),
+\href{https://doi.org/10.1090/proc/13834}{1015--1029}.
+
+\bibitem[M]{Mat}
+O. Mathieu, \emph{Classification of irreducible weight modules},
+Ann. Inst. Fourier (Grenoble) \textbf{50} (2000),
+\href{https://doi.org/10.5802/aif.1765}{537--592}.
+
+\bibitem[MS]{MS}
+V. Mazorchuk and C. S\"oderberg, \emph{Category \(\mathcal O\)
+for Takiff \(\slie_2\)}, J. Math. Phys. \textbf{60} (2019),
+\href{https://doi.org/10.1063/1.5121236}{111702}.
+Numbering as in \href{https://arxiv.org/abs/1907.06685v2}{arXiv:1907.06685v2}.
+
+\bibitem[O]{One}
+\emph{Simple affine weight modules with one finite weight space},
+companion manuscript, 18 December 2026.
+
+\bibitem[S]{Sav}
+A. Savage, \emph{Equivariant map superalgebras},
+Math. Z. \textbf{277} (2014),
+\href{https://doi.org/10.1007/s00209-013-1261-7}{373--399}.
+Numbering as in \href{https://arxiv.org/abs/1202.4127v3}{arXiv:1202.4127v3}.
+
+\bibitem[W]{Wilson}
+B.~J. Wilson, \emph{Highest-weight theory for truncated current Lie algebras},
+\href{https://arxiv.org/abs/0705.1203v1}{arXiv:0705.1203v1} (2007).
+\end{thebibliography}
+\end{document}

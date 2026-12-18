@@ -1,0 +1,19 @@
+# Local build products
+.lake/
+__pycache__/
+*.pyc
+.venv/
+build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex*
+*.toc
+*.xdv
+.DS_Store
+Thumbs.db
+reader-copy.pdf

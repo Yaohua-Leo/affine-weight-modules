@@ -1,0 +1,605 @@
+% !TeX program = xelatex
+% Standalone research draft. No external bibliography.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=29mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Finite generation of universal evaluation kernels for loop algebras},
+  pdfsubject={Vandermonde relations, Lie algebra cocycles and two-sided ideals}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\wh}[1]{\widehat{#1}}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\gr}{gr}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\widowpenalty=5000
+\clubpenalty=5000
+\title[Finite generation of universal evaluation kernels]{Finite generation of universal evaluation\\
+kernels for loop algebras}
+\date{18 December 2026}
+\subjclass[2020]{17B67, 16S30, 13D02, 17B56}
+\keywords{Loop algebra, two-sided ideal, universal evaluation, Eagon--Northcott complex}
+\begin{document}
+\begin{abstract}
+Let \(L\) be the loop algebra of a finite-dimensional simple complex Lie algebra,
+with or without a diagram twist. The kernel of the universal \(n\)-point
+evaluation on \(U(L)\) is finitely generated as a two-sided ideal exactly
+when \(n\leq 1\). This answers a question of Petukhov and Sierra.
+We present the kernel as a left module by lifting the first relations
+among Vandermonde minors. The commutators introduced in the lift
+give a family of Lie algebra differentials. The Cartan three-cocycle
+at a variable point, together with one-cocycles at fixed points,
+produces a bimodule quotient that obstructs finite generation.
+The same threshold holds after adjoining the degree derivation.
+\end{abstract}
+\maketitle
+
+\section{Universal evaluations}
+Let \(\s\) be a finite-dimensional simple complex Lie algebra, and let
+\(\sigma\) be a diagram automorphism of order \(r\), possibly the identity.
+Write \(\s_{\bar j}\) for its \(\exp(2\pi\mathrm i j/r)\)-eigenspace. Put
+\[
+ L=\bigoplus_{j\in\Z}\s_{\bar j}t^j,\qquad
+ u=t^r,\qquad R=\C[u,u^{-1}],\qquad A=U(L).
+\]
+All tensor and exterior powers, including \(\bigwedge^m L\), are over \(\C\).
+For \(n\geq 1\) let
+\begin{equation}\label{eq:ev}
+ \Phi_n\colon A\longrightarrow U(\s^{\oplus n})\otimes
+                    \C[z_1^{\pm1},\ldots,z_n^{\pm1}],\qquad
+ Xt^j\longmapsto \sum_{\nu=1}^n z_\nu^j X^{(\nu)}
+ \quad(X\in\s_{\bar j}).
+\end{equation}
+Here \(X^{(\nu)}\) lies in the \(\nu\)-th summand.
+Set \(I_n=\ker\Phi_n\), and take \(\Phi_0\) to be the augmentation.
+Give \(A\) the grading by loop degree. The \(I_n\) are homogeneous
+for this grading. Write \(\A=U(L\rtimes\C d)\) with
+\([d,Xt^j]=jXt^j\).
+
+\begin{thm}\label{thm:main}
+For every \(n\geq0\), the following conditions are equivalent:
+\begin{enumerate}
+\item The ideal \(I_n\) is finitely generated as a two-sided ideal of \(A\).
+\item The ideal \(I_n\A\) is finitely generated as a two-sided ideal of \(\A\).
+\item \(n\leq 1\).
+\end{enumerate}
+In particular, \(A/I_n\) is finitely presented as an associative algebra
+exactly when \(n\leq1\).
+\end{thm}
+
+Petukhov and Sierra \cite[\S3.1, Theorem~6.16]{PS} introduced
+the untwisted kernels in this form and proved that every nonzero
+two-sided ideal contains \(I_n\) for all sufficiently large \(n\).
+They raised the finite generation question in \cite[Remark~6.17]{PS},
+suggesting an affirmative answer.
+Their Theorem~3.7 establishes failure of the ascending chain condition
+for other two-sided ideals. Biswal and Sierra \cite[Theorem~1.1]{BS}
+proved that nonzero ideals of the loop enveloping algebra have quotients
+of polynomial growth, including in the twisted case. The obstruction
+in Theorem~\ref{thm:main} occurs even though \(A/I_n\) embeds
+in the algebra on the right of \eqref{eq:ev}.
+
+We first identify the symbols of the kernels and their first relations.
+For \(m=n+1\), their generators are indexed by \(\bigwedge^m L\).
+The left relations lift to a sum of a multiplication term and a bracket
+term. In degree \(m=3\) the obstruction survives passage to the quotient
+\(I_2/(A^+I_2+I_2A^+)\), where \(A^+=I_0\).
+For larger \(m\) use finite-dimensional matrix coefficients at
+fixed points, retaining the Laurent variable at the moving point.
+
+\section{Vandermonde minors and their first relations}
+For a subset \(J=\{j_1<\cdots<j_m\}\) of \(\{1,\ldots,a\}\) put
+\[
+ \Delta_J=\det(y_{j_i}^{\,b})_{1\leq i\leq m,\ 0\leq b<m}
+         =\prod_{i<k,\ i,k\in J}(y_k-y_i).
+\]
+For \(|J|=1\) put \(\Delta_J=1\).
+
+\begin{lem}\label{lem:minor}
+Over \(P=\C[y_1^{\pm1},\ldots,y_a^{\pm1}]\) the following hold.
+\begin{enumerate}
+\item The ideal of polynomials vanishing on tuples with at most \(m-1\)
+distinct entries is generated by the \(\Delta_J\) for \(|J|=m\).
+\item For \(a\geq m\), the kernel of
+\(\bigoplus_{|J|=m}P e_J\to P,\ e_J\mapsto\Delta_J\), is generated by
+\begin{equation}\label{eq:minor}
+ \sum_{i=1}^{m+1}(-1)^{i-1}y_{k_i}^{\,b}e_{K\setminus\{k_i\}},
+ \qquad K=\{k_1<\cdots<k_{m+1}\},\quad 0\leq b<m .
+\end{equation}
+\end{enumerate}
+\end{lem}
+
+For \(m\geq2\) these are determinantal facts. For the polynomial ring
+see Watanabe--Yanagawa \cite[Proposition~2.1, Corollary~2.7]{WY}
+and compare \cite[Theorem~5.10, attributed there to Lov\'asz]{PS}.
+For \(a\geq m\geq2\) the maximal
+minors of the \(m\times a\) Vandermonde matrix have height
+\(a-m+1\). Indeed the locus is the union of the diagonals with
+at most \(m-1\) values, of dimension \(m-1\).
+The polynomial ring is Cohen--Macaulay, so this is also the grade.
+Thus \eqref{eq:minor} is the image of the second differential
+of the Eagon--Northcott resolution
+\cite[\S3, p.~190, and Theorem~2, p.~201]{EN}.
+When \(a>m\), the first row of ones gives redundant generators.
+The minimal resolution in \cite[Theorem~2.2]{WY} uses a smaller
+matrix obtained by column operations. We give direct proofs
+to keep track of the full set of minors.
+
+\begin{proof}
+We may use polynomials throughout and then invert the variables.
+For (1), the tuples with nonzero entries are dense in each diagonal.
+The cases \(a<m\) and \(m=1\) are immediate. Induct on \(a\).
+Write \(F\) as a polynomial in \(y_a\). If the first \(a-1\)
+entries take at most \(m-2\) values, all its coefficients vanish.
+By induction \(F=\sum_{|J|=m-1}\Delta_J G_J\), with \(a\notin J\).
+Divide each \(G_J\) by \(\prod_{i\in J}(y_a-y_i)\) in the last variable.
+The discarded terms are multiples of \(\Delta_{J\cup\{a\}}\).
+The remaining sum has degree less than \(m-1\) in \(y_a\).
+When the first entries take exactly \(m-1\) values the sum vanishes
+at each of them, hence identically. It vanishes identically also when
+fewer values occur. Induction on its coefficients finishes (1).
+
+For (2), the displayed vectors are relations by Laplace expansion.
+For \(m=1\) the relations between copies of \(1\) are generated
+by differences. Suppose \(m>1\). Use the relations for \(b=0\)
+and \(a\in K\) to eliminate all terms supported on \(J\) with
+\(a\notin J\). Put \(X_i=y_i-y_a\) for \(i<a\), and write
+\(X_J=\prod_{i\in J}X_i\). Up to a common sign the remaining relation is
+\[
+ \sum_{J\subseteq\{1,\ldots,a-1\},\ |J|=m-1}
+      p_J X_J\Delta_J(X)=0 .
+\]
+The variable \(y_a\) is now a coefficient. Split this identity according
+to the support \(H\) of its monomials in the \(X_i\).
+For each monomial of \(p_J\) the support after multiplication is
+exactly the union of its support with \(J\).
+In the part indexed by \(H\) we thus have \(J\subseteq H\) and
+\(p_J=X_{H\setminus J}q_J\) with \(q_J\) involving only the \(X_i\)
+for \(i\in H\). Cancelling \(X_H\) gives a relation among the
+\((m-1)\)-minors on \(H\). By induction on \(m\), this is a combination
+of row relations on \(m\)-subsets \(T\subseteq H\).
+Restoring the factors \(X_{H\setminus J}\) changes the coefficient
+\(X_i^b\) at \(J=T\setminus\{i\}\) to
+\(X_{H\setminus T}X_i^{b+1}\). After removing the common multiplier
+this is \eqref{eq:minor} on \(T\cup\{a\}\) for the row polynomial
+\((y-y_a)^{b+1}\). Its last entry vanishes and \(b+1\leq m-1\).
+This proves (2).
+\end{proof}
+
+\section{A left presentation of the kernel}
+Fix \(m\geq2\) and put \(E_m=\bigwedge^m L\). Define
+\begin{equation}\label{eq:word}
+ D_m(x_1,\ldots,x_m)=
+ \sum_{\pi\in\mathfrak S_m}\operatorname{sgn}(\pi)
+       (u^{\pi(1)-1}x_1)\cdots(u^{\pi(m)-1}x_m).
+\end{equation}
+This expression is alternating in the \(x_i\).
+Interchanging adjacent letters and relabelling the two exponents leaves
+commutator terms which cancel in pairs, since
+\([u^b x,u^c y]=u^{b+c}[x,y]\).
+It defines an \(L\)-map \(E_m\to A\) for the adjoint actions, as
+\([z,u^b x]=u^b[z,x]\).
+Its image lies in \(I_{m-1}\). In each assignment of \(m\) letters
+to \(m-1\) evaluation points, two letters use the same point, so the
+alternating sum of scalar coefficients vanishes.
+
+Write \(x_{\wh i}\) for the wedge of all the entries of
+\(x_1,\ldots,x_{m+1}\) except \(x_i\), in their original order, and
+use \(x_{\wh i\wh j}\) for two omissions.
+For \(0\leq b<m\) set
+\begin{align}
+ \mathcal R_b(x_1,\ldots,x_{m+1})
+  &=
+ \sum_i (-1)^{i-1}(u^b x_i)\otimes x_{\wh i} \notag\\
+ &\quad+\sum_{i<j}(-1)^{i+j}
+            1\otimes\big(u^b[x_i,x_j]\wedge x_{\wh i\wh j}\big)
+ \quad\in A\otimes E_m .
+ \label{eq:rel}
+\end{align}
+
+\begin{thm}\label{thm:pres}
+The homomorphism of left \(A\)-modules
+\[
+  \theta_m\colon A\otimes E_m\longrightarrow I_{m-1},\qquad
+                a\otimes\xi\longmapsto aD_m(\xi)
+\]
+is surjective. Its kernel is generated over \(A\) by the elements
+\(\mathcal R_b(x_1,\ldots,x_{m+1})\) in \eqref{eq:rel}.
+\end{thm}
+
+\begin{proof}
+We first check the relations in \(A\), retaining the order of multiplication.
+In the \(j\)-th summand of the first sum in \eqref{eq:rel},
+move the leading letter \(u^b x_j\) to its natural position in every
+word of \(D_m(x_{\wh j})\). The terms with no commutator sum to zero
+by the determinant with repeated exponent \(b\). More explicitly, the
+exponent list \(b,0,1,\ldots,m-1\) is alternated among the fixed
+positions of the letters \(x_1,\ldots,x_{m+1}\).
+For each crossed position \(i<j\), we also get a commutator
+\([u^b x_j,u^c x_i]=u^c(u^b[x_j,x_i])\) at position \(i\), with
+\(c\) the exponent previously there. The other letters stay in their
+original order. Hence the sum over the exponents gives \(D_m\) with
+\(x_j\) omitted and \(x_i\) replaced by \(u^b[x_j,x_i]\).
+By alternation, moving this new argument to the front and reversing
+the bracket gives the sign
+\((-1)^{j-1}(-1)^{i-1}(-1)=(-1)^{i+j+1}\).
+This cancels the corresponding term in the second sum.
+No iterated commutator is needed.
+
+Filter \(A\) by PBW length and put \(E_m\) in filtration degree \(m\).
+The leading map is
+\[
+ \overline\theta_m\colon S(L)\otimes E_m\longrightarrow S(L),
+ \qquad F\otimes\xi\longmapsto F\overline D_m(\xi),
+\]
+where \(\overline D_m\) uses the commutative product.
+We next prove the two statements
+\begin{align}
+ \operatorname{im}\overline\theta_m&=\ker(\gr\Phi_{m-1}),\label{eq:symim}\\
+ \ker\overline\theta_m&=
+ S(L)\text{-span of }\ \sum_i(-1)^{i-1}u^b x_i\otimes x_{\wh i}
+                      \quad(0\leq b<m).\label{eq:symker}
+\end{align}
+In \(\gr\Phi_{m-1}\) the Laurent coefficients on the target have
+filtration degree zero. The description below of its kernel specializes
+in the untwisted case to the diagonal conditions in
+\cite[Propositions~6.8 and~8.6]{PS}.
+
+Choose a basis \(B_\lambda\) of \(\s\) of \(\sigma\)-eigenvectors,
+\(B_\lambda\in\s_{\bar c_\lambda}\), with \(0\leq c_\lambda<r\).
+The \(v_\lambda=B_\lambda t^{c_\lambda}\) form an \(R\)-basis of \(L\).
+Fix total length \(a\) and the multiplicities of the labels \(\lambda\).
+List the labels in \(a\) numbered slots, and let \(H\leq\mathfrak S_a\)
+permute slots with the same label. Write \(P\) as in
+Lemma~\ref{lem:minor}. The chosen component of \(S^a(L)\) is \(P_H\),
+the coinvariants for this finite group. A monomial \(\prod_i y_i^{k_i}\)
+represents \(\prod_i u^{k_i}v_{\lambda_i}\). The coinvariant class has
+a unique \(H\)-invariant representative, its average.
+
+Averaging identifies the kernel of the symmetric evaluation on this
+component with the \(H\)-invariant Laurent polynomials vanishing on
+tuples with at most \(m-1\) distinct entries. In fact, a choice
+\(\beta\colon\{1,\ldots,a\}\to\{1,\ldots,m-1\}\) of evaluation slots
+sets \(y_i=z_{\beta(i)}^r\) and introduces the unit
+\(\prod_i z_{\beta(i)}^{c_{\lambda_i}}\).
+Two choices give the same target monomial in the \(B_\lambda^{(\nu)}\)
+exactly when they differ by \(H\). Their contributions for an invariant
+representative are identical and the orbit size is nonzero in \(\C\).
+Different label multiplicities have disjoint target monomials.
+All nonzero complex numbers admit \(r\)-th roots.
+
+For \(a\geq m\), the corresponding component of \(S^{a-m}(L)\otimes E_m\)
+is
+\[
+             \left(\bigoplus_{|J|=m} P e_J\right)_H .
+\]
+Here \(e_J\) is oriented by the increasing order on \(J\).
+A permutation of slots transports the orientation, contributing the
+sign of the reordering on the selected slots. Explicitly, a monomial
+times \(e_J\) places the letters indexed by \(J\) into the wedge in
+increasing order and multiplies the other letters in the symmetric
+factor. This gives the stated identification since the only relations
+on these monomials are permutations of the symmetric letters and
+signed permutations of the exterior letters.
+Under this identification \(\overline\theta_m\) is induced by
+\(e_J\mapsto\Delta_J\). Coinvariants are exact by averaging.
+Lemma~\ref{lem:minor}(1) thus gives \eqref{eq:symim}, including the
+case \(a<m\), when the kernel is zero. In (2), multiplying
+\eqref{eq:minor} by a Laurent monomial places the chosen powers of \(u\)
+on the letters, with the extra factor \(u^b\) on the omitted letter.
+The slots outside \(K\) give a symmetric multiplier.
+This proves \eqref{eq:symker}.
+
+Finally, for \(F\in I_{m-1}\), its leading symbol belongs to
+\(\ker(\gr\Phi_{m-1})\). By \eqref{eq:symim} one can subtract an
+image under \(\theta_m\) of the same filtration degree and reduce the
+length. This proves surjectivity by induction and also gives
+\begin{equation}\label{eq:strict}
+                  \gr I_{m-1}=\ker(\gr\Phi_{m-1}).
+\end{equation}
+For an element of \(\ker\theta_m\), its leading term belongs to
+\(\ker\overline\theta_m\). By \eqref{eq:symker}, subtracting left
+multiples of the actual relations \eqref{eq:rel} reduces the filtration
+degree. This proves the presentation.
+\end{proof}
+
+\section{The obstruction from a moving point}
+For \(m\geq3\) put \(q=m-3\). Choose \(a_1,\ldots,a_q\in\C^\times\)
+with pairwise distinct \(a_j^r\). Fix a nontrivial finite-dimensional
+representation \(\rho\colon\s\to\End(V)\) and set
+\[
+ B=\End(V)^{\otimes q},\qquad
+ \lambda_j(x)=\rho(x(a_j)),\qquad
+ \lambda(x)=\sum_{j=1}^q\lambda_j(x)^{(j)}
+ \quad(x\in L).
+\]
+The superscript places a matrix in the indicated tensor factor, with
+identities elsewhere. Extend \(\lambda\) to \(A\).
+Let \(T=\C[w,w^{-1}]\), and give \(B\otimes T\) the \(A\)-bimodule
+structure by left and right multiplication through \(\lambda\) on \(B\)
+alone. If \(q=0\), take \(B=\C\) and \(\lambda\) the augmentation.
+Every finitely generated sub-bimodule of \(B\otimes T\) is finite
+dimensional, since it uses only the finitely many Laurent powers
+appearing in its generators.
+
+Let \(\kappa\) be the Killing form of \(\s\). Write \(x(w)\) for the
+Laurent polynomial obtained by replacing \(t\) by \(w\) in \(x\).
+Define
+\[
+ \eta(x,y,z)=\kappa\big(x(w),[y(w),z(w)]\big)\in T,
+ \qquad
+ F=\eta\wedge\lambda_1\wedge\cdots\wedge\lambda_q
+       \colon E_m\longrightarrow B\otimes T .
+\]
+Here the exterior product is the signed shuffle sum, with values
+in the tensor product of the individual coefficient spaces.
+Equivalently, sum over all permutations with the first three
+indices increasing, keeping each remaining one-slot factor labelled.
+
+\begin{lem}\label{lem:CE}
+For \(x\in L\) and \(\xi\in E_m\) we have
+\begin{equation}\label{eq:equiv}
+     F(\ad_x\xi)=[\lambda(x),F(\xi)].
+\end{equation}
+For every \(b\in\Z\) and \(x_1,\ldots,x_{m+1}\in L\),
+\begin{align}
+ &\sum_i(-1)^{i-1}\lambda(u^b x_i)F(x_{\wh i})\notag\\
+ &\qquad+\sum_{i<j}(-1)^{i+j}
+      F\big(u^b[x_i,x_j]\wedge x_{\wh i\wh j}\big)=0 .
+ \label{eq:CE}
+\end{align}
+\end{lem}
+\begin{proof}
+Invariance of the Killing form and the Jacobi identity give
+\(\ad L\)-invariance of \(\eta\). Each \(\lambda_j\) intertwines
+the adjoint action with the commutator action. The shuffle formula
+therefore gives \eqref{eq:equiv}.
+
+For \eqref{eq:CE} use the Lie bracket \([x,y]_b=u^b[x,y]\) on \(L\).
+Multiplication by \(u^b\) identifies this Lie algebra with the original one.
+Give \(T\) the trivial action and the \(j\)-th matrix space the action
+by \emph{left} multiplication by \(\lambda_j(u^b x)=a_j^{rb}\lambda_j(x)\).
+The map \(x\mapsto\lambda_j(x)\) is a one-cocycle for this action, since
+\[
+ a_j^{rb}\big(\lambda_j(x)\lambda_j(y)-\lambda_j(y)\lambda_j(x)\big)
+                       =\lambda_j([x,y]_b).
+\]
+The three-form \(\eta\) is a cocycle with trivial coefficients.
+Indeed its differential on four arguments is \(-2w^{rb}\) times
+\[
+  \kappa([X,Y],[Z,W])-\kappa([X,Z],[Y,W])+\kappa([X,W],[Y,Z]),
+\]
+where \(X,Y,Z,W\) are their values at \(w\). This vanishes by
+invariance and Jacobi. The tensor product of the coefficient modules
+has the diagonal Lie action, namely left multiplication by
+\(\lambda(u^b x)\). The exterior product of the cocycles is closed for
+this action. To see this directly, write each finite-dimensional
+matrix-valued form as a sum of scalar forms tensored with constant
+matrices. The trivial-coefficient differential is a graded derivation
+on the exterior algebra, and the coefficient action on a tensor is
+the sum of the actions on its factors. The same product rule follows
+for the shuffle sum, giving precisely \eqref{eq:CE}.
+\end{proof}
+
+\begin{prop}\label{prop:negative}
+For each \(m\geq3\) there is an \(A\)-bimodule map
+\(\Psi\colon I_{m-1}\to B\otimes T\) with infinite-dimensional image.
+Consequently \(I_{m-1}\) is not finitely generated as a two-sided ideal.
+\end{prop}
+\begin{proof}
+Set
+\begin{equation}\label{eq:psi}
+                     \Psi(aD_m(\xi))=\lambda(a)F(\xi).
+\end{equation}
+This defines a left module map by Theorem~\ref{thm:pres} and
+\eqref{eq:CE}. For right linearity let \(x\in L\). Equivariance
+of \(D_m\) and \eqref{eq:equiv} give
+\[
+ \Psi\big(aD_m(\xi)x\big)
+ =\lambda(a)\big(\lambda(x)F(\xi)-F(\ad_x\xi)\big)
+ =\lambda(a)F(\xi)\lambda(x).
+\]
+Since \(L\) generates \(A\), the map is a bimodule map.
+
+To show that its image is infinite dimensional, choose
+\(x,y,z\in L\) with \(\eta(x,y,z)\neq0\).
+Such a choice is possible since evaluation at \(1\) maps \(L\) onto
+\(\s\) and \(\kappa\) is nondegenerate. Put
+\[
+ p(u)=\prod_{j=1}^q(u-a_j^r).
+\]
+Choose \(c_1,\ldots,c_q\in L\) so that
+\(\lambda_i(c_j)=0\) for \(i\neq j\) and
+\(\lambda_j(c_j)\neq0\). Indeed, each point evaluation is surjective,
+and Lagrange interpolation in \(u\) separates the chosen points.
+For every \(N\geq0\) we have
+\begin{align*}
+ &F(u^Np x,\ p y,\ p z,\ c_1,\ldots,c_q)\\
+ &\qquad =
+ w^{rN}p(w^r)^3\eta(x,y,z)\,
+       \lambda_1(c_1)\otimes\cdots\otimes\lambda_q(c_q).
+\end{align*}
+Only the identity shuffle contributes. These values are linearly
+independent, as the displayed matrix tensor is nonzero and \(T\) is
+a domain. This proves the claim by \eqref{eq:psi} and the observation
+about finitely generated sub-bimodules.
+\end{proof}
+
+\begin{rem}
+For \(m=3\), the map factors through \(I_2/(A^+ I_2+I_2 A^+)\).
+In the untwisted case this quotient maps onto \(T\): choose constant
+\(x,y,z\) with \(\eta(x,y,z)=1\) and allow \(N\in\Z\).
+For \(m>3\), the use of fixed points gives a single construction,
+independent of the degrees of the invariant forms on \(\s\).
+\end{rem}
+
+\section{The one-point kernel}
+For the generating family in the untwisted
+\(\mathfrak{sl}_2\) case compare \cite[Example~6.7]{PS}.
+We give a separate argument for the second exterior power. Let \(h\)
+be the sum of the fundamental coweights for a \(\sigma\)-stable pinning
+of \(\s\). Then \(\sigma(h)=h\), and the zero eigenspace of \(\ad h\)
+in \(\s\) is its Cartan subalgebra. Denote the \(\ad h\)-eigenspaces
+in \(L\) by \(L[a]\) for \(a\in\Z\). They are finite free \(R\)-modules.
+For \(x\in L\) write \(x_i=u^i x\).
+
+\begin{lem}\label{lem:zero}
+The space \(L[0]\) has a finite \(R\)-spanning list consisting of
+brackets \([x,z]\) with \(x\in L[-a]\), \(z\in L[a]\), \(a\neq0\).
+In particular \(L\) is generated as a Lie algebra by its nonzero
+weight spaces and is perfect.
+\end{lem}
+\begin{proof}
+In the parent algebra the Cartan subalgebra is spanned by brackets
+of opposite root vectors. Project each bracket onto a \(\sigma\)-eigenspace
+by decomposing both arguments into \(\sigma\)-eigenvectors and retaining
+pairs with the required product of eigenvalues. Since \(h\) is fixed,
+their \(h\)-weights are still opposite and nonzero.
+Multiplying the arguments by the appropriate powers of \(t\)
+realizes these brackets in \(L\), up to invertible powers of \(u\).
+Arbitrary multiples by powers of \(u\) are absorbed in one argument.
+Finally each \(L[a]\) for \(a\neq0\) is contained in \([h,L]\).
+\end{proof}
+
+\begin{prop}\label{prop:wedge}
+The diagonal adjoint \(L\)-module \(\bigwedge^2 L\) is finitely generated.
+\end{prop}
+\begin{proof}
+Choose \(R\)-bases in the weight spaces. First fix basis letters
+\(x\in L[a]\), \(y\in L[b]\) with \(ab(a+b)\neq0\).
+The linear map
+\[
+  \C[X^{\pm1},Y^{\pm1}]\longrightarrow\bigwedge^2 L,\qquad
+   X^iY^j\longmapsto x_i\wedge y_j
+\]
+intertwines multiplication by \(p_k=aX^k+bY^k\) with the action of
+\(hu^k\), for all \(k\in\Z\).
+The Laurent ring is finite over \(\C[p_1,p_{-1},p_2,p_{-2}]\).
+Indeed
+\[
+ a(a+b)X^2-2ap_1X+p_1^2-bp_2=0,
+\]
+and analogous monic equations after division by the leading scalar
+hold for \(Y,X^{-1},Y^{-1}\).
+Thus finitely many generators suffice to obtain all such pairs.
+Since the number of basis pairs is finite, we may take the same
+finitely generated \(L\)-submodule \(N\) for all of them.
+In particular \(N\) contains \(L[a]\wedge L[b]\) whenever \(ab(a+b)\ne0\).
+
+To handle zero-weight letters we use a choice of brackets that
+keeps the zero-weight factor fixed in the error term.
+For each \(b\ne0\) choose the list of Lemma~\ref{lem:zero},
+interchanging the entries of any bracket if necessary to ensure
+\(a+b\ne0\). For each \(y\) in the chosen basis of \(L[b]\) and
+each such bracket, also add the finitely many pairs
+\([x,y]\wedge z\) with \(a=b\) to the generators of \(N\).
+Since \(hu^k\) commutes with \([x,y]\) when \(a=b\), acting by
+\(hu^k\) gives \([x,y]\wedge z_k\in N\) for all \(k\) in this case.
+For any \(i,j\in\Z\) we now have
+\[
+ x_{-j}\cdot(z_{i+j}\wedge y_j)
+   =[x,z]_i\wedge y_j + z_{i+j}\wedge [x,y].
+\]
+The left side is in \(N\). If \(a\ne b\), the last term has weights
+\(a,b-a\) with nonzero sum \(b\), so it is in \(N\).
+If \(a=b\), this follows from the additional generators.
+Hence \(L[0]\wedge L[b]\subseteq N\) for all \(b\ne0\).
+
+The quotient \((\bigwedge^2 L)/N\) has only weight zero.
+All nonzero weight spaces of \(L\) act trivially on it, hence so
+does \(L\). But any invariant alternating bilinear form \(B_0\)
+on a perfect Lie algebra is zero.
+Indeed invariance gives \(B_0([x,y],z)=B_0(x,[y,z])\).
+Thus a cyclic permutation negates \(B_0([x,y],z)\), and three such
+permutations give its negative without changing the arguments.
+Perfectness finishes the argument. Any nonzero linear functional
+on the quotient would give such a nonzero form. This proves \(N=\bigwedge^2 L\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For \(n=1\), take images under \(D_2\) of finitely many
+generators in Proposition~\ref{prop:wedge}. Their two-sided ideal
+contains \(D_2(\bigwedge^2 L)\) by adjoint equivariance, so equals
+\(I_1\) by Theorem~\ref{thm:pres}.
+For \(n=0\), take the nonzero-weight basis letters. Their two-sided
+ideal contains all their \(u\)-translates by commuting with \(hu^k\),
+and thus contains \(L\) by Lemma~\ref{lem:zero}. This gives \(I_0\).
+Proposition~\ref{prop:negative} covers the remaining \(n\).
+
+For a homogeneous ideal \(I\) of \(A\), PBW gives
+\[
+   \A=\bigoplus_{k\geq0} A d^k,\qquad
+   \A I\A=I\A=\bigoplus_{k\geq0} I d^k .
+\]
+Here \([d,I]\subseteq I\). If \(I\A\) has a finite set of two-sided
+generators, let \(J\) be the two-sided ideal of \(A\) generated by
+the finitely many homogeneous parts of their coefficients in this
+display. Then \(J\subseteq I\) and \(J\A=I\A\).
+Intersecting with \(A\) gives \(J=I\). The converse is immediate.
+
+Finally \(A\) is finitely presented. The affine Chevalley--Serre
+presentation for the derived algebra, followed by the single
+central relation, presents \(L\) as a Lie algebra
+\cite[Theorems~7.4, 8.3 and 9.11]{Kac}. The same generators and relations,
+with brackets interpreted as commutators, present \(A\).
+For a finitely presented associative algebra, a quotient is finitely
+presented exactly when its defining two-sided ideal is finitely
+generated. Indeed a finite presentation of the quotient may be
+rewritten on the fixed finite generators by adjoining relations
+expressing each generating set in terms of the other and eliminating
+the auxiliary generators. Taking images of the resulting relations
+in \(A\) gives the required finite generating set.
+\end{proof}
+
+\begin{cor}
+The ideal \(\ker(\gr\Phi_n)\) of \(S(L)\) is finitely generated
+as a Poisson ideal if and only if \(n\leq1\).
+\end{cor}
+\begin{proof}
+For \(n=0,1\) the same generators as above work on symbols, by
+\eqref{eq:symim} for \(n=1\). Conversely, if \(\gr I_n\) were
+finitely generated as a Poisson ideal, its generators could be
+taken homogeneous in the PBW grading. Lift them to elements of
+\(I_n\) and let \(J\) be the two-sided ideal they generate.
+Then \(\gr J\) is a Poisson ideal containing the generators,
+so \(\gr J=\gr I_n\). Induction on PBW length gives \(J=I_n\).
+Now use \eqref{eq:strict} and Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BS}
+R. Biswal and S. J. Sierra,
+\emph{Ideals in enveloping algebras of affine Kac--Moody algebras},
+Algebra Number Theory \textbf{19} (2025), 1199--1230.
+\bibitem{EN}
+J. A. Eagon and D. G. Northcott,
+\emph{Ideals defined by matrices and a certain complex associated with them},
+Proc. Roy. Soc. London Ser. A \textbf{269} (1962), 188--204.
+\bibitem{Kac}
+V. G. Kac, \emph{Infinite-dimensional Lie algebras}, third edition,
+Cambridge University Press, Cambridge, 1990.
+\bibitem{PS}
+A. V. Petukhov and S. J. Sierra,
+\emph{Ideals in enveloping algebras of loop algebras},
+\href{https://arxiv.org/abs/2610.22040v1}{arXiv:2610.22040v1}, 2026.
+\bibitem{WY}
+J. Watanabe and K. Yanagawa,
+\emph{Vandermonde determinantal ideals},
+Math. Scand. \textbf{125} (2019), 179--184.
+\end{thebibliography}
+\end{document}

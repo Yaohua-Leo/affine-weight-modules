@@ -1,0 +1,1233 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=29mm,top=28mm,bottom=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,xcolor}
+\definecolor{deep}{HTML}{194E67}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Support and parabolic reduction for simple affine weight modules},pdfsubject={Research draft. Ordinary affine Kac--Moody algebras.}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\lieL}{\mathfrak l}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb Z_{\geq0}}
+\newcommand{\re}{\Delta^{\mathrm{re}}}
+\newcommand{\de}{\delta_*}
+\newcommand{\pr}{\pi}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\spanR}{span_{\mathbb R}}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\relint}{relint}
+\newcommand{\bR}{\overline R}
+\newcommand{\bs}{\overline S}
+\newcommand{\bLa}{\overline\Lambda}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\Di}{\mathcal D}
+\newcommand{\Ot}{\mathcal A}
+\numberwithin{equation}{section}
+\title[Support of simple affine weight modules]{Support and parabolic reduction\\ for simple affine weight modules}
+\date{Research draft, 16 December 2026}
+\subjclass[2020]{17B67, 17B10}
+\keywords{Affine Kac--Moody algebra, support, weight module, parabolic induction}
+\begin{document}
+\begin{abstract}
+For a simple weight module over an indecomposable complex affine
+Kac--Moody algebra, a missing weight in its root-lattice coset forces
+a supporting hyperplane through a weight. Its normal can be chosen
+primitive integral. Twisted types are included and weight spaces
+may be infinite dimensional. A missing neighbour
+modulo the null root gives a simultaneous bound on products of
+operators in an entire family of loop modes. We also describe the
+projected support by finitely many integral inequalities and give
+an analogous description of the support when its projection is full
+and some real root acts injectively.
+\end{abstract}
+\maketitle
+
+\section{The support problem}\label{sec:intro}
+
+Let \(\g\) be an ordinary indecomposable affine Kac--Moody algebra over
+\(\C\), with its full Cartan subalgebra \(\h\), including the central
+direction and the degree derivation. Write \(Q\) for the root lattice,
+\(E=Q\otimes_{\Z}\R\), and \(\delta\) for the primitive positive null root.
+Throughout, \(V\ne0\) is a simple \(\h\)-weight module. For
+\(\lambda\in S=\Supp V\), set \(\Lambda=\lambda+Q\).
+A nonzero vector of weight \(\lambda\) generates \(V\), so the root
+grading of \(U(\g)\) gives \(S\subseteq\Lambda\). Put
+\[
+ \pi:\Lambda\longrightarrow\overline\Lambda=\Lambda/\Z\delta,
+ \qquad \overline S=\pi S.
+\]
+We use the same symbol for projection on differences. A functional
+on \(E\) is evaluated on differences of weights, even when their
+individual coordinates are complex. We write \(f(\nu)\) in comparisons
+as shorthand for \(f(\nu-\lambda)\).
+
+\begin{thm}\label{t:main}
+Exactly one of the following holds.
+\begin{enumerate}
+\item \(S=\Lambda\).
+\item There are \(\mu\in S\) and a homomorphism \(f:Q\to\Z\) with
+\(f(Q)=\Z\) such that
+\[
+                 S\subseteq \mu+\{q\in Q:f(q)\le0\}.
+\]
+If \(\bs\ne\bLa\), one can take \(f(\delta)=0\).
+If \(\bs=\bLa\), every such \(f\) has \(f(\delta)\ne0\).
+\end{enumerate}
+In the second case \(\g_\gamma V_\mu=0\) for every root \(\gamma\)
+with \(f(\gamma)>0\).
+\end{thm}
+
+The distinction between an empty fibre and a missing point in a
+nonempty fibre is essential. In the first case we work with the finite
+set of root directions modulo \(\delta\). In the second case we recover
+one-sided tails of actual real roots, or use integrable root strings.
+The proof of Theorem~\ref{t:main} ends in Section~\ref{sec:full}.
+The later sections give exact support formulas, a multiplicity
+criterion in the integrable case and a refinement of parabolic reduction.
+
+\subsection*{Relation to the literature}
+Theorem~\ref{t:main} addresses the simple-module version of the
+primitive-vector question attributed to Futorny in
+\cite[Conjectures~1 and \(1'\)]{Bun}. See also
+\cite[\S\S3, 9, Conjecture~1]{RF} for the formulation in terms of cuspidality.
+Futorny treated \(A_1^{(1)}\) in \cite[Proposition~6.9]{Fut}.
+Bunke's Theorem~16 lists \(A_1^{(1)},A_2^{(2)}\) and \(A_n^{(1)}\) for
+\(2\le n\le4\). Mazorchuk \cite[p.~361]{Maz} mentions work in progress by
+Penkov on general affine supports, without a precise statement there.
+Dimitrov and Grantcharov \cite{DG} study finite weight multiplicities.
+We adapt the argument of \cite[Lemma~3.1]{DMP} without a ray test.
+Compare the monoid argument of \cite[Proposition~8.5]{PH}.
+
+For a nonzero real functional \(f\) on \(E\), let
+\(\n_f^\pm\) be the sum of the root spaces of strictly positive or
+strictly negative \(f\)-value, respectively, and let \(\lieL_f\)
+be the Cartan plus the zero root directions. Then
+\(\p_f=\lieL_f\oplus\n_f^+\) is a proper principal parabolic.
+Here the positive radical means exactly \(\n_f^+\).
+It need not be a nilpotent Lie algebra. If \(\n_f^+v=0\) for a nonzero
+weight vector of weight \(\mu\), the Poincar\'e--Birkhoff--Witt theorem
+(PBW) gives
+\begin{equation}\label{e:pbw}
+ V=U(\n_f^-)U(\lieL_f)v,\qquad f(S-\mu)\le0 .
+\end{equation}
+Conversely, maximality of \(\mu\) kills the entire weight space by
+all positive root spaces. Thus one may pass in either direction
+between the two statements. Section~\ref{sec:induced} specifies the
+induction statement and its scope.
+
+\section{Affine data and two elementary tools}\label{sec:data}
+
+\subsection*{Root coordinates}
+Use the loop realization. Write \(Q=Q_0\oplus\Z\delta\), where \(Q_0\)
+is the root lattice of the degree-zero simple Lie algebra, with reduced
+irreducible root system \(R\) and Euclidean span \(E_0\).
+The finite parts of real roots form a set \(\bR\).
+For \(\alpha\in\bR\) write \(M_\alpha=\{j\in\Z:\alpha+j\delta\in\re\}\).
+The standard lists \cite[Chapters~6--8]{Kac},
+\cite[\S\S2.1--2.2]{FM} take the following form.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\hline
+Type & Gradients & Mode sets\\
+\hline
+Untwisted & \(R\) & \(\Z\) for all roots\\
+Twist \(r=2,3\), reduced & \(R\) & \(\Z\) for short roots, \(r\Z\) for long roots\\
+\(A_{2l}^{(2)}\) & \(B_l\cup\{\pm2\eps_i\}\) &
+\(\Z\) on \(B_l\), \(2\Z+1\) on \(\pm2\eps_i\)\\
+\hline
+\end{tabular}
+\end{center}
+Here \(B_1=\{\pm\eps_1\}\). In the last row we use the loop
+grading, so that the degree of \(\delta\) is one. In coordinates
+with short gradients \(\pm e_i\) at half-integral modes, replace
+\(e_i\) by \(e_i+\delta/2\) as a lattice lift. This puts the short
+and middle gradients at integral modes and the doubled ones at
+odd modes. The nonzero imaginary roots are the nonzero multiples
+of \(\delta\), and each individual affine root space is finite
+dimensional. All real root spaces are one-dimensional.
+
+Let \(R_*\) be the roots of \(R\) available in every mode. They contain
+both signs, span \(E_0\), and generate \(Q_0\) over \(\Z\).
+Indeed in a two-length system, for an adjacent long simple root
+\(\alpha\) and short simple root \(\beta\) one has
+\(s_\alpha\beta-\beta=\alpha\). Weyl conjugation gives every long
+root. This explains why no path below requires consecutive modes
+on a long-root string in a reduced twisted type.
+
+For \(\gamma=\alpha+m\delta\in\re\) use the standard invariant form.
+Write \(\langle\theta,\alpha^\vee\rangle=2(\theta,\alpha)/(\alpha,\alpha)\)
+even for a doubled gradient. Then
+\begin{equation}\label{e:coroot}
+ \nu(h_\gamma)=\frac{2((\nu,\alpha)+m k)}{(\alpha,\alpha)},
+ \qquad k=(\nu,\delta),\qquad
+ s_\gamma(\theta+j\delta)=s_\alpha\theta+
+          (j-m\langle\theta,\alpha^\vee\rangle)\delta.
+\end{equation}
+The level \(k\) is constant on \(\Lambda\). This notation avoids
+any choice of scaling of a named central generator. The form on
+\(E\) has radical \(\R\delta\).
+
+\subsection*{Real roots}
+Write \(I\) for the set of real roots whose nonzero root vectors
+are injective on \(V\). All other real root vectors act locally
+nilpotently. In fact \(x\) in a real root space is ad-locally
+nilpotent on \(\g\) by the finite real-root strings in the adjoint
+module. The subspace \(\bigcup_{s\ge1}\ker x^s\) is stable under
+\(y\in\g\), by
+\[
+ x^m y=\sum_{a=0}^m\binom ma(\ad x)^a(y)x^{m-a}.
+\]
+If the kernel is nonzero, simplicity proves the assertion.
+
+Call \(\gamma\) an \emph{integrable root} when
+\(\gamma,-\gamma\notin I\). The \(\slie_2\)-module generated by any
+weight vector is then finite dimensional. PBW first gives finitely
+many raising powers, then finitely many lowering powers on each
+of the resulting vectors. Thus \(\nu(h_\gamma)\in\Z\) for
+\(\nu\in S\), and
+\begin{equation}\label{e:lower}
+ \nu(h_\gamma)>0\quad\Longrightarrow\quad \nu-\gamma\in S .
+\end{equation}
+Moreover \(s_\gamma\) preserves both \(S\) and \(I\).
+Indeed, for a normalized triple \(e,h_\gamma,f\), the product
+\(\exp(e)\exp(-f)\exp(e)\) on \(V\) intertwines the action with
+the corresponding product of adjoint exponentials. This follows
+from the binomial identity above, with finite sums on each vector.
+On the Cartan the product acts by \(h\mapsto h-\gamma(h)h_\gamma\),
+so it transports weight spaces and real root operators by the reflection.
+
+\begin{lem}\label{l:lattice}
+If a set \(B\) in a lattice has cone equal to its real span, then
+\(\NN B=\Z B\). A proper convex cone in a finite-dimensional space
+admits a nonzero linear functional nonpositive on it.
+\end{lem}
+\begin{proof}
+For \(b\ne0\) in \(B\), express \(-b\) as a nonnegative combination
+with minimal support. The columns used are independent, by varying
+coefficients along any dependence. The coefficients are rational,
+so \(-d b\in\NN B\) for some \(d\ge1\). Add \((d-1)b\).
+For the second claim annihilate the span if it is proper. Otherwise
+separate the nonempty open interior from zero. The closure of that
+interior contains the cone, by convexity.
+\end{proof}
+
+\section{A missing fibre}\label{sec:projected}
+
+For each \(\alpha\in\bR\) put
+\[
+ \g[\alpha]=\bigoplus_{j\in M_\alpha}\g_{\alpha+j\delta},\qquad
+ J=\{\alpha\in\bR:\bs+\alpha\subseteq\bs\}.
+\]
+These are conditions on the projected support. In particular,
+membership in \(J\) does not assert that an individual root vector is
+injective. Write \(\g[0]\) for the Cartan and all imaginary root spaces.
+
+\begin{lem}[Uniform bound for a missing step]\label{l:joint}
+For \(\alpha\notin J\), \(\alpha\in\bR\), and \(v\in V\), there
+is \(b_\alpha(v)\ge1\) such that every product of \(b_\alpha(v)\)
+elements of \(\g[\alpha]\) kills \(v\). There is also a constant \(c_\alpha\)
+independent of \(v\) such that \(b_\alpha(v)+c_\alpha m\) factors
+suffice on every \(y_1\cdots y_m v\) with \(y_i\in\g\).
+\end{lem}
+\begin{proof}
+The grading of \(\g\) by the finite set \(\bR\cup\{0\}\) gives
+\(c_\alpha\) such that any \(c_\alpha+1\) successive adjoints
+from \(\g[\alpha]\) kill \(\g\). Each adjoint adds \(\alpha\) to
+the finite degree. This argument also covers doubled gradients.
+
+Suppose \(b\) factors kill \(v\), for every choice of the factors.
+Commute a string of \(b+c_\alpha m\) factors through \(y_1\cdots y_m\)
+by \(xy=yx+[x,y]\). In each surviving term at most \(c_\alpha\)
+adjoints have hit any one \(y_i\). At least \(b\) factors reach \(v\),
+so the term vanishes. This proves the second assertion whenever
+the first is known at \(v\).
+
+Since \(\alpha\notin J\), some \(p\in\bs\) has \(p+\alpha\notin\bs\).
+Choose \(0\ne u\) in any supported weight space above \(p\).
+Then \(\g[\alpha]u=0\), so \(b=1\) works at \(u\). Every \(v\) is a
+finite sum of words on \(u\) by simplicity. The preceding estimate
+with their largest length proves the first assertion at \(v\).
+\end{proof}
+
+\begin{prop}\label{p:finite}
+There exists a nonempty finite \(F\subseteq\bs\) such that
+\begin{equation}\label{e:finite}
+                  \bs= F+\NN J.
+\end{equation}
+Consequently the real functionals bounded above on \(\bs\) are
+exactly those nonpositive on \(J\). Each such functional attains its supremum.
+\end{prop}
+\begin{proof}
+Fix a nonzero weight vector \(v\). Order a homogeneous PBW basis
+in blocks, with the directions in \(J\) on the left, then \(\g[0]\),
+then the finitely many directions in \(\bR\setminus J\), one block
+per direction. In a nonzero PBW word on \(v\) read the latter blocks
+from the right. If the suffix already read has length \(m\), the next
+block of direction \(\alpha\) has length at most
+\(b_\alpha(v)-1+c_\alpha m\), by Lemma~\ref{l:joint}.
+Starting with \(m=0\), this bounds the total length of the latter
+blocks independently of the modes. Their nonzero products on \(v\)
+therefore have only finitely many projected weights. Take these,
+including the empty product, as \(F\).
+
+The middle block does not change the projection. The left blocks add
+elements of \(\NN J\), proving one inclusion in \eqref{e:finite}
+by cyclicity. The reverse follows from the definition of \(J\).
+A functional nonpositive on \(J\) takes its maximum on \(F\).
+A positive value on a member of \(J\) gives an unbounded ray.
+\end{proof}
+
+\begin{prop}\label{p:neutral}
+If \(\bs\ne\bLa\), it admits a nonzero integral supporting functional
+with a maximum at a point of \(\bs\).
+\end{prop}
+\begin{proof}
+Suppose \(\cone J=E_0\). By Lemma~\ref{l:lattice}, \(\bs\) is
+invariant under translation by \(L=\Z J\), a finite-index subgroup
+of \(Q_0\). If some \(\alpha\in\bR\) is outside \(L\), so is
+\(-\alpha\). No real root above either sign is injective, since
+injectivity implies projected translation. Fix a real lift \(\gamma\)
+of \(\alpha\). It is integrable.
+
+Given \(\nu\in S\), take an arbitrarily large positive \(M\) with
+\(M\alpha\in L\). Some lift \(\xi\in S\) of \(\pi\nu+M\alpha\)
+exists, and \(\xi(h_\gamma)=\nu(h_\gamma)+2M>0\).
+Lower once by \(\gamma\) and translate the projection back by
+\(-M\alpha\). This gives \(\pi\nu-\alpha\in\bs\) for every \(\nu\),
+so \(-\alpha\in J\), a contradiction. Thus \(L=Q_0\) and \(\bs\)
+is full.
+
+For a proper projection the finite rational cone \(\cone J\) is
+therefore proper. A nonzero separating form can be taken rational
+by rational polyhedrality, then scaled to be primitive integral.
+Apply Proposition~\ref{p:finite} and lift the maximizing point
+to an actual weight. The normal vanishes on \(\delta\).
+\end{proof}
+
+\begin{rem}[Untwisted type \(A\)]\label{r:cut}
+There is a direct choice of integral normal. Draw \(i\to j\) if
+\(\eps_i-\eps_j\in J\). A strongly connected graph gives all
+differences along paths and forces a full projection. Otherwise
+take a sink component \(B\). Then \(\sum_{i\in B}q_i\) is
+nonpositive on \(J\), and its positive roots are the two-block
+crossings from \(B\) to its complement in every mode.
+Proposition~\ref{p:finite} produces a boundary weight for this cut.
+\end{rem}
+
+\section{Full projection and a missing weight}\label{sec:full}
+
+Assume throughout this section that \(\bs=\bLa\) but \(S\ne\Lambda\).
+We write \(\de\) for one of \(\delta,-\delta\), specifying the sign
+in each argument. A degree is always relative to the fixed \(\lambda\).
+
+\subsection*{Every real root is integrable}
+Suppose \(I=\varnothing\). Formula~\eqref{e:coroot} at modes zero
+and one of a root in \(R_*\) shows that \(k\) is real. At \(k=0\),
+fix a target \(\eta\in\Lambda\). Choose the sign of \(\alpha\in R_*\)
+so that \(\eta(h_\alpha)\ge0\), which is possible by integrality on
+the coset. Some \(\eta+\alpha+j\delta\) is supported by full projection.
+Its pairing with \(h_{\alpha+j\delta}\) is \(\eta(h_\alpha)+2>0\).
+Lowering gives \(\eta\), contradicting \(S\ne\Lambda\).
+
+Now \(k\ne0\), and we choose \(\de\) so that
+\(k_*=(\lambda,\de)>0\). From any finite part \(p\) in the support
+we can reach any prescribed finite part in its coset with
+\emph{every sufficiently large} decrease in \(\de\)-degree.
+Indeed, write the required displacement as
+\(-\alpha_1-\cdots-\alpha_s\) with \(\alpha_i\in R_*\), using a
+cancelling pair if necessary. At step \(i\) subtract
+\(\alpha_i+m_i\de\). Formula~\eqref{e:coroot} gives positive pairing
+for all sufficiently large \(m_i\), independently of the current
+degree. The finite path fixes all thresholds. Increase the last
+\(m_i\) freely to realize the precise total decrease.
+
+If the degrees in \(S\) were unbounded above, choose at every occupied
+degree a finite part \(p\) of least norm. Such a minimum exists by
+lattice discreteness, and the finite parts are real by integrality.
+For every finite simple root \(\alpha_i\),
+\(\lvert p(h_{\alpha_i})\rvert\le1\), since otherwise a mode-zero
+step in the appropriate direction decreases the squared norm by
+\((\alpha_i,\alpha_i)(|p(h_{\alpha_i})|-1)>0\).
+Only finitely many \(p\) satisfy these bounds. Some fixed \(p\)
+would occur in arbitrarily high degrees, so the preceding paths
+would reach every target. This contradiction gives a largest degree.
+Its degree functional is a primitive integral supporting normal.
+
+\subsection*{Some real root is injective}
+Let \(I\ne\varnothing\), \(C=\cone I\), and put
+\(P=C^\circ=\{f:f(I)\le0\}\).
+We will show that \(P\) is nonzero and all its nonzero members
+have the same strict sign on \(\delta\).
+
+\begin{lem}\label{l:spanning}
+The projected injective roots span \(E_0\), and \(I\) spans \(E\).
+If \(C=E\), then \(S=\Lambda\).
+\end{lem}
+\begin{proof}
+Let \(U=\spanR(\pi I)\). For \(\alpha\in R\cap U\) the reflection
+\(s_\alpha\) preserves \(U\). For \(\alpha\in R\setminus U\), its
+mode-zero lift is integrable and its reflection preserves \(I\).
+Thus \(U\ne0\) is invariant under the irreducible finite Weyl group,
+so \(U=E_0\). If a real root \(\gamma\) were outside \(\spanR I\),
+it would be integrable. Some \(\beta\in I\) has
+\(\beta(h_\gamma)\ne0\) by the projected spanning property.
+Now \(\beta-s_\gamma\beta=\beta(h_\gamma)\gamma\) contradicts
+\(\gamma\notin\spanR I\). Real roots generate \(Q\), proving the claim.
+
+If \(C=E\), Lemma~\ref{l:lattice} makes \(S\) invariant under
+\(L=\Z I=\NN I\). For a real \(\gamma\notin L\), both signs are
+locally nilpotent. Choose \(u\in L\) with \(u(h_\gamma)>0\).
+Translate any supported weight by a large positive multiple of
+\(u\), lower by \(\gamma\), and translate back. This realizes
+\(-\gamma\) as a support shift. Apply the same argument to
+\(-\gamma\). All real shifts are therefore available, giving
+\(S=\Lambda\) even if one has not identified \(L\) with \(Q\).
+\end{proof}
+
+\begin{lem}\label{l:sign}
+The cone \(P\) is nonzero and pointed, and \(P\cap\delta^\perp=\{0\}\).
+\end{lem}
+\begin{proof}
+Use Lemmas~\ref{l:lattice} and \ref{l:spanning} and nondensity for
+the first two assertions. Suppose \(0\ne p\in P\cap\delta^\perp\).
+The finite reflections induced by all integrable real roots generate
+a subgroup of the finite Weyl group preserving \(P\cap\delta^\perp\).
+Average \(p\) over this subgroup. The average \(p_0\) is nonzero,
+since a sum of nonzero vectors in a pointed cone cannot vanish.
+
+Take \(\alpha\in R_*\) with \(p_0(\alpha)>0\). All
+\(\alpha+j\delta\) lie outside \(I\). If any of their opposites
+also lay outside \(I\), the reflection in that pair would force
+\(p_0(\alpha)=0\). Hence every \(-\alpha+j\delta\) acts injectively.
+Any target is then reached from some lift above its projection plus
+\(\alpha\), contradicting nondensity.
+\end{proof}
+
+Opposite signs on \(\delta\) would yield a nonzero neutral combination
+by pointedness. Choose \(\de\) so that \(f(\de)>0\) for all
+\(0\ne f\in P\).
+
+\begin{lem}[Tails of real roots]\label{l:tails}
+In each gradient, all sufficiently negative allowed modes relative
+to \(\de\) are injective. For every \(q\in Q\),
+\[
+                    q-m\de\in\NN I\qquad(m\gg0).
+\]
+Every fibre of \(S\) has a largest \(\de\)-degree.
+\end{lem}
+\begin{proof}
+Fix \(0\ne f\in P\). In any gradient \(\alpha\), sufficiently high
+allowed modes have positive \(f\)-value. At most one mode in that
+gradient is an integrable root. Indeed, reflections in two such
+roots \(\alpha+r\de,\alpha+s\de\) with \(r\ne s\) would preserve \(I\).
+Their product translates the mode of a root of gradient \(\theta\)
+by \((r-s)\langle\theta,\alpha^\vee\rangle\). Choose a gradient in
+\(\pi I\) with nonzero pairing, using Lemma~\ref{l:spanning}.
+Iteration in both directions contradicts \(f(I)\le0\). Taking
+opposites of the high modes proves the first claim.
+
+Decompose \(\pi q\) as a nonempty sum of elements of \(R_*\).
+Choose sufficiently low modes for all but the last summand,
+then use the last, unrestricted mode to obtain \(q-m\de\)
+exactly for all large \(m\). If \(\xi+r\de\) were supported for
+unbounded \(r\) in one fibre, every \(\eta\in\Lambda\) would be
+reached by the shift \((\eta-\xi)-r\de\) for large such \(r\).
+Full projection ensures every fibre is nonempty.
+\end{proof}
+
+\begin{prop}\label{p:polar}
+Every nonzero \(f\in P\) has a maximum on \(S\). The cone \(C\)
+is rational polyhedral, and the section \(P_1=\{f\in P:f(\de)=1\}\)
+is a nonempty compact rational polytope.
+\end{prop}
+\begin{proof}
+Fix \(0\ne v\in V_\nu\). Only finitely many positive root spaces
+for \(f\) can act nontrivially on \(v\). For each of the finitely
+many possible gradients, including zero, positivity bounds the
+mode below and the target fibre bounds it above. Each positive
+real root vector acts locally nilpotently by \(f(I)\le0\).
+Every vector in a positive imaginary root space acts locally
+nilpotently by the fibre bound.
+
+Order a root basis of \(\n_f^+\) with bases of the finitely many
+exceptional spaces first. Any PBW monomial involving another basis
+element kills \(v\) at its right end. For the finite initial list
+\(x_1,\ldots,x_s\), the span of \(x_1^{j_1}\cdots x_s^{j_s}v\)
+is finite dimensional. Starting on the right, powers of a locally
+nilpotent operator on a finite spanning set give a finite span
+at each step. A weight vector of maximal \(f\)-value in this
+\(U(\n_f^+)v\) is killed by \(\n_f^+\). Equation~\eqref{e:pbw}
+gives maximality on \(V\).
+
+In every gradient the injective modes are nonempty and bounded
+above, by Lemma~\ref{l:tails} and \(f(I)\le0\). Their top modes
+together with \(-\de\) generate \(C\), since \(-\de\in C\) by
+Lemma~\ref{l:tails} at \(q=0\). Hence \(C\) and \(P\)
+are rational polyhedral. The section \(P_1\) is bounded, since
+normalizing an unbounded sequence by its norm would give a nonzero
+neutral polar in the limit. It is closed and nonempty.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{t:main}]
+Use Proposition~\ref{p:neutral} if a fibre is missing. For full
+projection and a missing weight, the integrable case was settled
+above. In the other case choose a rational vertex of \(P_1\)
+and scale to a primitive integral form in
+Proposition~\ref{p:polar}. A nonzero neutral functional is unbounded
+on a full projection. A full lattice coset is unbounded in every
+nonzero linear direction. Finally, strict increase from a maximum
+lands outside the support, giving the asserted annihilation.
+\end{proof}
+
+\begin{cor}[Choice of the normal]\label{c:normal}
+If \(S\ne\Lambda\), one can take a single simple-root coordinate for a suitable simple
+system, using the finite system for a neutral normal and an oriented
+affine system otherwise. In untwisted type \(A\), the normal can
+therefore be chosen with \(f(\delta)\in\{0,1,-1\}\).
+\end{cor}
+\begin{proof}
+For a neutral form choose a finite chamber on whose simple roots
+it is nonnegative. For \(f(\de)>0\) choose an alcove whose closure
+contains \(f/f(\de)\) in the affine Weyl arrangement, with the
+orientation of \(\de\) \cite[Chapter~6]{Kac}. This gives an affine
+simple system on which \(f\ge0\). Pick a simple coordinate with
+strictly positive coefficient in \(f\). Every root positive for
+that coordinate is positive for \(f\), since the simple coefficients
+of a root have one sign. This holds for projected doubled roots as
+well. The same weight vector is primitive, so \eqref{e:pbw} applies.
+All affine marks in \(A_n^{(1)}\) are one.
+\end{proof}
+
+\section{An exact set of support inequalities}\label{sec:exact}
+
+For the finite-dimensional shadow and support results underlying
+this comparison see \cite[Theorem~4 and Lemma~4]{DP}. The notation in
+each row below is local to this section. In the second row we keep the
+orientation from Section~\ref{sec:full}.
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\hline
+Hypothesis & \(X\) & Difference lattice \(L_0\) & Steps \(B\) & Simple system\\
+\hline
+\(\bs\ne\bLa\) & \(\bs\) & \(Q_0\) & \(J\) & finite\\
+\(\bs=\bLa,\ S\ne\Lambda,\ I\ne\varnothing\)
+& \(S\) & \(Q\) & \(I\) & affine\\
+\hline
+\end{tabular}
+\end{center}
+Set \(K=\cone B\), \(L=K\cap(-K)\), and \(P=K^\circ\). Both rows
+have \(X+\NN B=X\), a proper rational polyhedral cone \(K\), and
+a maximum on \(X\) for every \(f\in P\). The lattice of the affine
+coset containing \(X\) is denoted by \(L_0\), including in the
+affine row.
+
+\begin{thm}\label{t:polytope}
+In either row there is a simple system \(\Pi\), a partition
+\(\Pi=\Ht\sqcup\Di\sqcup\Ot\), and \(p\in X\) such that
+\(L=\R\Ht\), the sets \(\Ht\) and \(\Di\) are orthogonal, and
+\(W_{\Di}\) is a finite reflection group preserving \(X\). One has
+\begin{align}
+ X&=(p+L_0)\ \cap\
+ \bigcap_{w\in W_{\Di}} w\bigl(p+\R\Ht-\R_{\ge0}(\Pi\setminus\Ht)\bigr),
+ \label{e:exact}\\
+ \conv X&=\conv(W_{\Di}p)+K.
+ \label{e:hull}
+\end{align}
+In particular \(X\) consists of all the lattice points of its convex
+hull in its weight coset. In the affine row every fibre is an
+unbroken downward ray in the \(\de\)-orientation.
+\end{thm}
+
+We use \(\R A\) and \(\R_{\ge0} A\) for the span and cone of a set
+\(A\), respectively. Reflections act on weights, hence affinely
+in coordinates based at \(p\). In the projected row the reflections
+used in \(W_{\Di}\) are mode-zero reflections. All inequalities
+are interpreted on the affine real span of the coset.
+
+\begin{proof}
+\emph{Choosing a chamber.}
+In the projected row take the finite group induced on \(E_0\)
+by the reflections of all integrable real roots. Each generator
+acts on projected weights by an affine map with that linear part,
+by \eqref{e:coroot}. It preserves \(\bs\), hence its linear part
+preserves \(J\). In the affine row take the group generated on
+\(E\) by these reflections. This group is finite as well.
+It fixes \(\de\) and permutes the finitely many top injective
+roots from Proposition~\ref{p:polar}, since it maps each mode
+string to a mode string preserving differences of modes.
+The top roots and \(\de\) span \(E\).
+
+Average a relative interior point of \(P\) over this finite group.
+The result \(f\) is still in \(\relint P\), is invariant and vanishes
+on every integrable root in the relevant coordinates. It may be zero
+when \(B=\varnothing\) in the projected row. In the affine row it has
+\(f(\de)>0\). We have
+\begin{equation}\label{e:face}
+                    K\cap\ker f=L .
+\end{equation}
+Indeed if \(x\in K\) and \(f(x)=0\), then for any \(g\in P\),
+\(f-\epsilon g\in P\) for sufficiently small \(\epsilon>0\).
+Hence \(g(x)=0\) for all \(g\in P\), which gives \(-x\in K\)
+by closedness. Also, \emph{every strictly negative real root is
+injective}. Its opposite is excluded from \(I\) by positivity,
+and an integrable pair would force value zero. In the projected
+row this applies to each allowed lift of a strictly negative gradient.
+
+Choose \(\Pi\) with \(f\ge0\) as in Corollary~\ref{c:normal}, choosing
+any finite chamber if \(f=0\). Partition it as
+\[
+ \Ht=\Pi\cap L,\quad
+ \Di=(\Pi\cap\ker f)\setminus\Ht,\quad
+ \Ot=\{\alpha\in\Pi:f(\alpha)>0\}.
+\]
+A root of \(\Di\) has neither sign in \(B\), by \eqref{e:face},
+so is integrable (at every lift in the projected row).
+Its reflection preserves \(K\) and \(L\), and the root is not in \(L\).
+Thus it is orthogonal to \(L\), by the reflection formula.
+The zero nodes have finite type, since they are a proper subset
+of an affine base in the affine row. In particular \(W_{\Di}\)
+is finite. Equation~\eqref{e:face} shows that \(L\) is spanned by
+\(B\cap\ker f\). Each such step is supported on the zero nodes,
+by the sign of its simple coefficients. The \(\Di\)-component is
+zero by orthogonality and positive definiteness on \(\R\Di\).
+This proves \(L=\R\Ht\).
+
+\emph{Free and downward moves.}
+The monoid generated by \(B\cap L\) is a group spanning \(L\),
+by \eqref{e:face} and Lemma~\ref{l:lattice}. It acts by periods of
+\(X\). For each \(\alpha\in\Ht\) some positive multiple belongs
+to this group. If \(\alpha\) itself does not belong, both signs
+are outside \(B\). Translate by a sufficiently large multiple,
+use one integrable string step and translate back, as in
+Proposition~\ref{p:neutral}, and repeat for the other sign.
+Thus \(X+\Z\Ht=X\). For \(\alpha\in\Ot\), the strict sign rule
+above gives \(X-\alpha\subseteq X\).
+
+\emph{An upper bound.}
+Let \(g\) vanish on \(\Ht\) and equal one on the other simple roots.
+It is nonzero, since otherwise the proper cone \(K\) would contain
+the whole space. Every \(b\in B\) either belongs to \(L\) or is a
+negative root for this base. Hence \(g\in P\). Choose a maximizing
+\(p\in X\) and a nonzero weight vector above it. Its positive
+\(g\)-root spaces annihilate it. PBW in \eqref{e:pbw} gives
+\[
+ X\subseteq p+\Z\Ht-\NN(\Pi\setminus\Ht).
+\]
+Project the PBW degrees here in the finite row. Since \(X\) is
+\(W_{\Di}\)-invariant, all the upper bounds in \eqref{e:exact} follow.
+
+\emph{Filling the inequalities.}
+For any lattice point on the right of \eqref{e:exact}, take a
+\(W_{\Di}\)-translate \(y\) dominant on \(\Di\).
+This is possible because all the \(\Di\)-coroot coordinates are
+integral on the coset, by integrability and the Cartan integers.
+Both the coset and the intersection are \(W_{\Di}\)-stable.
+The condition for the identity element of the group therefore gives
+\[
+ y=x-d,\qquad
+ x=p+z-\sum_{\alpha\in\Ot}n_\alpha\alpha,\quad
+ z\in\Z\Ht,\quad n_\alpha\in\NN,\quad d\in\NN\Di .
+\]
+The coefficients are integral because the simple roots form a
+lattice basis. The free and downward moves give \(x\in X\).
+When \(d\ne0\),
+\[
+  \sum_{\beta\in\Di} d_\beta\,\frac{(\beta,\beta)}{2}x(h_\beta)
+  =(x,d)=(y,d)+(d,d)>0,\qquad d=\sum_{\beta\in\Di}d_\beta\beta .
+\]
+Here the coroot values are real by integrability. We use the
+mode-zero lift in the projected row.
+Some \(\beta\in\Di\) with positive coefficient in \(d\) has
+\(x(h_\beta)>0\). Lower by \(\beta\) using \eqref{e:lower} and
+continue. The sum of the coefficients of \(d\) decreases to zero.
+Undo the Weyl move to prove \eqref{e:exact}.
+
+Finally \(X+\NN B=X\) implies
+\(\conv(W_{\Di}p)+K\subseteq\conv X\), by interpolating adjacent
+integral coefficients in finite sums from \(B\). Conversely
+the starting \(x\) above lies in \(p+K\).
+Each lowering step belongs to the segment between the current
+point and its reflection. The claimed convex set on the right
+of \eqref{e:hull} is \(W_{\Di}\)-invariant, so all the steps
+and their Weyl translates stay inside it. This proves \eqref{e:hull}.
+In the affine row \(-\de\) lies in every recession cone in
+\eqref{e:exact}, since \(\de\) has positive simple coefficients
+and is fixed by the Weyl group. Together with Lemma~\ref{l:tails}
+this gives the fibre assertion.
+\end{proof}
+
+\begin{cor}\label{c:periods}
+The real intersection in \eqref{e:exact} equals \(\conv X\).
+All one-sided lattice translations of \(X\) are given by
+\[
+       \{q\in L_0:X+q\subseteq X\}=K\cap L_0 .
+\]
+\end{cor}
+\begin{proof}
+For a real point of the intersection use the same dominant
+translate \(y=x-d\), now with real coefficients.
+We still have \(x\in p+K\). To see that \(y\in\conv(W_{\Di}x)\),
+take any affine functional \(a\) on the coset's real span.
+Reflect its linear part to the dominant chamber of \(\Di\) by
+successively reflecting in simple roots on which it is negative.
+At each step replace the affine functional by its composition with
+that reflection. Its value at \(y\) cannot decrease since \(y\)
+is dominant. On a fixed strictly \(\Di\)-dominant test point the
+value increases strictly. Finiteness of \(W_{\Di}\) therefore gives
+termination. For the resulting \(a'=a\circ w\) we get
+\[
+                 a(y)\le a'(y)\le a'(x)=a(wx).
+\]
+Separation proves the inclusion, and \eqref{e:hull} gives the first
+claim. The recession cone of the sum of a compact polytope and the
+closed cone \(K\) is \(K\), by dividing an unbounded ray by its
+parameter. A preserving shift gives such rays by iteration and
+convexity. Conversely a lattice shift in \(K\) works by saturation.
+\end{proof}
+
+\section{Integrable modules and fibres}\label{sec:int}
+
+\begin{prop}\label{p:int}
+Suppose all real roots are integrable. The following are equivalent.
+\begin{enumerate}
+\item \(S\ne\Lambda\).
+\item Every weight space is finite dimensional.
+\item Some nonzero weight space is finite dimensional.
+\end{enumerate}
+At nonzero level the nondense modules are highest or lowest
+weight modules. At level zero nondensity is equivalent to
+finiteness of the projection.
+\end{prop}
+\begin{proof}
+If \(k\ne0\), the path argument in Section~\ref{sec:full}
+works from any supported weight and forces full projection.
+Nondensity gives a largest oriented degree. A nonzero vector there
+generates a finite-dimensional module under the horizontal simple
+algebra. Indeed PBW with Cartan factors in the middle and the
+finite lists of root vectors on either side gives finite span by
+successive local nilpotence. Take a horizontal highest weight vector
+there. All roots of strictly positive oriented degree kill it.
+This is a highest weight vector for the oriented affine base
+(choose the opposite finite chamber for a lowest weight conclusion).
+The Verma module has finite-dimensional weight spaces by PBW,
+as does its simple quotient.
+
+Suppose \(k=0\) and \(S\ne\Lambda\). By Section~\ref{sec:full},
+\(\bs\ne\bLa\). The set \(J\) is stable under the finite Weyl
+group. A nonempty \(J\) would have full cone, since each orbit
+spans \(E_0\) and has average zero. Hence \(J=\varnothing\), so
+\(\bs\) is finite by Proposition~\ref{p:finite}. At level zero
+the squared norm of a weight is that of its real finite part.
+The norms are bounded above, and Joseph's theorem
+\cite[\S3.15, Theorem~1]{Jos} gives finite multiplicities.
+Conversely a finite projection precludes density.
+
+Finally suppose \(S=\Lambda\). Work at a fixed degree and make
+a target finite part \(q\) dominant by the finite Weyl group.
+Let \(U\) be any finite-dimensional horizontal submodule of that
+degree space. With \(2\rho\) the sum of the positive finite roots,
+choose \(m\) so large that \(q+2m\rho\) lies outside the weights
+of \(U\). Such a weight occurs by density. Its nonzero image
+in the horizontal quotient generates a module containing \(q\)
+by the same finite simple-root descent as in
+Theorem~\ref{t:polytope}. The quotient retains integrability.
+Adjoining the finite-dimensional cyclic horizontal module of the
+chosen lift increases the dimension at \(q\) by at least one.
+Iterate from \(U=0\) and undo the initial Weyl move, which is an
+isomorphism on weight spaces. Every target has infinite multiplicity.
+In fact it is countably infinite by cyclicity.
+\end{proof}
+
+\begin{prop}\label{p:inthull}
+In the integrable, nondense, nonzero-level case, let \(p\) be the
+highest weight for the oriented base \(\Pi\) above. Then
+\[
+ S=(p+Q)\ \cap\ \bigcap_{w\in W_{\rm aff}}
+              w(p-\R_{\ge0}\Pi).
+\]
+In particular \(S-\de\subseteq S\), and \(S\) is saturated in its
+convex hull in the weight coset.
+\end{prop}
+\begin{proof}
+PBW and Weyl invariance imply containment in the right-hand side.
+A lattice point there can be moved to a dominant point \(y\) by
+the affine Weyl group, since it has strictly positive oriented
+level \cite[Chapter~6]{Kac}. Now \(p-y\in\NN\Pi\). Apply the descent
+from Theorem~\ref{t:polytope}. For a nonzero remainder \(d\in\NN\Pi\),
+the inequality \((y,d)+(d,d)>0\) still holds. If \((d,d)=0\)
+then \(d\) is a positive multiple of \(\de\), so \((y,d)>0\).
+The descent reaches \(y\). Each cone in the intersection is
+stable under subtraction of \(\de\).
+\end{proof}
+
+\subsection*{Where holes can remain}
+We now allow arbitrary real-root actions and suppose
+\(\bs\ne\bLa\). Use the projected row of
+Theorem~\ref{t:polytope}, including the choice of \(p\) and the form
+\(g\) equal to zero on \(\Ht\) and one elsewhere. Set
+\[
+  F_{\rm top}=p+\Z\Ht,\qquad
+  T=\bigoplus_{\nu\in S,\ \pi\nu\in F_{\rm top}} V_\nu .
+\]
+This is precisely the maximal \(g\)-part, by the free moves and
+the upper bound in that theorem.
+
+\begin{thm}\label{t:holes}
+In untwisted type and \(A_{2l}^{(2)}\), every point of \(\bs\) outside
+\(\bigcup_{w\in W_{\Di}}w F_{\rm top}\) has its entire
+\(\Z\delta\)-fibre in \(S\). In all types, on the displayed union the fibres
+are exactly the \(W_{\Di}\)-translates of those of \(T\), by
+mode-zero reflections. If \(\Di\ne\varnothing\) then \(k=0\).
+\end{thm}
+\begin{proof}
+If \(\alpha\in\Di\), both signs of every lift are locally
+nilpotent. For any \(e>0\) in \(M_\alpha\),
+\(s_\alpha s_{\alpha+e\delta}\) translates
+the projected support by \(2ek\alpha/(\alpha,\alpha)\).
+This is an integral multiple of \(\alpha\) by \eqref{e:coroot}.
+If nonzero, its iterates in both directions contradict the
+upper bound for \(g\). Thus \(k=0\).
+
+For the assertion on full fibres, all simple gradients have every mode
+in the two cases specified. In the descent proving \eqref{e:exact}, move the target by
+a mode-zero element of \(W_{\Di}\). The starting finite part
+\(p+z\) has at least one supported lift. If any exterior step
+\(-\alpha\), \(\alpha\in\Ot\), is used to reach \(x\), all its
+modes are injective, by the strict sign rule for \(f\). That step
+already produces a full fibre. The remaining exterior steps and
+the integrable descent preserve fullness using mode zero. If there
+is no exterior step and \(d\ne0\), the first integrable step has
+positive coroot value at every mode, since \(k=0\), and again
+produces a full fibre. The sole remaining case has \(x=y=p+z\).
+Undo the initial Weyl move. Mode-zero reflections preserve degree
+and transport the corresponding weight spaces isomorphically.
+\end{proof}
+
+\begin{rem}
+In the integrable, level-zero, nondense case \(J=\varnothing\).
+We can take \(\Di=\Pi\) and \(\Ht=\Ot=\varnothing\).
+Thus the projection is the set of lattice points of the finite
+Weyl polytope \(\conv(Wp)\) in its coset. In untwisted type
+all nonvertex fibres are full. The vertices need not have this
+property, as Example~\ref{x:period} below illustrates.
+\end{rem}
+
+\section{Parabolic induction and the last Levi factor}\label{sec:induced}
+
+We first record precisely the consequence of a supporting weight.
+For a parabolic root set \(P'\), the Levi roots are
+\(P'\cap(-P')\), and the positive radical has roots \(P'\setminus(-P')\).
+We allow a lexicographic sign given by two linear forms. This is
+the usual strongly parabolic construction \cite[\S1]{DFG}.
+
+\begin{prop}\label{p:quotient}
+Let \(f\) be a nonzero supporting normal. The maximal part
+\[
+ T_f=\bigoplus_{f(\nu)=\max f(S)}V_\nu=V^{\n_f^+}
+\]
+is a simple \(\lieL_f\)-module. The module \(V\) is the unique simple
+quotient of \(U(\g)\otimes_{U(\p_f)}T_f\), where the positive
+radical acts trivially on \(T_f\).
+The same argument works for a lexicographic maximum.
+\end{prop}
+\begin{proof}
+The top is killed by \(\n_f^+\). Conversely a weight vector killed
+by \(\n_f^+\) has maximal weight value by \eqref{e:pbw}. Annihilation
+can be tested on each weight component since every homogeneous
+operator preserves distinctness of weights. Any nonzero weight
+vector in the top generates the whole top under \(U(\lieL_f)\)
+by projection in \eqref{e:pbw}. Every submodule is a sum of weight
+spaces relative to the submodule, by polynomial interpolation on
+the finitely many components of each vector. This proves simplicity.
+PBW identifies the top of the induced module with \(T_f\).
+Every proper submodule misses this top and has zero projection
+to it, so their sum is proper. This gives uniqueness, and the
+action map realizes the simple quotient. See also
+\cite[Proposition~1.8]{DG} and \cite[Proposition~1.9]{DFG}.
+\end{proof}
+
+Consequently, in the sense of quotients of parabolic induction
+from a proper root parabolic with trivial positive radical action,
+a simple affine weight module is cuspidal exactly when it is dense.
+Indeed, a quotient of this kind has a nonzero primitive weight vector.
+Every proper affine parabolic root set is strongly parabolic
+\cite[Theorem~4.13]{DFG}, so after discarding vacuous first forms
+the first nonzero form gives a genuine bound by \eqref{e:pbw}.
+The converse is Theorem~\ref{t:main} and Proposition~\ref{p:quotient}.
+This statement concerns induction from a simple Levi module. The
+Levi module itself need not be dense in its entire root lattice.
+
+\subsection*{A refinement in untwisted type}
+
+\begin{thm}\label{t:reduction}
+For an untwisted affine algebra every nondense \(V\) is the unique
+simple quotient induced from a simple Levi module of one of the
+following kinds, using at most two successive linear forms.
+\begin{enumerate}
+\item The support is a full coset of the Levi root lattice, including
+the possibility of a Cartan weight.
+\item The Levi has only imaginary roots, the level is zero, and the
+support is \(\xi+r\Z\delta\) for an integer \(r\ge2\). Its nonzero
+weight spaces are one-dimensional.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+If the projection is full, an integrable nondense module has a
+highest weight in the appropriate orientation. In the other case
+use the maximizing form \(g\) in the affine row of
+Theorem~\ref{t:polytope}. Its top has support \(p+\Z\Ht\) by the upper
+bound and free moves, and its zero root system has base \(\Ht\).
+Both give the first alternative.
+
+If the projection is proper, take the form \(g\) in the projected
+row. Its top \(T\) has full projection \(p+\Z\Ht\) in its own Levi.
+In particular the real roots of the Levi come from the finite
+components of \(\Ht\), with all loop modes. It also contains the
+imaginary root spaces. The central element and derivation are
+shared by these components. No simplicity on restriction to any
+one component is required.
+
+Suppose first that \(\Ht\ne\varnothing\). Stop if \(T\) has full
+support in its Levi coset. Otherwise fix a missing weight of \(T\).
+Within each finite component consider its real roots acting on
+the simple module \(T\). The operator dichotomy and reflection
+invariance hold on \(T\). For a component with injective roots,
+the arguments of Lemmas~\ref{l:spanning}--\ref{l:tails} apply
+with its own root lattice and the common \(\delta\). To see why
+their contradictions still work, fix all other finite coordinates
+at those of the missing weight. This slice has full projection
+in the component and a missing weight. Full cone would allow all
+shifts of that component including \(\delta\), and a neutral polar
+would give every mode of a fixed shift. Either would fill the hole.
+The resulting polar on that component has a sign on \(\delta\).
+It allows every prescribed component displacement with every
+sufficiently large decrease in its oriented degree.
+
+For a component with all real roots integrable, the argument at the
+start of Section~\ref{sec:full} rules out level zero in exactly that
+slice. At nonzero level its real-root paths give the same tail
+property, with sign that of the level and thresholds independent
+of the starting degree. An orientation disagreement between two
+components would fill every degree over every finite part, by
+composing their zero-displacement tails. Indeed every integer is
+a difference of two arbitrarily large positive integers.
+
+Normalize the common orientation by \(h(\de)=1\). Use the finite
+restriction of a normalized polar on each component with injective
+roots, and zero finite bias on each integrable component. Together
+these define a linear form \(h\) on the Levi root lattice.
+Every \(h\)-positive real root is locally nilpotent. Every fibre is
+bounded above in this orientation. Otherwise, from the unbounded
+fibre take the prescribed finite displacement to the fixed missing
+weight, one component at a time, absorbing the residual degree in
+the last step. The thresholds are independent of the initial degree.
+The finite PBW orbit proof of Proposition~\ref{p:polar}, including
+all positive imaginary spaces, now gives an \(h\)-maximum on \(T\).
+
+Its top is a simple module for a finite-dimensional reductive Levi.
+For clarity, any such simple weight module can be reduced to a dense
+one by a single further form. If its support is proper, apply
+Section~\ref{sec:projected} with the finite roots themselves as
+degrees, without \(\delta\). The same PBW proof and lattice argument
+apply. The projected-row proof of Theorem~\ref{t:polytope} then
+works verbatim for the finite root system, including a product of
+components. The maximizing form \(g\) there has a full lattice coset
+as top. This finite refinement can be absorbed into \(h\). Extend
+it by zero on \(\de\), possible because the finite Levi roots lie
+in \(\ker h\), and add a sufficiently small positive multiple to
+\(h\). Its values on roots are bounded, while the nonzero absolute
+values of \(h\) on roots are bounded away from zero by the finite
+list of gradients and the integer spacing of modes. The perturbed
+sign therefore realizes exactly the two successive signs inside
+the first Levi.
+
+It remains to treat \(\Ht=\varnothing\). Its Levi consists of the
+Cartan and the imaginary modes. If the support of \(T\) fills its
+Levi coset, stop. Otherwise at nonzero level a degree \(1,-1\)
+pair acts with nonzero scalar commutator. At least one acts
+injectively. Indeed each is ad-locally nilpotent on this Levi,
+so if neither were injective both would act locally nilpotently.
+A nonzero vector killed by the first would then give a contradiction
+by applying the first to the shortest vanishing positive power
+of the second. A proper set of integer degrees closed under a unit
+step has an endpoint. Use that endpoint to reduce to the Cartan.
+
+At level zero the modes commute. Each homogeneous mode has invariant
+kernel and image, since the derivation brackets it to a scalar
+multiple of itself. On \(T\) it is zero or bijective. Therefore
+the support is \(\xi+r\Z\delta\), where \(r\ge0\) generates the
+subgroup of active degrees. Both inclusions follow from cyclicity
+and invertibility. A degree-zero product of modes is a module
+endomorphism and hence scalar by the countable-dimensional Schur
+lemma over \(\C\).\footnote{For an endomorphism \(A\) of a simple
+module, if every \(A-z\) is invertible, the vectors
+\((A-z)^{-1}u\) for \(z\in\C\) and fixed \(u\ne0\) are linearly
+independent. Clearing denominators in a finite relation would give
+a nonzero polynomial in \(A\) killing \(u\), impossible by
+factorization. A cyclic module here has countable dimension.}
+PBW on a nonzero weight vector now gives a one-dimensional space
+at its weight and thus at every occupied weight.
+For \(r=0\) one can cut to the Cartan, for \(r=1\) the top is dense,
+and \(r\ge2\) gives the second alternative.
+
+Finally the later top lies in the earlier top. The earlier positive
+radical annihilates it, so Proposition~\ref{p:quotient} applies to
+the combined lexicographic sign.
+\end{proof}
+
+\subsection*{The effect of a twist on the refinement}
+
+\begin{prop}\label{p:twistreduce}
+For a twist of order \(r\), Theorem~\ref{t:reduction} holds with one additional
+possible terminal support. In a reduced twist of order \(r\), the
+level may be zero, \(\Ht\) nonempty and made up only of long nodes,
+and the simple Levi top may have support
+\[
+                         \xi+\Z\Ht+r\Z\delta .
+\]
+In this case every imaginary mode of degree outside \(r\Z\)
+acts by zero on that top.
+\end{prop}
+\begin{proof}
+Only the proof for a neutral first cut with \(\Ht\ne\varnothing\)
+requires a change. Write \(T\) for its simple top. For each finite
+component of \(\Ht\), let \(e_i=1\) if the component contains
+roots available at every mode, and \(e_i=r\) otherwise.
+By the root lists of Section~\ref{sec:data}, the latter components
+have only long roots in a reduced twist. In units of \(e_i\delta\)
+each component has an all-mode set generating its finite root lattice.
+Indeed a mixed-length component contains the short roots of that
+component, a long-only component has every mode in the rescaled
+unit, and the extra doubled gradients in \(A_{2l}^{(2)}\) are
+not needed for generation.
+
+Suppose the top is nondense in its Levi lattice. If some \(e_i=1\),
+the argument of Theorem~\ref{t:reduction} in just that component
+gives a zero-displacement tail in unit steps from each weight.
+In particular every projected fibre meets every residue modulo \(r\).
+More precisely, from a weight of any fixed projection one may reach
+any prescribed residue with a degree change bounded independently
+of the starting degree, by choosing among \(r\) consecutive tail
+steps beyond its threshold.
+
+Suppose next all \(e_i=r\). The imaginary modes with \(r\nmid m\)
+commute with all real spaces of this Levi, by degrees. At nonzero
+level the pair in degrees \(1,-1\) again gives an injective unit
+step, using the nondegenerate pairing of opposite imaginary spaces.
+At level zero every such mode has invariant kernel and image on \(T\).
+If one acts nontrivially it acts bijectively, and its degree generates
+\(\Z/r\Z\), since \(r=2\) or \(3\). These cases again allow bounded
+residue adjustment over each projection. Otherwise all the modes
+in question vanish. By cyclicity only one degree residue occurs.
+If the support fills that smaller coset we have the additional
+outcome claimed. If it does not, retain only that residue and measure
+degree in units of \(r\delta\).
+
+There is now a missing weight in the retained lattice. For every
+component, the slice with the other coordinates fixed at that weight
+and the same degree residue modulo \(e_i\) has full finite projection.
+Use the component argument of Theorem~\ref{t:reduction} there in
+units of \(e_i\delta\). It gives a sign and all sufficiently large
+oriented decreases in those units, with thresholds independent of
+starting degree. Opposite signs would fill all degrees in the
+retained lattice, since the differences of two such tails give
+every multiple of the greatest common divisor of their steps,
+and every required initial residue is available.
+If a fibre is unbounded above in the common orientation, first
+adjust its residue by the bounded changes just described when
+necessary. Move to the finite coordinates of the missing weight
+using fixed sufficiently large decreases, leaving the last component
+to absorb the remainder in multiples of its \(e_i\). This is possible
+by choosing the initial residue to account for the fixed decreases.
+It contradicts the hole. Normalize each component form by
+\(h_i(e_i\de)=e_i\), including when only one residue is active.
+The upper bound in each fibre and the resulting common form on
+the Levi lattice give the same finite PBW orbit
+argument and finite Levi reduction as before. Imaginary modes acting
+by zero cause no change.
+\end{proof}
+
+\begin{ex}[A long-root Levi]\label{x:long}
+For a reduced twist choose a long simple root \(\alpha\) and a
+neutral functional vanishing on \(\alpha\) and strictly positive
+on all other finite simple roots. The real Levi
+roots are \(\pm\alpha+r\Z\delta\).
+On a basis \(u_j\), \(j\in\Z\), set
+\[
+  e u_j=u_{j+1},\qquad f u_j=(1/2-j(j-1))u_{j-1},
+        \qquad h u_j=2j u_j.
+\]
+These formulas give an \(\slie_2\)-module with both root operators
+bijective. Tensor its vector space with \(\C[z,z^{-1}]\).
+Let the \(\slie_2\) currents of degree \(rm\) act by the indicated
+operator times \(z^m\), and \(d\) by \(rz\,d/dz\).
+Let the central element, the orthogonal Cartan currents and the
+imaginary modes outside \(r\Z\) act by zero. These last modes
+commute with the long-root currents and have only central brackets
+with each other. This defines a Levi module with one-dimensional
+weight spaces. The mode-zero pair and the shifts move between all
+of them, so it is simple, with support \(\Z\alpha+r\Z\delta\).
+Parabolic induction and its simple quotient realize this top.
+\end{ex}
+
+\begin{cor}[Off the top in a reduced twist]\label{c:residues}
+In the projected row of Theorem~\ref{t:polytope}, let the twist
+order be \(r=2\) or \(3\) and the gradient system reduced.
+Write \(D(q)\subseteq\Z\) for the degrees over \(q\in\bs\).
+Move \(q\) by \(W_{\Di}\) to a \(\Di\)-dominant point
+\[
+          y=p+z-\sum_{\beta\in\Pi\setminus\Ht}n_\beta\beta,
+    \qquad z\in\Z\Ht,\qquad n_\beta\in\NN.
+\]
+If the sum is nonempty, then
+\[
+ D(q)=
+ \begin{cases}
+   \Z,& n_\beta>0\text{ for some short }\beta,\\
+   D(p+z)+r\Z,& \text{all nodes used in the sum are long}.
+ \end{cases}
+\]
+\end{cor}
+\begin{proof}
+In the descent of Theorem~\ref{t:polytope} the exterior steps are
+injective at all allowed modes. The \(\Di\)-steps, if any, have
+level zero by Theorem~\ref{t:holes}, so their pairings are
+independent of mode. Allow every mode at one used short node, or
+every multiple of \(r\) at one long node. This proves the first
+case and the lower inclusion in the second.
+
+For the reverse inclusion only the case where \(D(p+z)\) misses
+a residue needs attention. The proof of Proposition~\ref{p:twistreduce}
+shows that \(\Ht\) can contain no short node, and that the whole top
+then lies in a single residue. Indeed a component with a short node
+supplies every residue by its tail unless the top is already dense.
+For \(\Ht=\varnothing\) the same single-residue conclusion follows
+from the argument for the imaginary Levi in Theorem~\ref{t:reduction}:
+a mode outside \(r\Z\) acting injectively would give every residue.
+Apply PBW to the top. Every strictly negative factor contributing
+to \(y\) has gradient supported on the long nodes alone, since the
+coefficients on nodes outside \(\Ht\) add without cancellation.
+Such a root is long and its mode lies in \(r\Z\).
+The final mode-zero Weyl move preserves degrees.
+\end{proof}
+
+\begin{ex}[A periodic top is necessary]\label{x:period}
+Let \(N\ge3\), \(U=\C^N\), and place \(\operatorname{Sym}^2 U\)
+in each even degree and \(\bigwedge^2 U\) in each odd degree.
+Let \(c=0\), let \(d\) measure degree and let \(x\otimes t^m\)
+act from degree \(s\) to degree \(s+m\) by
+\[
+                       x\otimes 1+(-1)^m 1\otimes x.
+\]
+The flip on \(U\otimes U\) verifies the parity, and the bracket
+follows by multiplying the two signs. Each degree is irreducible
+under \(\slie_N\). The modes \(1,-1\) connect adjacent degrees in
+both directions, as is seen by applying matrix units to
+\(e_j\otimes e_j\) and \(e_i\wedge e_j\) for \(i\ne j\).
+Thus the module is simple. Each real root operator is locally
+nilpotent by the two tensor factors. The projection is finite,
+and the vertices \(2\eps_i\) occur exactly at the even degrees.
+
+In fact a simple dense Levi source is impossible for this example.
+Its support would embed in the module, so the finite projection
+excludes all real Levi roots. If an imaginary direction were
+strictly positive, its even multiples would be positive as well.
+At each finite weight \(\eps_i+\eps_j\), allowing \(i=j\),
+some diagonal Cartan element
+has nonzero value, since \(N\ge3\). Its even modes act nontrivially
+on every nonzero vector of that weight. This contradicts primitivity.
+Thus all imaginary roots must be in the Levi. The signs on real
+roots then depend only on the finite root and order the indices
+totally. For any such order the top is over \(2\eps_i\) for its
+first index, so its degrees are \(2\Z\). This is a proper subset
+of the imaginary lattice. The example also shows why saturation
+of the projection in Theorem~\ref{t:polytope} cannot simply be
+replaced by saturation of \(S\) for a neutral cut. The midpoint of
+the two weights over \(2\eps_i\) at degrees zero and two is missing.
+\end{ex}
+
+\clearpage
+\begin{thebibliography}{DMP}
+\raggedright
+\bibitem[Bun]{Bun}
+T. Bunke, \emph{On the support of weight modules for affine
+Kac--Moody-algebras}, \href{https://arxiv.org/abs/1711.04843v2}{arXiv:1711.04843v2} (2018).
+
+\bibitem[DFG]{DFG}
+I. Dimitrov, V. Futorny and D. Grantcharov,
+\emph{Parabolic sets of roots}, Contemp. Math. \textbf{499} (2009),
+61--73. \href{https://arxiv.org/abs/0904.0041v2}{arXiv:0904.0041v2}.
+
+\bibitem[DG]{DG}
+I. Dimitrov and D. Grantcharov,
+\emph{Classification of simple weight modules over affine Lie algebras},
+\href{https://arxiv.org/abs/0910.0688v1}{arXiv:0910.0688v1} (2009).
+
+\bibitem[DMP]{DMP}
+I. Dimitrov, O. Mathieu and I. Penkov,
+\emph{On the structure of weight modules},
+Trans. Amer. Math. Soc. \textbf{352} (2000),
+\href{https://doi.org/10.1090/S0002-9947-00-02390-4}{2857--2869}.
+
+\bibitem[DP]{DP}
+I. Dimitrov and I. Penkov, \emph{Weight modules of direct limit Lie algebras},
+Int. Math. Res. Not. (1999), no.~5,
+\href{https://doi.org/10.1155/S1073792899000124}{223--249}.
+
+\bibitem[FM]{FM}
+E. Feigin and I. Makedonskyi,
+\emph{Generalized Weyl modules for twisted current algebras},
+\href{https://arxiv.org/abs/1606.05219v2}{arXiv:1606.05219v2} (2016).
+
+\bibitem[Fut]{Fut}
+V. M. Futorny, \emph{Irreducible non-dense \(A_1^{(1)}\)-modules},
+Pacific J. Math. \textbf{172} (1996),
+\href{https://doi.org/10.2140/pjm.1996.172.83}{83--99}.
+
+\bibitem[Jos]{Jos}
+A. Joseph, \emph{The admissibility of simple bounded modules for an
+affine Lie algebra}, Algebr. Represent. Theory \textbf{3} (2000),
+\href{https://doi.org/10.1023/A:1009985328440}{131--149}.
+
+\bibitem[Kac]{Kac}
+V. G. Kac, \emph{Infinite-Dimensional Lie Algebras}, 3rd ed.,
+Cambridge University Press, 1990.
+\href{https://doi.org/10.1017/CBO9780511626234}{doi:10.1017/CBO9780511626234}.
+
+\bibitem[Maz]{Maz}
+V. Mazorchuk, \emph{The supports of simple modules over toroidal algebras},
+J. Lie Theory \textbf{9} (1999),
+\href{https://doi.org/10.5802/jolt.177}{361--367}.
+
+\bibitem[PH]{PH}
+I. Penkov and C. Hoyt, \emph{Classical Lie Algebras at Infinity},
+Springer, 2022.
+\href{https://doi.org/10.1007/978-3-030-89660-7}{doi:10.1007/978-3-030-89660-7}.
+
+\bibitem[RF]{RF}
+S. Eswara Rao and V. Futorny, \emph{Integrable modules for affine Lie
+superalgebras}, \href{https://arxiv.org/abs/math/0311207v2}{arXiv:math/0311207v2}
+(2007), \S9 on ordinary affine Lie algebras.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,100 @@
+\chapter{开放问题与研究讨论}\label{ch:open}
+
+本笔记证明的是论文的现有结论；本章列出论文没有解决、但与其方法
+直接相关的问题。它们不是论文的断言，而是进一步研究的方向。
+
+\section{秩一情形}
+
+\begin{problem}\label{prob:rank-one}
+  对 \(A_1^{(1)}\) 上的单权模，支撑是否仍满足“满陪集或锚定半空间”
+  的二分？
+\end{problem}
+
+主定理要求 \(N\ge3\)，唯一的原因是第三顶点引理
+\ref{lem:third-vertex}。\(N=2\) 时没有中间指标，无法把
+\(\eps_1-\eps_2\) 拆成两段。可能的路线：直接用
+\(\mathfrak{sl}_2\)-链的组合代替第三顶点，或把 \(A_1^{(1)}\) 嵌入
+\(A_2^{(1)}\) 后限制回来。
+
+\section{有理法向}
+
+\begin{problem}\label{prob:rational}
+  能否把主定理中的半空间法向 \(f\) 取成有理系数
+  （\(f(Q)\subseteq\Z\)）？
+\end{problem}
+
+全实根分支的 \(f\) 由 level 或有限投影构造，通常有理；森林分支的
+\(f_{S\mid T}\) 由整数块大小定义，也有理；非中性分支的 \(\ell\)
+取自极锥，可能不是有理的。一个自然的想法是用有理极锥逼近，但
+“逼近”不保持 \(\n_\ell w=0\)。
+
+\section{步数与常数}
+
+\begin{problem}\label{prob:sharp}
+  \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item 满块商森林的步数界 \(|B_b|-2\) 是否最优？
+  \item 零 level 内切球常数 \(N-1\) 是否最优？
+  \item conductor 的 \(\kappa_\Gamma\) 能否显式估计？
+  \end{enumerate}
+\end{problem}
+
+内切球常数 \(N-1\) 已经由例子 \(p=(N-1,-1,\dots,-1)\) 证明最优
+（见第 \ref{ch:appA} 章）；步数界与 conductor 仍是开问题。
+
+\section{从原始向量到分类}
+
+\begin{problem}\label{prob:classification}
+  能否用支撑二分与原始向量，把非稠密单模分类为“抛物诱导 + 单商”？
+\end{problem}
+
+Bunke 的纲领不仅是“存在原始向量”，而是“非稠密模都由抛物诱导得到”。
+主定理给出几何前提，但离分类还有距离：原始向量只给出一个抛物子代数，
+不保证模是诱导模；诱导模可能不单，需要描述其单商；稠密模本身也需要
+分类。
+
+\section{有限重数情形}
+
+\begin{problem}\label{prob:finite-multiplicity}
+  在权空间有限维的情形，支撑二分能否加强为更精确的结构定理？
+\end{problem}
+
+Dimitrov--Grantcharov 分类了有限重数的仿射单权模；本文不假设有限
+重数。有限重数下，第 \ref{ch:allreal} 章的“点态”论证可以换成“幂零”
+论证，可能得到更强的结论。
+
+\section{扭型与超代数}
+
+\begin{problem}\label{prob:twisted}
+  对扭型仿射李代数（如 \(A_{2n}^{(2)}\)）或超仿射代数，支撑二分
+  是否成立？
+\end{problem}
+
+证明中的第三顶点、颜色律、森林都依赖 \(A_n^{(1)}\) 的具体根结构。
+扭型的根空间维数、虚根空间的交换性、仿射 Weyl 群结构都不同，需要
+重新建立对应的“颜色律”。
+
+\section{形式化}
+
+\begin{problem}\label{prob:formalization}
+  能否在 Lean 4 / mathlib 中形式化主定理？
+\end{problem}
+
+第 \ref{ch:appE} 章给出了路线图：无限维对象、点态局部幂零、实泛函、
+凸几何、指数共轭都是障碍。一个可行的起点是 \(N=3\)、
+\(I(V)=\varnothing\) 的特化。
+
+\section*{习题}
+
+\begin{exercise}\label{exe:open-1}
+  对 \(A_1^{(1)}\)，尝试构造一个支撑既不满也不在半空间中的单权模；
+  若构造不出，说明第三顶点论证失效在哪一步。
+\end{exercise}
+
+\begin{exercise}\label{exe:open-2}
+  对 \(N=3\) 的满块商分支，写出层块、\(Q_L\)、森林与步数，验证
+  \(|B_b|-2\le1\)。
+\end{exercise}
+
+\begin{exercise}\label{exe:open-3}
+  选一个开放问题，写出你认为可行的第一步。
+\end{exercise}

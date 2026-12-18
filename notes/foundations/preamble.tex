@@ -1,0 +1,121 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  仿射权模支撑的稠密—半空间二分：布尔巴基式研读笔记
+%  编译：xelatex（两遍）
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.7cm,bottom=2.7cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array,booktabs,longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,bookmarksnumbered=true]{hyperref}
+
+% ------------------------------ 页面风格 ------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[RO]{\small\itshape\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\linespread{1.32}
+\setlength{\parskip}{2pt plus 1pt minus 0.5pt}
+\setlength{\parindent}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+% ------------------------------ 章节样式 ------------------------------
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\centering}
+  {\chaptertitlename\ \thechapter}{10pt}{\Large}
+\titlespacing*{\chapter}{0pt}{-8pt}{22pt}
+
+\ctexset{
+  section = {
+    format = \large\bfseries\raggedright,
+    aftername = \quad,
+    beforeskip = 2.2ex plus .4ex,
+    afterskip = 1.1ex plus .2ex
+  },
+  subsection = {
+    format = \normalsize\bfseries\raggedright,
+    aftername = \quad,
+    beforeskip = 1.6ex plus .3ex,
+    afterskip = .8ex
+  }
+}
+
+% ------------------------------ 定理环境 ------------------------------
+% 每章统一编号（Bourbaki 式连续编号）
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[chapter]
+\newtheorem{theorem}[definition]{定理}
+\newtheorem{proposition}[definition]{命题}
+\newtheorem{lemma}[definition]{引理}
+\newtheorem{corollary}[definition]{推论}
+\newtheorem{example}[definition]{例}
+\newtheorem{construction}[definition]{构造}
+\newtheorem{notation}[definition]{记号}
+\newtheorem{convention}[definition]{约定}
+\newtheorem{exercise}{习题}[chapter]
+\newtheorem{problem}[definition]{问题}
+\newtheorem{setup}[definition]{设定}
+
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{注}
+\newtheorem{warning}[definition]{警示}
+
+\renewcommand{\proofname}{\normalfont\textbf{证明}}
+\renewcommand{\qedsymbol}{$\square$}
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+\numberwithin{equation}{chapter}
+
+% ------------------------------ 数学记号 ------------------------------
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\h}{\mathfrak{h}}
+\newcommand{\n}{\mathfrak{n}}
+\renewcommand{\l}{\mathfrak{l}}
+\newcommand{\m}{\mathfrak{m}}
+\newcommand{\s}{\mathfrak{s}}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\sln}{\mathfrak{sl}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\Dre}{\Delta^{\mathrm{re}}}
+\newcommand{\Dim}{\Delta^{\mathrm{im}}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\paperref}[1]{\textnormal{\footnotesize（论文 #1）}}
+\newcommand{\paper}[1]{\textnormal{\footnotesize（论文 #1）}}
+\newcommand{\src}[1]{\textnormal{\footnotesize【#1】}}

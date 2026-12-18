@@ -1,0 +1,840 @@
+% !TeX program = xelatex
+% Draft for independent mathematical review.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A restricted rank-one current and arbitrary complementary oscillators}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\bfa}{\mathfrak a}
+\newcommand{\bfb}{\mathfrak b}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\del}{\delta}
+\newcommand{\ad}{\operatorname{ad}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\Weyl}{\mathcal W_\infty}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\title[One restricted current algebra]{A restricted rank-one current algebra\\
+and arbitrary complementary oscillators}
+\date{18 December 2026}
+\subjclass[2020]{17B10, 17B67, 17B68, 03E15}
+\begin{document}
+\begin{abstract}
+At nonzero level we consider a simple weight module for an affine
+rank-one algebra and a commuting Heisenberg algebra, with a common
+degree derivation. Only the rank-one currents are required to annihilate
+each vector at sufficiently high positive indices. The two actions
+need not give an external tensor product. We reduce isomorphism to
+eventual equality of sequences of reals. In every ordinary affine
+type of horizontal rank at least two this gives a Borel class of
+simple modules on any full nonzero-level coset with all multiplicities
+infinite and any prescribed group of commuting shifts. On that class
+the bound is sharp even on modules whose recovered tops are not
+external tensor products. The proof uses localization in a finite
+positive Virasoro quotient and a finite-group extension of the
+countable Weyl algebra argument.
+\end{abstract}
+\maketitle
+
+\section{The joint action}
+Work over \(\C\). Use currents \(x_i\) of \(\slie_2\) with
+\[
+ [x_i,y_j]=[x,y]_{i+j}+k_1 i(x,y)\delta_{i+j,0},\qquad
+ [d,x_i]=q i x_i ,
+\]
+where \((e,f)=1,\ (h,h)=2\), \(q\) is a fixed positive integer and
+\(k_1\ne0\). The complementary operators are countably many Weyl pairs
+\(u_i,v_i\), \(i\ge1\), with
+\[
+ [v_i,u_j]=\delta_{ij},\quad [u_i,u_j]=[v_i,v_j]=0,\qquad
+ [d,u_i]=b_i u_i,\qquad [d,v_i]=-b_i v_i ,
+\]
+where \(b_i\in\Z\). They commute with all rank-one currents.
+This describes the Heisenberg action after specializing the centre
+to a nonzero scalar and choosing dual bases. Use the ordinary
+algebraic weight condition for \(h_0,d\). Call the rank-one action
+\emph{restricted} if for each vector all sufficiently high positive
+rank-one modes annihilate it. No such condition is imposed on the
+other oscillators.
+
+Write \(D(T)\subseteq\Z\) for the degrees of invertible homogeneous
+operators commuting with all currents and oscillators, so a shift
+of degree \(m\) satisfies \([d,P]=mP\). We use column-finite
+matrix tables on finite or countably infinite algebraic bases.
+A Borel reduction preserves and reflects equivalence on standard
+Borel spaces. The relation \(E_1\) is equality of sequences of
+reals from some index on, equivalently of sequences in Cantor space.
+
+\begin{thm}\label{t:joint}
+Isomorphism of simple modules for the joint action just described,
+with restricted rank-one currents, is Borel reducible to \(E_1\).
+If every positive integer occurs as \(|b_i|\) with positive finite
+multiplicity, fix \(\lambda,\tau\in\C\) and \(s\in\NN\). On the
+subclass with
+\[
+ \operatorname{Supp}_{h_0,d}T=(\lambda+2\Z)\times(\tau+\Z),
+ \qquad \dim T_\nu=\aleph_0\text{ on this support},\qquad
+ D(T)=s\Z ,
+\]
+isomorphism is Borel bireducible with \(E_1\).
+\end{thm}
+
+Simplicity refers to the joint action including \(d\). In particular
+there is no hypothesis of simplicity on either restriction. The upper
+bound uses the rank-one calculation in \cite{R}, the first embedding
+of \cite[Theorem~1.1]{H} and the countable Weyl result in
+\cite[Theorem~1.1]{W}. Section~\ref{sec:affine} gives the application
+to ordinary simple affine weight modules.
+
+\section{Two Weyl algebra facts}\label{sec:weyl}
+Here \(\Weyl\) is the ordinary countable Weyl algebra, with finite
+sums and words. The degrees of its pairs are fixed integer data.
+
+\begin{lem}\label{l:weyl}
+The following isomorphism problems on simple modules reduce to \(E_1\).
+\begin{enumerate}
+\item The countable Weyl algebra with a derivation \(d\) giving
+opposite integer degrees on each pair.
+\item The same algebra with \(d\) and a commuting invertible operator
+\(P\) of fixed positive degree \(p\), in the sense that \(P\)
+commutes with the Weyl algebra and \([d,P]=pP\).
+In this part \(d\) is diagonal with spectrum in a single integral coset.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For (1) use the embedding into ordinary simple Weyl modules in
+\cite[\S1, Theorem~1.1]{H} and then \cite[Theorem~1.1]{W}.
+The embedding in this direction allows arbitrary integer degrees,
+including zero. Indeed it multiplies the \(i\)-th pair by the
+opposite Laurent monomials \(\prod_{j<i}t_j^{\pm b_i}\), and
+uses the prefix sums \(\sum_{i\le j}b_i u_i v_i\). The commutator
+and recovery formulas there use only integrality and finite sums.
+The condition on the number of occurrences of each degree is
+used only in the construction of the reverse embedding.
+
+For (2) compress at the specified \(P\). Choose the representative
+of the degree coset with real part in \([0,1)\) and retain it.
+The compression has the residual grading modulo \(p\), or equivalently
+an action of a cyclic group \(G\) of order \(p\) scaling a generator
+of degree \(m\) by \(\exp(2\pi\mathrm i m/p)\).
+It is simple for \(\Weyl\rtimes G\): a graded submodule repeats to
+one on the initial space by translating homogeneous pieces by \(P\).
+Conversely, since the shift is specified, repetition recovers the
+module with \(P\) and \(d\), exactly as in the proof of
+\cite[Proposition~4.1]{Jets} before changing the shift. This is
+the loop construction of Elduque and Kochetov
+\cite[Definition~3.1 and Proposition~3.4]{EK}, with subgroup
+\(p\Z\) and group algebra \(\C[P^{\pm1}]\).
+Eigenspace selection, compression and repetition are Borel by
+finite rank tests.
+
+We detail the finite cyclic extension of \cite{W}. Write
+\(A_m=W_m\rtimes G\), where \(W_m\) uses the first \(m\) pairs.
+Use PBW degree on the Weyl variables with a group element on the
+right, taking the cost-zero space to be \(\C 1\). For a simple
+module \(V\), \(v\ne0\) and fixed \(n\), we first check the
+rigidity needed in \cite[Proposition~3.1]{W}: for some \(m\ge n\)
+the only \(A_m\)-endomorphisms of \(A_m v\) preserving \(A_n v\)
+are scalar.
+
+Take a maximal subset of the \(2n\) Weyl generators for which
+the algebra \(B\) they generate acts freely on \(v\), in the
+sense that \(b\mapsto bv\) is injective. It is \(G\)-stable since
+the action is diagonal. The Ore division ring \(D\) of \(B\) and
+the embedding \(V\subset D\otimes_B V\) are as in
+\cite[Proposition~3.1]{W}. Indeed the common multiple argument
+uses polynomial growth of \(B\), and the \(B\)-torsion space
+is stable under \(G\) as well as under all Weyl generators.
+The group acts on the localization by \(g(a\otimes w)=
+g(a)\otimes gw\). The left \(D\)-span of \(W_n v\) is finite
+dimensional by the omitted-generator relations of the same proof:
+for each omitted \(y\) among the first \(2n\) generators there is
+a relation \(\sum_{i=0}^h b_i y^i v=0\), \(b_h\ne0\), \(h>0\).
+Reordering and replacing the leading power uses only smaller total
+numbers of omitted generators. Thus the \(D\)-span of \(A_n v\)
+is finite dimensional too, by summing the finitely many group
+translates.
+
+The coefficient operators on \(D\) are generated by left and right
+multiplication, the restrictions of \(\operatorname{ad}y\) for the
+omitted generators, and now \(G\). The first two kinds together
+with the derivations generate a left Noetherian ring as proved
+in \cite[Proposition~3.1]{W}: use common denominators in
+\(D\otimes D^{\rm op}\) and filter by the number of commuting
+derivations. The group normalizes this ring, since it scales every
+omitted generator. Adjoining it gives a left Noetherian ring too,
+being finite as a left module over the first ring. In a left
+\(D\)-basis extending a basis of the \(D\)-span of \(A_n v\), the
+coordinates of \(au\), for \(u\in A_n v\), are rows over this
+ring in the finitely many coordinates of \(u\). This includes
+group operators, by their semilinear action. The rows for
+\(a\in\operatorname{Ann}v\) are generated on the left by finitely
+many such rows. Taking \(m\) to contain the corresponding \(a\)'s
+gives
+\[
+ u\in A_n v,\quad (\operatorname{Ann}_{A_m}v)u=0
+            \quad\Longrightarrow\quad
+               (\operatorname{Ann}v)u=0 .
+\]
+The last condition gives \(u\in\C v\) by simplicity and countable
+dimension. This proves rigidity.
+
+For precision, the remaining steps of \cite[\S\S4--7]{W} apply
+with the following data. Finite-prefix left ideals are left
+\(W_m\)-submodules with one PBW component per group element
+and the finite group stability tests of \cite[Lemma~4.2]{W}.
+Monomial multiples add leading exponents within a component since
+the Weyl commutator is scalar. Consequently all chart tests and
+normal-form degree estimates of that lemma hold. The space of
+steps of cost at most \(d\) in prefix \(n\) has coefficients in
+the fixed finite PBW space of degree at most \(d\), with a factor
+\(|G|\) in its dimension bound. The bounded-pair rank tests and
+rational-coordinate count of \cite[\S4]{W} therefore still give
+polynomial ball growth on each fixed slice, with the lift of a
+finite pair unique by the rigidity just proved. The path tests
+in \cite[\S7]{W} use finitely many such steps and the countable
+normal-monomial independence tests, unchanged with the finite
+component index. Thus the same decreasing path metrics and covers
+satisfy \cite[Proposition~6.2]{W}, giving the \(E_1\) upper bound.
+There is no assertion of a polynomial growth estimate uniform in
+the prefix.
+\end{proof}
+
+\begin{lem}\label{l:laurent}
+In Lemma~\ref{l:weyl} one may include finitely many independent
+pairs \(T^{\pm1},H\) satisfying
+\[
+         [H,T]=T,\quad [d,T]=cT,\quad [d,H]=0 ,
+\]
+where \(c\in\Z\), with different pairs commuting. These pairs commute
+with the other oscillators and with \(P\) when present.
+\end{lem}
+\begin{proof}
+Treat a single pair and tensor with \(\C[r]\), in degree zero.
+In place of \(T^{\pm1},H\) use
+\[
+ U=T,\quad V=T^{-1}(1+\partial_r),\quad W=-Tr,\quad
+ Y=T^{-1}(H+VW).
+\]
+The brackets are \([Y,U]=[W,V]=1\) with the two pairs commuting.
+Indeed \([H,V]=-V,\ [H,W]=W\) and the two contributions are
+canceled by \(VW\). Their degrees are \(c,-c,c,-c\) on \(U,V,W,Y\).
+Since \(UV-1=\partial_r\) is locally nilpotent, a submodule or
+intertwiner respects \(T^{-1}=(1+\partial_r)^{-1}V\), by the finite
+geometric series on each vector. We then recover \(r=-T^{-1}W\)
+and \(H=UY-VW\). Taking \(\ker\partial_r\) recovers the original
+module, and differentiation and multiplication show that simplicity
+is preserved. This is the auxiliary-variable calculation of
+\cite[\S1]{H} with exponent one. It is Borel on the given tables.
+\end{proof}
+
+\section{Removing a finite positive Virasoro action}\label{sec:witt}
+For \(t\ge1\) consider operators \(R_0,\ldots,R_t\) satisfying
+\[
+ [R_i,R_j]=(i-j)R_{i+j},\qquad
+ R_j=0\quad(j>t),\qquad [d,R_i]=q i R_i .
+\]
+They commute with all other retained operators except \(d\).
+We use these relations on a module simple under the entire
+retained action, with \(R_t\) injective. This is the positive
+quotient arising in \cite[\S\S2--3]{MZ}, with the Witt signs
+reversed. For \(t=2\), Mazorchuk and Zhao
+\cite[\S4.7, Proposition~11]{MZ} already use the central element
+\(l_1^2l_2^{-1}\) in classifying simple modules over that quotient.
+Here we remove pairs for arbitrary \(t\), treating the remaining
+middle generator in the same way for even \(t\). We require only
+joint simplicity and keep track of the Borel maps.
+
+\begin{lem}\label{l:witt}
+This action can be replaced, preserving simplicity and reflecting
+isomorphism Borelly, by finitely many Weyl pairs and one pair as
+in Lemma~\ref{l:laurent}, retaining a scalar parameter in one case.
+\end{lem}
+\begin{proof}
+The operator \(z=R_t\) is surjective, since its image is nonzero
+and invariant under all operators. Keep \(z^{\pm1}\) available.
+We eliminate the positive indices in pairs starting with \(1,t-1\).
+At step \(i\), \(1\le i<t/2\), write \(B_j\) for the current
+generators with \(i\le j\le t-i\), and \(B_t=z\).
+Their bracket has the displayed form with already deleted high
+indices set to zero. Initially \(B_j=R_j\). Set
+\[
+       P_i=B_{t-i},\qquad Q_i=(2i-t)^{-1}z^{-1}B_i .
+\]
+Then \([Q_i,P_i]=1\). The \(B_j\) with \(i<j<t-i\) commute with
+\(P_i\), as does \(z\). On the algebra they generate together
+with \(P_i,z^{-1}\), the derivation \(\Delta=\operatorname{ad}Q_i\)
+is locally nilpotent since successive brackets increase the index.
+It preserves this algebra, with \(\Delta P_i=1\). Replace each
+remaining \(B_j\) by
+\[
+               \pi(B_j)=\sum_{a\ge0}(-P_i)^a\Delta^a(B_j)/a! .
+\]
+The finite sum commutes with the new pair by telescoping. Since
+\(P_i\) commutes with all entries, the Leibniz rule makes \(\pi\)
+an algebra homomorphism on this algebra. It kills \(P_i\) and
+fixes \(z\), so the displayed brackets for the next step follow.
+No information is lost, since
+\[
+                  b=\sum_{a\ge0} P_i^a\,\pi(\Delta^a b)/a!
+\]
+by the binomial identity. Every term on the right is expressed in
+the new pair and the projected generators. The previous pairs
+continue to commute with the remaining operators.
+
+Write \(j_i=t-i\). The degrees on \(P_i,Q_i\) are \(qj_i,-qj_i\),
+and the commutators with \(R_0\) have coefficients \(-j_i,j_i\).
+The projection preserves both gradings. Thus
+\[
+             H_*=-R_0-\sum_{i<t/2,\ i\ge1} j_i P_iQ_i
+\]
+commutes with the pairs and satisfies \([H_*,z]=t z\).
+For odd \(t\) use \(T=z,\ H=H_*/t\).
+For even \(t\) the remaining middle generator \(B\) of index \(t/2\)
+commutes with the pairs and with \(z\), and
+\([H_*,B]=(t/2)B\). Consequently \(B^2z^{-1}\) commutes with
+all retained operators, including \(d\). It equals a scalar \(\beta\),
+which we retain. If \(\beta=0\) then \(B=0\), since its nonzero
+kernel is invariant, and again take \(T=z,\ H=H_*/t\). If
+\(\beta\ne0\) then \(B\) is invertible and
+\(z=B^2/\beta\). Use \(T=B,\ H=2H_*/t\).
+This includes the empty lists of eliminated pairs for \(t=1,2\).
+
+The new operators recover every old one, so act simply. Conversely
+any intertwiner of the old data respects the indicated inverses
+and hence the new operators. All operations are finite polynomial
+expressions and inversions of bijections on algebraic bases, giving
+the Borel assertion.
+\end{proof}
+
+\section{Proof of the joint comparison}\label{sec:jointproof}
+\subsection{Upper bound}
+We explain how to use the rank-one proof of \cite{R} with the full
+commuting oscillator algebra still present. The useful point is
+that its finite-dimensional conclusion there is needed only after
+the extraction steps. Those steps work with countably many
+commuting-factor generators. Here this means they commute with
+the rank-one action, with their degrees recorded by the same \(d\).
+In all rank-one computations \(d/q\) has the ordinary normalization.
+
+If every real root mode in the rank-one algebra is locally
+nilpotent, the argument of \cite[Lemma~2.1]{R} gives the nonzero
+top killed by strictly positive rank-one modes. It is a simple
+module for the horizontal \(\slie_2\), the complementary oscillators
+and \(d\), and recovers the whole input. In more detail, the
+common-kernel argument there uses only local nilpotence of the
+real modes. On a horizontal highest vector of label \(\lambda_0\),
+the two simple strings force \(\lambda_0,k_1-\lambda_0\in\NN\).
+Thus the rank-one \(L_0\) exists and acts by a scalar on the
+module generated from that vector by the horizontal algebra,
+complementary oscillators and \(d\). Negative rank-one modes
+strictly raise its \(L_0\)-value. The bottom must therefore be
+simple and induction has a unique simple quotient, just as in
+that lemma. The bottom is the tensor product of the finite
+horizontal simple of highest weight \(\lambda_0\) with its
+highest-line multiplicity space: the other operators commute
+with the horizontal algebra and the chosen vector generates the
+bottom. The multiplicity space is simple for the complementary
+oscillators and \(d\), giving Lemma~\ref{l:weyl}(1).
+
+Otherwise choose the root direction and largest injective index
+\(N\) as in \cite[\S2]{R} and take the ordinary localization at
+\(e_N\) in that direction. It reflects isomorphism because each
+nonzero submodule before adjoining the inverse contains the initial
+simple module. The complementary operators commute with the
+localization. Lemmas~3.1--3.2 and Proposition~3.3 of \cite{R}
+replace the rank-one action with its inverse adjoined by
+\[
+  h_i,\ J_i,\ E^{\pm1},\qquad
+   \begin{cases} R_i & k_1\ne-2,\\ S_i & k_1=-2.\end{cases}
+\]
+Here the Heisenberg pairing of \(h,J\) has matrix
+\(\left(\begin{smallmatrix}2k_1&2\\2&0\end{smallmatrix}\right)\),
+\(J_0=-N\), and \(E\) commutes with the nonzero modes and satisfies
+\([h_0,E]=2E\), \([d,E]=qNE\).
+The last family consists of commuting critical modes or a Virasoro
+algebra commuting with \(h,J,E^{\pm1}\), of degrees \(qi\).
+The complementary oscillators commute with every new operator:
+all are obtained from the rank-one currents and the inverse by
+locally finite expressions. The proof recovering the opposite
+\(f_j\) uses only the high-mode nilpotence and the quadratic
+identity of \cite[Proposition~3.3]{R}. Thus it proves simplicity
+and isomorphism reflection with these extra operators retained.
+
+Take the common kernel of \(h_i,J_i\) above the least nonnegative
+cutoff for which it is nonzero. Removing the high pairs is the
+polynomial decomposition of \cite[Lemma~4.1]{R}: the complementary
+oscillators act on the common kernel, while \(d\) counts the
+attached variables with their indicated degrees. The remaining
+nonzero \(h,J\) modes form finitely many ordinary Weyl pairs by
+the invertible pairing, and \(E^{\pm1},h_0/2\) form a pair of
+Lemma~\ref{l:laurent}.
+
+At a noncritical level take the common kernel of \(R_i\) above
+the least nonnegative cutoff \(t\) making it nonzero.
+Proposition~4.2 of \cite{R} identifies a simple module over the
+remaining operators and \(R_0,\ldots,R_t\), recovering the preceding
+space. Indeed the proof uses the negative Virasoro PBW monomials
+with arbitrary coefficient vectors. At \(t>0\) the leading-term
+argument uses injectivity of \(R_t\) on the kernel, and at \(t=0\)
+the determinant argument gives a scalar \(R_0\) there. All the
+complementary oscillators preserve this kernel and commute with
+the negative monomials. The derivation acts by their degrees,
+so none of those arguments requires that the other algebra be
+finite dimensional. Keep the scalar for \(t=0\), and apply
+Lemma~\ref{l:witt} when \(t>0\). The result is covered by
+Lemmas~\ref{l:laurent} and \ref{l:weyl}(1).
+
+At the critical level, each nonzero \(S_i\) is invertible since
+its kernel and image are invariant for all the retained operators.
+If \(S_i=0\) for every \(i\ne0\), keep the scalar \(S_0\)
+(possibly zero). Otherwise choose the
+first Laurent monomial \(P\) in the nonzero \(S_i\) whose degree
+\(p>0\) generates their group of degrees. Every nonzero \(S_i\)
+is a scalar times \(P^{qi/p}\), by the scalar commutant, adapting
+the proof of \cite[Lemma~7.5]{ALZ} as in \cite[\S4.1]{R}. Retain their index
+set and all these scalars. The remaining data are covered by
+Lemmas~\ref{l:laurent} and \ref{l:weyl}(2). In particular the
+operator \(d\) is still diagonal: localization uses homogeneous
+fractions, and the other steps take invariant subspaces or tensor
+with variables of degree zero.
+
+All kernels and reversals just used are Borel by the countable
+rank and coefficient tests of \cite[\S5]{R}. The discrete branch
+choices and any scalar data are invariant, and the construction
+reflects and preserves isomorphism at each step. Equality of an
+additional standard Borel parameter is encoded by putting it in
+every term of the \(E_1\) sequence. This proves the upper bound.
+
+\subsection{Lower bound}
+Suppose now that the complementary degrees satisfy the multiplicity
+hypothesis of Theorem~\ref{t:joint}. Fix the indicated labels and
+shift group. Take an ordinary simple \(\slie_2\)-module \(F_0\)
+on a basis \(w_j\), \(j\in\Z\), with
+\[
+ h w_j=(\lambda+2j)w_j,\qquad e w_j=w_{j+1},\qquad
+ f w_j=(a-j\lambda-j(j-1))w_{j-1}.
+\]
+Choose \(a\) outside the countably many forbidden values making
+a lowering coefficient zero. These formulas satisfy the brackets
+and simplicity follows by interpolation in \(h\).
+
+Extend to a rank-one affine top with positive modes zero, level
+\(k_1\), and degree zero. Induce and take the unique simple
+quotient \(F\) with the degree operator \(d_F\) in the normalization
+\([d_F,x_i]=qi x_i\). Indeed all proper submodules in induction
+miss the top and their sum does also, by the nonpositive grading.
+This module is restricted by commuting high modes past finite
+negative words. It remains simple for the rank-one currents alone.
+To see this, \(D(F)=0\) for degree shifts commuting with those
+currents, since the degrees are bounded above. In a nonzero
+submodule without \(d_F\) choose a vector with as few homogeneous
+parts as possible. Any homogeneous word combination killing
+its first part kills every part by minimality. Mapping the cyclic
+first part to another of the parts therefore gives a homogeneous
+commuting endomorphism, which is invertible by graded simplicity.
+Hence there is just one part, which generates \(F\). This is the
+argument of \cite[Lemma~2.1]{I}.
+
+To any ordinary simple \(\Weyl\)-module assign a graded simple
+complementary oscillator module \(B\) as in
+\cite[Theorem~1.1]{H}, with degree support \(\tau+\Z\), all
+multiplicities infinite and \(D(B)=s\Z\). Form
+\[
+                      T=F\otimes B,\qquad d=d_F+d_B .
+\]
+The rank-one currents alone separate any finite independent
+list of vectors of \(F\), by their scalar commutant and the
+finite-sum argument of \cite[\S2]{W}. Hence a subspace stable
+under them is \(F\otimes B'\) for a subspace \(B'\subseteq B\).
+Stability under the complementary oscillators and \(d\) makes
+\(B'\) a graded submodule. This proves simplicity. Similarly any
+rank-one current intertwiner on such tensor products is
+\(1\otimes A\), by applying coefficient functionals and the scalar
+commutant of \(F\). Thus isomorphism and all homogeneous commuting
+shifts are exactly those of the complementary inputs. Already
+\(F_0\otimes B\) supplies the asserted support and multiplicities,
+and no other weights can occur. These operations are Borel on
+tables in homogeneous bases. The reverse reduction from \(E_1\)
+now follows from \cite[Theorem~1.1]{W}. The support and shift
+conditions are Borel by the cyclic-vector test of
+\cite[Lemma~2.1]{I}. This proves Theorem~\ref{t:joint}.
+
+\subsection{A lower bound without external tensor products}
+For the application below we establish a stronger lower bound.
+Fix a complementary pair of absolute degree \(5q\), reversing
+its orientation if needed. Call its generators \(U,V\), with
+\([V,U]=1\), \(\deg U=-5q\). We use \(h_5\) for the Cartan
+mode in the rank-one indexing, of degree \(5q\).
+
+\begin{prop}\label{p:entangled}
+Under the degree hypothesis of Theorem~\ref{t:joint}, the same
+fixed-support and fixed-shift conclusion holds on the Borel
+subclass satisfying
+\begin{equation}\label{eq:nonproduct}
+   \ker(h_5 U-1)\ne0,\qquad U\text{ has no eigenvector}.
+\end{equation}
+No member is an external tensor product of a rank-one current
+module and a complementary oscillator module, even after forgetting
+\(d\).
+\end{prop}
+\begin{proof}
+First, a nonzero finite tensor \(w\) fixed by \(A\otimes B\)
+forces \(B\) to preserve a nonzero finite-dimensional space.
+Indeed the span of the second coefficients in a shortest
+expression for \(w\) is the space of all contractions by first-factor
+functionals. It is contained in its image under \(B\), hence equal
+to it. Over \(\C\) this gives an eigenvector. Apply this observation
+to \(h_5,U\). The first condition of \eqref{eq:nonproduct} is
+a countable rank test. For the second, existence of an eigenvector
+in the first \(n\) coordinates asks for a common root of the maximal
+column minors of \(U-z\) on those coordinates. There are finitely
+many relevant rows and this is Borel by polynomial division.
+
+We construct a fixed simple module \(F\) for the rank-one currents
+and this one complementary pair together, simple even without \(d\).
+Use the space \(B=\C[a,a^{-1},b]\) and two commuting Weyl pairs
+\begin{equation}\label{eq:linked}
+   X_5=a,\qquad -J_{-5}/10=\partial_a+a^{-2}b,\qquad
+   U=a^{-1}-\partial_b,\qquad V=b .
+\end{equation}
+Indeed \([\partial_a,a^{-1}]=-a^{-2}\) is canceled by
+\([a^{-2}b,-\partial_b]=a^{-2}\). Give both variables degree
+\(5q\). This module for the two pairs is simple. The operator
+\(1-X_5U=a\partial_b\) is locally nilpotent, so the inverse of
+\(a\) is available on submodules by a geometric series. Both
+ordinary derivatives are then available, and interpolation in the
+Laurent exponent followed by differentiation in \(b\) proves
+simplicity. On \(B\) the operator \(U\) has no eigenvector,
+by comparing the highest power of \(b\) and using that multiplication
+by \(a^{-1}\) has none.
+
+Use the mode construction of \cite[\S3]{C} with just index \(5\)
+reserved for an input pair, and \cite[\S3]{D} for the noncritical
+quadratic field. We give the details of the changes. Put
+\[
+ H=B\otimes\C[y_i\ (i>0),z_i\ (i>0,\ i\ne5)]\otimes\C[w,w^{-1}].
+\]
+Take \(E=w,\ h_0=\lambda+2w\partial_w,\ J_0=0\). For \(i>0\)
+use \(X_{-i}=y_i,\ J_i=2i\partial_{y_i}\), and, if \(i\ne5\),
+take \(X_i=2i\partial_{z_i},\ J_{-i}=z_i\). For \(i=5\) use
+\eqref{eq:linked}. Put \(h_i=X_i+(k_1/2)J_i\) for \(i\ne0\).
+Give \(y_i,z_i\) degree \(-qi\) and \(w\) degree zero. These
+operators obey the Heisenberg relations of \cite[\S3]{R}.
+Set
+\[
+               \sum_i e_i z^{-i}
+                 =E\exp\left(-\sum_{j\ne0} J_j z^{-j}/j\right)
+\]
+with a formal variable \(z\). As in \cite[\S3]{C}, the positive
+\(J_j\) differentiate the \(y\)-variables, so the formulas are
+finite on each vector at each index, \(e_0\) is bijective and all
+positive \(e_i\) are locally nilpotent. The brackets with \(h_i\)
+are the required ones.
+
+If \(k_1=-2\), use \(F=H\) with all critical \(S_i=0\).
+Otherwise take a simple Virasoro highest weight module \(C_0\)
+of highest weight zero and charge \(3k_1/(k_1+2)-2-6k_1\).
+It exists as the unique simple quotient of the Verma module
+by its bottom grading. Use \(F=H\otimes C_0\), with the degree
+\(-qR_0\) on \(C_0\), and take
+\[
+ S_i=(k_1+2)(A_i+R_i)
+\]
+where \(A_i\) are the quadratic Heisenberg modes in
+\cite[\S3]{R} and \(R_i\) act on \(C_0\).
+These operators satisfy the hypotheses of \cite[Lemma~2.1]{C}
+by the same commutator calculation as in \cite[\S3]{D}.
+Consequently the opposite modes \(f_i\) are defined, with the
+ordinary affine brackets, and \(S_i\) are the unnormalized
+quadratic modes on \(F\). All commute with \(U,V\), by the
+commuting pairs and uniqueness of reconstruction. All have
+the required degrees. Denote the total grading operator by \(d_F\).
+
+With \(e_0^{-1}\) adjoined this action is simple even without
+\(d_F\). Indeed the recovered \(J_i,E^{\pm1}\) from
+\cite[Lemma~3.1]{R}, together with \(h_i,U,V\), act simply on
+\(H\) by the two-pair argument and the usual separation of the
+polynomial and Laurent monomials. At a noncritical level the
+\(R_i\) are also recovered and act simply on \(C_0\). The same
+finite-list prescription as before proves localized simplicity.
+
+For ordinary simplicity let \(Y\) be a nonzero submodule, still
+without \(d_F\). Let \(v\) be the highest vector of \(C_0\),
+omitting this factor in the critical case. On the subspace
+\(B\otimes\C[w,w^{-1}]\otimes v\) of constant \(y,z\)-polynomials,
+the \(e_i\) for \(i>0\) vanish, \(e_0=E\) and \(h_i\) for \(i>5\)
+vanish. Moreover \(S_i\) vanishes there for \(i>5\), by normal
+ordering in \(A_i\) and the highest vector condition. The sum of
+normally ordered \(h_j h_{i-j}\) vanishes for \(i>10\), and equals
+\(a^2\) for \(i=10\). Thus the descending identity
+\cite[eq.~(2.2)]{C} gives there
+\[
+                     f_{10}=-\tfrac14 E^{-1}a^2 .
+\]
+In particular on the vectors \(w^m\otimes v\) with constant
+coefficient \(1\in B\), the operator \(-4U^2 f_{10}\) acts by
+\(E^{-1}\). Since the localization of \(Y\) is all of \(F\),
+a nonnegative power of \(e_0\) applied to \(1\otimes v\) belongs
+to \(Y\). Thus \(Y\) contains all \(w^m\otimes v\).
+Applying \(h_5,U,V\), in that order when necessary, produces
+all Laurent powers of \(a\) and then all powers of \(b\).
+The logarithm argument of \cite[Proposition~3.2]{C} using
+the \(e_{-i}\), and then the \(h_{-i}\), gives all
+\(H\otimes v\). At a noncritical level the equality
+\(R_i=S_i/(k_1+2)-A_i\) on any whole copy of \(H\) in \(Y\)
+now gives every Virasoro descendant. Hence \(Y=F\).
+The vector with constant coefficient \(1\) satisfies \(h_5U=1\)
+on it. There are still no eigenvectors of \(U\), since the
+other factors simply give copies of \(B\).
+
+Finally tensor \(F\) with the variable graded oscillator module
+on all the remaining complementary pairs, as in the preceding
+lower bound. Deleting one pair at degree \(5q\) leaves that
+construction valid. For zero period, in \cite[\S1]{H} one may
+choose disjoint triples of degrees \(a_i,2a_i,3a_i\) with
+\(a_i=4^{i+j_0}\) and \(4^{j_0}>5q\). Degree one is still
+available. For \(s>0\), omit any block of the reserved or marked
+indices \(3sn,s(3n+1),s(3n+2)\) containing the deleted pair.
+There are still infinitely many reserved pairs to enumerate,
+arbitrarily large marked pairs of opposite signs generating
+\(s\Z\) as a monoid, and the unchanged degree-one pair.
+These are precisely the ingredients of the construction in
+\cite[Proposition~3.1]{I}. All other unused pairs act by the
+polynomial representation. The fixed \(F\) has every prescribed
+horizontal weight already at degree zero and its full spectrum
+is contained in the indicated horizontal coset and integer
+degrees. Simplicity without \(d_F\) gives the same tensor
+intertwiner and shift argument as before. This gives the required
+Borel reduction and proves the proposition.
+\end{proof}
+
+\section{Ordinary affine modules}\label{sec:affine}
+Let \(\g\) be an indecomposable ordinary complex affine algebra,
+with degree derivation of integral loop degree and full Cartan.
+Let the finite parent and diagram order be \(\s,r\) as in
+\cite[Chapters~7--8]{Kac}. In twisted type use the derivation
+\(d'\) there, so the primitive null root satisfies \(\delta(d)=1\).
+Use the nonzero level \(k\) in the loop bracket with central term
+\(i(X,Y)k\) at modes \(i,-i\), with the normalized invariant form
+on \(\s\).
+
+\begin{thm}\label{t:aff}
+Suppose the horizontal rank is at least two. On each full
+root-lattice coset of nonzero level and for each \(s\in\NN\),
+there is an isomorphism-invariant Borel class of simple weight
+modules with all multiplicities \(\aleph_0\) and \(D(V)=s\Z\)
+on which isomorphism is Borel bireducible with \(E_1\).
+The class consists of all modules obtained by the fixed cut and
+twists below from the whole stratum of Theorem~\ref{t:joint}.
+In particular, the recovered top is required to have restricted
+rank-one currents, with no restriction on the complementary
+oscillators beyond the joint conditions of that theorem.
+The conclusion still holds when the tops are further required to
+satisfy \eqref{eq:nonproduct}, so that they admit no external
+tensor factorization between the two commuting actions.
+\end{thm}
+
+\begin{proof}
+Select the horizontal simple root \(\alpha_1\) as follows.
+If the diagram has a fixed parent node take one, including in
+untwisted type. If there is no fixed node the parent is \(A_{2l}\)
+with reflection, \(l\ge2\). Take the two ends. In each case the
+selected orbit consists of mutually orthogonal parent simple nodes.
+Cut by the function zero on \(\alpha_1,\delta\) and one on all
+other horizontal simple roots. A parent root restricting to
+\(\Z\alpha_1\) can involve only the selected nodes, since its
+simple coefficients have the same sign. Thus the selected simple
+triples give the entire rank-one current part on the cut.
+
+For a fixed node its modes have degrees \(r i\), so \(q=r\).
+For the two ends take the sums with Fourier signs in each degree,
+giving \(q=1\). In the latter case the two triples commute and
+multiplication of Fourier signs adds indices, so these are the
+untwisted rank-one brackets. The effective level in either case is
+\[
+             k_1=q\,k\sum_{\beta\text{ selected}}(e_\beta,f_\beta).
+\]
+Here the parent Chevalley generators are diagram-compatible.
+The summands are equal on an orbit and nonzero, hence \(k_1\ne0\).
+The orthogonal complement of the selected coroots in the parent
+Cartan is stable under the diagram action. Its modes commute with
+the rank-one currents, including their central brackets. Its
+nonzero degrees give the complementary Weyl pairs by duality
+between opposite eigenspaces and the nonzero level. Every positive
+integer occurs: the fixed complement has dimension the horizontal
+rank minus one. For a fixed selected node in a nontrivial twist
+all nontrivial Cartan eigenspaces remain, and each occurs in an
+orbit of length \(r\). For the two ends, the difference of the two
+middle coroots has nonzero orthogonal projection onto the complement,
+giving an anti-invariant Cartan vector. The zero-degree complementary Cartan acts by fixed
+scalars on the top. This gives exactly the joint setting above.
+
+Write \(\Lambda=\omega+Q\) for the desired coset. Use the
+remaining horizontal simple roots \(\alpha_i\), \(2\le i\le l_0\),
+with coroots \(h_i\). In reverse order choose \(x_i\) with
+\[
+ b_i'=\omega(h_i)-\sum_{j>i}x_j\alpha_j(h_i),\qquad
+                x_i,\ b_i'-2x_i,\ b_i'-x_i\notin\Z .
+\]
+Only countably many choices are excluded at each step. Fix
+\(\eta=\omega-\sum_{i\ge2}x_i\alpha_i\).
+Take all joint simple tops of Theorem~\ref{t:joint} on
+\(\eta+\Z\alpha_1+\Z\delta\), extending the complementary
+zero modes by \(\eta\), with the indicated multiplicities
+and shift group. The rank-one labels are those of \(\eta\)
+on the selected coroot and \(d\). The complement is annihilated
+by \(\alpha_1\), so these weights are consistent.
+
+Let the positive part of the cut act by zero. Induce and take
+the unique simple quotient. Its part on the indicated coset of
+the top is exactly the generating top: every proper submodule
+of the induced module misses that part, and the weight
+decomposition ensures that their sum misses it too. Each
+commuting shift on the top extends by acting on the coefficient
+in the induced PBW space, and preserves the maximal proper
+submodule. Every commuting shift on the simple quotient preserves
+the top. Thus the shift group is unchanged.
+
+For \(i=2,\ldots,l_0\) in increasing order apply twisted
+localization at the horizontal lowering \(f_i\) with parameter
+\(x_i\), using the pullback by
+\[
+ \Theta_{x_i}(a)=\sum_{j\ge0}\binom{x_i}{j}
+                   (\operatorname{ad} f_i)^j(a)f_i^{-j}
+\]
+after ordinary localization. This is \cite[Lemma~4.2]{I}.
+The unused raising operators kill the initial top, are adjoint
+locally nilpotent, and commute with the previously inverted
+lowerings. Thus the required raising is locally nilpotent at
+each step. Its coroot labels then lie in \(b_i'-2x_i+\Z\).
+The lemma proves ordinary simplicity and preservation of shifts,
+adds \(x_i\alpha_i+\Z\alpha_i\) to the support, and recovers
+the preceding module by inverse twisting and taking the part
+locally nilpotent for the raising operator. The initial infinite
+weight spaces and the new invertible strings supply every weight
+of \(\Lambda\) with infinite multiplicity.
+
+These operations preserve and reflect isomorphism and are Borel.
+For the quotient use the kernel of the columns of all word actions
+followed by projection to the top. It is the maximal submodule
+missing the top, and all basis selections use finite minors.
+For the twists use the denominator calculation of
+\cite[\S4]{I}. To recognize the saturation, invert the steps in
+reverse order, testing bijectivity of the required lowering and
+simplicity after recovering the locally nilpotent part. Extract
+the top at the fixed labels, test the joint conditions including
+the rank-one cutoffs on every basis vector, and repeat the forward
+construction. Require its output to be isomorphic to the candidate,
+using the cyclic-vector kernel test. These countable Borel tests
+characterize the saturation exactly. The two reductions of
+Theorem~\ref{t:joint} now give the result. The additional kernel
+and eigenvector tests of Proposition~\ref{p:entangled} are Borel on
+the recovered top, and that proposition supplies the matching lower
+bound with those tests imposed.
+\end{proof}
+
+\begin{prop}\label{p:separate}
+Fix the order of the horizontal roots just used. The class of
+Theorem~\ref{t:aff} is disjoint from the class obtained in
+\cite[Theorem~4.1]{I} by first twisting the imaginary-top
+construction along \(\alpha_1\) and then using these same
+parameters \(x_i\), \(i\ge2\), in the same order.
+\end{prop}
+\begin{proof}
+Undo the common final twists, which recover the modules just
+before those twists. Restrict to the labels
+\(\eta+\Z\alpha_1+\Z\delta\). On the present side the rank-one
+currents on this space are restricted. On the imaginary-top side
+the lowering \(f_{\alpha_1}\) of horizontal degree \(-\alpha_1\) and loop
+degree zero is invertible there, since the first localization has
+already been made. Its inverse preserves this set of labels.
+
+Restriction of the rank-one currents is preserved under inverse
+twisting at this lowering. In fact, for each of the three
+rank-one generators \(X\) and every \(i>0\), the inverse
+twisted action on a fixed vector \(w\) is the sum
+\[
+       \sum_{j=0}^{2}\binom{-x_1}{j}
+        ((\operatorname{ad}f)^j X)_i\, f_{\alpha_1}^{-j}w .
+\]
+Here \(f_{\alpha_1}\) is the horizontal lowering, denoted \(f\) inside
+the rank-one triple. The current index \(i\) denotes loop degree
+\(qi\). The brackets carry no central term since the lowering
+has loop degree zero, and \((\operatorname{ad} f)^3 X=0\) on
+the triple. The original cutoff applies separately to each
+of the finitely many vectors \(f_{\alpha_1}^{-j}w\). Restricting further
+to the recovered locally nilpotent part for the raising operator
+preserves the cutoff.
+
+The inverse twist changes the labels in this layer uniformly
+by \(-x_1\alpha_1\), so the recovered layer contains the
+original imaginary top at the horizontal label of
+\(\eta-x_1\alpha_1\). This would give the same restricted
+property on that top and its rank-one descendants. Take a nonzero top
+weight vector \(w\) there. Every \(e_{-i}\) kills it by the
+positive horizontal cut, and all sufficiently high \(f_i\)
+would kill it by restriction. This contradicts
+\[
+                [e_{-i},f_i]w=(h_0-i k_1)w
+\]
+for all sufficiently large \(i\), since \(k_1\ne0\).
+\end{proof}
+
+This separation uses matching final twists. We do not assert
+that either recovered class exhausts a full affine isomorphism
+problem, or that a fixed cut captures arbitrary rank-one actions.
+
+\Needspace{18\baselineskip}
+\begin{thebibliography}{ALZ}
+\raggedright
+\bibitem[ALZ]{ALZ} D. Adamovi\'c, R. L\"u and K. Zhao,
+\emph{Whittaker modules for the affine Lie algebra \(A_1^{(1)}\)},
+\href{https://arxiv.org/abs/1409.5354v2}{arXiv:1409.5354v2},
+p.~20.
+\bibitem[C]{C} \emph{A critical restricted family with prescribed shifts},
+companion manuscript, 18 December 2026.
+\bibitem[D]{D} \emph{Restricted horizontal weight modules without the
+derivation}, companion manuscript, 18 December 2026.
+\bibitem[EK]{EK} A. Elduque and M. Kochetov,
+\emph{Graded simple modules and loop modules},
+\href{https://arxiv.org/abs/1601.03008v2}{arXiv:1601.03008v2},
+pp.~6--7.
+\bibitem[H]{H} \emph{Graded oscillators and unrestricted Weyl
+modules}, companion manuscript, 18 December 2026.
+\bibitem[I]{I} \emph{The Borel complexity of isomorphism for simple
+affine weight modules}, companion manuscript, 18 December 2026.
+\bibitem[Jets]{Jets} \emph{Essential countability for finitely
+presented modules and affine jets}, companion manuscript,
+18 December 2026.
+\bibitem[Kac]{Kac} V. G. Kac, \emph{Infinite-Dimensional Lie Algebras},
+3rd ed., Cambridge University Press, 1990.
+\bibitem[MZ]{MZ} V. Mazorchuk and K. Zhao,
+\emph{Simple Virasoro modules which are locally finite over a positive part},
+\href{https://arxiv.org/abs/1205.5937v2}{arXiv:1205.5937v2},
+pp.~2--6, 12--13.
+\bibitem[R]{R} \emph{Restricted simple modules over affine
+\(\slie_2\)}, companion manuscript, 18 December 2026.
+\bibitem[W]{W} \emph{Isomorphism of simple modules over the countable
+Weyl algebra}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

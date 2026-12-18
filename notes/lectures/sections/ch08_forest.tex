@@ -1,0 +1,867 @@
+\chapter{块商与森林闭合}\label{ch:forest}
+
+第 \ref{ch:neutral} 章的推论 \ref{cor:neutral-cut} 已经给出一个原始向量，
+但步数界只是 $N-2$。本章用“块商”把支撑投影到一个更低维的格上，
+从而改进这个界：如果投影是真子集，根本不需要森林；如果投影是满的，
+则至多需要 $|B_b|-2\le N-3$ 步。与此同时，本章会把森林控制器
+（附录 B）的完整证明补齐——因为主定理的中性分支要用它。
+
+本章对应论文第 8 节与附录 B。为了阅读顺畅，把森林部分放在本章的
+后半（\S\ref{sec:forest-controller}），并把附录 B 留给“计算细节与
+补充例子”。这样主线（块商）与工具（森林）在同一条叙述里。
+
+\section{设定与目标}
+
+沿用中性分支的全部假设：
+\[
+  \Supp V\subsetneq\lambda_0+Q,\qquad
+  \Z I(V)=Q,\qquad
+  0\ne\cP\subseteq\delta^\perp .
+\]
+由第 \ref{ch:neutral} 章，$\cP$ 中性，投影支撑
+$\overline S=\pi(\Supp V)$ 是
+$(\lambda_0+Q)/\Z\delta$ 的非空真子集，并且仿射 Weyl 不变性成立。
+
+本章的目标是命题 \ref{prop:forest-primitive}：存在非平凡切割
+$[N]=S\sqcup T$、非零 $f_{S\mid T}$、实际权 $\mu$ 与非零 $w\in V_\mu$，
+使 $\n_{f_{S\mid T}}w=0$，并且：
+\begin{itemize}[leftmargin=1.8em]
+\item 若块商投影为真子集：不需要森林步；
+\item 若块商投影为满：森林步数至多 $|B_b|-2\le N-3$。
+\end{itemize}
+
+\section{Weyl 平均与严格块染色}
+
+\subsection{可积反射群}
+
+定义有限可积根集
+\[
+  \Phi_{\mathrm{int}}
+  =\{\alpha\in\Delta_0:
+    \alpha+k\delta,\ -\alpha-k\delta\in F(V)
+    \text{ 对某个 }k\in\Z\}.
+\]
+令
+\[
+  W_L=\langle s_\alpha:\alpha\in\Phi_{\mathrm{int}}\rangle .
+\]
+把 $[N]$ 的顶点 $i,j$ 连边当且仅当
+$\eps_i-\eps_j\in\Phi_{\mathrm{int}}$；记这个无向图的连通分量为
+$C_1,\dots,C_r$。
+
+\begin{lemma}[有限可积反射群，论文引理 8.1]\label{lem:integrable-reflection}
+  \[
+    W_L=\prod_{h=1}^{r}S_{C_h}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  $\Phi_{\mathrm{int}}$ 关于取负稳定，故图确实无向；每条边反射就是
+  端点对换。
+
+  固定一个分量 $C$、基点 $b\in C$ 与一棵生成树。沿树归纳证明：每个
+  对换 $(b,v)$（$v\in C$）都在边对换生成的群中。$b$ 的树邻居显然；
+  若 $(b,u)$ 已生成，而 $u-v$ 是下一条树边，则
+  \[
+    (b,u)(u,v)(b,u)=(b,v).
+  \]
+  于是分量内所有对换都生成：
+  \[
+    (u,v)=(b,u)(b,v)(b,u).
+  \]
+  边反射不会把顶点从一个分量移到另一个分量。对分量取乘积即得。
+\end{proof}
+
+\begin{lemma}[中性极上的仿射--有限下降，论文引理 8.2]\label{lem:affine-finite-descent}
+  对每个 $\alpha\in\Phi_{\mathrm{int}}$，有限反射 $s_\alpha$ 保持 $P$。
+  从而 $wP=P$ 对一切 $w\in W_L$。
+\end{lemma}
+
+\begin{proof}
+  设 $\beta=\alpha+k\delta$ 是实根。仿射根上的实际反射为
+  \[
+    s_\beta(\theta+m\delta)
+    =s_\alpha(\theta)+\bigl(m-k\langle\theta,\alpha^\vee\rangle\bigr)\delta .
+  \]
+  把 $s_\alpha$ 延拓为固定 $\delta$ 的线性映射，并让反射对 $E^{*}$
+  取对偶作用。若 $p\in P\subseteq\delta^\perp$，则
+  \[
+    (s_\beta p)(\theta+m\delta)
+    =p\bigl(s_\alpha\theta+
+      (m-k\langle\theta,\alpha^\vee\rangle)\delta\bigr)
+    =p(s_\alpha\theta)
+    =(s_\alpha p)(\theta+m\delta).
+  \]
+  故在 $P$ 上仿射与有限对偶作用一致。
+
+  取 $\alpha\in\Phi_{\mathrm{int}}$ 与 $k$ 使 $\beta=\alpha+k\delta$ 与
+  $-\beta$ 都在 $F(V)$。由推论 \ref{cor:neutral-weyl}，
+  $s_\beta I=I$，故 $s_\beta P=P$。于是上面的等式给出 $s_\alpha P=P$。
+  生成元保持 $P$，故整个 $W_L$ 保持 $P$。
+\end{proof}
+
+\begin{theorem}[非零 Weyl 平均，论文定理 8.3]\label{thm:neutral-average}
+  对每个 $0\ne\ell\in P$，Reynolds 平均
+  \[
+    \bar\ell=\frac1{|W_L|}\sum_{w\in W_L}w\ell
+  \]
+  满足
+  \[
+    0\ne\bar\ell\in P\cap\delta^\perp,\qquad
+    u\bar\ell=\bar\ell\quad(u\in W_L).
+  \]
+\end{theorem}
+
+\begin{proof}
+  引理 \ref{lem:affine-finite-descent} 把每个加项放在凸锥 $P$ 中；定理
+  \ref{thm:nn-whole-polar} 把它们放在 $\delta^\perp$ 中。故
+  $\bar\ell\in P\cap\delta^\perp$。有限和的重排给出 $W_L$-不变性。
+
+  非零性：若 $p_1+\cdots+p_h=0$ 且每个 $p_i\in P$，则
+  $-p_1=p_2+\cdots+p_h\in P$，故 $p_1\in P\cap(-P)=\{0\}$；重复得所有
+  $p_i=0$。轨道元 $w\ell$ 都非零（$w$ 可逆），故它们的和不能为零。
+  所以 $\bar\ell\ne0$。
+\end{proof}
+
+\begin{theorem}[严格中性染色，论文定理 8.4]\label{thm:strict-coloring}
+  设 $\alpha\in\Delta_0$。则
+  \begin{align*}
+    \bar\ell(\alpha)>0
+    &\Longrightarrow
+      \alpha+\Z\delta\subseteq F(V),\quad
+      -\alpha+\Z\delta\subseteq I(V),\\
+    \bar\ell(\alpha)<0
+    &\Longrightarrow
+      \alpha+\Z\delta\subseteq I(V),\quad
+      -\alpha+\Z\delta\subseteq F(V).
+  \end{align*}
+  对 $\bar\ell$ 为零的根不作断言。
+\end{theorem}
+
+\begin{proof}
+  设 $\bar\ell(\alpha)>0$。因 $\bar\ell(\delta)=0$，
+  \[
+    \bar\ell(\alpha+m\delta)=\bar\ell(\alpha)>0\qquad(m\in\Z).
+  \]
+  $I(V)$ 中每个根在所有 $P$ 元素下非正，故没有 $\alpha+m\delta$ 属于
+  $I(V)$；由二分，$\alpha+\Z\delta\subseteq F(V)$。
+
+  若某个反模式 $-\alpha+r\delta$ 也在 $F(V)$，则其相反
+  $\alpha-r\delta$ 由上一段在 $F(V)$。于是
+  $\alpha\in\Phi_{\mathrm{int}}$（定义模式 $-r$），$s_\alpha\in W_L$。
+  $\bar\ell$ 的不变性给出
+  \[
+    \bar\ell(\alpha)
+    =\bar\ell(s_\alpha\alpha)
+    =\bar\ell(-\alpha)
+    =-\bar\ell(\alpha),
+  \]
+  与严格正性矛盾。故每个反模式都在 $I(V)$。对 $-\alpha$ 用同样论证
+  处理 $\bar\ell(\alpha)<0$ 的情形。
+\end{proof}
+
+\subsection{层块}
+
+把 $\bar\ell$ 在 $Q_0$ 上的限制用实数 $a_1,\dots,a_N$ 表示（相差一个
+公共平移），使
+\[
+  \bar\ell(\eps_i-\eps_j)=a_i-a_j .
+\]
+把不同的坐标值降序排列，得到非空层块
+\begin{equation}\label{eq:level-blocks}
+  [N]=B_1\sqcup\cdots\sqcup B_s,\qquad
+  a_i>a_j\quad(i\in B_p,\ j\in B_q,\ p<q).
+\end{equation}
+
+\begin{lemma}[非常数层分划，论文引理 8.5]\label{lem:nonconstant-levels}
+  可积图的每个连通分量都落在单个层块中，且 $s\ge2$。因此只可能有
+  正则情形 $s=N$ 与奇异情形 $2\le s\le N-1$。
+\end{lemma}
+
+\begin{proof}
+  若 $i-j$ 是可积图的边，则对换 $(i,j)\in W_L$。$\bar\ell$ 的不变性
+  给出
+  \[
+    \bar\ell(\eps_i-\eps_j)
+    =\bar\ell(\eps_j-\eps_i)
+    =-\bar\ell(\eps_i-\eps_j),
+  \]
+  故 $a_i=a_j$。连通性给出第一句。若 $s=1$，则 $\bar\ell$ 在 $Q_0$
+  上为零，在 $\delta$ 上也为零；因
+  $E=(Q_0\otimes_\Z\R)\oplus\R\delta$，这迫使 $\bar\ell=0$，与定理
+  \ref{thm:neutral-average} 矛盾。故 $s\ge2$。
+\end{proof}
+
+\section{精确块商}
+
+定义零色块格
+\[
+  Q_L=\sum_{p=1}^{s}\sum_{i,j\in B_p}\Z(\eps_i-\eps_j)
+\]
+与秩 $s-1$ 的格
+\[
+  H_s=\Bigl\{(t_1,\dots,t_s)\in\Z^s:\sum_{p=1}^{s}t_p=0\Bigr\}.
+\]
+
+\begin{lemma}[精确块商，论文引理 8.6]\label{lem:block-exact}
+  块和映射
+  \[
+    \Sigma\colon Q_0\longrightarrow H_s,\qquad
+    \Sigma\Bigl(\sum_{i=1}^N z_i\eps_i\Bigr)
+    =\Bigl(\sum_{i\in B_p}z_i\Bigr)_{p=1}^{s}
+  \]
+  给出短正合列
+  \begin{equation}\label{eq:block-ses}
+    0\longrightarrow Q_L\longrightarrow Q_0
+    \xrightarrow{\ \Sigma\ }H_s\longrightarrow0 .
+  \end{equation}
+  从而
+  \begin{equation}\label{eq:block-ranks}
+    Q_0/Q_L\cong H_s,\qquad
+    \rank Q_L=N-s,\qquad
+    \rank(Q_0/Q_L)=s-1 .
+  \end{equation}
+
+  取代表 $b_p\in B_p$，令 $\eta_p=\eps_{b_p}-\eps_{b_{p+1}}$
+  （$1\le p<s$）。则类 $\eta_p+Q_L$ 构成 $Q_0/Q_L$ 的整基，与代表的
+  选取无关，且 $\bar\ell(\eta_p)>0$。
+\end{lemma}
+
+\begin{proof}
+  $\Sigma$ 的像在 $H_s$ 中，因为块坐标之和为 $\sum_i z_i=0$。给定
+  $t\in H_s$，元素 $\sum_p t_p\eps_{b_p}\in Q_0$ 映到 $t$，故 $\Sigma$
+  满射。块内差属于核，故 $Q_L\subseteq\ker\Sigma$。反之，若
+  $z=\sum_i z_i\eps_i\in\ker\Sigma$，则每个块和为零，且
+  \[
+    z=\sum_{p=1}^{s}\sum_{i\in B_p\setminus\{b_p\}}
+      z_i(\eps_i-\eps_{b_p})\in Q_L .
+  \]
+  故正合，且 \eqref{eq:block-ses} 成立。
+
+  在 $\Sigma$ 下，$\eta_p$ 的类映到 $e_p-e_{p+1}$。若 $t\in H_s$，
+  令 $c_p=t_1+\cdots+t_p$，则直接比较坐标得
+  \[
+    t=\sum_{p=1}^{s-1}c_p(e_p-e_{p+1}),\qquad c_p\in\Z .
+  \]
+  坐标依次恢复 $c_p$，故相邻差是\emph{整}基，不只是有理基。若换代表
+  $b'_p\in B_p$，则
+  \[
+    (\eps_{b'_p}-\eps_{b'_{p+1}})-(\eps_{b_p}-\eps_{b_{p+1}})
+    =(\eps_{b'_p}-\eps_{b_p})-(\eps_{b'_{p+1}}-\eps_{b_{p+1}})\in Q_L,
+  \]
+  故与代表无关。最后由层块顺序得 $\bar\ell(\eta_p)>0$。
+
+  秩：每个块内根格秩 $|B_p|-1$，坐标支撑互不相交，故
+  $\rank Q_L=\sum_p(|B_p|-1)=N-s$；商秩为 $s-1$。
+\end{proof}
+
+\begin{remark}[三种秩行为]
+  $s=1$ 被排除；$s=N$（正则）时 $Q_L=0$、商秩 $N-1$；奇异情形
+  $2\le s\le N-1$ 时
+  \[
+    1\le\rank Q_L=N-s\le N-2 .
+  \]
+  这正是“块商降低维数”的来源。
+\end{remark}
+
+\section{真块商中的首次缺失}
+
+令
+\[
+  \mathcal A_B=(\lambda_0+Q)/(Q_L+\Z\delta),\qquad
+  S_B=\Supp V/(Q_L+\Z\delta).
+\]
+$\mathcal A_B$ 是 $Q_0/Q_L$ 的 torsor；记
+$\bar\eta_p=\eta_p+Q_L$。
+
+\begin{lemma}[块商的向下饱和，论文引理 8.7]\label{lem:block-downward}
+  对每个 $\sigma\in S_B$ 与每个 $1\le p<s$，
+  \[
+    \sigma-\bar\eta_p\in S_B .
+  \]
+\end{lemma}
+
+\begin{proof}
+  取实际 $\lambda\in\Supp V$ 提升 $\sigma$，固定 $0\ne v\in V_\lambda$。
+  由 $\bar\ell(\eta_p)>0$，定理 \ref{thm:strict-coloring} 给出
+  $-\eta_p\in I(V)$。模式为零的算子 $x_{b_{p+1}b_p}(0)$ 因此单射，且
+  \[
+    0\ne x_{b_{p+1}b_p}(0)v\in V_{\lambda-\eta_p}.
+  \]
+  把这个权投影到 $\mathcal A_B$ 即得。
+\end{proof}
+
+\begin{theorem}[真块商中的首次缺失，论文定理 8.8]\label{thm:block-first-absence}
+  若 $S_B\subsetneq\mathcal A_B$，则存在实际支撑权
+  $\nu\in\Supp V$ 与指标 $1\le r<s$，使
+  \begin{equation}\label{eq:block-absent-coset}
+    (\nu+\eta_r+Q_L+\Z\delta)\cap\Supp V=\varnothing .
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  取 $\sigma_0\in S_B$ 与 $\tau\in\mathcal A_B\setminus S_B$。由引理
+  \ref{lem:block-exact} 的整基，存在唯一整数 $d_1,\dots,d_{s-1}$ 使
+  \[
+    \tau-\sigma_0=\sum_{p=1}^{s-1}d_p\bar\eta_p .
+  \]
+  反复用引理 \ref{lem:block-downward} 走负步，得
+  \[
+    \sigma^-:=\sigma_0+\sum_{d_p<0}d_p\bar\eta_p\in S_B .
+  \]
+  至少有一个 $d_p>0$，否则 $\tau=\sigma^-\in S_B$。
+
+  从 $\sigma^-$ 出发，按任意固定顺序把每个正步 $\bar\eta_p$ 走
+  $d_p$ 次。这是有限路径，终点 $\tau\notin S_B$。首次离开 $S_B$ 处
+  形如
+  \[
+    \sigma\in S_B,\qquad \sigma+\bar\eta_r\notin S_B
+  \]
+  （某个 $1\le r<s$）。取新的实际提升 $\nu\in\Supp V$ 覆盖 $\sigma$；
+  后继块类的缺失正是 \eqref{eq:block-absent-coset}。
+\end{proof}
+
+令
+\[
+  U_r=B_1\sqcup\cdots\sqcup B_r,\qquad
+  D_r=B_{r+1}\sqcup\cdots\sqcup B_s .
+\]
+
+\begin{theorem}[真块商的原始向量，论文定理 8.9]\label{thm:block-proper}
+  设 $S_B\subsetneq\mathcal A_B$，$\nu,r$ 如定理
+  \ref{thm:block-first-absence}。则
+  \begin{equation}\label{eq:proper-block-rectangle}
+    V_{\nu+\eps_i-\eps_j+m\delta}=0
+    \qquad(i\in U_r,\ j\in D_r,\ m\in\Z).
+  \end{equation}
+  从而每个 $0\ne v\in V_\nu$ 都被两块切割 $U_r\mid D_r$ 的完整正幂零
+  部分湮灭。
+
+  更精确地，定义 $f_r\in E^{*}$ 为 $f_r(\delta)=0$ 且
+  \[
+    f_r\Bigl(\sum_{i=1}^N z_i\eps_i\Bigr)
+    =|D_r|\sum_{i\in U_r}z_i
+     -|U_r|\sum_{j\in D_r}z_j
+    \qquad\Bigl(\sum_i z_i=0\Bigr).
+  \]
+  则 $f_r\ne0$，且
+  \[
+    \n_{f_r}
+    =\bigoplus_{\substack{i\in U_r,\ j\in D_r\\ m\in\Z}}
+      \g_{\eps_i-\eps_j+m\delta}
+  \]
+  是某个真主自然仿射抛物子代数的正幂零部分；它满足
+  $\n_{f_r}v=0$。
+\end{theorem}
+
+\begin{proof}
+  先看相邻块。对 $i\in B_r$、$j\in B_{r+1}$，
+  \[
+    (\eps_i-\eps_j)-\eta_r
+    =(\eps_i-\eps_{b_r})+(\eps_{b_{r+1}}-\eps_j)\in Q_L .
+  \]
+  故 \eqref{eq:block-absent-coset} 给出初始相邻矩形
+  \begin{equation}\label{eq:adjacent-rectangle}
+    V_{\nu+\eps_i-\eps_j+m\delta}=0
+    \qquad(i\in B_r,\ j\in B_{r+1},\ m\in\Z).
+  \end{equation}
+
+  现取一般的 $i\in U_r$、$j\in D_r$、$m\in\Z$。选
+  $i_0\in B_r$、$j_0\in B_{r+1}$（若 $i\in B_r$ 取 $i_0=i$，若
+  $j\in B_{r+1}$ 取 $j_0=j$）。从
+  $\gamma_0=\eps_{i_0}-\eps_{j_0}$ 出发，走链
+  \[
+    \gamma_0
+    \xrightarrow{\ \eps_i-\eps_{i_0}\ }
+    \eps_i-\eps_{j_0}
+    \xrightarrow{\ \eps_{j_0}-\eps_j\ }
+    \eps_i-\eps_j,
+  \]
+  端点重合的步骤省略。每个中间和都是有限根。第一步出现时，$i$ 的
+  层严格早于 $i_0$，故 $\bar\ell(\eps_i-\eps_{i_0})>0$；第二步出现时，
+  $j_0$ 的层严格早于 $j$，故 $\bar\ell(\eps_{j_0}-\eps_j)>0$。对
+  \eqref{eq:adjacent-rectangle} 用一次或两次固定柱传播（引理
+  \ref{lem:fixed-cylinder}），始终固定基权 $\nu$ 与模式 $m$，即得
+  \eqref{eq:proper-block-rectangle}。
+
+  $U_r,D_r$ 非空（$1\le r<s$）。在有限根上，$f_r$ 在
+  $U_r\to D_r$ 的根上取 $N$，反向取 $-N$，同侧内部取 $0$；在虚根上
+  取 $0$。故其正幂零部分恰为显示的直和，且因两侧非空而真。每个根
+  空间都把 $V_\nu$ 送入 \eqref{eq:proper-block-rectangle} 中的零空间，
+  故湮灭每个 $v\in V_\nu$。
+\end{proof}
+
+\section{满块商与实际零纤维}
+
+本节假设 $S_B=\mathcal A_B$。令
+\[
+  \overline{\mathcal A}=(\lambda_0+Q)/\Z\delta,\qquad
+  \overline S=\Supp V/\Z\delta .
+\]
+
+\begin{theorem}[零色块内的首次缺失，论文定理 8.10]\label{thm:zero-fiber}
+  满块商分支必然是奇异的：
+  \begin{equation}\label{eq:full-block-singular}
+    2\le s\le N-1 .
+  \end{equation}
+  并且存在实际支撑权 $\nu\in\Supp V$、层块 $B_b$ 与不同的
+  $i,j\in B_b$，使
+  \begin{equation}\label{eq:zero-fiber-cylinder}
+    V_{\nu+\eps_i-\eps_j+m\delta}=0\qquad(m\in\Z).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  $s=1$ 由引理 \ref{lem:nonconstant-levels} 排除。若 $s=N$，则
+  $Q_L=0$，块商恰是模 $\Z\delta$ 的商。$S_B$ 的满性会说
+  $\overline S=\overline{\mathcal A}$，与定理
+  \ref{thm:projected-absence} 矛盾。故 \eqref{eq:full-block-singular}。
+
+  取缺失投影类
+  $\bar\mu\in\overline{\mathcal A}\setminus\overline S$，代表 $\mu$。
+  于是
+  \begin{equation}\label{eq:missing-projected}
+    (\mu+\Z\delta)\cap\Supp V=\varnothing .
+  \end{equation}
+  块商满性给出同一块类中的实际 $\nu_0\in\Supp V$，故
+  \[
+    \mu-\nu_0=q+m_0\delta,\qquad q\in Q_L,\ m_0\in\Z .
+  \]
+  这里 $q\ne0$：否则 $\nu_0$ 落在缺失柱 \eqref{eq:missing-projected} 中。
+
+  取 $b_p\in B_p$。由 $q$ 的零块和，写
+  \[
+    q=\sum_p\sum_{h\in B_p\setminus\{b_p\}}
+      z_h(\eps_h-\eps_{b_p}).
+  \]
+  对每个 $z_h>0$ 重复 $\eps_h-\eps_{b_p}$ 共 $z_h$ 次；对 $z_h<0$
+  重复反向根 $\eps_{b_p}-\eps_h$ 共 $-z_h$ 次。得到
+  \[
+    q=\alpha_1+\cdots+\alpha_M,
+  \]
+  每个 $\alpha_t$ 是某个层块内部的有限根。在
+  $\overline{\mathcal A}$ 中令
+  \[
+    \bar\xi_t=\bar\nu_0+\alpha_1+\cdots+\alpha_t .
+  \]
+  起点支撑，终点等于缺失类 $\bar\mu$。取首个使 $\bar\xi_t$ 缺失的
+  指标 $t$；$\bar\xi_{t-1}$ 支撑，取新的实际提升
+  $\nu\in\Supp V$ 覆盖它。写
+  $\alpha_t=\eps_i-\eps_j$（$i,j$ 不同，属于同一块 $B_b$）。整个后继
+  类缺失，这正是 \eqref{eq:zero-fiber-cylinder}。
+\end{proof}
+
+固定一个由定理 \ref{thm:zero-fiber} 给出的四元组
+$(\nu,b,i,j)$。定义
+\[
+  H_b=B_1\sqcup\cdots\sqcup B_{b-1},\qquad
+  L_b=B_{b+1}\sqcup\cdots\sqcup B_s,
+\]
+以及
+\begin{equation}\label{eq:forest-partition}
+  A=H_b\sqcup\{i\},\qquad
+  K=B_b\setminus\{i,j\},\qquad
+  D=\{j\}\sqcup L_b .
+\end{equation}
+它们不相交、覆盖 $[N]$，且 $A,D\ne\varnothing$。
+
+\begin{lemma}[初始柱矩形，论文引理 8.11]\label{lem:initial-rectangle}
+  对上面的实际支撑权 $\nu$，
+  \begin{equation}\label{eq:initial-rectangle}
+    V_{\nu+\eps_a-\eps_d+m\delta}=0
+    \qquad(a\in A,\ d\in D,\ m\in\Z).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  固定 $a\in A$、$d\in D$、$m\in\Z$。从零柱
+  \eqref{eq:zero-fiber-cylinder} 出发，走根链
+  \[
+    \eps_i-\eps_j
+    \xrightarrow{\ \eps_a-\eps_i\ }
+    \eps_a-\eps_j
+    \xrightarrow{\ \eps_j-\eps_d\ }
+    \eps_a-\eps_d,
+  \]
+  当 $a=i$ 省略第一步，当 $d=j$ 省略第二步。若第一步出现，因为
+  $a\in H_b$，$\bar\ell(\eps_a-\eps_i)>0$；若第二步出现，因为
+  $d\in L_b$，$\bar\ell(\eps_j-\eps_d)>0$。每个中间和都是有限根。
+  在固定基权 $\nu$ 与固定模式 $m$ 下用固定柱传播（引理
+  \ref{lem:fixed-cylinder}），即得 \eqref{eq:initial-rectangle}。
+\end{proof}
+
+\section{森林控制器}\label{sec:forest-controller}
+
+本节给出附录 B 的完整内容。抽象地，设
+\[
+  [N]=A\sqcup K\sqcup D,\qquad A,D\ne\varnothing,
+\]
+并固定权 $\nu$、$0\ne u\in V_\nu$，假设矩形
+\begin{equation}\label{eq:forest-rectangle-hypothesis}
+  V_{\nu+\eps_a-\eps_d+m\delta}=0
+  \qquad(a\in A,\ d\in D,\ m\in\Z).
+\end{equation}
+初始矩形的两个来源：定理 \ref{thm:zero-fiber}（$A,D$ 为单点）与引理
+\ref{lem:initial-rectangle}（块商）。
+
+\begin{definition}[出生序 $A$-根森林，论文定义 B.1]\label{def:forest}
+  长度为 $t$ 的出生序 $A$-根森林由互不相同的子女
+  $r_1,\dots,r_t\in K$、父节点
+  \[
+    p_j\in A\sqcup\{r_1,\dots,r_{j-1}\}
+  \]
+  与模式 $m_j\in\Z$ 组成，使得递推
+  \begin{equation}\label{eq:forest-updates}
+    w_0=u,\qquad
+    w_j=x_{p_jr_j}(m_j)w_{j-1}\ne0\quad(1\le j\le t)
+  \end{equation}
+  全部非零。记
+  \[
+    X_j=x_{p_jr_j}(m_j),\qquad
+    P_F=X_t\cdots X_1,\qquad w_F=P_Fu,
+  \]
+  以及
+  \begin{equation}\label{eq:forest-sets}
+    S_F=A\sqcup\{r_1,\dots,r_t\},\qquad
+    U_F=K\setminus\{r_1,\dots,r_t\}.
+  \end{equation}
+\end{definition}
+
+每个出生顶点只有一个更早的父节点，故无有向环；每个出生顶点有唯一的
+从 $A$ 出发的有向路径。
+
+\begin{lemma}[森林上的秩二交换子闭合，论文引理 B.2]\label{lem:rank-two-closure}
+  对任意整数模式：
+  \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item 若两条有向边的端点集不交，则对应的仿射矩阵单位算子交换；
+        若它们同源、子女不同，也交换：
+        \[
+          [x_{pz}(\ell),x_{pr}(m)]=0
+          \qquad(z\ne r,\ p,z,r\ \text{两两不同}).
+        \]
+        两种情形中心项都为零。
+  \item 对 $a\in A$、$d\in D$ 与每条森林边 $p\to r$，
+        \begin{equation}\label{eq:A-D-commute}
+          [x_{ad}(n),x_{pr}(m)]=0 .
+        \end{equation}
+  \item 设 $v$ 已出生，$p\to r$ 是不在 $A\to v$ 唯一路径上的边，则对
+        每个 $d\in D$，
+        \begin{equation}\label{eq:v-D-offpath}
+          [x_{vd}(n),x_{pr}(m)]=0 .
+        \end{equation}
+  \item 下面两个非零相邻括号都涉及有限型 $A_2$ 构型。对两两不同的
+        $y,p,r$，
+        \begin{equation}\label{eq:incoming-closure}
+          [x_{pr}(m),x_{yp}(\ell)]=-x_{yr}(m+\ell);
+        \end{equation}
+        若 $p,v,d$ 两两不同，则
+        \begin{equation}\label{eq:path-terminal-closure}
+          [x_{vd}(n),x_{pv}(m)]=-x_{pd}(n+m).
+        \end{equation}
+        两个恒等式都没有中心项。
+  \end{enumerate}
+  对每条出生边 $p\to r$，$D$ 中有可用的 $d$，且 $p,r,d$ 两两不同；
+  故上面每个非零交换子仍是“更早父到子”的根或“被 $D$ 吸收”的根。
+\end{lemma}
+
+\begin{proof}
+  用仿射矩阵单位公式 \eqref{eq:2-2}。按森林因子分解
+  所需的顺序写
+  \begin{align*}
+    [x_{yz}(\ell),x_{pr}(m)]
+    &=\delta_{zp}x_{yr}(\ell+m)
+      -\delta_{yr}x_{pz}(\ell+m)\\
+    &\quad+\ell\delta_{\ell,-m}\delta_{yr}\delta_{zp}c .
+  \end{align*}
+  若端点集不交，$\delta_{zp}=\delta_{yr}=0$。若同源 $y=p$ 而子女
+  $z\ne r$，则 $\delta_{zp}=0$（$z\ne p$），$\delta_{yr}=\delta_{pr}=0$
+  （$r\ne p$）。这证明 (1)，包括中心系数的两个因子分别消失。
+
+  (2)：同一公式给出
+  \begin{align*}
+    [x_{ad}(n),x_{pr}(m)]
+    &=\delta_{dp}x_{ar}(n+m)-\delta_{ar}x_{pd}(n+m)\\
+    &\quad+n\delta_{n,-m}\delta_{ar}\delta_{dp}c .
+  \end{align*}
+  $d\in D$ 而 $p\in A\sqcup K$，故 $\delta_{dp}=0$；$a\in A$ 而
+  $r\in K$，故 $\delta_{ar}=0$。所有项为零。
+
+  (3)：不在路径上的子女 $r$ 不能等于 $v$（每个出生顶点只有唯一入边）。
+  且 $d\ne p$（$d\in D$，$p\in A\sqcup K$）。故
+  \begin{align*}
+    [x_{vd}(n),x_{pr}(m)]
+    &=\delta_{dp}x_{vr}(n+m)-\delta_{vr}x_{pd}(n+m)\\
+    &\quad+n\delta_{n,-m}\delta_{vr}\delta_{dp}c=0,
+  \end{align*}
+  中心项的两个因子分别消失。
+
+  (4)：代入两两不同的三元组 $(y,p,r)$ 与 $(p,v,d)$。第一情形唯一的
+  非零有限系数是 $-\delta_{pp}$，第二是 $-\delta_{vv}$，给出
+  \eqref{eq:incoming-closure}、\eqref{eq:path-terminal-closure}；每个
+  中心积中剩下的端点 delta 为零。对出生边 $p\to r$，由
+  $D\ne\varnothing$ 取 $d$；划分 $[N]=A\sqcup K\sqcup D$ 使
+  $p,r,d$ 不同。
+\end{proof}
+
+\begin{lemma}[稳定的出生序因子分解，论文引理 B.3]\label{lem:forest-factorization}
+  设 $v$ 已出生，唯一路径为
+  \[
+    a=v_0\to v_1\to\cdots\to v_q=v,\qquad a\in A,
+  \]
+  出生指标 $j_1<\cdots<j_q$。令
+  $P_{F,v}=X_{j_q}\cdots X_{j_1}$。则存在保持 $P_F$ 中所有非路径
+  因子相对顺序的“非路径词” $Q^{\mathrm{off}}_{F,v}$，使
+  \begin{equation}\label{eq:stable-factorization}
+    P_F=Q^{\mathrm{off}}_{F,v}P_{F,v}.
+  \end{equation}
+  并且对每个 $d\in D$、$n\in\Z$，$x_{vd}(n)$ 与
+  $Q^{\mathrm{off}}_{F,v}$ 的每个因子交换。
+\end{lemma}
+
+\begin{proof}
+  把路径因子稳定地移到所有非路径因子的右边，两组内部都保持逆出生序。
+  需要的逆序对呈相邻形式 $X_jX_i$（$i<j$），其中 $i$ 的边不在路径上，
+  $j$ 的边在路径上。写它们为 $p\to r$ 与 $y\to z$。
+
+  非路径子女 $r$ 不能是路径顶点（路径顶点的唯一入边是路径边）。若 $p$
+  不在路径上，两条边端点不交，由引理 \ref{lem:rank-two-closure}(1)
+  交换。设 $p=v_h$ 在路径上。若 $h\ge1$，进入 $v_h$ 的路径边在
+  $p\to r$ 之前出生（$p$ 必须先存在才能当父节点）；该入边因子已经在
+  $X_i$ 的右边，故稳定重排不需要它们交叉。唯一必须与 $p\to r$ 交叉的
+  共享端点路径边是 $p$ 的出边；两条边同源、子女不同。所有更晚的路径边
+  与 $p\to r$ 端点不交。$p=a\in A$ 时同理，只是没有入边。每个需要的
+  交换都由引理 \ref{lem:rank-two-closure}(1) 给出零括号，反复精确交换
+  即得 \eqref{eq:stable-factorization}。
+
+  最后，非路径词的每个因子对应不在 $v$ 路径上的边；
+  \eqref{eq:v-D-offpath} 对每个这样的因子适用，故 $x_{vd}(n)$ 逐因子
+  与整个非路径词交换。
+\end{proof}
+
+\begin{remark}[为什么不能继续搬]
+  稳定因子分解故意不把分支边 $p\to r$ 搬过入路径边 $y\to p$，也不把
+  $x_{vd}(n)$ 搬过最后的路径边 $p\to v$。因为
+  \eqref{eq:incoming-closure} 与 \eqref{eq:path-terminal-closure} 说明
+  这些操作会产生新的根算子。下面的证明保持整个路径词不动。
+\end{remark}
+
+\begin{theorem}[森林湮灭，论文定理 B.4]\label{thm:forest-annihilation}
+  对每个出生序森林与当前非零向量 $w_F$，
+  \begin{equation}\label{eq:forest-annihilation}
+    x_{vd}(n)w_F=0
+    \qquad(v\in S_F,\ d\in D,\ n\in\Z).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  先设 $v=a\in A$。由 \eqref{eq:A-D-commute}，$x_{ad}(n)$ 与每个森林
+  因子交换；初始矩形 \eqref{eq:forest-rectangle-hypothesis} 给出
+  $x_{ad}(n)u=0$，故
+  \[
+    x_{ad}(n)w_F=P_Fx_{ad}(n)u=0 .
+  \]
+
+  再设 $v$ 已出生，路径如引理 \ref{lem:forest-factorization}，起点
+  $a\in A$。该引理给出
+  \[
+    x_{vd}(n)w_F
+    =Q^{\mathrm{off}}_{F,v}x_{vd}(n)P_{F,v}u .
+  \]
+  没有算子被搬过路径词。若 $M_v=m_{j_1}+\cdots+m_{j_q}$，路径上的
+  有限根望远镜求和为
+  \[
+    \sum_{h=1}^{q}(\eps_{v_{h-1}}-\eps_{v_h})
+    =\eps_a-\eps_v .
+  \]
+  故
+  \[
+    x_{vd}(n)P_{F,v}u
+    \in V_{\nu+\eps_a-\eps_d+(M_v+n)\delta}.
+  \]
+  由原始矩形 \eqref{eq:forest-rectangle-hypothesis}，这个权空间为零；
+  内层向量为零，故 $x_{vd}(n)w_F=0$。这正是
+  \eqref{eq:forest-annihilation}。注意这里只用了\emph{原始}权 $\nu$
+  处的洞；对后来的 $w_F$ 得到的是湮灭陈述。
+\end{proof}
+
+在当前森林状态，考虑全模式终止条件
+\begin{equation}\label{eq:forest-terminal-condition}
+  \mathcal K(F,w_F):\quad
+  x_{cr}(m)w_F=0\quad(c\in S_F,\ r\in U_F,\ m\in\Z).
+\end{equation}
+
+\begin{theorem}[森林控制器的有限终止，论文定理 B.5]\label{thm:forest-termination}
+  从空森林与 $w_0=u$ 开始，按如下规则操作：若 $\mathcal K(F,w_F)$
+  成立则停止；否则取
+  \[
+    c\in S_F,\qquad r\in U_F,\qquad m\in\Z
+  \]
+  使 $x_{cr}(m)w_F\ne0$，并加入出生边 $c\to r$（模式 $m$）。过程在
+  至多 $|K|$ 次出生后终止。终止时令
+  \[
+    S_*=S_F,\qquad T_*=D\sqcup U_F,\qquad w_*=w_F .
+  \]
+  则 $[N]=S_*\sqcup T_*$ 是非平凡切割，$w_*\ne0$，且
+  \begin{equation}\label{eq:terminal-complete-cut}
+    x_{st}(m)w_*=0\qquad(s\in S_*,\ t\in T_*,\ m\in\Z).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  若 $\mathcal K$ 失败，其逻辑否定给出三元组 $(c,r,m)$ 使作用非零。
+  子女 $r$ 是 $K$ 的新顶点，父 $c$ 在 $A$ 中或更早出生。加入这条边
+  保持定义 \ref{def:forest} 的全部条件；不产生有向环，新森林向量仍
+  非零。每次继续，
+  \[
+    |U_{F'}|=|U_F|-1 .
+  \]
+  $K$ 有限，故至多 $|K|$ 次继续。若所有顶点都已出生，则
+  $U_F=\varnothing$，终止条件空真成立，过程必停。
+
+  终止时，定理 \ref{thm:forest-annihilation} 给出 $S_F$ 到 $D$ 的
+  湮灭，\eqref{eq:forest-terminal-condition} 给出 $S_F$ 到 $U_F$ 的
+  湮灭；合起来即 \eqref{eq:terminal-complete-cut}。并且
+  $A\subseteq S_*$、$D\subseteq T_*$，两者非空，故切割非平凡。每一步
+  更新都取非零，故 $w_*\ne0$。
+\end{proof}
+
+\begin{lemma}[切割对应的主抛物，论文引理 B.6]\label{lem:forest-cut-parabolic}
+  设 $[N]=S\sqcup T$，$S,T\ne\varnothing$。定义 $f_{S\mid T}\in E^{*}$
+  为 $f_{S\mid T}(\delta)=0$ 且
+  \begin{equation}\label{eq:cut-functional}
+    f_{S\mid T}\Bigl(\sum_{v=1}^N z_v\eps_v\Bigr)
+    =|T|\sum_{v\in S}z_v-|S|\sum_{v\in T}z_v
+    \qquad\Bigl(\sum_v z_v=0\Bigr).
+  \end{equation}
+  则 $f_{S\mid T}\ne0$，且对每个 $m\in\Z$，
+  \[
+    f_{S\mid T}(\eps_v-\eps_w+m\delta)
+    =\begin{cases}
+      N,&v\in S,\ w\in T,\\
+      -N,&v\in T,\ w\in S,\\
+      0,&v,w\ \text{同侧}.
+    \end{cases}
+  \]
+  所有虚根取零。因此
+  \begin{equation}\label{eq:cut-nilradical}
+    \n_{f_{S\mid T}}
+    =\bigoplus_{\substack{s\in S,\ t\in T\\ m\in\Z}}
+      \g_{\eps_s-\eps_t+m\delta}
+  \end{equation}
+  恰是某个真主自然仿射抛物子代数的正幂零部分。
+\end{lemma}
+
+\begin{proof}
+  \eqref{eq:cut-functional} 的系数函数在 $S$ 上取 $|T|$、在 $T$ 上取
+  $-|S|$，坐标总和为 $|S||T|-|T||S|=0$。把 $v$ 处系数减去 $w$ 处系数
+  即得三种根值。因 $f_{S\mid T}(\delta)=0$，同一计算在每个 loop 模式
+  成立，且每个非零虚根取零。故正值的根恰为 $S\to T$ 的全模式跨根，
+  给出 \eqref{eq:cut-nilradical}。有限置换把 $S,T$ 送到相邻块，故这是
+  两块自然仿射抛物（差有限 Weyl 共轭）。$S,T$ 非空使正、负跨根都存在，
+  故 $f_{S\mid T}\ne0$，抛物真。
+\end{proof}
+
+\begin{proposition}[中性森林原始向量，论文命题 8.12]\label{prop:forest-primitive}
+  在非稠密中性分支，存在非平凡切割 $[N]=S\sqcup T$、其非零泛函
+  $f_{S\mid T}\in E^{*}$、实际权 $\mu\in\Supp V$ 与非零 $w\in V_\mu$，
+  使
+  \begin{equation}\label{eq:forest-primitive}
+    \n_{f_{S\mid T}}w=0 .
+  \end{equation}
+  若投影支撑在块商中为真子集，切割不需要森林步；若为满，构造至多
+  \[
+    |K|=|B_b|-2\le N-3=n-2
+  \]
+  步。
+\end{proposition}
+
+\begin{proof}
+  定理 \ref{thm:neutral-average} 给出非零不变中性泛函，引理
+  \ref{lem:nonconstant-levels} 给出非常数层分划，引理
+  \ref{lem:block-exact} 给出精确块商（内秩 $N-s$、商秩 $s-1$）。
+  投影支撑有两种穷尽可能。
+
+  若 $S_B\subsetneq\mathcal A_B$，定理 \ref{thm:block-first-absence}
+  给出首个缺失相邻块类处的实际支撑权，定理 \ref{thm:block-proper} 给出
+  切割 $S=U_r$、$T=D_r$、泛函 $f_r$，任意非零 $w\in V_\nu$ 满足
+  \eqref{eq:forest-primitive}。此情形不需要森林出生。
+
+  若 $S_B=\mathcal A_B$，定理 \ref{thm:zero-fiber} 给出实际固定基、
+  全模式零柱；引理 \ref{lem:initial-rectangle} 把它扩大成完整的
+  $A\to D$ 矩形。对定理 \ref{thm:forest-termination} 的有限控制器，
+  在终止状态取
+  \[
+    S=S_*,\qquad T=T_*,\qquad w=w_*,\qquad
+    \mu=\wt(w_*).
+  \]
+  \eqref{eq:terminal-complete-cut} 与引理
+  \ref{lem:forest-cut-parabolic} 给出 \eqref{eq:forest-primitive}。
+  $w_*$ 按构造非零，故 $\mu$ 是实际支撑权，切割两侧非空。最后，由
+  \eqref{eq:forest-partition} 得
+  \[
+    |K|=|B_b|-2\le N-3=n-2
+  \]
+  因为奇异情形 $s\ge2$ 保证至少还有一个非空块，故 $|B_b|\le N-1$。
+\end{proof}
+
+\begin{warning}[块商投影满不等于支撑满]
+  $S_B=\mathcal A_B$ 只说明支撑在\emph{块商}中满，不说明它在原陪集中
+  满。事实上满块商分支正是非稠密情形；若支撑已满，根本不会进入中性
+  分支。块商是“粗化”的投影，粗化后满可以掩盖原空间的洞。
+\end{warning}
+
+\section{例子与讨论}
+
+\subsection{正则情形}
+
+若 $s=N$（每个层块单点），则 $Q_L=0$，块商就是 $\Z\delta$ 商。
+满块商不可能（定理 \ref{thm:zero-fiber}），故投影必真，切割零步完成。
+这与“正则情形没有内部零色根”一致。
+
+\subsection{奇异情形}
+
+若某些层块有多个点，块商降低维数；满块商时森林只在这些块内部出生，
+步数至多 $|B_b|-2$。这是 $N-3$ 界的来源。
+
+\subsection{森林的直观}
+
+把 $A$ 想成“已到达的源”，$D$ 想成“吸收边界”，$K$ 是待处理的中间
+顶点。森林每一步把 $K$ 中一个顶点接到已到达集合上，并保持向量非零；
+矩形洞保证所有“到达 $D$”的作用为零。最终所有跨切割根都湮灭当前向量，
+于是得到一个原始向量。
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{8.\arabic*}]
+\item 证明 $\Phi_{\mathrm{int}}$ 关于取负稳定，故图无向。
+\item 补全引理 \ref{lem:integrable-reflection} 的生成树归纳。
+\item 验证仿射反射公式 $s_\beta(\theta+m\delta)
+      =s_\alpha(\theta)+(m-k\langle\theta,\alpha^\vee\rangle)\delta$。
+\item 证明定理 \ref{thm:neutral-average} 中“和为零则每项为零”的论证。
+\item 在严格染色定理中，为什么 $\bar\ell(\alpha)>0$ 排除了
+      $\alpha+m\delta\in I(V)$？
+\item 证明块和映射的核恰为 $Q_L$，并写出短正合列。
+\item 验证 $\eta_p$ 是整基，并说明为什么不是仅“有理基”。
+\item 证明向下饱和引理，指出哪一步用了 $-\eta_p\in I(V)$。
+\item 在真块商首次缺失中，为什么至少有一个 $d_p>0$？
+\item 补全定理 \ref{thm:block-proper} 的链式传播，验证两个新增根的
+      $\bar\ell$-值都为正。
+\item 证明定理 \ref{thm:zero-fiber} 中 $q\ne0$。
+\item 验证森林交换子闭合的四种情形，特别注意中心项。
+\item 证明稳定因子分解中“入边已在其右”的细节。
+\item 在森林湮灭证明中，路径根的望远镜和为什么等于
+      $\eps_a-\eps_v$？
+\item （论证型）证明命题 \ref{prop:forest-primitive} 的步数界
+      $|B_b|-2\le N-3$。
+\end{enumerate}
+
+\section*{研究型讨论}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{正则 vs 奇异。} 正则情形零步，奇异情形最多 $N-3$ 步。
+      能否用层块的“大小”给出更精细的步数？例如 $|B_b|-2$ 是否最优？
+\item \textbf{森林的并行化。} 控制器每次只出生一个顶点；能否同时出生
+      多个（只要它们的作用非零）？这会影响步数界。
+\item \textbf{与 Bunke 的原始向量。} 本章得到的原始向量对应两块主抛物；
+      Bunke 的定理允许更一般的抛物。能否用块商把切割细化成任意抛物？
+\end{enumerate}

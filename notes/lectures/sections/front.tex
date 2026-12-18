@@ -1,0 +1,105 @@
+\chapter*{讲义说明}
+\addcontentsline{toc}{chapter}{讲义说明}
+\markboth{讲义说明}{讲义说明}
+
+\section*{这份讲义想解决什么问题}
+
+读一篇 60 页左右的表示论论文，最常见的困难并不是“看不懂某一行”，而是三件事同时发生：
+第一，作者为了篇幅把若干“标准论证”压成了一句话；第二，这些被压掉的步骤往往正是整篇
+文章最需要品味的地方；第三，读者不知道某一个技术引理在整个证明版图中究竟承担什么角色，
+于是读完以后记住了很多细节，却说不清主定理为什么成立。
+
+这份讲义的做法是：以论文的节次为骨架，把每一节重新讲一遍。对每一个有编号的定义、引理、
+命题与定理，我们做四件事：
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \textbf{重述}：用中文把命题准确复述，并注明它在原论文中的编号（如 \paper{引理 2.1}），
+      便于对照阅读；
+\item \textbf{定位}：说明这个结果在证明路线中的位置——它解决什么困难，被谁使用，
+      如果去掉它整条论证会断在哪里；
+\item \textbf{展开}：把论文中“显然”“同理”“类似地”跳过的计算与推理补全。补全的部分
+      若超出论文原文，我们会明确标注 \src{讲义补充}，以示区别；
+\item \textbf{消化}：给出例子、反例、几何直观、常见误解，并在章末配习题与研究型讨论。
+\end{enumerate}
+
+讲义不追求与论文“逐字对应”，而追求\textbf{逻辑等价、细节可查}：凡论文断言为真的，
+讲义给出完整理由；凡论文只给引用而不给证明的外部结果，讲义给出准确陈述与出处；
+凡讲义自己添加的直观解释，都标明是解释而非证明。
+
+\section*{三种读法}
+
+\textbf{第一种：主线读法。} 只读第 \ref{ch:reading} 章（导读）、第 \ref{ch:entry} 章
+（入口三分）、第 \ref{ch:pbw} 章（PBW 出口与主定理装配），再把第 \ref{ch:allreal}、
+\ref{ch:nonneutral}、\ref{ch:neutral}、\ref{ch:forest} 章各读开头与结尾。这样大约
+六十页，可以看清主定理的完整逻辑链。
+
+\textbf{第二种：分支读法。} 主定理的证明分成三条互不相同的分支：全实根局部幂零
+（第 \ref{ch:allreal} 章）、非中性极（第 \ref{ch:nonneutral} 章）、中性极
+（第 \ref{ch:neutral}、\ref{ch:forest} 章）。三条分支的技术工具几乎不重叠，
+可以按兴趣任选其一深读。
+
+\textbf{第三种：研究读法。} 每章末的“研究型讨论”列出该分支中仍然值得追问的问题：
+哪些假设可以减弱，哪些界可以改进，哪些步骤适合形式化，与已有文献的边界在哪里。
+这些问题不是论文的结论，而是讲义作者认为值得继续思考的方向。
+
+\section*{体例约定}
+
+\begin{itemize}[leftmargin=1.6em]
+\item 论文中的编号结果在标题后以 \paper{定理 1.1} 的形式标注；讲义自身的编号按章
+      连续（定理 3.4 指讲义第 3 章第 4 个编号结果），两者并不相同，请以标注为准。
+\item 论文中已经写出的证明，我们用“论文原证”概括并补细节；论文明确省略的步骤，
+      我们补全后标 \src{讲义补充}。
+\item “局部幂零”一律指点态意义：对每个向量 $v$ 存在依赖于 $v$ 的指数 $r$ 使
+      $x^rv=0$；不要求存在统一指数。这一点在第 \ref{ch:prelim} 章会反复强调。
+\item 所有半空间泛函都取在 $E=Q\otimes_{\Z}\R$ 上。若只在更大的空间上非零而在 $E$
+      上为零，则它不携带任何关于支撑的信息；论文对此有专门约定，讲义第
+      \ref{ch:prelim} 章会解释为什么这个约定是必要的。
+\item 习题分为两类：计算型（巩固定义与技巧）与论证型（补全论文中省略的推理）。
+      章末附提示，较难的习题给出完整解答思路。
+\end{itemize}
+
+\section*{依赖关系图}
+
+下面这张图概括了各章之间的逻辑依赖。实线箭头表示“必须先用”，虚线箭头表示“只在某一分支内使用”。
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=8mm and 10mm,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,font=\small},
+  arr/.style={-{Stealth[length=2mm]},thick},
+  darr/.style={-{Stealth[length=2mm]},thick,dashed}
+]
+\node[box] (root) {第 \ref{ch:root} 章\\根数据与支撑};
+\node[box,right=of root] (prelim) {第 \ref{ch:prelim} 章\\预备与例子};
+\node[box,right=of prelim] (shadow) {第 \ref{ch:shadow} 章\\实根影子};
+\node[box,below=of shadow] (entry) {第 \ref{ch:entry} 章\\入口三分};
+\node[box,below left=of entry] (allreal) {第 \ref{ch:allreal} 章\\全实根};
+\node[box,below=of entry] (nonneu) {第 \ref{ch:nonneutral} 章\\非中性极};
+\node[box,below right=of entry] (neutral) {第 \ref{ch:neutral} 章\\中性塔};
+\node[box,right=of neutral] (forest) {第 \ref{ch:forest} 章\\块商与森林};
+\node[box,below=of nonneu] (pbw) {第 \ref{ch:pbw} 章\\PBW 出口与装配};
+\draw[arr] (root)--(prelim);
+\draw[arr] (prelim)--(shadow);
+\draw[arr] (shadow)--(entry);
+\draw[arr] (entry)--(allreal);
+\draw[arr] (entry)--(nonneu);
+\draw[arr] (entry)--(neutral);
+\draw[darr] (neutral)--(forest);
+\draw[arr] (allreal)--(pbw);
+\draw[arr] (nonneu)--(pbw);
+\draw[arr] (forest)--(pbw);
+\draw[darr] (forest) to[bend left=15] (pbw);
+\end{tikzpicture}
+\end{center}
+
+阅读时若只关心“为什么主定理成立”，可以沿
+根数据 $\to$ 实根影子 $\to$ 入口三分 $\to$ 三条分支 $\to$ PBW 出口这条链走；
+若关心某个技术工具（如森林控制器、仿射 Weyl 几何），则直接跳到对应章，
+各章开头都列出了所需的前置结果。
+
+\section*{与论文的关系}
+
+讲义以论文的现行版本（\texttt{paper/expert/main.tex}，2026 年 11 月修订版）为底本。
+论文中的主定理、三条分支、两个附录的全部内容都在讲义中重现；论文中没有展开的
+计算、没有解释的动机、没有给出的例子，由讲义补足。讲义不修改论文的任何结论，
+也不声称替代论文：论文是供专家审阅的证明文本，讲义是供学习者逐句消化的读本。

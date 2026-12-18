@@ -1,0 +1,4471 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\allowdisplaybreaks
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\h}{\mathfrak{h}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\Dre}{\Delta^{\mathrm{re}}}
+\newcommand{\Dim}{\Delta^{\mathrm{im}}}
+\newcommand{\Dinj}{\Delta^{\mathrm{inj}}}
+\newcommand{\Dln}{\Delta^{\mathrm{ln}}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dotunion}{\mathbin{\dot\cup}}
+
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Int}{int}
+\DeclareMathOperator{\pr}{pr}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{setup}[thm]{Setup}
+
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+
+\title[Dense Support versus Half-Space Support]{A Dense-Support versus Half-Space Dichotomy for Simple Weight Modules over \(A_n^{(1)}\)}
+\author{Leo}
+\subjclass[2020]{17B67, 17B10}
+\keywords{affine Kac--Moody algebra, weight module, support, root lattice, parabolic subalgebra}
+\date{Revised working draft, 16 December 2026}
+\hypersetup{
+  pdftitle={A Dense-Support versus Half-Space Dichotomy for Simple Weight Modules over An(1)},
+  pdfauthor={Leo},
+  pdfkeywords={affine Kac--Moody algebra, weight module, support, root lattice, parabolic subalgebra}
+}
+
+\begin{document}
+
+\begin{abstract}
+For every \(n\geq 2\), we prove a support dichotomy for nonzero simple
+weight modules over the untwisted affine Lie algebra
+\(\widehat{\mathfrak{sl}}_{n+1}\), without assuming that the weight spaces are
+finite dimensional.  The support is either an entire coset of the affine root
+lattice or is contained in a proper closed affine half-space whose boundary
+contains a weight of the module.  At such a boundary weight every positive root
+space for the defining functional annihilates the entire weight space.
+The proof works uniformly in the rank.  In the neutral case (when the
+defining functional vanishes on the null root), a missing fiber in the
+null-root direction yields a primitive vector for a two-block
+parabolic.
+\end{abstract}
+
+\maketitle
+
+
+\section{Introduction}\label{sec:introduction}
+
+\subsection*{Background and statement of the result}
+
+Let \(n\geq 2\), put \(N=n+1\), and let
+\[
+  \widehat{\mathfrak g}=\widehat{\mathfrak{sl}}_{N}
+  =(\mathfrak{sl}_{N}\otimes\C[t,t^{-1}])
+   \oplus\C c\oplus\C d
+\]
+be the untwisted affine Lie algebra of type \(A_n^{(1)}\).  We call a support
+\emph{dense} if it is a full coset of the affine root lattice \(Q\).
+We study Futorny's support conjecture \cite{Fut97} in the primitive-vector
+form of \cite[Conjecture~\(1'\)]{Bun18} for simple modules. It predicts
+that every nondense simple weight module contains a nonzero vector
+annihilated by the positive radical of a proper parabolic subalgebra.
+Bunke's theorem \cite[Theorem~16]{Bun18} covers
+\(A_2^{(1)}, A_3^{(1)}\), and \(A_4^{(1)}\) in our range.
+We give a uniform proof for every \(n\ge2\).
+
+Write
+\[
+  Q=Q_0\oplus\Z\delta,\qquad
+  Q_0=\left\{(z_1,\ldots,z_N)\in\Z^N:
+  \sum_{i=1}^{N}z_i=0\right\},
+\]
+and we write
+\[
+  E=Q\otimes_{\Z}\R
+   =E_0\oplus\R\delta,\qquad
+  E_0=\left\{(x_1,\ldots,x_N)\in\R^N:
+  \sum_{i=1}^{N}x_i=0\right\}.
+\]
+We use the standard affine root and Weyl-group conventions of
+\cite{Kac90}.
+
+If \(\mu\) lies in a fixed affine weight coset and
+\(0\neq f\in E^*\), set
+\[
+  H^-_{\mu,f}=\{\mu+x:x\in E,\ f(x)\leq 0\}.
+\]
+The nonvanishing condition is imposed on \(E\) itself.  Thus
+\(H^-_{\mu,f}\) is a proper closed affine half-space in the affine hull of the
+weight coset.
+
+\begin{thm}\label{thm:main}
+Let \(n\geq 2\), let \(N=n+1\), and let \(V\neq0\) be a simple weight module
+over \(\widehat{\mathfrak{sl}}_{N}\).  No finite-dimensionality hypothesis is
+imposed on the weight spaces of \(V\).  There is an actual weight
+\(\lambda_0\in\Supp V\) such that
+\[
+  \Supp V\subseteq\lambda_0+Q,
+\]
+and exactly one of the following alternatives holds:
+\begin{enumerate}
+\item
+  \(\Supp V=\lambda_0+Q\);
+\item
+  there are an actual support weight \(\mu\in\Supp V\) and a nonzero
+  functional \(f\in E^*\) such that
+  \[
+    \Supp V
+    \subseteq\{\mu+q:q\in Q,\ f(q)\leq0\}
+    \subseteq H^-_{\mu,f}.
+  \]
+\end{enumerate}
+\end{thm}
+
+The boundary point \(\mu\) in the second alternative gives a primitive
+vector in Bunke's sense.  For each root \(\gamma\) with \(f(\gamma)>0\),
+the weight space \(V_{\mu+\gamma}\) is zero.  Hence every nonzero vector
+of \(V_\mu\) is annihilated by the sum of the positive root spaces for
+\(f\). We call this sum the positive radical of the principal parabolic
+consisting of the Cartan subalgebra and the root spaces of nonnegative
+\(f\)-value. This root-space terminology carries no assertion of
+nilpotence when \(f(\delta)\ne0\).
+This parabolic is proper because the roots span \(E\) and occur in opposite
+pairs.  Conversely, Theorem~\ref{thm:principal-pbw-half-space-exit} shows
+that a vector primitive for this parabolic yields the stated half-space.
+
+The requirement \(n\geq2\), equivalently \(N\geq3\), is used at the first
+rank-uniform closure step.  Given two indices, the proof chooses a third
+vertex and works with a finite-type \(A_2\) configuration of affine real
+roots. The rank-one case \(A_1^{(1)}\) was treated separately by Futorny
+\cite[Proposition~6.9]{Fut96}.
+
+The real-root shadow used below records which real-root operators act
+injectively and which act locally nilpotently. Compare
+\cite[Proposition~1.2]{DG09} for the finite-multiplicity case.
+We use only the operator dichotomy, without a support-ray
+characterization. For finite-dimensional Lie algebras, Penkov and Hoyt
+\cite[\S\,8.2.2]{PH22} define a four-part shadow using a cone, allowing
+infinite weight multiplicities. The connection with parabolic
+reduction goes back to Fernando and Mathieu \cite{Fer90,Mat00} and to
+Dimitrov, Mathieu, and Penkov \cite{DMP00}.  In the affine setting, integrable
+modules are studied in \cite{Cha86,CP87} and parabolic root sets in
+\cite{DFG09}.  Dimitrov and Grantcharov treat simple modules with finite
+weight multiplicities \cite{DG09}.
+
+\subsection*{Proof architecture}
+
+Simplicity first places the support in a single \(Q\)-coset and turns the
+action of every real root space into a global dichotomy: it acts either
+injectively or locally nilpotently.  Commutators of affine real-root vectors
+then give the color law for affine real roots.  The third-vertex lattice
+lemma upgrades these local relations to the full affine root lattice.
+
+Let \(I\) be the set of injective real roots and put
+\(C=\cone(I)\subseteq E\).  The exact entry trichotomy has three outcomes.  If
+\(I=\varnothing\), all real roots act locally nilpotently.  Affine Weyl
+geometry at positive, negative, and zero level then gives either the complete
+root-lattice coset or a supporting half-space.  If \(I\neq\varnothing\) and
+\(C=E\), a finite exact positive generation argument transports every support
+weight through the whole root lattice and again gives the complete coset.
+The remaining case is \(C\subsetneq E\), where finite-dimensional separation
+produces a nonzero polar cone.
+
+For a nonneutral polar, an exact affine-semigroup conductor supplies a
+universal injective tail.  Bounded fibers force the positive imaginary root
+spaces to act locally nilpotently; a finite positive-grade quotient and
+homogeneous last-power synchronization then produce an actual primitive
+vector.  For a neutral polar, affine Weyl conjugation yields a full tower
+of injective real roots.  These roots propagate a missing weight to a whole
+missing \(\delta\)-fiber.  Starting from this fiber, a forest
+with at most \(N-2\) edges produces a primitive vector for a two-block
+parabolic.  A finer construction uses no edges when the support has proper
+image in the block quotient, and at most \(N-3\) when that image is full.
+
+Finally, the principal-sign PBW theorem converts each primitive vector into a
+lattice half-space based at its own weight.  The separating functional is
+nonzero on \(E\), not merely on an ambient dual space.  A lattice-ray argument
+shows that a complete \(Q\)-coset cannot lie in such a half-space, proving
+mutual exclusivity.
+
+\subsection*{Organization}
+
+Section~\ref{sec:root-data} fixes the affine conventions and the support
+geometry.  Sections~\ref{sec:shadow} and \ref{sec:entry-trichotomy} establish
+the real-root shadow, the color law for affine real roots, and the exact entry
+trichotomy.  Section~\ref{sec:all-real} treats the all-real-locally-nilpotent
+branch, with the level calculations in Appendix~\ref{app:all-real-geometry}.
+Sections~\ref{sec:nonneutral} and \ref{sec:neutral-towers} treat the two
+polar branches.  Appendix~\ref{app:neutral-forest-controller} supplies the
+forest argument used in the neutral case.  Section~\ref{sec:neutral-forest}
+refines its bound.  Section~\ref{sec:pbw-assembly} completes the proof.
+
+
+\section{Affine root data and support geometry}\label{sec:root-data}
+
+Fix an integer \(n\geq 2\), put \(N=n+1\geq 3\), and consider the
+untwisted affine Lie algebra
+\[
+\widehat{\mathfrak g}
+ =\widehat{\mathfrak{sl}}_{N}
+ =\bigl(\mathfrak{sl}_{N}\otimes
+       \mathbb C[t,t^{-1}]\bigr)
+   \oplus \mathbb Cc\oplus \mathbb Cd .
+\]
+Let \(\mathfrak h_0\subseteq\mathfrak{sl}_{N}\) be the diagonal Cartan
+subalgebra and set
+\[
+\widehat{\mathfrak h}
+ =\mathfrak h_0\oplus\mathbb Cc\oplus\mathbb Cd .
+\]
+We use the standard trace normalization of the invariant form, so
+\begin{equation}\label{eq:loop-bracket}
+[At^r,Bt^s]
+ =[A,B]t^{r+s}
+  +r\delta_{r+s,0}\operatorname{tr}(AB)c,
+\qquad
+[d,At^r]=rAt^r,
+\end{equation}
+and \(c\) is central.  Here and below \(At^r\) abbreviates
+\(A\otimes t^r\).
+
+Write
+\[
+\begin{aligned}
+E_0
+ &=\left\{x=(x_1,\ldots,x_N)\in\mathbb R^N:
+           \sum_{i=1}^{N}x_i=0\right\},\\
+Q_0
+ &=\left\{z=(z_1,\ldots,z_N)\in\mathbb Z^N:
+           \sum_{i=1}^{N}z_i=0\right\}.
+\end{aligned}
+\]
+The affine root lattice and its real span are
+\[
+Q=Q_0\oplus\mathbb Z\delta,
+\qquad
+E=Q\otimes_{\mathbb Z}\mathbb R
+  =E_0\oplus\mathbb R\delta .
+\]
+With \(\varepsilon_1,\ldots,\varepsilon_N\) denoting the standard coordinate
+vectors modulo their diagonal sum, the finite roots, affine real roots, and
+nonzero imaginary roots are
+\[
+\Delta_0
+ =\{\varepsilon_i-\varepsilon_j:i\neq j\},
+\qquad
+\rho_{ij}(m)
+ =\varepsilon_i-\varepsilon_j+m\delta,
+\]
+\[
+\begin{aligned}
+\Delta^{\mathrm{re}}
+ &=\{\rho_{ij}(m):i\neq j,\ m\in\mathbb Z\},\\
+\Delta^{\mathrm{im}}
+ &=\{m\delta:m\in\mathbb Z\setminus\{0\}\},\\
+\Delta
+ &=\Delta^{\mathrm{re}}\mathbin{\dot\cup}\Delta^{\mathrm{im}}.
+\end{aligned}
+\]
+The null root is normalized by
+\(\delta|_{\mathfrak h_0\oplus\mathbb Cc}=0\) and
+\(\delta(d)=1\).  We normalize finite roots by
+\((\alpha,\alpha)=2\); accordingly,
+\[
+h_{\alpha+m\delta}=\alpha^\vee+mc .
+\]
+The real root space of \(\rho_{ij}(m)\) is one-dimensional and is spanned by
+\(E_{ij}t^m\).  For \(m\neq0\), the imaginary root space of degree
+\(m\delta\) is \(\mathfrak h_0t^m\), whose dimension is \(N-1\).  We extend
+the root grading by declaring
+\(\widehat{\mathfrak g}_0=\widehat{\mathfrak h}\).  Thus
+\[
+[\widehat{\mathfrak g}_a,\widehat{\mathfrak g}_b]
+\subseteq\widehat{\mathfrak g}_{a+b}
+\qquad(a,b\in Q),
+\]
+where the right-hand side is zero when \(a+b\) is neither a root nor zero.
+This convention includes the Cartan and central terms in brackets of
+opposite root spaces.
+
+For later use, the matrix-unit form of \eqref{eq:loop-bracket} is
+\begin{equation}\label{eq:matrix-unit-bracket}
+\begin{split}
+[E_{ij}t^r,E_{kl}t^s]
+={}&\delta_{jk}E_{il}t^{r+s}
+   -\delta_{li}E_{kj}t^{r+s}\\
+ &+r\delta_{r+s,0}\delta_{jk}\delta_{il}c .
+\end{split}
+\end{equation}
+
+A weight module is an \(\widehat{\mathfrak h}\)-semisimple module
+\[
+V=\bigoplus_{\mu\in\widehat{\mathfrak h}^{\,*}}V_\mu,
+\qquad
+V_\mu
+ =\{v\in V:hv=\mu(h)v\text{ for every }h\in\widehat{\mathfrak h}\},
+\]
+and
+\[
+\operatorname{Supp}V
+ =\{\mu\in\widehat{\mathfrak h}^{\,*}:V_\mu\neq0\}.
+\]
+No finite-dimensionality hypothesis is imposed on the weight spaces.
+For an affine weight \(\mu\), write
+\(\bar\mu=\mu|_{\mathfrak h_0}\in\mathfrak h_0^*\cong E_0\otimes_\R\C\).
+If \(\mu_1,\mu_2\) lie in one \(Q\)-coset, their difference is
+\(q+m\delta\) with \(q=\bar\mu_1-\bar\mu_2\in Q_0\) and
+\(m=(\mu_1-\mu_2)(d)\in\mathbb Z\).
+Both coordinates are needed. In the integrable case the finite parts
+themselves lie in \(E_0\) by Corollary~\ref{cor:all-real-weyl-invariance}.
+
+All half-space functionals in this paper belong to \(E^*\).  Equivalently,
+only their values on differences of weights in a fixed \(Q\)-coset matter;
+a functional on a larger ambient weight space that vanishes on \(E\) carries
+no separating information.  The phrase \emph{locally nilpotent} always has
+its pointwise meaning: for every \(v\) there is an exponent \(r=r(v)\) with
+\(x^rv=0\).  No exponent uniform in \(v\) is intended.
+
+\begin{lem}
+\label{lem:single-root-lattice-coset}
+Let \(V\neq0\) be a simple weight
+\(\widehat{\mathfrak g}\)-module.  There exists an actual support weight
+\(\lambda_0\in\operatorname{Supp}V\) such that
+\[
+\operatorname{Supp}V\subseteq\lambda_0+Q .
+\]
+\end{lem}
+
+\begin{proof}
+Choose \(\lambda_0\in\operatorname{Supp}V\) and
+\(0\ne v\in V_{\lambda_0}\); simplicity gives
+\(V=U(\widehat{\mathfrak g})v\).
+The root grading induces a \(Q\)-grading on
+\(U(\widehat{\mathfrak g})\), with
+\(U(\widehat{\mathfrak g})_qv\subseteq V_{\lambda_0+q}\) for every
+\(q\in Q\), so \(\operatorname{Supp}V\subseteq\lambda_0+Q\).
+\end{proof}
+
+Henceforth, unless the hypotheses are explicitly changed, \(V\) denotes a
+nonzero simple weight \(\widehat{\mathfrak g}\)-module and
+\(\lambda_0\in\operatorname{Supp}V\) is chosen as in
+Lemma~\ref{lem:single-root-lattice-coset}.
+
+\section{The real-root shadow}\label{sec:shadow}
+
+The first structural ingredient is a global dichotomy for every real-root
+operator.  Its proof uses only simplicity and the adjoint action of a real
+root vector; in particular, it neither assumes finite weight multiplicities
+nor uses a dimension argument.
+
+\begin{lem}
+\label{lem:adjoint-nilpotence}
+Let \(\gamma\in\Delta^{\mathrm{re}}\) and
+\(0\neq x_\gamma\in\widehat{\mathfrak g}_\gamma\).  Then
+\((\operatorname{ad}x_\gamma)^3=0\) on all of
+\(\widehat{\mathfrak g}\); in particular,
+\(\operatorname{ad}x_\gamma\) is locally nilpotent.
+\end{lem}
+
+\begin{proof}
+Write \(x_\gamma=et^m\) and \(D=\ad x_\gamma\).
+In the matrix algebra \(e^2=0\), so \((\ad e)^3 B=0\) for
+\(B\in\mathfrak{sl}_N\). By \eqref{eq:loop-bracket},
+\[
+ D^3(Bt^s)=(\ad e)^3(B)t^{s+3m}
+  +m\delta_{s+3m,0}\operatorname{tr}(e[e,[e,B]])c=0.
+\]
+Earlier central terms are killed by \(D\), and
+\(\operatorname{tr}(e[e,Z])=0\) by cyclicity.
+Finally \(D(c)=0\) and \(D(d)=-mx_\gamma\), so \(D^2(d)=0\).
+\end{proof}
+
+We recall the standard torsion-submodule argument used in
+\cite[Lemma~3.1, p.~2861]{DMP00}; its proof applies in the following
+generality.
+
+\begin{lem}
+\label{lem:locally-nilpotent-locus}
+Let \(\mathfrak a\) be a complex Lie algebra, let \(V\) be an
+\(\mathfrak a\)-module, and let \(x\in\mathfrak a\) be such that
+\(\operatorname{ad}x\) is locally nilpotent on \(\mathfrak a\).  Then
+\[
+V_x^{\mathrm{ln}}
+ =\{v\in V:x^sv=0\text{ for some }s\geq1\}
+\]
+is an \(\mathfrak a\)-submodule.
+\end{lem}
+
+\begin{proof}
+The set \(V_x^{\mathrm{ln}}\) is a vector subspace.
+For \(v\in V_x^{\mathrm{ln}}\) and \(y\in\mathfrak a\), choose
+\(s,r\geq1\) with \(x^sv=0\) and \((\operatorname{ad}x)^r(y)=0\).
+With \(L=s+r-1\), the adjoint binomial identity gives
+\begin{equation}\label{eq:adjoint-binomial}
+x^L(yv)
+  =\sum_{a=0}^{L}\binom{L}{a}
+    (\operatorname{ad}x)^a(y)x^{L-a}v=0,
+\end{equation}
+so \(V_x^{\mathrm{ln}}\) is stable under \(\mathfrak a\).
+\end{proof}
+
+This yields the usual real-root dichotomy; cf.~\cite[p.~543]{Mat00}
+for the finite-dimensional setting.
+
+\begin{thm}
+\label{lem:real-root-operator-dichotomy}
+Let \(V\neq0\) be a simple \(\widehat{\mathfrak g}\)-module.  For every
+\(\gamma\in\Delta^{\mathrm{re}}\) and every
+\(0\neq x_\gamma\in\widehat{\mathfrak g}_\gamma\), exactly one of the
+following alternatives holds:
+\begin{enumerate}
+\item \(x_\gamma\colon V\to V\) is injective;
+\item \(x_\gamma\) is pointwise locally nilpotent on all of \(V\).
+\end{enumerate}
+No weight-space finiteness assumption is required, and the alternative is
+independent of the chosen nonzero vector in the real-root space.
+\end{thm}
+
+\begin{proof}
+By Lemmas~\ref{lem:adjoint-nilpotence} and
+\ref{lem:locally-nilpotent-locus}, the locus
+\(V_{x_\gamma}^{\mathrm{ln}}\) is a submodule of \(V\).
+If \(x_\gamma\) is not injective, this submodule contains a nonzero kernel
+vector and hence equals \(V\) by simplicity.
+The alternatives are mutually exclusive on a nonzero module, and both are
+unchanged by nonzero rescaling in the one-dimensional real-root space.
+\end{proof}
+
+For the standing simple weight module, define
+\begin{equation}\label{eq:real-root-colors}
+\begin{split}
+F(V)
+ &=\{\gamma\in\Delta^{\mathrm{re}}:
+       x_\gamma\text{ is pointwise locally nilpotent on }V\},\\
+I(V)
+ &=\{\gamma\in\Delta^{\mathrm{re}}:
+       x_\gamma\text{ is injective on }V\}.
+\end{split}
+\end{equation}
+The definitions are independent of the choice of nonzero root vector, and
+Theorem~\ref{lem:real-root-operator-dichotomy} gives the disjoint exhaustive
+coloring
+\[
+\Delta^{\mathrm{re}}=F(V)\mathbin{\dot\cup}I(V).
+\]
+
+For simple weight modules with finite-dimensional weight spaces, compare
+this partition with $\Delta^f(M)$ and $\Delta^i(M)$ in the preprint of
+Dimitrov and Grantcharov \cite[Proposition~1.2]{DG09}. Parts~(ii) and
+(iii) there characterize these sets by the intersection of the support
+with a root ray. Here $F(V)$ and $I(V)$ are defined by the actions of
+the real-root vectors.
+
+\subsection{Brackets of affine real-root vectors and the color law}
+\label{subsec:actual-affine-a2}
+
+We next establish commutator and color laws for affine real roots in type
+\(A_n^{(1)}\), with \(n\geq2\).
+For real roots \(\alpha,\beta\) whose sum is real, the six roots
+\(\{\pm\alpha,\pm\beta,\pm(\alpha+\beta)\}\) form a finite root subsystem
+of type \(A_2\).  We call \((\alpha,\beta,\alpha+\beta)\) an
+\(A_2\) configuration of affine real roots.  The notation \(A_2^{(1)}\)
+is reserved for the full affine type.
+
+\begin{lem}
+\label{lem:actual-affine-a2-bracket}
+Let \(\alpha,\beta\in\Delta^{\mathrm{re}}\) satisfy
+\(\alpha+\beta\in\Delta^{\mathrm{re}}\).  For arbitrary nonzero vectors
+\[
+x\in\widehat{\mathfrak g}_\alpha,\qquad
+y\in\widehat{\mathfrak g}_\beta,\qquad
+z\in\widehat{\mathfrak g}_{\alpha+\beta},
+\]
+there is a scalar \(\kappa\in\mathbb C^\times\) such that
+\begin{equation}\label{eq:actual-a2-bracket}
+[x,y]=\kappa z,\qquad [x,z]=[y,z]=0.
+\end{equation}
+No central summand occurs in any of these three brackets.
+\end{lem}
+
+\begin{proof}
+Since the finite parts of \(\alpha\) and \(\beta\) sum to a finite root,
+exactly one positive index cancels one negative index.  After possibly
+interchanging the two roots, their modes, and their root vectors, we may
+therefore write
+\[
+\alpha=\varepsilon_i-\varepsilon_j+r\delta,\qquad
+\beta=\varepsilon_j-\varepsilon_k+s\delta,
+\]
+with \(i,j,k\) pairwise distinct and \(r,s\in\mathbb Z\).
+The matrix-unit formula~\eqref{eq:matrix-unit-bracket} gives
+\[
+\begin{aligned}
+[E_{ij}t^r,E_{jk}t^s]&=E_{ik}t^{r+s},\\
+[E_{ij}t^r,E_{ik}t^{r+s}]&=[E_{jk}t^s,E_{ik}t^{r+s}]=0.
+\end{aligned}
+\]
+Distinctness of the indices makes the central coefficients in these three
+brackets zero for all \(r,s\), including \(r+s=0\).
+One-dimensionality of the real-root spaces and nonzero rescaling give
+\eqref{eq:actual-a2-bracket}; interchanging the two roots only changes the
+sign of \(\kappa\).
+\end{proof}
+
+The three positive root spaces span a three-dimensional Heisenberg
+subalgebra, isomorphic to the positive nilpotent subalgebra of
+\(\mathfrak{sl}_3\).
+
+\begin{lem}
+\label{lem:two-step-commutator-local-nilpotence}
+Let \(W\) be a complex vector space and let
+\(x,y,z\in\operatorname{End}_{\mathbb C}(W)\) satisfy
+\begin{equation}\label{eq:two-step-relations}
+[x,y]=\kappa z,\qquad [x,z]=[y,z]=0,
+\qquad \kappa\in\mathbb C^\times.
+\end{equation}
+If \(x\) and \(y\) are pointwise locally nilpotent on \(W\), then \(z\) is
+pointwise locally nilpotent on \(W\).
+\end{lem}
+
+\begin{proof}
+For \(v\in W\), the space
+\(F_v=\operatorname{span}\{x^jv:j\geq0\}\) is finite-dimensional, so local
+nilpotence of \(y\) gives \(N\geq1\) such that \(y^NF_v=0\).
+Since \([x,y^m]=m\kappa z\,y^{m-1}\) for \(m\geq1\) and \([x,z]=0\),
+induction on \(N\) gives
+\begin{align}
+N!\kappa^N z^Nv
+ &= N\kappa z\,(\operatorname{ad}x)^{N-1}(y^{N-1})v \notag\\
+ &= (\operatorname{ad}x)^N(y^N)v
+ \label{eq:derivative-of-power}\\
+ &= \sum_{j=0}^{N}(-1)^j\binom Nj x^{N-j}y^Nx^jv=0,
+ \label{eq:two-step-operator-identity}
+\end{align}
+and \(N!\kappa^N\neq0\), whence \(z^Nv=0\).
+\end{proof}
+
+\begin{thm}
+\label{thm:actual-affine-a2-color-law}
+Let \(W\) be a \(\widehat{\mathfrak g}\)-module, with \(F(W)\) and
+\(I(W)\) denoting its locally nilpotent and injective real roots,
+respectively.  For \(\alpha,\beta\in\Delta^{\mathrm{re}}\), one has
+\begin{equation}\label{eq:a2-color-law}
+\alpha,\beta\in F(W),\quad
+\alpha+\beta\in\Delta^{\mathrm{re}}
+\quad\Longrightarrow\quad
+\alpha+\beta\in F(W).
+\end{equation}
+If \(\Delta^{\mathrm{re}}=F(W)\mathbin{\dot\cup}I(W)\), this is
+equivalent to
+\begin{equation}\label{eq:a2-color-contrapositive}
+\alpha+\beta\in I(W)
+\quad\Longrightarrow\quad
+\alpha\in I(W)\ \text{or}\ \beta\in I(W).
+\end{equation}
+\end{thm}
+
+\begin{proof}
+The first implication follows from Lemmas~\ref{lem:actual-affine-a2-bracket}
+and \ref{lem:two-step-commutator-local-nilpotence}, and the second is its
+contrapositive under the stated dichotomy.
+\end{proof}
+
+\section{The cone generated by the injective real roots}
+\label{sec:entry-trichotomy}
+
+Fix a weight \(\lambda\in\Supp V\), so that \(\Supp V\subseteq\lambda+Q\)
+by Lemma~\ref{lem:single-root-lattice-coset}. Write \(I=I(V)\) for the set
+of injective real roots, and let \(\Gamma_V=\mathbb Z_{\geq0}I\) be the
+additive monoid they generate. We have
+\begin{equation}\label{eq:injective-monoid-support}
+  \Supp V+\Gamma_V=\Supp V.
+\end{equation}
+Indeed, if \(\mu\in\Supp V\) and \(\gamma\in I\), a nonzero root vector
+of weight \(\gamma\) maps \(V_\mu\) injectively into \(V_{\mu+\gamma}\).
+Iteration gives the inclusion from left to right, and \(0\in\Gamma_V\)
+gives the reverse inclusion. For the corresponding use of a monoid to
+describe support for finite-dimensional Lie algebras, see Penkov and Hoyt
+\cite[\S\S\,8.2.1--8.2.2, especially Proposition~8.5]{PH22}.
+
+We determine the subgroup \(\mathbb Z I\) first. We then use the real cone
+\(C=\cone(I)\) to decide when \(\Gamma_V=Q\). Here \(\cone(I)\) consists
+of all finite nonnegative real linear combinations of elements of \(I\),
+including the empty sum.
+
+\begin{lem}
+\label{lem:third-vertex-integral-lattice}
+If \(N\geq3\) and \(I\ne\varnothing\), then \(\mathbb Z I=Q\).
+\end{lem}
+
+\begin{proof}
+Put \(L=\mathbb Z I\) and choose \(\rho_{ik}(t)\in I\). For every
+\(j\notin\{i,k\}\) and \(r\in\mathbb Z\), write
+\begin{equation}\label{eq:third-vertex-factorization}
+  \rho_{ik}(t)=\rho_{ij}(r)+\rho_{jk}(t-r).
+\end{equation}
+By \eqref{eq:a2-color-contrapositive}, at least one summand belongs to
+\(I\). Subtracting it from \(\rho_{ik}(t)\) puts the other summand in \(L\).
+Fix one such \(j\), which exists since \(N\geq3\). Taking \(r=0,1\) gives
+\(\delta=\rho_{ij}(1)-\rho_{ij}(0)\in L\). Now \(\rho_{ij}(0)\in L\)
+for every \(j\notin\{i,k\}\), and \(\rho_{ik}(0)=\rho_{ik}(t)-t\delta\in L\).
+Thus \(L\) contains the basis \(\{\varepsilon_i-\varepsilon_a:a\ne i\}\)
+of \(Q_0\) as well as \(\delta\), and hence equals \(Q\).
+\end{proof}
+
+\begin{lem}
+\label{lem:proper-nonclosed-cone-separation}
+Let \(W\) be a finite-dimensional real vector space and \(C\subsetneq W\)
+a convex cone. There exists a nonzero \(f\in W^*\) such that
+\(f(x)\leq0\) for every \(x\in C\).
+In particular, \(\overline C\subsetneq W\).
+\end{lem}
+
+\begin{proof}
+If \(C\) spans a proper subspace, take any nonzero functional vanishing
+on that subspace. Otherwise \(C\) has nonempty interior. Since a cone
+containing a neighborhood of zero equals \(W\), the origin lies outside
+\(\operatorname{int} C\). Separating this open convex set from the origin
+gives \(0\ne f\in W^*\) with \(f\leq0\) on \(\operatorname{int} C\).
+By convexity \(C\subseteq\overline{\operatorname{int} C}\), so the same
+inequality holds on \(\overline C\).
+\end{proof}
+
+\begin{lem}
+\label{lem:finite-exact-monoid}
+Let \(A\) be a subset of a finite-rank lattice \(Q'\). If
+\(\mathbb ZA=Q'\) and \(\cone(A)=Q'\otimes_{\mathbb Z}\mathbb R\),
+there is a finite \(S\subseteq A\) with \(\mathbb Z_{\geq0}S=Q'\).
+\end{lem}
+
+\begin{proof}
+Write \(D=\mathbb Z_{\geq0}A\). For each nonzero \(a\in A\), express
+\(-a\) as a nonnegative real combination of elements of \(A\) with as
+few positive coefficients as possible. The vectors with positive
+coefficients are linearly independent, since otherwise one could vary
+the coefficients along a dependence until one becomes zero. In lattice
+coordinates the resulting system has integral entries and a unique
+solution on these columns, so its coefficients are rational. Clearing
+denominators gives \(-m a\in D\) for some integer \(m\geq1\). Hence
+\(-a=(m-1)a+(-m a)\in D\). Thus \(D\) is a group and \(D=\mathbb ZA=Q'\).
+Express both signs of each vector of a lattice basis as sums of elements
+of \(A\). The finitely many elements occurring in these sums form the
+required set \(S\).
+\end{proof}
+
+\begin{thm}
+\label{thm:rank-uniform-entry-trichotomy}
+Let \(N=n+1\geq3\) and let \(V\ne0\) be a simple weight module over
+\(\widehat{\mathfrak{sl}}_N\). With \(I,\Gamma_V,C\) as above, exactly
+one of the following holds.
+\begin{enumerate}
+\item \(I=\varnothing\). Every real-root vector acts locally nilpotently.
+\item \(I\ne\varnothing\) and \(C=E\). There exists a finite
+      \(S\subseteq I\) with \(\mathbb Z_{\geq0}S=Q\), and
+      \(\Supp V=\lambda+Q\) for every \(\lambda\in\Supp V\).
+\item \(I\ne\varnothing\) and \(C\subsetneq E\). The negative polar
+      \[
+        P=C^\circ=\{f\in E^*: f(\gamma)\leq0\text{ for every }\gamma\in I\}
+      \]
+      is nonzero and pointed. For every \(0\ne f\in P\), each real root
+      \(\gamma\) with \(f(\gamma)>0\) belongs to \(F(V)\).
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+The first case follows from Theorem~\ref{lem:real-root-operator-dichotomy}.
+Suppose that \(I\ne\varnothing\). Lemma~\ref{lem:third-vertex-integral-lattice}
+gives \(\mathbb Z I=Q\). If \(C=E\), Lemma~\ref{lem:finite-exact-monoid}
+gives the required finite set \(S\), so \(\Gamma_V=Q\). By
+\eqref{eq:injective-monoid-support}, \(\lambda+Q\subseteq\Supp V\)
+for each \(\lambda\in\Supp V\). The opposite inclusion follows from
+Lemma~\ref{lem:single-root-lattice-coset}.
+
+If \(C\subsetneq E\), Lemma~\ref{lem:proper-nonclosed-cone-separation}
+gives \(P\ne\{0\}\). Every element of \(P\cap(-P)\) vanishes on \(I\),
+hence on \(\mathbb Z I=Q\) and therefore on \(E\). Thus \(P\) is pointed.
+Finally, if \(f\in P\) and a real root \(\gamma\) satisfies \(f(\gamma)>0\),
+then \(\gamma\notin I\), so \(\gamma\in F(V)\) by
+Theorem~\ref{lem:real-root-operator-dichotomy}.
+\end{proof}
+
+In the third case \(P\) constrains the action of the real-root spaces.
+To obtain a half-space containing \(\Supp V\) with boundary through a
+weight of \(V\), we still need a primitive vector. Sections~\ref{sec:nonneutral}
+and \ref{sec:neutral-towers} address this question according to the
+behavior of \(P\) on \(\delta\).
+
+
+\section{The all-real locally nilpotent branch}
+\label{sec:all-real}
+
+Throughout this section, let \(V\) be the fixed nonzero simple weight
+\(\widehat{\mathfrak g}\)-module and let
+\(\lambda _0\in\Supp V\) be the support weight fixed in
+Lemma~\ref{lem:single-root-lattice-coset}, so that
+\(\Supp V\subseteq\lambda _0+Q\).  We assume
+\[
+I(V)=\varnothing .
+\]
+By Theorem~\ref{lem:real-root-operator-dichotomy}, every nonzero real-root
+operator is then pointwise locally nilpotent on \(V\), in both root
+directions.  All finiteness statements below concern the cyclic
+\(\mathfrak{sl}_2\)-module generated by a single vector.  In particular, no
+finite-dimensionality hypothesis is imposed on any ambient weight space.
+
+\subsection{Root strings, integrability, and Weyl invariance}
+
+For a real root \(\gamma=\alpha+m\delta\), choose a standard
+\(\mathfrak{sl}_2\)-triple
+\[
+ e_\gamma\in\widehat{\mathfrak g}_\gamma,
+ \qquad
+ f_\gamma\in\widehat{\mathfrak g}_{-\gamma},
+ \qquad
+ h_\gamma=\alpha^\vee+mc .
+\]
+
+\begin{lem}
+\label{lem:all-real-cyclic-sl2}
+For every real root \(\gamma\), every weight
+\(\mu\in\Supp V\), and every \(0\ne v\in V_\mu\), the cyclic module
+\[
+ U(\mathfrak s_\gamma)v,
+ \qquad
+ \mathfrak s_\gamma
+ =\mathbb C e_\gamma\oplus\mathbb C h_\gamma
+  \oplus\mathbb C f_\gamma\cong\mathfrak{sl}_2,
+\]
+is finite-dimensional.
+\end{lem}
+
+\begin{proof}
+Pointwise local nilpotence gives an integer \(R>0\) such that
+\(e_\gamma^Rv=0\).  For each of the finitely many vectors
+\(e_\gamma^qv\), \(0\le q<R\), choose an integer \(S_q>0\) for which
+\[
+ f_\gamma^{S_q}e_\gamma^qv=0.
+\]
+The PBW theorem expresses the cyclic module as the span of vectors
+\[
+ f_\gamma^a h_\gamma^b e_\gamma^qv .
+\]
+Here it suffices to take \(q<R\) and \(a<S_q\).  Moreover,
+\(e_\gamma^qv\) is an \(h_\gamma\)-weight vector, so the factor
+\(h_\gamma^b\) acts on it by a scalar.  Only finitely many vectors are
+therefore needed to span \(U(\mathfrak s_\gamma)v\).
+
+One may replace the finitely many integers \(S_q\) by their maximum for this
+particular cyclic module.  The argument supplies no exponent uniform in
+\(\gamma\), \(v\), \(\mu\), a weight space, or \(V\).
+\end{proof}
+
+\begin{lem}
+\label{lem:all-real-integral-root-strings}
+Let \(\gamma\) be real and \(\mu\in\Supp V\), and put
+\(m_\gamma=\mu(h_\gamma)\).  Then \(m_\gamma\in\mathbb Z\).  More precisely:
+\begin{enumerate}
+\item if \(m_\gamma\ge0\), then
+\[
+ f_\gamma^r\colon V_\mu\longrightarrow V_{\mu-r\gamma}
+\]
+is injective for every \(0\le r\le m_\gamma\);
+\item if \(m_\gamma\le0\), then
+\[
+ e_\gamma^r\colon V_\mu\longrightarrow V_{\mu+r\gamma}
+\]
+is injective for every \(0\le r\le-m_\gamma\).
+\end{enumerate}
+In particular, \(s_\gamma\mu=\mu-m_\gamma\gamma\) belongs to
+\(\Supp V\).
+\end{lem}
+
+\begin{proof}
+Fix an arbitrary \(0\ne v\in V_\mu\).  By
+Lemma~\ref{lem:all-real-cyclic-sl2}, the module
+\(U(\mathfrak s_\gamma)v\) is finite-dimensional and hence completely
+reducible.  Decompose it as a direct sum of simple
+\(\mathfrak{sl}_2\)-modules \(L(a_\nu)\), and denote by \(v_\nu\) the
+projection of \(v\) to the \(\nu\)-th summand.  Every nonzero \(v_\nu\) has
+the same \(h_\gamma\)-weight \(m_\gamma\).  Since the weights of
+\(L(a_\nu)\) are
+\[
+ a_\nu,a_\nu-2,\ldots,-a_\nu,
+\]
+we obtain \(m_\gamma\in\mathbb Z\).
+
+Suppose first that \(m_\gamma\ge0\), and write
+\(m_\gamma=a_\nu-2j_\nu\) in every summand for which
+\(v_\nu\ne0\).  If \(0\le r\le m_\gamma\), then
+\[
+ j_\nu+r\le \frac{a_\nu+m_\gamma}{2}\le a_\nu,
+\]
+so \(f_\gamma^rv_\nu\ne0\).  The images in distinct simple summands lie in
+a direct sum and cannot cancel.  Thus \(f_\gamma^rv\ne0\).  Since \(v\) was
+an arbitrary nonzero vector of \(V_\mu\), the asserted map on the entire,
+possibly infinite-dimensional, weight space is injective.  The same weight
+string calculation with the raising operator proves the second assertion
+when \(m_\gamma\le0\).  Taking the endpoint \(r=|m_\gamma|\) gives the
+reflected weight \(s_\gamma\mu\).
+\end{proof}
+
+\begin{cor}
+\label{cor:all-real-weyl-invariance}
+The module \(V\) is integrable in the usual pointwise sense.  Its support is
+invariant under the affine Weyl group:
+\[
+ W_{\mathrm{aff}}\Supp V=\Supp V.
+\]
+For every finite part \(p\) of an actual support weight,
+\begin{equation}
+ p_i-p_j\in\mathbb Z\qquad(1\le i,j\le N),
+\label{eq:all-real-finite-integrality}
+\end{equation}
+and the central level
+\begin{equation}
+ k:=\lambda _0(c)=\mu(c)
+   =\sum_{i=0}^{n}\mu(h_i)
+   \in\mathbb Z
+   \qquad(\mu\in\Supp V)
+\label{eq:all-real-integral-level}
+\end{equation}
+is independent of the support weight.
+\end{cor}
+
+\begin{proof}
+The affine Chevalley generators are real-root operators.  The standing
+hypothesis therefore makes \(V\) integrable.  By the preceding root-string
+lemma, every real reflection maps a support weight to a support weight.  Hence
+\(s_\gamma(\Supp V)\subseteq\Supp V\).  Since \(s_\gamma\) is an
+involution, equality holds.  The real reflections generate
+\(W_{\mathrm{aff}}\).
+
+For the mode-zero root \(\varepsilon_i-\varepsilon_j\), the integral
+coroot value in Lemma~\ref{lem:all-real-integral-root-strings} is precisely
+\(p_i-p_j\), proving~\eqref{eq:all-real-finite-integrality}.  Every affine
+simple root is real, so all simple-coroot values \(\mu(h_i)\) are integers.
+In type \(A_n^{(1)}\),
+\[
+ c=h_0+h_1+\cdots+h_n.
+\]
+Finally, every element of \(Q\) vanishes on the central element \(c\).
+Because \(\Supp V\subseteq\lambda _0+Q\), all support weights have the same
+central value, and~\eqref{eq:all-real-integral-level} follows.
+\end{proof}
+
+Start from any supported weight and prescribe a finite part in the same
+lattice coset.  The real-root strings of
+Lemma~\ref{lem:all-real-integral-root-strings} reach every sufficiently
+low degree there at positive level and every sufficiently high degree
+there at negative level
+(Lemmas~\ref{lem:all-real-positive-reachability}
+and~\ref{lem:all-real-negative-reachability}).  Finitely many alcove
+representatives and the affine Weyl degree formula turn one-sided bounds
+at the representatives into a bound on the entire support.  At level zero
+we ask whether the finite projection of the support is bounded.  An
+unbounded projection gives full fibers over an unbounded set of finite
+parts.  Weyl-polytope saturation and the inradius estimate then give full
+fibers over the entire finite lattice coset.  Appendix~\ref{app:all-real-geometry}
+contains the three level calculations.
+
+\subsection{The all-real support alternative}
+
+\begin{prop}
+\label{prop:all-real-support-alternative}
+Let \(V\ne0\) be a simple weight
+\(\widehat{\mathfrak g}\)-module, with no finite-dimensionality assumption
+on its weight spaces, and let
+\(\lambda _0\in\Supp V\) satisfy
+\(\Supp V\subseteq\lambda _0+Q\).  Assume \(I(V)=\varnothing\).  Then exactly
+one of the following alternatives holds:
+\begin{enumerate}
+\item
+\[
+ \Supp V=\lambda _0+Q;
+\]
+\item there are an actual \(\mu\in\Supp V\) and a nonzero
+\(f\in E^*\) such that
+\begin{equation}
+ \Supp V
+ \subseteq\{\mu+q:q\in Q,\ f(q)\le0\}
+ \subseteq\mu+\{e\in E:f(e)\le0\}.
+\label{eq:all-real-final-half-space}
+\end{equation}
+\end{enumerate}
+In the second alternative, the continuous half-space is proper and closed
+in \(\lambda _0+E\).
+\end{prop}
+
+\begin{proof}
+The real-root operator dichotomy turns \(I(V)=\varnothing\) into the
+two-sided pointwise local nilpotence used in this section.  Lemmas
+~\ref{lem:all-real-cyclic-sl2} and
+\ref{lem:all-real-integral-root-strings} give integral strings without
+requiring finite-dimensional ambient weight spaces, and Corollary
+~\ref{cor:all-real-weyl-invariance} gives the integral level
+\(k\in\mathbb Z\) and affine-Weyl invariance.
+
+If \(k>0\), Proposition~\ref{prop:all-real-positive-level} proves the
+asserted alternative.  If \(k<0\), it follows from the direct
+negative-level argument in
+Proposition~\ref{prop:all-real-negative-level}.  If \(k=0\), Proposition
+~\ref{prop:all-real-level-zero} applies.  In every bounded branch the
+functional is nonzero, the extremum is attained at an actual support weight,
+and the resulting continuous half-space is proper and closed.
+
+It remains to prove mutual exclusivity.  Suppose
+\(\Supp V=\lambda _0+Q\) and that
+~\eqref{eq:all-real-final-half-space} also holds.  Since \(Q\) spans \(E\)
+and \(f\ne0\), there is \(q_0\in Q\) with \(f(q_0)\ne0\); after replacing
+\(q_0\) by \(-q_0\), assume \(f(q_0)>0\).  Every
+\(\lambda _0+m q_0\), \(m\in\mathbb Z_{\ge0}\), belongs to the full coset,
+whereas the half-space inclusion would require
+\[
+ f(\lambda _0-\mu)+m f(q_0)\le0
+ \qquad(m\ge0).
+\]
+This fails for all sufficiently large \(m\).  The alternatives are
+therefore mutually exclusive.
+\end{proof}
+
+
+\section{Nonneutral polar functionals}\label{sec:nonneutral}
+
+\begin{setup}\label{setup:nonneutral}
+Let \(V\neq0\) be a simple weight \(\widehat{\mathfrak g}\)-module, and fix an actual weight
+\(\lambda _0\in\Supp V\) such that
+\[
+  \Supp V\subseteq \lambda _0+Q.
+\]
+Let \(I=I(V)\subseteq\Dre\) be the set of real roots whose root spaces act
+injectively on \(V\), and assume
+\[
+  I\neq\varnothing,
+  \qquad \Z I=Q,
+  \qquad C=\cone(I)\subsetneq E.
+\]
+We use the negative polar convention
+\[
+  P=C^\circ
+  =\{f\in E^*:f(\gamma)\leq0\text{ for every }\gamma\in I\}.
+\]
+Assume that \(P\) is nonzero and pointed and that
+\[
+  P\cap\delta^\perp=\{0\}.
+\]
+\end{setup}
+
+The last condition is the nonneutral alternative.  Its first consequence is
+that the polar cone has a canonical orientation along the imaginary
+direction.
+
+\begin{lem}
+\label{lem:nonneutral-common-delta-sign}
+Every \(0\neq f\in P\) satisfies \(f(\delta)\neq0\), and all such values
+have the same sign.
+\end{lem}
+
+\begin{proof}
+The first assertion is exactly
+\(P\cap\delta^\perp=\{0\}\).  Suppose that nonzero
+\(f,g\in P\) satisfy \(f(\delta)>0>g(\delta)\).  Since \(P\) is a
+convex cone,
+\[
+  h=(-g(\delta))f+f(\delta)g\in P,
+  \qquad h(\delta)=0.
+\]
+The nonneutral assumption forces \(h=0\).  Hence \(g\) is a negative
+multiple of \(f\), so both \(f\) and \(-f\) belong to \(P\).  This
+contradicts pointedness.
+\end{proof}
+
+Fix from now on an arbitrary \(0\neq\ell\in P\), and put
+\[
+  \varepsilon=\sgn\ell(\delta),
+  \qquad
+  \delta_\ell=\varepsilon\delta,
+  \qquad
+  a=\ell(\delta_\ell)=|\ell(\delta)|>0.
+\]
+This changes only the generator used to measure affine degree; the
+functional \(\ell\) itself is not replaced by \(-\ell\).
+
+\begin{lem}
+\label{lem:nonneutral-strict-polar-interior}
+The oriented negative loop direction satisfies
+\[
+  -\delta_\ell\in\Int C=\Int\overline C.
+\]
+\end{lem}
+
+\begin{proof}
+We use two elementary facts about convex sets.
+
+\smallskip
+\noindent\textit{Step 1.}
+Let \(K\) be a closed, full-dimensional convex cone.  If \(f(x)<0\) for
+every nonzero \(f\in K^\circ\), then \(x\in\Int K\).
+
+Suppose otherwise.  If \(x\notin K\), strong separation gives a nonzero \(f\)
+with \(f(x)>\sup_{k\in K}f(k)\).  Since \(K\) is a cone, this supremum is
+\(0\), so \(f\in K^\circ\) and \(f(x)>0\).  If \(x\in\partial K\), a supporting
+functional satisfies \(f(k)\leq f(x)\) for all \(k\in K\).  Applying this to
+\(0\) and to the positive multiples of \(x\) gives \(f(x)=0\) and
+\(f(K)\leq0\), so again \(f\in K^\circ\) and \(f(x)=0\).  In both cases the
+strict inequalities fail.
+
+\smallskip
+\noindent\textit{Step 2.}
+If \(D\) is a convex set with nonempty interior, then
+\[
+  \Int D=\Int\overline D.
+\]
+Only \(\Int\overline D\subseteq\Int D\) needs proof.  Let
+\(x\in\Int\overline D\) and choose \(d\in\Int D\).  For \(t<1\) sufficiently
+close to \(1\), the point \(y_t=(x-(1-t)d)/t\) lies in \(\overline D\),
+because \(y_t\to x\) as \(t\to1\); then \(x=(1-t)d+t y_t\).  Choose
+\(\rho>0\) with \(B(d,\rho)\subseteq D\), and approximate \(y_t\) by points
+\(y_n\in D\).  Convexity gives
+\((1-t)B(d,\rho)+t y_n\subseteq D\).  For large \(n\), this set, a ball of
+radius \((1-t)\rho\) about \((1-t)d+t y_n\), contains a ball about \(x\).
+Hence \(x\in\Int D\).
+
+\smallskip
+\noindent\textit{Step 3.}
+Take \(K=\overline C\).  Since \(\Z I=Q\), the cone \(C\) spans \(E\), so
+\(C\) and \(K\) are full-dimensional, and \(K^\circ=C^\circ=P\).  By
+Lemma~\ref{lem:nonneutral-common-delta-sign}, every \(0\neq f\in P\) has
+the same sign on \(\delta\) as \(\ell\), so \(f(-\delta_\ell)<0\) for all
+such \(f\).  Step~1 places \(-\delta_\ell\) in \(\Int K=\Int\overline C\),
+and Step~2 places it in \(\Int C\).
+\end{proof}
+
+\subsection{A finite injective witness and a universal tail}
+
+\begin{lem}
+\label{lem:nonneutral-finite-injective-witness}
+There is a finite subset \(I_0\subseteq I\) such that
+\[
+  -\delta_\ell\in\Int\cone(I_0),
+  \qquad
+  \Z I_0=Q.
+\]
+\end{lem}
+
+\begin{proof}
+Choose a basis \(b_1,\ldots,b_N\) of \(E\).  By
+Lemma~\ref{lem:nonneutral-strict-polar-interior}, there is \(r>0\) such
+that
+\[
+  \conv\{-\delta_\ell\pm rb_j:1\leq j\leq N\}\subseteq C.
+\]
+Each of the \(2N\) displayed vertices is, by the definition of
+\(C=\cone(I)\), a finite nonnegative real combination of elements of
+\(I\).  Let \(I_{\mathrm{int}}\) be the finite union of the roots occurring
+in these expressions.  Its cone contains the displayed full-dimensional
+cross-polytope, and hence contains \(-\delta_\ell\) as an interior point.
+
+Choose an integral basis of the rank-\(N\) lattice \(Q\).  The equality
+\(\Z I=Q\) expresses each basis element as a finite integral combination of
+elements of \(I\).  Let \(I_{\mathrm{gp}}\) be the finite union of the roots
+used in these expressions.  Then \(\Z I_{\mathrm{gp}}=Q\).  Therefore
+\[
+  I_0=I_{\mathrm{int}}\cup I_{\mathrm{gp}}
+\]
+has both asserted properties.
+\end{proof}
+
+Set
+\[
+  \Gamma=\Z_{\geq0}I_0,
+  \qquad
+  K_0=\cone(I_0),
+\]
+where \(\Gamma\) denotes the additive monoid generated by \(I_0\).
+
+\begin{lem}
+\label{lem:nonneutral-affine-semigroup-conductor}
+There is \(\kappa_\Gamma\in\Gamma\) such that
+\[
+  \kappa_\Gamma+(K_0\cap Q)\subseteq\Gamma.
+\]
+\end{lem}
+
+\begin{proof}
+Write \(I_0=\{s_1,\ldots,s_r\}\) and introduce the bounded half-open
+zonotope
+\[
+  \Pi=
+  \left\{\sum_{i=1}^{r}\theta_i s_i:0\leq\theta_i<1\right\},
+  \qquad
+  R_0=\Pi\cap Q.
+\]
+The set \(R_0\) is finite because \(Q\) is discrete and \(\Pi\) is
+bounded.  Given \(x\in K_0\cap Q\), choose
+\(x=\sum_i\lambda_i s_i\) with \(\lambda_i\geq0\), and put
+\[
+  \gamma=\sum_i\lfloor\lambda_i\rfloor s_i\in\Gamma,
+  \qquad
+  u=x-\gamma.
+\]
+Then \(u\in\Pi\), and \(u\in Q\) because \(x,\gamma\in Q\).  Thus
+\(u\in R_0\).  Notice that no rationality assumption on the coefficients
+\(\lambda_i\) is involved.
+
+For each \(u\in R_0\), the equality \(\Z I_0=Q\) supplies an integral
+expression for \(u\).  Splitting its positive and negative coefficients
+gives
+\[
+  u=p_u-q_u,
+  \qquad p_u,q_u\in\Gamma.
+\]
+Define
+\[
+  \kappa_\Gamma=\sum_{u\in R_0}q_u\in\Gamma.
+\]
+If \(x=\gamma+u\) is the decomposition above, then
+\[
+  \kappa_\Gamma+x
+  =p_u+\gamma+
+    \sum_{\substack{u'\in R_0\\u'\neq u}}q_{u'}
+  \in\Gamma.
+\]
+This proves the conductor inclusion in the original lattice \(Q\).
+\end{proof}
+
+\begin{cor}
+\label{cor:nonneutral-universal-tail-cofinality}
+For every \(q\in Q\), there is an integer \(M_0(q)\) such that
+\[
+  q-M\delta_\ell\in\Gamma
+  \qquad\text{for every integer }M\geq M_0(q).
+\]
+\end{cor}
+
+\begin{proof}
+Since \(-\delta_\ell\in\Int K_0\), choose \(\rho>0\) such that
+\[
+  B_E(-\delta_\ell,\rho)\subseteq K_0.
+\]
+Fix \(q\in Q\), and choose \(M_0(q)\geq1\) so large that
+\[
+  \left\|\frac{q-\kappa_\Gamma}{M}\right\|<\rho
+  \qquad(M\geq M_0(q)).
+\]
+For every such integer \(M\),
+\[
+  -\delta_\ell+\frac{q-\kappa_\Gamma}{M}\in K_0.
+\]
+By conicity,
+\[
+  q-\kappa_\Gamma-M\delta_\ell
+  =M\left(-\delta_\ell+\frac{q-\kappa_\Gamma}{M}\right)
+  \in K_0\cap Q.
+\]
+Adding the conductor from
+Lemma~\ref{lem:nonneutral-affine-semigroup-conductor} gives
+\(q-M\delta_\ell\in\Gamma\) for every \(M\geq M_0(q)\), including all
+intermediate integers rather than merely a subsequence.
+\end{proof}
+
+\subsection{The fiber alternative}
+
+Because \(\delta_\ell=\pm\delta\), we also have
+\(Q=Q_0\oplus\Z\delta_\ell\).  For \(p\in Q_0\), define
+\[
+  \Sigma_p
+  =\{r\in\Z:
+    \lambda_0+p+r\delta_\ell\in\Supp V\}.
+\]
+
+\begin{lem}
+\label{lem:nonneutral-unbounded-fiber-full-support}
+If \(\Sigma_p\) is unbounded above for some fixed \(p\in Q_0\), then
+\[
+  \Supp V=\lambda_0+Q.
+\]
+\end{lem}
+
+\begin{proof}
+Fix an arbitrary target
+\(\lambda_0+p'+m\delta_\ell\in\lambda_0+Q\), and set
+\[
+  q=(p'-p)+m\delta_\ell\in Q.
+\]
+By Corollary~\ref{cor:nonneutral-universal-tail-cofinality},
+\(q-r\delta_\ell\in\Gamma\) for every sufficiently large integer \(r\).
+Choose such an \(r\in\Sigma_p\), which is possible because the fixed fiber
+is unbounded above, and write
+\[
+  q-r\delta_\ell=\gamma_1+\cdots+\gamma_s,
+  \qquad \gamma_j\in I_0,
+\]
+with repetitions allowed; the empty sum is allowed when the left-hand side
+is zero.  For each occurrence choose
+\(0\neq x_{\gamma_j}\in\widehat{\mathfrak g}_{\gamma_j}\).  By the definition of \(I\), each
+\(x_{\gamma_j}\) is injective on \(V\).  Their composition in the displayed
+order is therefore injective; no commutativity is required.
+
+Choose
+\(0\neq u\in V_{\lambda_0+p+r\delta_\ell}\).  Then
+\[
+  x_{\gamma_s}\cdots x_{\gamma_1}u\neq0,
+\]
+and its weight is
+\[
+  \lambda_0+p+r\delta_\ell
+  +(q-r\delta_\ell)
+  =\lambda_0+p'+m\delta_\ell.
+\]
+Thus every weight in \(\lambda_0+Q\) occurs.  The reverse inclusion is part
+of Setup~\ref{setup:nonneutral}.
+\end{proof}
+
+For the remainder of the section, assume that the full-support conclusion of
+Lemma~\ref{lem:nonneutral-unbounded-fiber-full-support} does not hold.  Then
+no fiber is unbounded above.  Hence every nonempty \(\Sigma_p\), being a
+subset of \(\Z\), has a maximum.  These are pointwise bounds depending on
+\(p\); no global bound on all fibers is asserted.
+
+\subsection{Positive imaginary root spaces}
+
+\begin{lem}
+\label{lem:nonneutral-positive-imaginary-locally-nilpotent}
+For every \(m>0\), every element of
+\[
+  \widehat{\mathfrak g}_{m\delta_\ell}
+  =\mathfrak h_0\otimes t^{\varepsilon m},
+  \qquad \dim\widehat{\mathfrak g}_{m\delta_\ell}=N-1,
+\]
+acts locally nilpotently on \(V\).
+\end{lem}
+
+\begin{proof}
+Let \(x\in\widehat{\mathfrak g}_{m\delta_\ell}\) be arbitrary; in particular, \(x\) need not
+belong to a previously chosen basis of this root space.  If
+\(u\in V_{\lambda_0+p+r\delta_\ell}\) and \(x^ku\neq0\), root homogeneity
+gives
+\[
+  x^ku\in
+  V_{\lambda_0+p+(r+km)\delta_\ell}.
+\]
+The fiber \(\Sigma_p\) is bounded above, so \(x^ku=0\) for all sufficiently
+large \(k\).  Every vector of a weight module is a finite sum of weight
+vectors.  Taking the maximum of the finitely many required exponents proves
+local nilpotence on every vector.  No finite-dimensionality of a weight space
+is used.
+
+For completeness, the imaginary bracket is
+\[
+  [h\otimes t^r,h'\otimes t^s]
+  =r\,\delta_{r+s,0}(h,h')c.
+\]
+If \(r=\varepsilon m\) and \(s=\varepsilon m'\) with \(m,m'>0\), then
+\(r+s=\varepsilon(m+m')\neq0\).  Thus the positive oriented imaginary
+subalgebra is abelian and produces no central term.
+\end{proof}
+
+Put
+\[
+  \mathfrak n_\ell
+  =\bigoplus_{\substack{\alpha\in\Delta\\\ell(\alpha)>0}}
+   \widehat{\mathfrak g}_\alpha.
+\]
+Every positive real-root summand acts locally nilpotently.  Indeed,
+\(\ell(I)\leq0\), so a real root of positive \(\ell\)-grade is not in
+\(I\), and the real-root dichotomy makes its root operator locally
+nilpotent.  Lemma~\ref{lem:nonneutral-positive-imaginary-locally-nilpotent}
+gives the same conclusion for every element of a positive imaginary-root
+summand.
+
+\subsection{A high-grade annihilator}
+
+Choose a nonempty fiber \(\Sigma_{p_0}\), let
+\[
+  r_0=\max\Sigma_{p_0},
+  \qquad
+  \mu=\lambda_0+p_0+r_0\delta_\ell,
+\]
+and choose an actual nonzero vector \(v\in V_\mu\).  Such a fiber exists
+because \(0\in\Sigma_0\).  For each finite root \(\beta\in\Delta_0\), choose
+an integer upper bound \(U_\beta\) for \(\Sigma_{p_0+\beta}\).  If that
+fiber is empty, choose any integer.  Set \(U_0=r_0\), and choose
+\[
+  T>
+  \max\left(
+    0,
+    \max_{\beta\in\Delta_0\cup\{0\}}
+    \bigl(\ell(\beta)+a(U_\beta-r_0)\bigr)
+  \right).
+\]
+This maximum involves only the \(N(N-1)\) finite root directions and the
+zero finite direction.  Define
+\[
+  \mathfrak J_T
+  =\bigoplus_{\substack{\alpha\in\Delta\\\ell(\alpha)>T}}
+   \widehat{\mathfrak g}_\alpha.
+\]
+
+\begin{lem}
+\label{lem:nonneutral-cutoff-annihilates-top-vector}
+The vector \(v\) chosen above satisfies
+\[
+  \mathfrak J_Tv=0.
+\]
+\end{lem}
+
+\begin{proof}
+Every real affine root has a unique expression
+\(\alpha=\beta+k\delta_\ell\), with
+\(\beta\in\Delta_0\) and \(k\in\Z\).  If \(\ell(\alpha)>T\), then the
+choice of \(T\) gives
+\[
+  \ell(\beta)+ka
+  >\ell(\beta)+a(U_\beta-r_0),
+\]
+and hence \(k>U_\beta-r_0\).  The target of \(\widehat{\mathfrak g}_\alpha v\) has finite
+coordinate \(p_0+\beta\) and oriented degree \(r_0+k>U_\beta\), so it is
+absent from the support.  Therefore the entire real root space
+\(\widehat{\mathfrak g}_\alpha\) kills \(v\).  If the shifted fiber is empty, the same
+conclusion holds independently of the chosen integer \(U_\beta\).
+
+If \(\alpha=m\delta_\ell\) is imaginary and \(\ell(\alpha)>T>0\), then
+\(m>0\).  The target weight has oriented degree
+\(r_0+m>r_0=U_0\) in the same finite fiber, and is again absent.  Thus every
+imaginary summand of \(\mathfrak J_T\) also kills \(v\).
+\end{proof}
+
+\begin{lem}
+\label{lem:nonneutral-cutoff-positive-ideal}
+One has
+\[
+  [\mathfrak n_\ell,\mathfrak J_T]\subseteq\mathfrak J_T.
+\]
+\end{lem}
+
+\begin{proof}
+It is enough to take root-homogeneous elements
+\(x\in\widehat{\mathfrak g}_\alpha\subseteq\mathfrak n_\ell\) and
+\(y\in\widehat{\mathfrak g}_\beta\subseteq\mathfrak J_T\).  Their grades satisfy
+\[
+  \ell(\alpha)>0,
+  \qquad
+  \ell(\beta)>T,
+  \qquad
+  \ell(\alpha+\beta)>T.
+\]
+If \(\alpha+\beta\) is a root, root homogeneity gives
+\([x,y]\in\widehat{\mathfrak g}_{\alpha+\beta}\subseteq\mathfrak J_T\).  This includes
+real--real brackets whose sum is imaginary and all real--imaginary
+brackets.  If the sum is neither a root nor zero, the bracket vanishes.  The
+only possible Cartan or central contribution would come from
+\(\alpha+\beta=0\), including the central collision of opposite loop modes;
+that is impossible because \(\ell(\alpha+\beta)>T>0\).  No bracket of root
+spaces creates a \(d\)-term.  The claimed ideal inclusion follows.
+\end{proof}
+
+\subsection{The finite quotient and homogeneous synchronization}
+
+Set
+\[
+  \overline{\mathfrak n}
+  =\mathfrak n_\ell/\mathfrak J_T.
+\]
+
+\begin{lem}
+\label{lem:nonneutral-positive-quotient-finite-nilpotent}
+The Lie algebra \(\overline{\mathfrak n}\) is finite dimensional and
+nilpotent.
+\end{lem}
+
+\begin{proof}
+Only root spaces of grades in \((0,T]\) survive.  For a fixed finite root
+\(\beta\in\Delta_0\), a real root
+\(\beta+k\delta_\ell\) survives only if
+\[
+  -\frac{\ell(\beta)}{a}
+  <k\leq
+  \frac{T-\ell(\beta)}{a}.
+\]
+This bounded real interval contains only finitely many integers.  There are
+\(N(N-1)\) finite root directions, and every corresponding real root space
+is one-dimensional.  The surviving imaginary roots are
+\(m\delta_\ell\), where \(m>0\) and \(ma\leq T\); there are finitely many,
+and each root space has dimension \(N-1\).  Thus
+\(\overline{\mathfrak n}\) is finite dimensional.  This count does not
+assume that \(\ell(Q)\) is discrete or that \(\ell\) is rational.
+
+The quotient inherits its positive real \(\ell\)-grading.  If it is zero,
+there is nothing to prove.  Otherwise, the finite set of grades that actually
+occur has a minimum \(d_{\min}>0\).  Every nonzero iterated bracket of length
+\(r\) has grade at least \(rd_{\min}\).  Once \(rd_{\min}>T\), it belongs to
+\(\mathfrak J_T\) and vanishes in the quotient.  A zero-root Cartan or
+central exception cannot occur because the sum of positive grades is
+positive.  Hence the lower central series terminates.
+\end{proof}
+
+\begin{lem}
+\label{lem:nonneutral-root-homogeneous-ideal-flag}
+There is a basis \(\bar x_1,\ldots,\bar x_s\) of
+\(\overline{\mathfrak n}\), each vector lying in the image of a single
+affine root space, such that their \(\ell\)-grades are nonincreasing and
+every initial span
+\[
+  \overline{\mathfrak n}_i
+  =\Span\{\bar x_1,\ldots,\bar x_i\}
+\]
+is an ideal of \(\overline{\mathfrak n}\).
+\end{lem}
+
+\begin{proof}
+Choose a basis separately in the image of each surviving affine root space,
+and order the union by nonincreasing \(\ell\)-grade, with arbitrary order
+inside a tied grade.  The separate root-space choice is essential: equality
+of grades need not imply equality of roots.
+
+Let a vector already lying in an initial span have grade \(d\), and let
+\(y\) be any positive-grade root-homogeneous element of the quotient.  If
+their bracket is nonzero, it has grade \(d+\ell(y)>d\).  Hence it lies in a
+strictly earlier grade block, or it has grade greater than \(T\) and is zero
+in the quotient.  The same conclusion holds when the initial span cuts
+through a tied-grade block, because the bracket has strictly larger grade.
+Linearity now proves that every initial span is an ideal.
+\end{proof}
+
+\begin{lem}
+\label{lem:nonneutral-synchronization-primitive-vector}
+There are an actual weight \(\mu'\in\Supp V\) and a nonzero vector
+\(w\in V_{\mu'}\) such that
+\[
+  \mathfrak n_\ell w=0.
+\]
+\end{lem}
+
+\begin{proof}
+Let
+\[
+  W=\Ann_V(\mathfrak J_T)
+  =\{u\in V:\mathfrak J_Tu=0\}.
+\]
+Lemma~\ref{lem:nonneutral-cutoff-annihilates-top-vector} gives
+\(0\neq v\in W\).  Moreover, \(W\) is stable under
+\(\mathfrak n_\ell\).  Indeed, if
+\(j\in\mathfrak J_T\), \(x\in\mathfrak n_\ell\), and \(u\in W\), then
+Lemma~\ref{lem:nonneutral-cutoff-positive-ideal} gives
+\[
+  j(xu)=x(ju)+[j,x]u=0.
+\]
+
+Choose the basis of
+Lemma~\ref{lem:nonneutral-root-homogeneous-ideal-flag}, and lift each
+\(\bar x_i\) to an element \(x_i\) lying in a single surviving affine root
+space.  Every \(x_i\) acts locally nilpotently on \(V\): this follows from
+the real-root dichotomy for a positive real lift and from
+Lemma~\ref{lem:nonneutral-positive-imaginary-locally-nilpotent} for a
+positive imaginary lift.
+
+Start with the nonzero weight vector \(w_0=v\).  For \(i\geq1\), put
+\[
+  K_{i-1}
+  =W\cap\bigcap_{j<i}\ker x_j.
+\]
+Suppose inductively that \(0\neq w_{i-1}\in K_{i-1}\) is a weight vector.
+Initial-span ideality gives
+\[
+  [x_j,x_i]
+  \in\Span\{x_1,\ldots,x_{i-1}\}+\mathfrak J_T
+  \qquad(j<i).
+\]
+For \(u\in K_{i-1}\), the right-hand side kills \(u\), and therefore
+\[
+  x_jx_i u=x_ix_j u+[x_j,x_i]u=0
+  \qquad(j<i).
+\]
+The \(\mathfrak n_\ell\)-stability of \(W\) also gives \(x_i u\in W\).
+Thus \(x_iK_{i-1}\subseteq K_{i-1}\), so every power of \(x_i\) preserves
+all earlier annihilators.
+
+Since \(x_i\) is locally nilpotent, there is a largest \(r_i\geq0\) such
+that
+\[
+  w_i=x_i^{r_i}w_{i-1}\neq0.
+\]
+Then \(x_iw_i=0\), every \(x_j\) with \(j<i\) still kills \(w_i\), and
+\(w_i\in W\).  Because \(x_i\) is affine-root-homogeneous, the nonzero
+vector \(w_i\) lies in a single weight space.  This completes the induction.
+
+At the end, \(w=w_s\) is nonzero, is an actual weight vector, and is killed
+by \(\mathfrak J_T\) and by all the lifts \(x_i\).  Those spaces together
+span \(\mathfrak n_\ell\), so \(\mathfrak n_\ell w=0\).  If the quotient
+\(\overline{\mathfrak n}\) is zero, the same conclusion holds directly with
+\(w=v\).
+\end{proof}
+
+\begin{prop}
+\label{prop:nonneutral-full-or-primitive}
+Under Setup~\ref{setup:nonneutral}, for every \(0\neq\ell\in P\), with
+\(\delta_\ell=\sgn(\ell(\delta))\delta\), exactly one of the following
+alternatives holds:
+\begin{enumerate}
+\item
+  \(\Supp V=\lambda_0+Q\);
+\item
+  there are an actual \(\mu\in\Supp V\) and a nonzero vector
+  \(w\in V_\mu\) such that
+  \[
+    \mathfrak n_\ell w=0,
+    \qquad
+    \mathfrak n_\ell
+    =\bigoplus_{\substack{\alpha\in\Delta\\\ell(\alpha)>0}}
+      \widehat{\mathfrak g}_\alpha.
+  \]
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+If one oriented fiber is unbounded above,
+Lemma~\ref{lem:nonneutral-unbounded-fiber-full-support} gives the first
+alternative.  Otherwise every fiber is bounded above, and
+Lemmas~\ref{lem:nonneutral-positive-imaginary-locally-nilpotent}--
+\ref{lem:nonneutral-synchronization-primitive-vector} give an actual nonzero
+weight vector killed by all of \(\mathfrak n_\ell\).  To see that the two
+conclusions are disjoint, suppose such a vector has weight \(\mu\).
+The PBW argument of Theorem~\ref{thm:principal-pbw-half-space-exit} gives
+\(\ell(\lambda-\mu)\le0\) for every \(\lambda\in\Supp V\).  In particular
+\(V_{\mu+\delta_\ell}=0\), since \(\ell(\delta_\ell)>0\), whereas full
+support would contain \(\mu+\delta_\ell\).
+\end{proof}
+
+
+\section{Neutral polar towers and projected support holes}\label{sec:neutral-towers}
+
+We now treat the neutral part of the proper-polar branch.  The principal
+point of this section is that one strictly negative injective root forces a
+complete pair of oppositely colored loop towers.  Those towers first force
+every polar functional to be neutral and then move any missing weight to a
+missing entire \(\delta\)-fiber.  An adjacent supported class supplies
+the initial weight for a forest whose terminal vector is primitive for a
+two-block parabolic.
+
+\begin{setup}\label{setup:neutral-polar}
+Let \(V\ne0\) be a simple weight \(\widehat{\mathfrak g}\)-module, and let
+\(\lambda _0\in\Supp V\) be chosen so that
+\[
+  \Supp V\subseteq\lambda _0+Q.
+\]
+Assume
+\[
+  \Supp V\subsetneq\lambda _0+Q,
+  \qquad
+  I(V)\ne\varnothing,
+  \qquad
+  \Z I(V)=Q.
+\]
+Put
+\[
+  C=\cone_{\R_{\geq0}} I(V)\subsetneq E,
+  \qquad
+  P=C^\circ
+  =\{p\in E^*:p(x)\leq0\text{ for every }x\in C\},
+\]
+and assume that
+\[
+  0\ne\ell\in P\cap\delta^\perp.
+\]
+Thus \(\ell(\gamma)\leq0\) for every \(\gamma\in I(V)\), while
+\(\ell(\delta)=0\).  We retain the real-root dichotomy and the color law
+for affine real roots established in
+Subsection~\ref{subsec:actual-affine-a2}.
+\end{setup}
+
+\subsection{Pointwise affine Weyl conjugation}
+
+The Weyl operator used below is defined by pointwise finite exponential
+series.  No nilpotence exponent uniform in \(V\) is needed.
+
+\begin{lem}\label{lem:pointwise-affine-weyl-conjugation}
+Let \(\alpha=\varepsilon_i-\varepsilon_j\) be a finite root, let
+\(k\in\Z\), and set \(\beta=\alpha-k\delta\).  Choose
+\[
+  x_\beta=E_{ij}t^{-k},
+  \qquad
+  x_{-\beta}=E_{ji}t^k,
+  \qquad
+  [x_\beta,x_{-\beta}]=\beta^\vee.
+\]
+If \(\beta,-\beta\in F(V)\), then
+\[
+  R_\beta
+  =\exp(x_\beta)\exp(-x_{-\beta})\exp(x_\beta)
+\]
+is a well-defined invertible linear map on \(V\).  For every real root
+\(\eta\) and every nonzero
+\(x_\eta\in\widehat{\mathfrak g}_\eta\), there is a scalar
+\(a_{\beta,\eta}\in\C^\times\) such that
+\[
+  R_\beta x_\eta R_\beta^{-1}
+  =a_{\beta,\eta}x_{s_\beta\eta}.
+\]
+Consequently,
+\[
+  \eta\in I(V)
+  \quad\Longleftrightarrow\quad
+  s_\beta\eta\in I(V).
+\]
+\end{lem}
+
+\begin{proof}
+For matrix currents the affine bracket is
+\begin{align}
+ [E_{ij}t^r,E_{kl}t^s]
+ &={\delta}_{jk}E_{il}t^{r+s}
+   -{\delta}_{li}E_{kj}t^{r+s} \notag\\
+ &\quad
+   +r{\delta}_{r+s,0}{\delta}_{jk}{\delta}_{li}c.
+\label{eq:neutral-matrix-current-bracket}
+\end{align}
+Writing \(e=x_\beta\) and \(f=x_{-\beta}\), this gives
+\[
+  [e,f]=E_{ii}-E_{jj}-kc=\alpha^\vee-kc=\beta^\vee,
+\]
+and
+\[
+  [\beta^\vee,e]=2e,
+  \qquad
+  [\beta^\vee,f]=-2f.
+\]
+Thus \((e,f,\beta^\vee)\) is the affine
+\(\mathfrak{sl}_2\)-triple attached to \(\beta\).  In particular, the
+central term is part of the affine coroot.
+
+Since \(\beta,-\beta\in F(V)\), the operators \(e\) and \(f\) are
+pointwise locally nilpotent.  Hence, for each fixed \(u\in V\), every series
+\[
+  \exp(\pm e)u
+  =\sum_{q\geq0}\frac{{(\pm e)}^q}{q!}u,
+  \qquad
+  \exp(\pm f)u
+  =\sum_{q\geq0}\frac{{(\pm f)}^q}{q!}u
+\]
+has only finitely many nonzero terms.  After one exponential has been
+applied, its value is a finite sum of vectors, so pointwise local nilpotence
+makes the next exponential finite on each of those summands.  The product
+defining \(R_\beta\) is therefore defined on every vector.  Finite
+polynomial multiplication on each vector gives
+\begin{align*}
+  \exp(e)\exp(-e)=\exp(-e)\exp(e)=\operatorname{id}_V,
+  \\
+  \exp(f)\exp(-f)=\exp(-f)\exp(f)=\operatorname{id}_V,
+\end{align*}
+and consequently
+\[
+  R_\beta^{-1}
+  =\exp(-e)\exp(f)\exp(-e).
+\]
+
+The adjoint operators \(\ad e\) and \(\ad f\) are locally nilpotent on
+\(\widehat{\mathfrak g}\).  Indeed,
+Equation~\eqref{eq:neutral-matrix-current-bracket} reduces repeated
+commutation of a matrix current to a finite root string in
+\(\mathfrak{sl}_N\); a central term, once produced, commutes with everything.
+The elements \(c\) and \(d\) cause no exception: \(c\) is killed at once,
+whereas the first commutator with \(d\) is a scalar multiple of the same
+root vector and the next commutator vanishes.  For
+\(z\in\widehat{\mathfrak g}\), the identity
+\[
+  e^q z
+  =\sum_{a=0}^q\binom qa{(\ad e)}^a(z)e^{q-a}
+\]
+may therefore be summed on each fixed vector using finite sums only.  It
+yields
+\[
+  \exp(e)z\exp(-e)=\exp(\!\ad e)(z),
+\]
+and the same argument applies to \(f\).  Thus conjugation by \(R_\beta\)
+implements the Lie algebra automorphism
+\[
+  \vartheta_\beta
+  =\exp(\!\ad e)\exp(-\ad f)\exp(\!\ad e).
+\]
+
+We record its action on the full affine Cartan.  For
+\(h\in\widehat{\mathfrak h}\), put \(a=\beta(h)\).  The
+\(\mathfrak{sl}_2\)-relations give
+\[
+  \exp(\!\ad e)h=h-ae,
+  \qquad
+  \exp(-\ad f)h=h-af,
+\]
+as well as
+\[
+  \exp(-\ad f)e=e+\beta^\vee-f,
+  \qquad
+  \exp(\!\ad e)\beta^\vee=\beta^\vee-2e.
+\]
+Applying the three factors successively, the \(e\)- and \(f\)-terms cancel,
+and one obtains
+\[
+  \vartheta_\beta(h)
+  =h-\beta(h)\beta^\vee
+  =s_\beta h.
+\]
+This calculation includes both \(c\) and \(d\).
+
+If \(z_\eta\in\widehat{\mathfrak g}_\eta\), then for every
+\(h\in\widehat{\mathfrak h}\),
+\begin{align*}
+ [h,\vartheta_\beta(z_\eta)]
+ &=\vartheta_\beta
+   ([\vartheta_\beta^{-1}(h),z_\eta]) \\
+ &=\eta(s_\beta h)\vartheta_\beta(z_\eta)
+  =(s_\beta\eta)(h)\vartheta_\beta(z_\eta).
+\end{align*}
+Hence
+\[
+  \vartheta_\beta(\widehat{\mathfrak g}_\eta)
+  =\widehat{\mathfrak g}_{s_\beta\eta}.
+\]
+Both spaces are one-dimensional, so a nonzero root vector is carried to a
+nonzero scalar multiple of a root vector.  Similarity by the invertible map
+\(R_\beta\), and multiplication by a nonzero scalar, preserve injectivity.
+This proves the asserted equivalence.
+\end{proof}
+
+For later computations, if \(\gamma=-\alpha+m\delta\), then every affine
+root vanishes on \(c\) and \(\delta(\alpha^\vee)=0\).  Therefore
+\begin{equation}
+  \langle-\alpha+m\delta,\beta^\vee\rangle
+  =(-\alpha+m\delta)(\alpha^\vee-kc)=-2,
+\label{eq:neutral-affine-pairing}
+\end{equation}
+and hence
+\begin{equation}
+  s_\beta(-\alpha+m\delta)
+  =\alpha+(m-2k)\delta.
+\label{eq:neutral-affine-reflection}
+\end{equation}
+
+\begin{cor}\label{cor:opposite-pair-weyl-invariance}
+\par\noindent
+Under the hypotheses of
+Lemma~\ref{lem:pointwise-affine-weyl-conjugation},
+\[
+  s_\beta I(V)=I(V),
+  \qquad
+  s_\beta C=C,
+  \qquad
+  s_\beta P=P.
+\]
+Moreover, \(R_\beta\) maps every weight space \(V_\xi\) isomorphically onto
+\(V_{s_\beta\xi}\).  In particular, \(\Supp V\) is
+\(s_\beta\)-invariant.
+\end{cor}
+
+\begin{proof}
+The lemma preserves injectivity in both directions, and \(s_\beta\) is an
+involution; hence \(s_\beta I(V)=I(V)\).  Taking nonnegative real cones gives
+\(s_\beta C=C\).  Under the contragredient action
+\[
+  (s_\beta p)(q)=p(s_\beta^{-1}q),
+\]
+this cone equality gives \(s_\beta P=P\).
+
+For \(v\in V_\xi\) and \(h\in\widehat{\mathfrak h}\), the Cartan
+calculation in the lemma gives
+\[
+  hR_\beta v
+  =R_\beta(s_\beta h)v
+  =\xi(s_\beta h)R_\beta v
+  =(s_\beta\xi)(h)R_\beta v.
+\]
+Thus \(R_\beta V_\xi\subseteq V_{s_\beta\xi}\).  Applying the same argument
+to \(R_\beta^{-1}\) gives equality and the asserted isomorphism.
+\end{proof}
+
+\subsection{A strictly negative direction and complete opposite towers}
+
+\begin{lem}\label{lem:strict-negative-injective-root}
+There are a finite root \(\alpha\) and an integer \(m\) such that
+\[
+  \ell(\alpha)>0,
+  \qquad
+  -\alpha+m\delta\in I(V).
+\]
+\end{lem}
+
+\begin{proof}
+Since \(\ell\in P\), we have \(\ell(\gamma)\le0\) for every
+\(\gamma\in I(V)\).  Equality for every such \(\gamma\) would force
+\(\ell=0\) on \(E\), since \(\mathbb ZI(V)=Q\).  Choose
+\(\gamma=-\alpha+m\delta\in I(V)\) with \(\ell(\gamma)<0\).
+Then \(\ell(\alpha)=-\ell(\gamma)>0\) because \(\ell(\delta)=0\).
+\end{proof}
+
+\begin{thm}\label{thm:complete-opposite-towers}
+For the finite root \(\alpha\) furnished by
+Lemma~\ref{lem:strict-negative-injective-root},
+\[
+  \alpha+r\delta\in F(V),
+  \qquad
+  -\alpha+r\delta\in I(V)
+  \qquad(r\in\Z).
+\]
+\end{thm}
+
+\begin{proof}
+Neutrality of \(\ell\) gives
+\[
+  \ell(\alpha+r\delta)=\ell(\alpha)>0
+  \qquad(r\in\Z).
+\]
+The polar inequality excludes these roots from \(I(V)\).  The real-root
+dichotomy therefore gives
+\begin{equation}
+  \alpha+r\delta\in F(V)
+  \qquad(r\in\Z).
+\label{eq:neutral-positive-tower}
+\end{equation}
+
+Let \(m\) be such that \(-\alpha+m\delta\in I(V)\), and fix
+\(k\in\Z\).  Suppose that
+\begin{equation}
+  -\alpha+k\delta\in F(V).
+\label{eq:neutral-opposite-assumption}
+\end{equation}
+If \(k=m\), this directly contradicts the chosen injective root.  Assume
+\(k\ne m\) and put \(\beta=\alpha-k\delta\).  Then
+Equation~\eqref{eq:neutral-positive-tower} and
+Equation~\eqref{eq:neutral-opposite-assumption} give
+\[
+  \beta,-\beta\in F(V).
+\]
+Lemma~\ref{lem:pointwise-affine-weyl-conjugation} applies.  The affine coroot
+and reflection calculations in Equations~\eqref{eq:neutral-affine-pairing}
+and~\eqref{eq:neutral-affine-reflection} give
+\[
+  s_\beta(-\alpha+m\delta)=\alpha+(m-2k)\delta.
+\]
+Since Weyl conjugation preserves injectivity, the left-hand root being
+injective forces
+\[
+  \alpha+(m-2k)\delta\in I(V).
+\]
+This contradicts Equation~\eqref{eq:neutral-positive-tower}.  Hence
+\(-\alpha+k\delta\notin F(V)\) for every \(k\), and the real-root dichotomy
+places every member of the opposite tower in \(I(V)\).
+\end{proof}
+
+\begin{thm}\label{thm:whole-polar-neutrality}
+The entire negative polar is neutral:
+\[
+  0\ne P\subseteq\delta^\perp.
+\]
+Consequently the proper-polar case has no mixed neutral and nonneutral
+subcase: either \(P\cap\delta^\perp=\{0\}\), or every element of
+\(P\) vanishes on \(\delta\).
+\end{thm}
+
+\begin{proof}
+The chosen functional \(0\ne\ell\in P\) shows that \(P\ne\{0\}\).
+Let \(p\in P\).  By
+Theorem~\ref{thm:complete-opposite-towers},
+\[
+  -\alpha+r\delta\in I(V)
+  \qquad(r\in\Z).
+\]
+The defining polar inequalities imply
+\begin{equation}
+  -p(\alpha)+rp(\delta)\leq0
+  \qquad(r\in\Z).
+\label{eq:whole-polar-neutrality}
+\end{equation}
+If \(p(\delta)>0\), Equation~\eqref{eq:whole-polar-neutrality} fails for all
+sufficiently large positive \(r\).  If \(p(\delta)<0\), it fails for all
+sufficiently large negative \(r\).  Therefore \(p(\delta)=0\).  Since
+\(p\in P\) was arbitrary, \(P\subseteq\delta^\perp\).
+
+If \(P\cap\delta^\perp\ne\{0\}\), one may choose a nonzero element of
+that intersection as the initial neutral functional and repeat the preceding
+argument.  It follows that the whole polar is neutral.  Otherwise the stated
+nonneutral alternative holds.
+\end{proof}
+
+\subsection{Hole propagation and projected first absence}
+
+We next use the nondensity assumption in
+Setup~\ref{setup:neutral-polar}.  A \emph{support hole} is a weight
+\[
+  \mu\in(\lambda_0+Q)\setminus\Supp V;
+\]
+equivalently, \(V_\mu=0\).  In particular, a support hole does not supply a
+vector to which a root operator could be applied.
+
+\begin{lem}\label{lem:correct-hole-propagation}
+Let \(\mu\in(\lambda_0+Q)\setminus\Supp V\).  For the root \(\alpha\) of
+Theorem~\ref{thm:complete-opposite-towers},
+\[
+  \mu+k\alpha+r\delta\notin\Supp V
+  \qquad(k\geq1,\ r\in\Z).
+\]
+\end{lem}
+
+\begin{proof}
+Suppose, to the contrary, that for some \(k\geq1\) and \(r\in\Z\) there is
+an actual nonzero vector
+\[
+  0\ne w_0\in V_{\mu+k\alpha+r\delta}.
+\]
+Choose integers \(n_1,\ldots,n_k\) with
+\[
+  n_1+\cdots+n_k=-r;
+\]
+for instance, take \(n_1=-r\) and \(n_2=\cdots=n_k=0\).  For each \(a\),
+choose a nonzero
+\[
+  x_a\in
+  \widehat{\mathfrak g}_{-\alpha+n_a\delta}.
+\]
+Every root \(-\alpha+n_a\delta\) belongs to \(I(V)\) by
+Theorem~\ref{thm:complete-opposite-towers}, so each \(x_a\) is globally
+injective.  Define successively
+\[
+  w_a=x_a w_{a-1}
+  \qquad(1\leq a\leq k).
+\]
+Injectivity gives \(w_a\ne0\) at every step, and the root grading gives
+\[
+  w_a\in
+  V_{\mu+(k-a)\alpha+
+      \left(r+\sum_{b=1}^a n_b\right)\delta}.
+\]
+At \(a=k\), the chosen sum of the \(n_a\) yields
+\[
+  0\ne w_k\in V_\mu,
+\]
+contradicting \(V_\mu=0\).  The operators need not commute: each injective
+operator is applied only to the nonzero vector produced at the preceding
+step.
+\end{proof}
+
+Let
+\[
+  \pi\colon\lambda_0+Q\longrightarrow
+  (\lambda_0+Q)/\Z\delta,
+  \qquad
+  \overline S=\pi(\Supp V).
+\]
+
+\begin{thm}\label{thm:projected-first-absence-loop-string}
+The projected support \(\overline S\) is a nonempty proper subset of
+\((\lambda_0+Q)/\Z\delta\).  Moreover, there are an actual support weight
+\(\nu\in\Supp V\), a finite root \(\beta\), and an actual vector
+\(0\ne v\in V_\nu\) such that
+\[
+  V_{\nu+\beta+r\delta}=0
+  \qquad(r\in\Z),
+\]
+and hence
+\[
+  \widehat{\mathfrak g}_{\beta+r\delta}v=0
+  \qquad(r\in\Z).
+\]
+Every root \(\beta+r\delta\) belongs to \(F(V)\).
+\end{thm}
+
+\begin{proof}
+Choose a support hole
+\[
+  \mu\in(\lambda_0+Q)\setminus\Supp V.
+\]
+Lemma~\ref{lem:correct-hole-propagation}, with \(k=1\), gives
+\[
+  \mu+\alpha+r\delta\notin\Supp V
+  \qquad(r\in\Z).
+\]
+Thus the entire \(\delta\)-fiber over
+\[
+  \overline\tau=\pi(\mu+\alpha)
+\]
+is absent, and \(\overline\tau\notin\overline S\).  On the other hand,
+\(\pi(\lambda_0)\in\overline S\), so \(\overline S\) is nonempty and
+proper.
+
+Choose any \(\overline\sigma\in\overline S\).  The quotient affine lattice
+is
+\[
+  (\lambda_0+Q)/\Z\delta
+  \cong\pi(\lambda_0)+Q_0.
+\]
+Write the difference
+\(\overline\tau-\overline\sigma\in Q_0\) in the simple-root basis
+\[
+  \alpha_i^{(0)}=\varepsilon_i-\varepsilon_{i+1},
+  \qquad 1\leq i<N.
+\]
+Replacing an integer coefficient by the corresponding number of copies of
+\(\alpha_i^{(0)}\) or \(-\alpha_i^{(0)}\) produces a finite list of finite
+roots \(\beta_1,\ldots,\beta_L\), with \(L\geq1\), such that
+\[
+  \overline\tau-\overline\sigma
+  =\beta_1+\cdots+\beta_L.
+\]
+Set
+\[
+  \overline\sigma_j
+  =\overline\sigma+\sum_{a=1}^j\beta_a
+  \qquad(0\leq j\leq L).
+\]
+The initial class belongs to \(\overline S\), whereas the final class
+\(\overline\tau\) does not.  Hence there is a first index \(j_0\geq1\)
+such that
+\[
+  \overline\sigma_{j_0-1}\in\overline S,
+  \qquad
+  \overline\sigma_{j_0}\notin\overline S.
+\]
+
+By the definition of projected support, choose an actual lift
+\[
+  \nu\in\Supp V,
+  \qquad
+  \pi(\nu)=\overline\sigma_{j_0-1},
+\]
+and then choose \(0\ne v\in V_\nu\).  Put \(\beta=\beta_{j_0}\).  For every
+\(r\in\Z\),
+\[
+  \pi(\nu+\beta+r\delta)
+  =\overline\sigma_{j_0}\notin\overline S.
+\]
+If \(V_{\nu+\beta+r\delta}\ne0\) for even one \(r\), its weight would
+belong to \(\Supp V\) and its projected class would belong to
+\(\overline S\), a contradiction.  Therefore
+\[
+  V_{\nu+\beta+r\delta}=0
+  \qquad(r\in\Z).
+\]
+The root grading now gives, for the same actual vector \(v\),
+\[
+  \widehat{\mathfrak g}_{\beta+r\delta}v
+  \subseteq V_{\nu+\beta+r\delta}=0
+  \qquad(r\in\Z).
+\]
+Finally, a nonzero vector in each one-dimensional real-root space kills the
+nonzero vector \(v\), so it is not injective.  The real-root dichotomy places
+every \(\beta+r\delta\) in \(F(V)\).
+\end{proof}
+
+\begin{rem}
+The hole \(V_\mu=0\) used in
+Lemma~\ref{lem:correct-hole-propagation} contains no vector.  That lemma
+propagates zero weight spaces by applying injective root operators to a
+hypothetical vector at a supported target, never to the hole itself.  In
+Theorem~\ref{thm:projected-first-absence-loop-string}, the predecessor of the
+first absent projected class is lifted to an actual support weight \(\nu\).
+Only then does root grading turn the missing target cylinder into the
+annihilator statement
+\(\widehat{\mathfrak g}_{\beta+r\delta}v=0\) for a fixed
+\(0\ne v\in V_\nu\).  Corollary~\ref{cor:neutral-single-fiber-cut}
+uses the vanishing of the entire target fiber to obtain a vector primitive
+for a two-block parabolic.
+\end{rem}
+
+\subsection{A primitive vector from a single missing fiber}
+
+\begin{cor}\label{cor:neutral-single-fiber-cut}
+Under Setup~\ref{setup:neutral-polar}, there are a partition
+\([N]=S\sqcup T\) with \(S,T\ne\varnothing\), a weight
+\(\mu\in\Supp V\), and a vector \(0\ne w\in V_\mu\) such that
+\[
+ (E_{st}t^m)w=0 \qquad(s\in S,\ t\in T,\ m\in\mathbb Z).
+\]
+Such a vector can be obtained in at most \(N-2\) forest steps.
+\end{cor}
+
+\begin{proof}
+Write the root of Theorem~\ref{thm:projected-first-absence-loop-string}
+as \(\varepsilon_i-\varepsilon_j\), and choose \(0\ne u\in V_\nu\) at its
+supported predecessor.  Take \(A=\{i\}\), \(D=\{j\}\), and
+\(K=[N]\setminus\{i,j\}\).  The theorem gives
+\(V_{\nu+\varepsilon_i-\varepsilon_j+m\delta}=0\) for every integer \(m\),
+which is precisely the rectangle hypothesis~\eqref{eq:forest-rectangle-hypothesis}.
+Theorems~\ref{thm:forest-annihilation} and~\ref{thm:forest-termination}
+therefore give the displayed annihilation after at most \(|K|=N-2\) steps.
+Every step applies a homogeneous root vector with nonzero image, so the
+terminal vector is a nonzero weight vector.  Lemma~\ref{lem:forest-cut-parabolic}
+identifies the crossing root spaces with the positive nilradical of the
+cut parabolic.
+\end{proof}
+
+\subsection{Fixed-cylinder propagation}
+
+The following form isolates the propagation argument needed in the neutral
+block analysis.  Its injectivity hypothesis will be supplied there by the
+strict neutral coloring.
+
+\begin{lem}\label{lem:neutral-fixed-cylinder-propagation}\label{lem:fixed-cylinder-propagation}
+Let \(\nu\in\Supp V\), and let \(\gamma\) and \(\theta\) be finite roots
+such that \(\gamma+\theta\) is again a finite root.  Assume
+\[
+  V_{\nu+\gamma+r\delta}=0
+  \qquad(r\in\Z),
+  \qquad
+  -\theta\in I(V).
+\]
+Then
+\[
+  V_{\nu+\gamma+\theta+r\delta}=0
+  \qquad(r\in\Z).
+\]
+Consequently every \(0\ne v\in V_\nu\) is killed by the full loop string
+\[
+  \widehat{\mathfrak g}_{\gamma+\theta+r\delta}v=0
+  \qquad(r\in\Z).
+\]
+\end{lem}
+
+\begin{proof}
+Fix \(r\in\Z\).  If there were a nonzero vector
+\[
+  0\ne w\in V_{\nu+\gamma+\theta+r\delta},
+\]
+choose a nonzero mode-zero root vector
+\[
+  x_{-\theta}\in\widehat{\mathfrak g}_{-\theta}.
+\]
+The hypothesis \(-\theta\in I(V)\) makes \(x_{-\theta}\) injective, so
+\[
+  0\ne x_{-\theta}w
+  \in V_{\nu+\gamma+r\delta}=0,
+\]
+a contradiction.  Since \(r\) was arbitrary, the entire target cylinder is
+absent.  For \(v\in V_\nu\), root grading then gives
+\[
+  \widehat{\mathfrak g}_{\gamma+\theta+r\delta}v
+  \subseteq V_{\nu+\gamma+\theta+r\delta}=0
+\]
+for every \(r\).  Throughout the argument the base weight \(\nu\) and the
+mode \(r\) remain fixed; the injective operator is applied to the
+hypothetical vector in the new target space, not to the known zero space.
+\end{proof}
+
+
+\section{Neutral block quotients and rooted-forest closure}
+\label{sec:neutral-forest}
+
+Corollary~\ref{cor:neutral-single-fiber-cut} gives a primitive vector in
+at most \(N-2\) forest steps.  We refine that bound using the projection
+of the support to a block quotient.  A missing block class gives a cut
+immediately.  If every block class occurs, the initial rectangle can be
+enlarged and at most \(N-3\) steps remain.
+
+We retain the assumptions of the nondense neutral branch.  The entry trichotomy gives
+\(\mathbb Z I(V)=Q\) and a nonzero pointed polar cone
+\(P=C^\circ\),
+Theorem~\ref{thm:whole-polar-neutrality} gives
+\(P\subseteq\delta^\perp\), and
+Theorem~\ref{thm:projected-first-absence-loop-string} shows that the support
+modulo \(\mathbb Z\delta\) is proper.  We shall also use the affine Weyl
+invariance supplied by
+Corollary~\ref{cor:opposite-pair-weyl-invariance}.  These conclusions remain
+in force throughout this section.
+
+For distinct \(i,j\in[N]\) and \(m\in\mathbb Z\), write
+\[
+  x_{ij}(m)=E_{ij}t^m
+  \in\widehat{\mathfrak g}_{\varepsilon_i-\varepsilon_j+m\delta}.
+\]
+
+\subsection{Weyl averaging and strict block coloring}
+
+Define the finite integrable root set
+\[
+  \Phi_{\mathrm{int}}
+  =\left\{\alpha\in\Delta_0:
+    \alpha+k\delta,-\alpha-k\delta\in F(V)
+    \text{ for some }k\in\mathbb Z\right\}
+\]
+and put
+\[
+  W_L=\langle s_\alpha:\alpha\in\Phi_{\mathrm{int}}\rangle.
+\]
+Join two vertices \(i,j\in[N]\) when
+\(\varepsilon_i-\varepsilon_j\in\Phi_{\mathrm{int}}\), and denote the
+connected components of the resulting undirected graph by
+\(C_1,\ldots,C_r\).
+
+\begin{lem}
+\label{lem:neutral-integrable-reflection-group}
+One has
+\[
+  W_L=\prod_{h=1}^r S_{C_h}.
+\]
+\end{lem}
+
+\begin{proof}
+The set \(\Phi_{\mathrm{int}}\) is stable under sign, so the graph is indeed
+undirected.  Each edge reflection is the transposition of its endpoints.
+Fix a component \(C\), a base vertex \(b\in C\), and a spanning tree of
+\(C\).  We prove inductively along the tree that every transposition
+\((b,v)\), \(v\in C\), belongs to the group generated by its edge
+transpositions.  This is immediate for a tree neighbour of \(b\).  If
+\((b,u)\) has already been generated and \(u-v\) is the next tree edge,
+then
+\[
+  (b,u)(u,v)(b,u)=(b,v).
+\]
+It follows that all transpositions in \(C\) are generated, since
+\[
+  (u,v)=(b,u)(b,v)(b,u).
+\]
+No edge reflection moves a vertex between two different components.  Taking
+the product over the components proves the claim.
+\end{proof}
+
+\begin{lem}
+\label{lem:neutral-affine-finite-descent}
+For every \(\alpha\in\Phi_{\mathrm{int}}\), the finite reflection
+\(s_\alpha\) preserves \(P\).  Consequently \(wP=P\) for every
+\(w\in W_L\).
+\end{lem}
+
+\begin{proof}
+Let \(\beta=\alpha+k\delta\) be a real root.  On affine roots the actual
+reflection is
+\[
+  s_\beta(\theta+m\delta)
+  =s_\alpha(\theta)
+   +\bigl(m-k\langle\theta,\alpha^\vee\rangle\bigr)\delta.
+\]
+Extend \(s_\alpha\) by fixing \(\delta\), and let reflections act
+contragrediently on \(E^*\).  If \(p\in P\subseteq\delta^\perp\), then
+\begin{align*}
+  (s_\beta p)(\theta+m\delta)
+    &=p\!\left(s_\alpha\theta+
+       \bigl(m-k\langle\theta,\alpha^\vee\rangle\bigr)\delta\right)\\
+    &=p(s_\alpha\theta)
+     =(s_\alpha p)(\theta+m\delta).
+\end{align*}
+Thus the affine and finite contragredient actions agree on \(P\).
+
+Now take \(\alpha\in\Phi_{\mathrm{int}}\) and choose \(k\in\mathbb Z\)
+such that \(\beta=\alpha+k\delta\) and \(-\beta\) both belong to \(F(V)\).
+Corollary~\ref{cor:opposite-pair-weyl-invariance} gives
+\(s_\beta I(V)=I(V)\), hence \(s_\beta P=P\).  The preceding calculation
+therefore yields \(s_\alpha P=P\).  The generators \(s_\alpha\) preserve
+\(P\), and so does all of \(W_L\).
+\end{proof}
+
+\begin{thm}
+\label{thm:neutral-average}
+For every \(0\ne\ell\in P\), the Reynolds average
+\[
+  \bar\ell=\frac{1}{|W_L|}\sum_{w\in W_L}w\ell
+\]
+satisfies
+\[
+  0\ne\bar\ell\in P\cap\delta^\perp,
+  \qquad u\bar\ell=\bar\ell\quad(u\in W_L).
+\]
+\end{thm}
+
+\begin{proof}
+Lemma~\ref{lem:neutral-affine-finite-descent} places every summand in the
+convex cone \(P\), and Theorem~\ref{thm:whole-polar-neutrality} places it in
+\(\delta^\perp\).  Hence \(\bar\ell\in P\cap\delta^\perp\).  Reindexing
+the finite sum proves \(W_L\)-invariance.
+
+It remains to prove nonvanishing.  More generally, if
+\(p_1+\cdots+p_h=0\) with every \(p_i\in P\), then
+\(-p_1=p_2+\cdots+p_h\in P\).  Thus
+\(p_1\in P\cap(-P)=\{0\}\) by pointedness.  Repeating the argument gives
+\(p_i=0\) for all \(i\).  The orbit elements \(w\ell\) are all nonzero,
+because each \(w\) is invertible, so their sum cannot vanish.  Therefore
+\(\bar\ell\ne0\).
+\end{proof}
+
+\begin{thm}
+\label{thm:strict-neutral-coloring}
+Let \(\alpha\in\Delta_0\) be a finite root.  Then
+\begin{align*}
+  \bar\ell(\alpha)>0
+  &\Longrightarrow
+  \alpha+\mathbb Z\delta\subseteq F(V),\qquad
+  -\alpha+\mathbb Z\delta\subseteq I(V),\\
+  \bar\ell(\alpha)<0
+  &\Longrightarrow
+  \alpha+\mathbb Z\delta\subseteq I(V),\qquad
+  -\alpha+\mathbb Z\delta\subseteq F(V).
+\end{align*}
+No conclusion is asserted for a root on which \(\bar\ell\) vanishes.
+\end{thm}
+
+\begin{proof}
+Suppose first that \(\bar\ell(\alpha)>0\).  Since
+\(\bar\ell(\delta)=0\),
+\[
+  \bar\ell(\alpha+m\delta)=\bar\ell(\alpha)>0
+  \qquad(m\in\mathbb Z).
+\]
+Every element of \(I(V)\) has nonpositive value under every element of
+\(P\).  Hence no \(\alpha+m\delta\) belongs to \(I(V)\), and
+Theorem~\ref{lem:real-root-operator-dichotomy} gives
+\(\alpha+\mathbb Z\delta\subseteq F(V)\).
+
+Suppose that one reverse mode \(-\alpha+r\delta\) also belonged to
+\(F(V)\).  Its actual opposite \(\alpha-r\delta\) belongs to \(F(V)\) by
+the preceding paragraph.  Thus \(\alpha\in\Phi_{\mathrm{int}}\), with
+defining mode \(-r\), and \(s_\alpha\in W_L\).  The invariance of
+\(\bar\ell\) would then give
+\[
+  \bar\ell(\alpha)
+  =\bar\ell(s_\alpha\alpha)
+  =\bar\ell(-\alpha)
+  =-\bar\ell(\alpha),
+\]
+contradicting strict positivity.  Therefore every reverse mode belongs to
+\(I(V)\).  Applying the same argument to \(-\alpha\) proves the assertion
+when \(\bar\ell(\alpha)<0\).
+\end{proof}
+
+Represent the restriction of \(\bar\ell\) to \(Q_0\) by real numbers
+\(a_1,\ldots,a_N\), unique up to a common translation, so that
+\[
+  \bar\ell(\varepsilon_i-\varepsilon_j)=a_i-a_j.
+\]
+Order the distinct coordinate values decreasingly, and let
+\begin{equation}
+  [N]=B_1\sqcup\cdots\sqcup B_s,
+  \qquad
+  a_i>a_j\quad(i\in B_p,\ j\in B_q,\ p<q)
+  \label{eq:neutral-level-blocks}
+\end{equation}
+be the resulting nonempty level blocks.
+
+\begin{lem}
+\label{lem:neutral-nonconstant-levels}
+Every connected component of the integrable graph lies in one level block,
+and \(s\ge2\).  Thus the regular case \(s=N\) and the singular cases
+\(2\le s\le N-1\) are the only possibilities.
+\end{lem}
+
+\begin{proof}
+If \(i-j\) is an edge of the integrable graph, then the transposition
+\((i,j)\) lies in \(W_L\).  Invariance of \(\bar\ell\) gives
+\[
+  \bar\ell(\varepsilon_i-\varepsilon_j)
+  =\bar\ell(\varepsilon_j-\varepsilon_i)
+  =-\bar\ell(\varepsilon_i-\varepsilon_j),
+\]
+so \(a_i=a_j\).  Connectedness proves the first assertion.  If \(s=1\),
+then \(\bar\ell\) vanishes on \(Q_0\); it also vanishes on \(\delta\).
+Because \(E=(Q_0\otimes_{\mathbb Z}\mathbb R)\oplus\mathbb R\delta\), this
+would imply \(\bar\ell=0\), contrary to
+Theorem~\ref{thm:neutral-average}.  Hence \(s\ge2\).
+\end{proof}
+
+\subsection{The exact block quotient}
+
+Define the zero-color block lattice
+\[
+  Q_L=\sum_{p=1}^s\sum_{i,j\in B_p}
+       \mathbb Z(\varepsilon_i-\varepsilon_j)
+\]
+and the rank-\((s-1)\) lattice
+\[
+  H_s=\left\{(t_1,\ldots,t_s)\in\mathbb Z^s:
+             \sum_{p=1}^s t_p=0\right\}.
+\]
+
+\begin{lem}
+\label{lem:block-exact}
+The block-sum map
+\[
+  \Sigma\colon Q_0\longrightarrow H_s,
+  \qquad
+  \Sigma\!\left(\sum_{i=1}^N z_i\varepsilon_i\right)
+  =\left(\sum_{i\in B_p}z_i\right)_{p=1}^s
+\]
+fits into a short exact sequence
+\begin{equation}
+  0\longrightarrow Q_L\longrightarrow Q_0
+  \xrightarrow{\ \Sigma\ }H_s\longrightarrow0.
+  \label{eq:block-short-exact}
+\end{equation}
+In particular,
+\begin{equation}
+  Q_0/Q_L\cong H_s,
+  \qquad
+  \rank Q_L=N-s,
+  \qquad
+  \rank(Q_0/Q_L)=s-1.
+  \label{eq:block-ranks}
+\end{equation}
+
+Choose representatives \(b_p\in B_p\) and set
+\[
+  \eta_p=\varepsilon_{b_p}-\varepsilon_{b_{p+1}}
+  \qquad(1\le p<s).
+\]
+Then the classes \(\eta_p+Q_L\) form a \(\mathbb Z\)-basis of
+\(Q_0/Q_L\), independently of the chosen representatives, and
+\(\bar\ell(\eta_p)>0\) for every \(p\).
+\end{lem}
+
+\begin{proof}
+The map \(\Sigma\) takes values in \(H_s\), because the sum of its block
+coordinates is \(\sum_i z_i=0\).  Given
+\(t=(t_1,\ldots,t_s)\in H_s\), the element
+\(\sum_p t_p\varepsilon_{b_p}\) belongs to \(Q_0\) and maps to \(t\).
+Thus \(\Sigma\) is surjective.  Every block-internal difference lies in
+the kernel, so \(Q_L\subseteq\ker\Sigma\).  Conversely, if
+\(z=\sum_i z_i\varepsilon_i\in\ker\Sigma\), then every block sum is zero
+and
+\[
+  z=\sum_{p=1}^s
+     \sum_{i\in B_p\setminus\{b_p\}}
+     z_i(\varepsilon_i-\varepsilon_{b_p})\in Q_L.
+\]
+This proves exactness and the isomorphism in
+\eqref{eq:block-short-exact}.
+
+Under \(\Sigma\), the class of \(\eta_p\) maps to
+\(e_p-e_{p+1}\).  If \(t\in H_s\) and
+\(c_p=t_1+\cdots+t_p\), then direct coordinate comparison gives
+\[
+  t=\sum_{p=1}^{s-1}c_p(e_p-e_{p+1}),
+  \qquad c_p\in\mathbb Z.
+\]
+The coordinates successively recover the \(c_p\), so these adjacent
+differences are an integral basis, not merely a rational basis.  If
+\(b'_p\in B_p\) is another choice, then
+\[
+  (\varepsilon_{b'_p}-\varepsilon_{b'_{p+1}})
+  -(\varepsilon_{b_p}-\varepsilon_{b_{p+1}})
+  =(\varepsilon_{b'_p}-\varepsilon_{b_p})
+   -(\varepsilon_{b'_{p+1}}-\varepsilon_{b_{p+1}})\in Q_L,
+\]
+which proves choice-independence.  The ordering
+\eqref{eq:neutral-level-blocks} gives
+\(\bar\ell(\eta_p)>0\).
+
+Finally, each block root lattice has rank \(|B_p|-1\), and these lattices
+have disjoint coordinate supports.  Therefore
+\[
+  \rank Q_L=\sum_{p=1}^s(|B_p|-1)=N-s.
+\]
+The quotient rank is \(s-1\), either from the integral basis just proved or
+from exactness.  This establishes all assertions.
+\end{proof}
+
+The excluded value \(s=1\), the regular value \(s=N\), and the singular
+range have different rank behaviour: for \(s=N\), one has \(Q_L=0\) and
+\(\rank(Q_0/Q_L)=N-1\), whereas for \(2\le s\le N-1\),
+\[
+  1\le\rank Q_L=N-s\le N-2.
+\]
+
+\subsection{First absence in a proper block quotient}
+
+Let
+\[
+  \mathcal A_B=(\lambda_0+Q)/(Q_L+\mathbb Z\delta),
+  \qquad
+  S_B=\operatorname{Supp}V/(Q_L+\mathbb Z\delta).
+\]
+The affine lattice \(\mathcal A_B\) is a torsor under \(Q_0/Q_L\).  We
+write \(\bar\eta_p=\eta_p+Q_L\) for its adjacent block steps.
+
+\begin{lem}
+\label{lem:block-downward}
+For every \(\sigma\in S_B\) and every \(1\le p<s\), one has
+\[
+  \sigma-\bar\eta_p\in S_B.
+\]
+\end{lem}
+
+\begin{proof}
+Choose an actual \(\lambda\in\operatorname{Supp}V\) above \(\sigma\) and
+fix \(0\ne v\in V_\lambda\).  Since
+\(\bar\ell(\eta_p)>0\),
+Theorem~\ref{thm:strict-neutral-coloring} gives
+\(-\eta_p\in I(V)\).  The mode-zero operator
+\(x_{b_{p+1}b_p}(0)\) is therefore injective, and
+\[
+  0\ne x_{b_{p+1}b_p}(0)v\in V_{\lambda-\eta_p}.
+\]
+Projecting this weight to \(\mathcal A_B\) proves the assertion.
+\end{proof}
+
+\begin{thm}
+\label{thm:block-first-absence}
+If \(S_B\subsetneq\mathcal A_B\), then there are an actual support weight
+\(\nu\in\operatorname{Supp}V\) and an index \(1\le r<s\) such that
+\begin{equation}
+  (\nu+\eta_r+Q_L+\mathbb Z\delta)
+  \cap\operatorname{Supp}V=\varnothing.
+  \label{eq:block-first-absent-coset}
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Choose \(\sigma_0\in S_B\) and
+\(\tau\in\mathcal A_B\setminus S_B\).  The integral basis in
+Lemma~\ref{lem:block-exact} gives unique integers \(d_1,\ldots,d_{s-1}\)
+such that
+\[
+  \tau-\sigma_0=\sum_{p=1}^{s-1}d_p\bar\eta_p.
+\]
+Repeated application of Lemma~\ref{lem:block-downward} shows that
+\[
+  \sigma^-:=\sigma_0+
+  \sum_{d_p<0}d_p\bar\eta_p
+\]
+belongs to \(S_B\).  At least one \(d_p\) is positive, since otherwise
+\(\tau=\sigma^-\) would belong to \(S_B\).
+
+Starting at \(\sigma^-\), take each positive step
+\(\bar\eta_p\) exactly \(d_p\) times, in any fixed order.  This is a finite
+path whose endpoint is \(\tau\notin S_B\).  Its first exit therefore has
+the form
+\[
+  \sigma\in S_B,
+  \qquad
+  \sigma+\bar\eta_r\notin S_B
+\]
+for some \(1\le r<s\).  Choose a fresh actual support lift
+\(\nu\in\operatorname{Supp}V\) of \(\sigma\).  The absence of the
+successor block class is exactly
+\eqref{eq:block-first-absent-coset}.
+\end{proof}
+
+Put
+\[
+  U_r=B_1\sqcup\cdots\sqcup B_r,
+  \qquad
+  D_r=B_{r+1}\sqcup\cdots\sqcup B_s.
+\]
+
+\begin{thm}
+\label{thm:block-proper-terminal}
+Assume \(S_B\subsetneq\mathcal A_B\), and let \(\nu\) and \(r\) be as in
+Theorem~\ref{thm:block-first-absence}.  Then
+\begin{equation}
+  V_{\nu+\varepsilon_i-\varepsilon_j+m\delta}=0
+  \quad
+  (i\in U_r,\ j\in D_r,\ m\in\mathbb Z).
+  \label{eq:proper-block-complete-rectangle}
+\end{equation}
+Consequently, every \(0\ne v\in V_\nu\) is annihilated by the full
+positive nilradical of the nontrivial two-block cut
+\(U_r\mid D_r\).
+
+More precisely, define \(f_r\in E^*\) by \(f_r(\delta)=0\) and
+\[
+  f_r\!\left(\sum_{i=1}^N z_i\varepsilon_i\right)
+  =|D_r|\sum_{i\in U_r}z_i
+   -|U_r|\sum_{j\in D_r}z_j
+  \qquad\left(\sum_i z_i=0\right).
+\]
+Then \(f_r\ne0\), and
+\[
+  \mathfrak n_{f_r}
+  =\bigoplus_{\substack{i\in U_r,\ j\in D_r\\m\in\mathbb Z}}
+    \widehat{\mathfrak g}_{\varepsilon_i-\varepsilon_j+m\delta}
+\]
+is the positive nilradical of a proper principal natural affine parabolic;
+it satisfies \(\mathfrak n_{f_r}v=0\).
+\end{thm}
+
+\begin{proof}
+For \(i\in B_r\) and \(j\in B_{r+1}\), one has
+\[
+  (\varepsilon_i-\varepsilon_j)-\eta_r
+  =(\varepsilon_i-\varepsilon_{b_r})
+   +(\varepsilon_{b_{r+1}}-\varepsilon_j)\in Q_L.
+\]
+Thus \eqref{eq:block-first-absent-coset} gives the initial adjacent
+rectangle
+\begin{equation}
+  V_{\nu+\varepsilon_i-\varepsilon_j+m\delta}=0
+  \quad
+  (i\in B_r,\ j\in B_{r+1},\ m\in\mathbb Z).
+  \label{eq:proper-block-adjacent-rectangle}
+\end{equation}
+
+Fix \(i\in U_r\), \(j\in D_r\), and \(m\in\mathbb Z\).  Choose
+\(i_0\in B_r\) and \(j_0\in B_{r+1}\), taking \(i_0=i\) if
+\(i\in B_r\) and \(j_0=j\) if \(j\in B_{r+1}\).  Starting from
+\(\gamma_0=\varepsilon_{i_0}-\varepsilon_{j_0}\), use the chain
+\[
+  \gamma_0
+  \xrightarrow{\ \varepsilon_i-\varepsilon_{i_0}\ }
+  \varepsilon_i-\varepsilon_{j_0}
+  \xrightarrow{\ \varepsilon_{j_0}-\varepsilon_j\ }
+  \varepsilon_i-\varepsilon_j,
+\]
+omitting a step whose endpoints coincide.  Every displayed intermediate
+sum is a finite root.  When the first step is present, \(i\) lies in a
+strictly earlier level than \(i_0\), so
+\(\bar\ell(\varepsilon_i-\varepsilon_{i_0})>0\).  When the second is
+present, \(j_0\) lies in a strictly earlier level than \(j\), so
+\(\bar\ell(\varepsilon_{j_0}-\varepsilon_j)>0\).  Applying
+Lemma~\ref{lem:neutral-fixed-cylinder-propagation} once or twice to
+\eqref{eq:proper-block-adjacent-rectangle}, always with the same base
+weight \(\nu\) and the same integer \(m\), proves
+\eqref{eq:proper-block-complete-rectangle}.
+
+The two sets \(U_r,D_r\) are nonempty because \(1\le r<s\).  On finite
+roots, the functional \(f_r\) has value \(N\) precisely on the roots from
+\(U_r\) to \(D_r\), value \(-N\) on the reverse roots, and value zero on
+roots internal to either side.  It vanishes on every imaginary root.  Thus
+its positive nilradical is exactly the displayed direct sum, and it is
+proper because both sides of the cut are nonempty.  Every one of its root
+spaces maps \(V_\nu\) into a zero weight space in
+\eqref{eq:proper-block-complete-rectangle}; hence it annihilates every
+\(v\in V_\nu\), as claimed.
+\end{proof}
+
+\subsection{The full block quotient and an actual zero fiber}
+
+Assume now that \(S_B=\mathcal A_B\).  Let
+\[
+  \overline{\mathcal A}=(\lambda_0+Q)/\mathbb Z\delta,
+  \qquad
+  \overline S=\operatorname{Supp}V/\mathbb Z\delta.
+\]
+
+\begin{thm}
+\label{thm:zero-fiber-first-absence}
+The full block-quotient branch is necessarily singular:
+\begin{equation}
+  2\le s\le N-1.
+  \label{eq:full-block-singular}
+\end{equation}
+Moreover, there are an actual support weight
+\(\nu\in\operatorname{Supp}V\), a block \(B_b\), and distinct
+\(i,j\in B_b\) such that
+\begin{equation}
+  V_{\nu+\varepsilon_i-\varepsilon_j+m\delta}=0
+  \qquad(m\in\mathbb Z).
+  \label{eq:zero-fiber-cylinder}
+\end{equation}
+\end{thm}
+
+\begin{proof}
+The value \(s=1\) was excluded by
+Lemma~\ref{lem:neutral-nonconstant-levels}.  If \(s=N\), then \(Q_L=0\),
+so the block quotient is precisely the quotient by
+\(\mathbb Z\delta\).  Fullness of \(S_B\) would then say
+\(\overline S=\overline{\mathcal A}\), contrary to
+Theorem~\ref{thm:projected-first-absence-loop-string}.  This proves
+\eqref{eq:full-block-singular}.
+
+Choose a missing projected class
+\(\bar\mu\in\overline{\mathcal A}\setminus\overline S\), with
+representative \(\mu\).  Thus
+\begin{equation}
+  (\mu+\mathbb Z\delta)\cap\operatorname{Supp}V=\varnothing.
+  \label{eq:missing-projected-class}
+\end{equation}
+Fullness of the block quotient supplies an actual
+\(\nu_0\in\operatorname{Supp}V\) in the same block class, so
+\[
+  \mu-\nu_0=q+m_0\delta
+  \qquad(q\in Q_L,\ m_0\in\mathbb Z).
+\]
+Here \(q\ne0\), since \(q=0\) would place \(\nu_0\) in the absent
+cylinder \eqref{eq:missing-projected-class}.
+
+Choose \(b_p\in B_p\).  Using the zero block sums of \(q\), write
+\[
+  q=\sum_p\sum_{h\in B_p\setminus\{b_p\}}
+       z_h(\varepsilon_h-\varepsilon_{b_p}).
+\]
+For each \(z_h>0\), repeat
+\(\varepsilon_h-\varepsilon_{b_p}\) exactly \(z_h\) times; for each
+\(z_h<0\), repeat the reverse root
+\(\varepsilon_{b_p}-\varepsilon_h\) exactly \(-z_h\) times.  We obtain
+\[
+  q=\alpha_1+\cdots+\alpha_M,
+\]
+where every \(\alpha_t\) is a finite root internal to one level block.
+In \(\overline{\mathcal A}\), set
+\[
+  \bar\xi_t=\bar\nu_0+\alpha_1+\cdots+\alpha_t.
+\]
+The initial class is supported, while the endpoint equals the missing class
+\(\bar\mu\).  Let \(t\) be the first index for which \(\bar\xi_t\) is
+absent.  Since \(\bar\xi_{t-1}\) is supported, choose a fresh actual lift
+\[
+  \nu\in\operatorname{Supp}V,
+  \qquad \bar\nu=\bar\xi_{t-1}.
+\]
+Write \(\alpha_t=\varepsilon_i-\varepsilon_j\), where the distinct
+indices \(i,j\) belong to a common block; denote that block by \(B_b\).
+The entire successor
+class is absent, and that assertion is exactly
+\eqref{eq:zero-fiber-cylinder} for every \(m\in\mathbb Z\).
+\end{proof}
+
+For the rest of this section, fix once and for all one witness quadruple
+\((\nu,b,i,j)\) furnished by
+Theorem~\ref{thm:zero-fiber-first-absence}.  Thus \(b\) is fixed,
+\(i,j\in B_b\) are distinct, and \eqref{eq:zero-fiber-cylinder} holds
+for every \(m\in\mathbb Z\).  Define
+\[
+  H_b=B_1\sqcup\cdots\sqcup B_{b-1},
+  \qquad
+  L_b=B_{b+1}\sqcup\cdots\sqcup B_s,
+\]
+and
+\begin{equation}
+  A=H_b\sqcup\{i\},
+  \qquad
+  K=B_b\setminus\{i,j\},
+  \qquad
+  D=\{j\}\sqcup L_b.
+  \label{eq:forest-initial-partition}
+\end{equation}
+These sets are disjoint, cover \([N]\), and satisfy \(A,D\ne\varnothing\).
+
+\begin{lem}
+\label{lem:initial-rectangle}
+For the actual support weight \(\nu\) above,
+\begin{equation}
+  V_{\nu+\varepsilon_a-\varepsilon_d+m\delta}=0
+  \quad(a\in A,\ d\in D,\ m\in\mathbb Z).
+  \label{eq:initial-rectangle}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Fix \(a\in A\), \(d\in D\), and \(m\in\mathbb Z\).  Starting from
+the cylinder \eqref{eq:zero-fiber-cylinder}, use the root chain
+\[
+  \varepsilon_i-\varepsilon_j
+  \xrightarrow{\ \varepsilon_a-\varepsilon_i\ }
+  \varepsilon_a-\varepsilon_j
+  \xrightarrow{\ \varepsilon_j-\varepsilon_d\ }
+  \varepsilon_a-\varepsilon_d,
+\]
+omitting the first step when \(a=i\) and the second when \(d=j\).
+If present, the first added root is strictly \(\bar\ell\)-positive because
+\(a\in H_b\); if present, the second is strictly positive because
+\(d\in L_b\).  Every intermediate sum is a finite root.  Applying
+Lemma~\ref{lem:neutral-fixed-cylinder-propagation} at the fixed base weight
+\(\nu\) and fixed mode \(m\) proves
+\eqref{eq:initial-rectangle}.  Since \(a,d,m\) were arbitrary, the whole
+rectangle follows.
+\end{proof}
+
+The size of the rectangle controls the number of remaining forest steps.
+We apply the same termination theorem as in
+Corollary~\ref{cor:neutral-single-fiber-cut} to record the bound for each
+block-quotient case.
+
+\begin{prop}
+\label{prop:neutral-forest-primitive}
+In the nondense neutral branch, there are a nontrivial cut
+\([N]=S\sqcup T\), its nonzero functional \(f_{S\mid T}\in E^*\), an
+actual weight \(\mu\in\operatorname{Supp}V\), and a nonzero vector
+\(w\in V_\mu\) such that
+\begin{equation}
+  \mathfrak n_{f_{S\mid T}}w=0,
+  \qquad
+  \mathfrak n_{f_{S\mid T}}
+  =\bigoplus_{\substack{s\in S,\ t\in T\\m\in\mathbb Z}}
+    \widehat{\mathfrak g}_{\varepsilon_s-\varepsilon_t+m\delta}.
+  \label{eq:neutral-forest-primitive}
+\end{equation}
+If the projected support is proper in the block quotient, the cut requires
+no forest steps.  If it is full, the construction takes at most
+\[
+  |K|=|B_b|-2\le N-3=n-2
+\]
+steps.
+\end{prop}
+
+\begin{proof}
+Theorem~\ref{thm:neutral-average} produces a nonzero invariant neutral
+functional, and Lemma~\ref{lem:neutral-nonconstant-levels} produces its
+nonconstant ordered level partition.  Lemma~\ref{lem:block-exact} identifies
+the exact block quotient, with internal rank \(N-s\) and quotient rank
+\(s-1\).  There are two exhaustive possibilities for its projected support.
+
+If \(S_B\subsetneq\mathcal A_B\),
+Theorem~\ref{thm:block-first-absence} yields an actual support weight at the
+first absent adjacent block class.  Theorem~\ref{thm:block-proper-terminal}
+then gives the nontrivial cut \(S=U_r\), \(T=D_r\), the cut functional
+\(f_r=f_{S\mid T}\), and any nonzero \(w\in V_\nu\) satisfying
+\eqref{eq:neutral-forest-primitive}.  No forest birth is needed in this
+case.
+
+Suppose instead that \(S_B=\mathcal A_B\).
+Theorem~\ref{thm:zero-fiber-first-absence} supplies an actual fixed-base,
+all-mode zero cylinder inside one level block, and
+Lemma~\ref{lem:initial-rectangle} enlarges it to the full
+\(A\)-to-\(D\) rectangle.  Apply the finite controller of
+Theorem~\ref{thm:forest-termination}.  At its terminal state, take
+\[
+  S=S_*,\qquad T=T_*,\qquad w=w_*,\qquad
+  \mu=\operatorname{wt}(w_*).
+\]
+Equation \eqref{eq:terminal-complete-cut} and
+Lemma~\ref{lem:forest-cut-parabolic} give precisely
+\eqref{eq:neutral-forest-primitive}.  The vector \(w_*\) is nonzero by
+construction, its weight \(\mu\) is therefore an actual support weight, and
+both sides of the cut are nonempty.  Finally,
+Proposition~\ref{prop:neutral-forest-bounds} gives the branch-local bound
+\(|K|=|B_b|-2\le N-3=n-2\).
+\end{proof}
+
+
+\section{The PBW exit and assembly of the dichotomy}
+\label{sec:pbw-assembly}
+
+We now convert the primitive vectors obtained in the preceding branches into
+a geometric restriction on support.  The argument is purely algebraic and
+works for an arbitrary real linear functional on
+\(E=Q\otimes_{\mathbb Z}\mathbb R\); in particular, neither rationality of
+the functional nor discreteness of its image on \(Q\) is required.
+
+\subsection{The principal-sign PBW decomposition}
+
+For \(f\in E^*\), define
+\begin{align*}
+  \mathfrak n_f^+
+    &:=\bigoplus_{\substack{\gamma\in\Delta\\ f(\gamma)>0}}
+       \widehat{\mathfrak g}_\gamma,
+  &
+  \mathfrak n_f^-
+    &:=\bigoplus_{\substack{\gamma\in\Delta\\ f(\gamma)<0}}
+       \widehat{\mathfrak g}_\gamma,\\
+  \mathfrak l_f
+    &:=\widehat{\mathfrak h}\oplus
+       \bigoplus_{\substack{\gamma\in\Delta\\ f(\gamma)=0}}
+       \widehat{\mathfrak g}_\gamma.
+\end{align*}
+We also write \(\mathfrak n_f=\mathfrak n_f^+\).  These definitions include
+both real and nonzero imaginary root spaces.
+
+\begin{lem}
+\label{lem:principal-sign-pbw}
+For every \(f\in E^*\), the spaces
+\(\mathfrak n_f^-\), \(\mathfrak l_f\), and \(\mathfrak n_f^+\) are Lie
+subalgebras of \(\widehat{\mathfrak g}\), and
+\[
+  [\mathfrak l_f,\mathfrak n_f^\pm]
+  \subseteq \mathfrak n_f^\pm.
+\]
+Moreover, multiplication induces a vector-space isomorphism
+\begin{equation}
+  U(\mathfrak n_f^-)
+  \otimes U(\mathfrak l_f)
+  \otimes U(\mathfrak n_f^+)
+  \xrightarrow{\ \sim\ }
+  U(\widehat{\mathfrak g}).
+  \label{eq:principal-sign-pbw}
+\end{equation}
+Thus the positive factor may be placed on the right.  The assertion in
+\eqref{eq:principal-sign-pbw} is a vector-space factorization.
+The multiplication map need not be an algebra homomorphism.
+\end{lem}
+
+\begin{proof}
+Extend the root grading by giving \(\widehat{\mathfrak h}\) degree zero.
+For homogeneous degrees \(a,b\in Q\), the affine root-space grading gives
+\[
+  [\widehat{\mathfrak g}_a,\widehat{\mathfrak g}_b]
+  \subseteq \widehat{\mathfrak g}_{a+b},
+\]
+where the right-hand side is zero if \(a+b\) is neither a root nor zero.
+If \(f(a)>0\) and \(f(b)>0\), then \(f(a+b)>0\); moreover,
+\(a+b=0\) is impossible.  Hence every nonzero bracket of two homogeneous
+elements of \(\mathfrak n_f^+\) again belongs to \(\mathfrak n_f^+\).
+The same argument, with the inequalities reversed, proves that
+\(\mathfrak n_f^-\) is a subalgebra.
+
+Suppose next that \(f(a)=f(b)=0\).  If \(a+b\) is a nonzero root, its
+\(f\)-value is zero.  If \(b=-a\), the bracket lies in
+\(\widehat{\mathfrak h}\), including any central term arising from an
+opposite-root bracket.  Since
+\([\widehat{\mathfrak h},\widehat{\mathfrak g}_a]
+\subseteq\widehat{\mathfrak g}_a\) and
+\([\widehat{\mathfrak h},\widehat{\mathfrak h}]=0\), it follows that
+\(\mathfrak l_f\) is a subalgebra.  The same degree calculation, now with
+\(f(a)=0\) and \(f(b)>0\) or \(f(b)<0\), gives
+\([\mathfrak l_f,\mathfrak n_f^\pm]\subseteq\mathfrak n_f^\pm\).
+This argument also covers brackets involving nonzero imaginary root spaces:
+the only possible degree-zero bracket is absorbed by
+\(\widehat{\mathfrak h}\subseteq\mathfrak l_f\).
+
+It remains to prove the factorization.  Choose root-homogeneous Hamel bases
+\[
+  \mathcal B_-\subset\mathfrak n_f^-,\qquad
+  \mathcal B_0\subset\mathfrak l_f,\qquad
+  \mathcal B_+\subset\mathfrak n_f^+,
+\]
+where the Cartan elements in \(\mathcal B_0\) have degree zero.  Totally
+order each basis and order their union blockwise by
+\[
+  \mathcal B_-<\mathcal B_0<\mathcal B_+.
+\]
+The PBW theorem, in its algebraic form for a possibly infinite-dimensional
+Lie algebra, says that the finite weakly ordered monomials in this basis,
+together with \(1\), form a basis of
+\(U(\widehat{\mathfrak g})\).  Each such monomial is uniquely a negative
+block followed by a zero block followed by a positive block.  Conversely,
+the product of PBW basis monomials from the three displayed enveloping
+algebras is precisely one of these ordered monomials.  Multiplication is
+therefore bijective on the corresponding tensor-product basis, proving
+\eqref{eq:principal-sign-pbw}.  Only finite monomials occur, so no ordering of
+\(f(Q)\), local-finiteness hypothesis, or completion is involved.
+\end{proof}
+
+\subsection{From a primitive vector to a lattice section}
+
+\begin{thm}
+\label{thm:principal-pbw-half-space-exit}
+Let \(V\ne0\) be a simple weight
+\(\widehat{\mathfrak g}\)-module.  Suppose that
+\(0\ne v\in V_\mu\) and that
+\[
+  0\ne f\in E^*
+  =\bigl(Q\otimes_{\mathbb Z}\mathbb R\bigr)^*
+\]
+satisfy \(\mathfrak n_f^+v=0\).  Then
+\begin{equation}
+  \operatorname{Supp}V
+  \subseteq
+  \{\mu+q:q\in Q,\ f(q)\le0\}
+  \subseteq
+  H^-_{\mu,f}:=\mu+\{e\in E:f(e)\le0\}.
+  \label{eq:pbw-lattice-section}
+\end{equation}
+The set \(H^-_{\mu,f}\) is a proper closed affine half-space in
+\(\mu+E\), its anchor \(\mu\) is an actual support weight, and \(\mu\) lies
+on its boundary.
+\end{thm}
+
+\begin{proof}
+The cyclic submodule generated by \(v\) is nonzero.  Simplicity therefore
+gives
+\begin{equation}
+  V=U(\widehat{\mathfrak g})v.
+  \label{eq:cyclic-from-simplicity}
+\end{equation}
+Apply Lemma~\ref{lem:principal-sign-pbw}, with the positive factor on the
+right.  A positive PBW monomial of positive length kills \(v\), because its
+rightmost generator belongs to \(\mathfrak n_f^+\) and acts first.  Hence
+\(U(\mathfrak n_f^+)v=\mathbb Cv\), and
+\begin{equation}
+  V=U(\mathfrak n_f^-)U(\mathfrak l_f)v.
+  \label{eq:negative-zero-span}
+\end{equation}
+
+Use the root-homogeneous bases chosen in the proof of
+Lemma~\ref{lem:principal-sign-pbw}.  Every monomial occurring in
+\eqref{eq:negative-zero-span} has a well-defined degree
+\[
+  q=\alpha_1+\cdots+\alpha_a+\beta_1+\cdots+\beta_b\in Q,
+\]
+where \(f(\alpha_i)<0\), \(f(\beta_j)=0\), and Cartan factors contribute
+degree zero.  Consequently \(f(q)\le0\).  Applied to the weight vector
+\(v\), such a monomial is either zero or lies in the single weight space
+\(V_{\mu+q}\).
+
+Now fix \(\nu\in\operatorname{Supp}V\) and choose
+\(0\ne w\in V_\nu\).  By \eqref{eq:negative-zero-span}, the vector \(w\) is
+a finite sum of root-homogeneous PBW monomials applied to \(v\).  Project
+this finite sum onto the direct weight summand \(V_\nu\).  Since the
+projection is the nonzero vector \(w\), at least one surviving summand has
+degree \(q=\nu-\mu\).  Thus \(q\in Q\) and \(f(q)\le0\).  As \(\nu\) was
+arbitrary, the first inclusion in \eqref{eq:pbw-lattice-section} follows;
+the second follows from \(Q\subset E\).  Equivalently,
+\[
+  \{\mu+q:q\in Q,\ f(q)\le0\}
+  =(\mu+Q)\cap H^-_{\mu,f}.
+\]
+This equality records that the first set is a lattice section of the second,
+not the whole continuous half-space.
+
+Because \(f\) is nonzero on \(E=Q\otimes_{\mathbb Z}\mathbb R\), there is
+an \(e\in E\) with \(f(e)>0\).  Hence \(\mu+e\notin H^-_{\mu,f}\), so the
+half-space is proper.  It is closed because it is the inverse image of
+\(({-}\infty,0]\) under the continuous affine functional
+\(\mu+e\mapsto f(e)\).  Finally, \(0\ne v\in V_\mu\) gives
+\(\mu\in\operatorname{Supp}V\), while \(f(0)=0\) places this actual support
+weight on the boundary.
+\end{proof}
+
+\subsection{Exhaustion of the branches}
+
+We retain the notation of the entry trichotomy: \(I(V)\) is the set of
+injective real roots,
+\begin{align*}
+  C&=\operatorname{cone}_{\mathbb R_{\ge0}} I(V)\subseteq E,\\
+  P=C^\circ
+   &=\{f\in E^*:f(\gamma)\le0\text{ for every }\gamma\in I(V)\}.
+\end{align*}
+
+\begin{thm}
+\label{thm:global-branch-exhaustion}
+Let \(n\ge2\), and let \(V\ne0\) be a simple weight module over
+\(\widehat{\mathfrak{sl}}_{n+1}\).  Fix the actual
+\(\lambda_0\in\operatorname{Supp}V\) supplied by
+Lemma~\ref{lem:single-root-lattice-coset}.  Then exactly one of the following
+two conclusions holds:
+\begin{enumerate}
+  \item \(\operatorname{Supp}V=\lambda_0+Q\);
+  \item there are an actual \(\mu\in\operatorname{Supp}V\) and a functional
+  \(0\ne f\in E^*=(Q\otimes_{\mathbb Z}\mathbb R)^*\) such that
+  \[
+    \operatorname{Supp}V
+    \subseteq\{\mu+q:q\in Q,\ f(q)\le0\}
+    \subseteq\mu+\{e\in E:f(e)\le0\},
+  \]
+  where the last set is a proper closed affine half-space in
+  \(\lambda_0+E\).
+\end{enumerate}
+No finite-dimensionality assumption on the weight spaces is made.
+\end{thm}
+
+\begin{proof}
+The entry alternatives of
+Theorem~\ref{thm:rank-uniform-entry-trichotomy} begin with the exhaustive
+split \(I(V)=\varnothing\) or \(I(V)\ne\varnothing\).
+
+If \(I(V)=\varnothing\),
+Proposition~\ref{prop:all-real-support-alternative} gives exactly the full
+coset or the asserted anchored half-space.  This disposes of the all-real
+locally nilpotent branch.
+
+Assume \(I(V)\ne\varnothing\).  If \(C=E\), the entry theorem supplies a
+finite set \(S=\{\gamma_1,\ldots,\gamma_s\}\subseteq I(V)\) satisfying
+\(\mathbb NS=Q\).  For completeness, choose
+\(0\ne v\in V_{\lambda_0}\).  Given \(q\in Q\), write
+\(q=\sum_i a_i\gamma_i\) with \(a_i\in\mathbb N\), and apply the root
+operators in a fixed order:
+\[
+  x_{\gamma_s}^{a_s}\cdots x_{\gamma_1}^{a_1}v.
+\]
+Every factor is injective, so every intermediate vector, and in particular
+the final vector, is nonzero.  The final weight is \(\lambda_0+q\).  Thus
+\(\lambda_0+Q\subseteq\operatorname{Supp}V\), and the reverse inclusion
+comes from Lemma~\ref{lem:single-root-lattice-coset}.  Hence support is the
+full coset.
+
+It remains to consider \(I(V)\ne\varnothing\) and \(C\subsetneq E\).  The
+entry theorem gives a nonzero pointed polar \(P\).  There are two cases.
+
+First suppose \(P\cap\delta^\perp=\{0\}\).  Choose any
+\(0\ne\ell\in P\).  Proposition~\ref{prop:nonneutral-full-or-primitive}
+gives either the full coset or an actual nonzero weight vector
+\(w\in V_\mu\) satisfying
+\[
+  \mathfrak n_\ell w
+  =\biggl(\bigoplus_{\substack{\gamma\in\Delta\\
+                         \ell(\gamma)>0}}
+           \widehat{\mathfrak g}_\gamma\biggr)w=0.
+\]
+In the latter case Theorem~\ref{thm:principal-pbw-half-space-exit}, applied
+with \(f=\ell\), produces the asserted lattice section and the proper closed
+half-space anchored at the actual support weight \(\mu\).  Since
+\(\mu-\lambda_0\in Q\subset E\), its ambient affine space
+\(\mu+E\) is the same as \(\lambda_0+E\).
+
+Finally suppose \(P\cap\delta^\perp\ne\{0\}\).  Full support gives the first
+conclusion.  Otherwise, choose \(0\ne\ell\in P\cap\delta^\perp\).
+The entry theorem gives \(\mathbb ZI(V)=Q\), so all hypotheses of
+Setup~\ref{setup:neutral-polar} hold.  Corollary~\ref{cor:neutral-single-fiber-cut}
+gives a nontrivial cut \(S\mid T\) and a nonzero weight vector killed by
+all its crossing root spaces.  By Lemma~\ref{lem:forest-cut-parabolic}
+these are exactly the positive root spaces for \(f_{S\mid T}\ne0\).
+Theorem~\ref{thm:principal-pbw-half-space-exit} gives the supporting
+half-space through the weight of that vector.  This exhausts the branches.
+
+It remains only to prove that the two final conclusions cannot occur
+together.  Suppose that
+\(\operatorname{Supp}V=\lambda_0+Q\), and let
+\(\mu\in\operatorname{Supp}V\) and
+\(0\ne f\in E^*\) be arbitrary.  Because \(Q\) spans
+\(E=Q\otimes_{\mathbb Z}\mathbb R\), some \(q\in Q\) satisfies
+\(f(q)\ne0\); replacing \(q\) by \(-q\) gives \(f(q)>0\).  Since
+\(\mu\in\lambda_0+Q\), full support implies
+\(\mu+kq\in\operatorname{Supp}V\) for every \(k\ge1\), whereas
+\(f(kq)>0\).  Thus the full coset cannot be contained in the closed
+half-space through \(\mu\) cut out by \(f\le0\).  The two final conclusions
+are therefore mutually exclusive.
+\end{proof}
+
+\subsection{Conclusion of the main theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:single-root-lattice-coset} supplies the actual support weight
+\(\lambda_0\) and the inclusion
+\(\operatorname{Supp}V\subseteq\lambda_0+Q\).  Theorem~\ref{thm:global-branch-exhaustion}
+then gives either equality with that coset or a lattice section contained in
+a proper closed affine half-space through an actual support weight.  The functional is nonzero on \(E\) by
+Proposition~\ref{prop:all-real-support-alternative} in the all-real branch
+and by Theorem~\ref{thm:principal-pbw-half-space-exit} in the polar branches.
+The last paragraph of the proof of
+Theorem~\ref{thm:global-branch-exhaustion} proves that the two conclusions
+cannot occur simultaneously.
+\end{proof}
+
+
+\clearpage
+\appendix
+
+\section{Affine Weyl geometry and integral level convexity}
+\label{app:all-real-geometry}
+
+Throughout this appendix, every statement about the module \(V\) assumes
+\(I(V)=\varnothing\), as in Section~\ref{sec:all-real}.  Thus every real-root
+operator acts locally nilpotently.  The first lemma concerns only the finite
+root lattice.  The root-string maps enter when we apply it to the support
+at a fixed degree.
+
+\begin{lem}
+\label{lem:all-real-integral-permutahedron}
+Let \(p,q\in E_0\).  Assume
+\[
+ p_i-p_j\in\mathbb Z\quad\text{for all }i,j,
+ \qquad q-p\in Q_0,
+ \qquad q\in\conv(S_Np).
+\]
+Then \(q\) can be reached from \(p\) by finitely many coordinate
+permutations and unit transfers
+\[
+ x\longmapsto x-(\varepsilon_i-\varepsilon_j)
+\]
+performed only when \(x_i-x_j\ge2\).
+\end{lem}
+
+\begin{proof}
+Put
+\[
+ L=\{x\in E_0:x_i-x_j\in\mathbb Z\text{ for all }i,j\}.
+\]
+The assumptions imply \(p,q\in L\).  If \(x\in L\) and \(w\in S_N\),
+then every coordinate of \(wx-x\) is a coordinate difference of \(x\), and
+its coordinate sum is zero.  Hence \(wx-x\in Q_0\).  Independent
+permutations of \(p\) and \(q\), every subsequent reordering, and every unit
+transfer preserve both membership in \(L\) and the common \(Q_0\)-coset.
+
+Sort \(p\) and \(q\) in nonincreasing order.  For \(x\in E_0\), let
+\(F_a(x)\) be the sum of its \(a\) largest coordinates.  Since \(F_a\) is
+the maximum of finitely many linear functionals, it is convex and invariant
+under \(S_N\).  The convex-hull assumption therefore gives
+\begin{equation}
+ D_a:=\sum_{i=1}^{a}(p_i-q_i)\ge0
+ \quad(1\le a<N),
+ \qquad D_N=0.
+\label{eq:all-real-majorization}
+\end{equation}
+For completeness, these inequalities also characterize the permutahedron.
+Indeed, for an arbitrary \(c\in\mathbb R^N\), let \(c^\downarrow\) be its
+nonincreasing rearrangement.  The rearrangement inequality and summation by
+parts yield
+\[
+ (c,q)\le(c^\downarrow,q),
+ \qquad
+ \max_{w\in S_N}(c,wp)=(c^\downarrow,p),
+\]
+and
+\[
+ (c^\downarrow,p-q)
+ =\sum_{a=1}^{N-1}
+   (c_a^\downarrow-c_{a+1}^\downarrow)D_a\ge0.
+\]
+Thus \((c,q)\le h_{\conv(S_Np)}(c)\) for every \(c\), which, by the
+support-function characterization of compact convex sets, places \(q\) in
+\(\conv(S_Np)\).  This argument also covers repeated coordinates.
+
+We now construct the transfers.  Maintain a sorted current point
+\(x\in L\), in the target \(Q_0\)-coset, which satisfies the prefix
+inequalities~\eqref{eq:all-real-majorization} relative to the sorted target
+\(q\).  If \(x\ne q\), let \(i\) be the first index at which they differ.
+The preceding coordinates agree, and the \(i\)-th prefix surplus is a
+positive integer; hence
+\[
+ x_i\ge q_i+1.
+\]
+Equality of total coordinate sums gives an index \(j>i\) with
+\(x_j<q_j\); choose the first such \(j\).  Then
+\[
+ x_j\le q_j-1.
+\]
+For every \(i\le a<j\), the prefix surplus is an integer at least one.
+Consequently
+\[
+ y=x-\varepsilon_i+\varepsilon_j
+\]
+still satisfies all prefix inequalities in the old coordinate order, and
+sorting \(y\) can only increase the sum of its \(a\) largest coordinates.
+Moreover, because \(q_i\ge q_j\),
+\[
+ x_i-x_j\ge(q_i+1)-(q_j-1)\ge2,
+\]
+so this is a permitted transfer.
+
+The process terminates.  Indeed,
+\[
+ \mathcal M(x):=N\lVert x\rVert^2
+ =\sum_{a<b}(x_a-x_b)^2
+ \in\mathbb Z_{\ge0},
+\]
+where the identity uses \(\sum_i x_i=0\), and integrality follows from
+\(x\in L\).  If \(m=x_i-x_j\ge2\), then the transfer above satisfies
+\[
+ \lVert y\rVert^2-\lVert x\rVert^2=-2m+2\le-2.
+\]
+Reordering preserves the norm, so \(\mathcal M\) strictly decreases at each
+step.  At every non-target state the preceding donor--receiver construction
+produces another step; hence the only terminal state is the sorted target
+\(q\).  Undoing its initial permutation proves the result.
+\end{proof}
+
+\begin{cor}
+\label{cor:all-real-fixed-degree-saturation}
+Let \(p+r\delta\in\Supp V\), where \(p\) denotes its finite part.  If
+\(q\in p+Q_0\) and \(q\in\conv(S_Np)\), then
+\[
+ q+r\delta\in\Supp V.
+\]
+\end{cor}
+
+\begin{proof}
+The integrality hypothesis in
+Lemma~\ref{lem:all-real-integral-permutahedron} follows from
+Corollary~\ref{cor:all-real-weyl-invariance}.  Coordinate permutations are
+mode-zero Weyl transformations and therefore preserve both support and the
+relative degree \(r\).  At a permitted transfer, put
+\(\alpha=\varepsilon_i-\varepsilon_j\) and
+\(m=p_i-p_j\ge2\).  The first map
+\[
+ f_\alpha\colon V_{p+r\delta}
+ \longrightarrow V_{p-\alpha+r\delta}
+\]
+is injective by Lemma~\ref{lem:all-real-integral-root-strings}.  Thus every
+unit transfer in the lemma is an actual support step.  Iterating the steps
+gives the assertion.  Notice that convex containment alone has not been used
+to infer support.
+\end{proof}
+
+\subsection{Affine Weyl translations}
+
+For \(\lambda\in\lambda _0+Q\), write uniquely
+\[
+ \lambda=\lambda _0+q+r\delta,
+ \qquad q\in Q_0,\quad r\in\mathbb Z,
+\]
+and identify its finite part with
+\(\bar\lambda=\bar\lambda _0+q\in E_0\).  We call \(r\) the relative
+\(\delta\)-degree and suppress the fixed component of the affine weight when
+writing \(\bar\lambda+r\delta\).
+
+\begin{lem}
+\label{lem:all-real-affine-weyl-formula}
+For a finite root \(\alpha\) and \(m\in\mathbb Z\),
+\begin{equation}
+\begin{aligned}
+ s_{\alpha+m\delta}(\bar\lambda+r\delta)
+ &=\bar\lambda-\bigl((\bar\lambda,\alpha)+mk\bigr)\alpha\\
+ &\quad+
+ \left(r-m\bigl((\bar\lambda,\alpha)+mk\bigr)\right)\delta .
+\end{aligned}
+\label{eq:all-real-affine-reflection}
+\end{equation}
+If \(t_\alpha=s_\alpha s_{\alpha+\delta}\), then for every
+\(\beta\in Q_0\),
+\begin{equation}
+ t_\beta(\bar\lambda+r\delta)
+ =\bar\lambda+k\beta+
+ \left(r-(\bar\lambda,\beta)
+       -\frac{k}{2}\lVert\beta\rVert^2\right)\delta .
+\label{eq:all-real-affine-translation}
+\end{equation}
+Moreover,
+\begin{equation}
+ W_{\mathrm{aff}}
+ =\{t_\beta u:\beta\in Q_0,\ u\in S_N\},
+\label{eq:all-real-affine-weyl-normal-form}
+\end{equation}
+where \(u\) acts first, and
+\begin{equation}
+ \deg_\delta\bigl(t_\beta u(\bar\lambda+r\delta)\bigr)
+ =r-(u\bar\lambda,\beta)
+   -\frac{k}{2}\lVert\beta\rVert^2.
+\label{eq:all-real-degree-formula}
+\end{equation}
+For every actual finite support part, the right-hand side is an integer.
+\end{lem}
+
+\begin{proof}
+Since
+\(h_{\alpha+m\delta}=\alpha^\vee+mc\) and
+\((\alpha,\alpha)=2\), the reflection identity
+\(s_\gamma\lambda=\lambda-\lambda(h_\gamma)\gamma\) gives
+equation~\eqref{eq:all-real-affine-reflection} directly.  Applying first
+\(s_{\alpha+\delta}\) and then \(s_\alpha\) gives
+\begin{equation}
+ t_\alpha(\bar\lambda+r\delta)
+ =\bar\lambda+k\alpha+
+   \bigl(r-(\bar\lambda,\alpha)-k\bigr)\delta .
+\label{eq:all-real-root-translation}
+\end{equation}
+
+For \(\beta\in Q_0\), define
+\[
+ F_\beta(\bar\lambda,r)
+ =\left(\bar\lambda+k\beta,
+ r-(\bar\lambda,\beta)-\frac{k}{2}\lVert\beta\rVert^2\right).
+\]
+A direct substitution shows \(F_\beta F_\eta=F_{\beta+\eta}\).
+Finite roots and their negatives generate \(Q_0\), so products of the root
+translations in~\eqref{eq:all-real-root-translation} depend only on their
+sum \(\beta\) and act by \(F_\beta\).  This proves
+equation~\eqref{eq:all-real-affine-translation}.
+
+Equation~\eqref{eq:all-real-affine-reflection} also gives
+\[
+ s_{\alpha+m\delta}=t_{-m\alpha}s_\alpha,
+ \qquad
+ u t_\beta u^{-1}=t_{u\beta}
+ \quad(u\in S_N).
+\]
+The first identity writes every real affine reflection as a translation
+followed by a finite reflection.  Since the finite roots generate \(Q_0\),
+this gives the normal form
+\eqref{eq:all-real-affine-weyl-normal-form}.  Applying
+\eqref{eq:all-real-affine-translation} after \(u\) gives
+\eqref{eq:all-real-degree-formula}.
+
+For an actual finite support part,
+\((u\bar\lambda,\beta)=(\bar\lambda,u^{-1}\beta)\in\mathbb Z\) by
+Corollary~\ref{cor:all-real-weyl-invariance}.  If
+\(\beta=(z_1,\ldots,z_N)\in Q_0\), then
+\[
+ \lVert\beta\rVert^2=\sum_i z_i^2
+ \equiv\sum_i z_i=0\pmod 2.
+\]
+Together with \(k\in\mathbb Z\), this proves the asserted integrality.
+\end{proof}
+
+For later use, put
+\[
+ \mathcal C_0=\bar\lambda _0+Q_0.
+\]
+
+\subsection{Positive level}
+
+Assume in this subsection that \(k>0\).
+
+\begin{lem}
+\label{lem:all-real-positive-alcove}
+There are finitely many finite parts
+\(\Lambda_1,\ldots,\Lambda_t\in\mathcal C_0\), each belonging to an
+affine-Weyl orbit which actually meets \(\Supp V\), with the following
+properties:
+\[
+ \Lambda_{j,1}\ge\Lambda_{j,2}\ge\cdots\ge\Lambda_{j,N},
+ \qquad
+ \Lambda_{j,1}-\Lambda_{j,N}\le k;
+\]
+every supported weight is affine-Weyl conjugate to
+\(\widetilde\Lambda_j+s\delta\) for some \(j\) and some \(s\in\mathbb Z\),
+where
+\[
+ \widetilde\Lambda_j
+ :=\lambda _0+(\Lambda_j-\bar\lambda _0).
+\]
+Consequently the sets
+\begin{equation}
+ A_j^+
+ :=\{s\in\mathbb Z:
+       \widetilde\Lambda_j+s\delta\in\Supp V\}
+\label{eq:all-real-positive-degree-sets}
+\end{equation}
+are nonempty and their affine-Weyl orbits cover \(\Supp V\).
+\end{lem}
+
+\begin{proof}
+By equations~\eqref{eq:all-real-affine-translation} and
+\eqref{eq:all-real-affine-weyl-normal-form}, the finite projection of the
+affine-Weyl orbit of \(x\in\mathcal C_0\) is
+\[
+ \mathcal O_x
+ =\{ux+k\beta:u\in S_N,\ \beta\in Q_0\}.
+\]
+This is a finite union of translates of the discrete lattice \(kQ_0\), so
+the norm attains a minimum on \(\mathcal O_x\).  Choose a minimizer \(y\)
+and permute its coordinates so that
+\(y_1\ge\cdots\ge y_N\).  If \(y_1-y_N>k\), the point
+\(y+k(-\varepsilon_1+\varepsilon_N)\) belongs to the same orbit and
+satisfies
+\[
+\begin{aligned}
+ &\left\lVert
+ y+k(-\varepsilon_1+\varepsilon_N)
+ \right\rVert^2-\lVert y\rVert^2\\
+ &\hspace{4em}
+ =2k\bigl(k-(y_1-y_N)\bigr)<0,
+\end{aligned}
+\]
+contrary to minimality.  Hence \(y_1-y_N\le k\).
+
+By~\eqref{eq:all-real-finite-integrality}, the integers
+\[
+ a_i=y_i-y_{i+1}\quad(1\le i\le n),
+ \qquad
+ a_0=k-(y_1-y_N)
+\]
+are nonnegative, and
+\[
+ a_0+a_1+\cdots+a_n=k.
+\]
+Only finitely many such tuples occur.  The consecutive differences together
+with \(\sum_i y_i=0\) determine \(y\), so there are only finitely many
+possible closed-alcove representatives.
+
+We retain only those representatives which occur in affine-Weyl orbits of
+actual support weights.  This qualification matters: finite-coroot
+integrality by itself does not say that two finite weights lie in the same
+\(Q_0\)-coset.  Each real reflection changes a weight by an integral multiple
+of a real root.  Every retained representative therefore belongs to
+\(\mathcal C_0\), and the degree-zero lift
+\(\widetilde\Lambda_j\) is well defined.
+
+Given an arbitrary support weight, choose an affine-Weyl element sending its
+finite part to its retained representative.  Corollary
+~\ref{cor:all-real-weyl-invariance} keeps the transformed weight in support.
+Since its finite part is \(\Lambda_j\) and it remains in
+\(\lambda _0+Q\), it has the form
+\(\widetilde\Lambda_j+s\delta\) for a unique \(s\in\mathbb Z\).
+This proves both the nonemptiness of~\eqref{eq:all-real-positive-degree-sets}
+and the asserted covering.
+\end{proof}
+
+\begin{lem}
+\label{lem:all-real-positive-reachability}
+Assume \(k>0\) and let \(p+s\delta\in\Supp V\).  For every \(q\in Q_0\)
+there is an integer \(D_0=D_0(p,q,k)\), independent of \(s\), such that
+\begin{equation}
+ p+q+(s-D)\delta\in\Supp V
+ \qquad\text{for every integer }D\ge D_0.
+\label{eq:all-real-positive-reachability}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Write the desired finite displacement as
+\begin{equation}
+ q=\sum_{a=1}^{L}\sigma_a\alpha_{i_a},
+ \qquad \sigma_a\in\{1,-1\},
+\label{eq:all-real-finite-path}
+\end{equation}
+where the \(\alpha_i\) are finite simple roots.  Suppose the current finite
+part after the first \(a-1\) moves is \(p_{a-1}\).  Choose a positive integer
+\(R_a\) so large that
+\[
+ -\sigma_a(p_{a-1},\alpha_{i_a})+R_ak>0.
+\]
+The left-hand side is an integer.  For the real root
+\[
+ \gamma_a=-\sigma_a\alpha_{i_a}+R_a\delta
+\]
+it is the current \(h_{\gamma_a}\)-eigenvalue.  The first lowering map in
+Lemma~\ref{lem:all-real-integral-root-strings} is therefore injective.
+Subtracting \(\gamma_a\) adds
+\(\sigma_a\alpha_{i_a}\) to the finite part and lowers the degree by \(R_a\).
+After the path~\eqref{eq:all-real-finite-path}, we have reached
+\[
+ p+q+(s-D_q)\delta\in\Supp V,
+ \qquad D_q=\sum_{a=1}^{L}R_a.
+\]
+Every \(R_a\) depends only on the successive finite parts, and hence on
+\(p,q,k\), not on the initial degree \(s\).
+
+It remains to fill all sufficiently low degrees without changing the finite
+part.  Put \(x=p+q\), choose any finite root \(\alpha\), and choose \(R>0\)
+such that
+\[
+ -(x,\alpha)+Rk>0.
+\]
+Lower once along the real root \(-\alpha+R\delta\).  The resulting finite
+part is \(x+\alpha\) and the degree has fallen by \(R\).  Now choose
+\(S_0>0\) so that, for every consecutive integer \(S\ge S_0\),
+\[
+ (x+\alpha,\alpha)+Sk=(x,\alpha)+2+Sk>0.
+\]
+The first lowering step for \(\alpha+S\delta\) is injective; it returns the
+finite part to \(x\) and lowers the degree by \(S\).  Keeping \(R\) fixed
+and allowing \(S\) to range over all integers at least \(S_0\) realizes
+every total decrease
+\[
+ D=D_q+R+S\ge D_q+R+S_0.
+\]
+Thus~\eqref{eq:all-real-positive-reachability} holds with
+\(D_0=D_q+R+S_0\), with no congruence restriction on \(D\).
+\end{proof}
+
+\begin{prop}
+\label{prop:all-real-positive-level}
+Assume \(k>0\).  Then either
+\[
+ \Supp V=\lambda _0+Q,
+\]
+or there are an actual \(\mu\in\Supp V\) and a nonzero
+\(f\in E^*\), with \(f(\delta)=1\), such that
+\begin{equation}
+ \Supp V
+ \subseteq\{\mu+q:q\in Q,\ f(q)\le0\}
+ \subseteq\mu+\{e\in E:f(e)\le0\}.
+\label{eq:all-real-positive-half-space}
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Use the representatives and the nonempty sets \(A_j^+\) from
+Lemma~\ref{lem:all-real-positive-alcove}.  Suppose first that every
+\(A_j^+\) is bounded above.  Because it is a nonempty subset of
+\(\mathbb Z\), it has a maximum.  For
+\(u\in S_N\) and \(\beta\in Q_0\), the degree correction in
+equation~\eqref{eq:all-real-degree-formula} is
+\[
+\begin{aligned}
+ -(u\Lambda_j,\beta)-\frac{k}{2}\lVert\beta\rVert^2
+ &=-\frac{k}{2}
+   \left\lVert\beta+\frac{u\Lambda_j}{k}\right\rVert^2
+   +\frac{\lVert\Lambda_j\rVert^2}{2k}.
+\end{aligned}
+\]
+It is bounded above.  There are only finitely many choices of \(j\) and
+\(u\), and the starting degrees in \(A_j^+\) are bounded above.  The
+affine-Weyl covering in Lemma~\ref{lem:all-real-positive-alcove} therefore
+shows that all relative support degrees are bounded above.  They are
+integers, so their supremum is attained at an actual support weight
+\(\mu\).
+
+Define
+\[
+ f(q+m\delta)=m
+ \qquad(q\in E_0,\ m\in\mathbb R).
+\]
+Then \(f\in E^*\), \(f(\delta)=1\), and maximality of the degree of \(\mu\)
+gives \(f(\lambda-\mu)\le0\) for every \(\lambda\in\Supp V\).
+The fixed-coset inclusion
+\(\Supp V\subseteq\lambda _0+Q=\mu+Q\) now gives
+equation~\eqref{eq:all-real-positive-half-space}.  Since \(f\ne0\), the
+continuous half-space is proper and closed in the affine space
+\(\lambda _0+E\).
+
+Suppose instead that some \(A_j^+\) is unbounded above.  An arbitrary target
+weight in \(\lambda _0+Q\) can be written uniquely as
+\[
+ \widetilde\Lambda_j+q+t\delta,
+ \qquad q\in Q_0,\quad t\in\mathbb Z.
+\]
+Choose \(s\in A_j^+\) so large that
+\(s-t\ge D_0(\Lambda_j,q,k)\), where \(D_0\) is furnished by
+Lemma~\ref{lem:all-real-positive-reachability}.  Starting from the supported
+weight \(\widetilde\Lambda_j+s\delta\), use the exact decrease
+\(D=s-t\) in that lemma.  The target itself is supported.  Thus every
+element of \(\lambda _0+Q\) is supported, and the reverse inclusion was
+already fixed at the start of the section.
+\end{proof}
+
+\subsection{Negative level}
+
+Assume now that \(k=-\ell<0\), where \(\ell>0\).  We give the argument
+directly, including the signs in the string maps and the affine degree
+formula.
+
+\begin{lem}
+\label{lem:all-real-negative-alcove}
+There are finitely many finite parts
+\(P_1,\ldots,P_t\in\mathcal C_0\), each belonging to an affine-Weyl orbit
+which actually meets \(\Supp V\), such that
+\[
+ P_{j,1}\le P_{j,2}\le\cdots\le P_{j,N},
+ \qquad
+ P_{j,N}-P_{j,1}\le\ell.
+\]
+Every support weight is affine-Weyl conjugate to
+\(\widetilde P_j+s\delta\), where
+\[
+ \widetilde P_j:=\lambda _0+(P_j-\bar\lambda _0),
+ \qquad
+ A_j^-:=\{s\in\mathbb Z:
+       \widetilde P_j+s\delta\in\Supp V\}
+\]
+and every \(A_j^-\) is nonempty.
+\end{lem}
+
+\begin{proof}
+The finite projection of the orbit of \(x\in\mathcal C_0\) is now
+\[
+ \mathcal O_x
+ =\{ux-\ell\beta:u\in S_N,\ \beta\in Q_0\}.
+\]
+It is a finite union of discrete lattice translates, and hence contains a
+norm minimizer.  Permute a minimizer \(p\) so that
+\(p_1\le\cdots\le p_N\).  If \(p_N-p_1>\ell\), take
+\(\beta=-\varepsilon_1+\varepsilon_N\).  The corresponding translation adds
+\(\ell\varepsilon_1-\ell\varepsilon_N\), and
+\[
+ \lVert p-\ell\beta\rVert^2-\lVert p\rVert^2
+ =2\ell\bigl(\ell-(p_N-p_1)\bigr)<0,
+\]
+contradicting minimality.  Therefore \(p_N-p_1\le\ell\).
+
+Set
+\[
+ b_i=p_{i+1}-p_i\quad(1\le i\le n),
+ \qquad
+ b_0=\ell+p_1-p_N.
+\]
+These are nonnegative integers and
+\[
+ b_0+b_1+\cdots+b_n=\ell.
+\]
+Equivalently, for the affine lift of level \(k=-\ell\),
+\[
+ \widetilde p(h_i)=-b_i\quad(1\le i\le n),
+ \qquad
+ \widetilde p(h_0)
+ =k-(p,\varepsilon_1-\varepsilon_N)=-b_0.
+\]
+There are only finitely many tuples \((b_0,\ldots,b_n)\), and the consecutive
+coordinate differences together with the zero coordinate sum determine
+\(p\).
+
+Retain only representatives coming from actual supported affine-Weyl
+orbits.  They remain in \(\mathcal C_0\), so their degree-zero lifts are
+well defined.  The same Weyl-invariance and fixed-coset argument as in
+Lemma~\ref{lem:all-real-positive-alcove} shows that their sets \(A_j^-\)
+are nonempty and that the corresponding affine-Weyl orbits cover support.
+\end{proof}
+
+\begin{lem}
+\label{lem:all-real-negative-reachability}
+Assume \(k=-\ell<0\) and let \(p+s\delta\in\Supp V\).  For every
+\(q\in Q_0\), there is an integer \(D_0=D_0(p,q,k)\), independent of \(s\),
+such that
+\begin{equation}
+ p+q+(s+D)\delta\in\Supp V
+ \qquad\text{for every integer }D\ge D_0.
+\label{eq:all-real-negative-reachability}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Write \(q=\sum_{a=1}^{L}\sigma_a\alpha_{i_a}\) as in
+equation~\eqref{eq:all-real-finite-path}.  At a current finite part
+\(p_{a-1}\), choose \(R_a>0\) so large that
+\[
+ \sigma_a(p_{a-1},\alpha_{i_a})+R_ak
+ =\sigma_a(p_{a-1},\alpha_{i_a})-\ell R_a<0.
+\]
+For
+\(\gamma_a=\sigma_a\alpha_{i_a}+R_a\delta\), this is the current
+\(h_{\gamma_a}\)-eigenvalue.  The first raising map in
+Lemma~\ref{lem:all-real-integral-root-strings} is injective, adds
+\(\sigma_a\alpha_{i_a}\) to the finite part, and raises the degree by
+\(R_a\).  After the finite path the degree has increased by
+\(D_q=\sum_aR_a\), independently of \(s\).
+
+At the resulting finite part \(x=p+q\), choose a finite root \(\alpha\) and
+\(R>0\) such that
+\[
+ (x,\alpha)-\ell R<0.
+\]
+Raise once along \(\alpha+R\delta\), reaching finite part \(x+\alpha\).
+For the cancelling root \(-\alpha+S\delta\), the coroot value at that new
+finite part is
+\[
+ -(x+\alpha,\alpha)+Sk
+ =-(x,\alpha)-2-\ell S<0
+\]
+for every sufficiently large consecutive integer \(S\).  The corresponding
+first raising map returns the finite part to \(x\) and raises the degree by
+\(S\).  Keeping \(R\) fixed and allowing all sufficiently large \(S\)
+therefore realizes every sufficiently large integer increase, without a
+residue-class restriction.  Adding the fixed contribution \(D_q\) proves
+equation~\eqref{eq:all-real-negative-reachability}.
+\end{proof}
+
+\begin{prop}
+\label{prop:all-real-negative-level}
+Assume \(k<0\).  Then either
+\[
+ \Supp V=\lambda _0+Q,
+\]
+or there are an actual \(\mu\in\Supp V\) and a nonzero
+\(f\in E^*\), with \(f(\delta)=-1\), such that
+\begin{equation}
+ \Supp V
+ \subseteq\{\mu+q:q\in Q,\ f(q)\le0\}
+ \subseteq\mu+\{e\in E:f(e)\le0\}.
+\label{eq:all-real-negative-half-space}
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Use Lemma~\ref{lem:all-real-negative-alcove}.  For
+\(s\in A_j^-\), the degree of
+\(t_\beta u(\widetilde P_j+s\delta)\) is
+\[
+\begin{aligned}
+ s-(uP_j,\beta)+\frac{\ell}{2}\lVert\beta\rVert^2
+ &=s+\frac{\ell}{2}
+   \left\lVert\beta-\frac{uP_j}{\ell}\right\rVert^2
+   -\frac{\lVert P_j\rVert^2}{2\ell}.
+\end{aligned}
+\]
+The correction is coercive on the discrete lattice \(Q_0\), and hence is
+bounded below and attains a minimum.  If every \(A_j^-\) is bounded below,
+then each has an integer minimum.  There are only finitely many \(j\) and
+\(u\), so the affine-Weyl covering gives a global lower bound for all
+relative support degrees.  The bound is attained at an actual support
+weight \(\mu\).
+
+Define
+\[
+ f(q+m\delta)=-m
+ \qquad(q\in E_0,\ m\in\mathbb R).
+\]
+Minimality of the degree of \(\mu\) gives
+\(f(\lambda-\mu)\le0\) for every support weight \(\lambda\), and the
+single-coset inclusion gives~\eqref{eq:all-real-negative-half-space}.  Since
+\(f(\delta)=-1\), this is a proper closed half-space in
+\(\lambda _0+E\), based at the actual support weight \(\mu\).
+
+If instead some \(A_j^-\) is unbounded below, write an arbitrary target in
+\(\lambda _0+Q\) as
+\[
+ \widetilde P_j+q+t\delta,
+ \qquad q\in Q_0,\quad t\in\mathbb Z.
+\]
+Choose \(s\in A_j^-\) so low that
+\(t-s\ge D_0(P_j,q,k)\).  Lemma
+~\ref{lem:all-real-negative-reachability}, with the exact increase
+\(D=t-s\), reaches the target from
+\(\widetilde P_j+s\delta\).  Thus the support is the full fixed coset.
+\end{proof}
+
+\subsection{Level zero}
+
+Assume for the remainder of this subsection that \(k=0\).  For each
+\(r\in\mathbb Z\), let
+\begin{equation}
+ A_r=\{p\in\mathcal C_0:p+r\delta\in\Supp V\},
+ \qquad
+ A=\bigcup_{r\in\mathbb Z}A_r,
+\label{eq:all-real-level-zero-fibers}
+\end{equation}
+where, as above, the fixed component of the affine weight is suppressed.
+Thus \(A\) is the finite projection of \(\Supp V\).  Define the full-fiber
+set
+\[
+ B=\{p\in\mathcal C_0:
+       p+r\delta\in\Supp V\text{ for every }r\in\mathbb Z\}.
+\]
+
+\begin{lem}
+\label{lem:all-real-level-zero-fibers}
+At level zero the following statements hold.
+\begin{enumerate}
+\item Every \(A_r\) is \(S_N\)-invariant and satisfies
+\begin{equation}
+ p\in A_r,\quad q-p\in Q_0,\quad
+ q\in\conv(S_Np)
+ \quad\Longrightarrow\quad q\in A_r.
+\label{eq:all-real-fixed-fiber-saturation}
+\end{equation}
+\item The set \(B\) is \(S_N\)-invariant and satisfies the same saturation
+property.
+\item If \(p+r\delta\in\Supp V\) and \(p\ne0\), then there is a finite root
+\(\alpha\) such that \(p-\alpha\in B\).
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Mode-zero reflections preserve relative degree, and the finite Weyl group is
+\(S_N\).  Hence each \(A_r\) is \(S_N\)-invariant.  Formula
+~\eqref{eq:all-real-fixed-fiber-saturation} is precisely
+Corollary~\ref{cor:all-real-fixed-degree-saturation}.  Applying these two
+facts at every integer degree proves the corresponding invariance and
+saturation of \(B\).
+
+For the last assertion, \(p\ne0\) and \(\sum_i p_i=0\), so two coordinates
+are unequal.  After interchanging them if necessary, choose
+\[
+ \alpha=\varepsilon_i-\varepsilon_j,
+ \qquad
+ m=p_i-p_j\in\mathbb Z_{>0}.
+\]
+For every \(R\in\mathbb Z\), the real root
+\(\gamma_R=\alpha+R\delta\) has coroot value
+\[
+ (p+r\delta)(h_{\gamma_R})=m+Rk=m>0.
+\]
+The first lowering map in
+Lemma~\ref{lem:all-real-integral-root-strings} therefore gives
+\[
+ (p-\alpha)+(r-R)\delta\in\Supp V.
+\]
+As \(R\) ranges over \(\mathbb Z\), the integer \(r-R\) ranges over all
+degrees.  Thus the entire fiber over \(p-\alpha\) is supported, which means
+\(p-\alpha\in B\).  Only real-root operators have been used.
+\end{proof}
+
+\begin{lem}
+\label{lem:all-real-uniform-inradius}
+For every \(0\ne p\in E_0\),
+\begin{equation}
+ \overline B_{E_0}\left(
+  0,\frac{\lVert p\rVert}{N-1}
+ \right)
+ \subseteq\conv(S_Np).
+\label{eq:all-real-inradius}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Put \(K_p=\conv(S_Np)\).  For \(0\ne u\in E_0\) and \(w\in S_N\), set
+\[
+ a_w=(u,wp).
+\]
+With respect to the uniform distribution on \(S_N\), each coordinate of
+\(p\) occurs equally often in every position.  Since
+\(\sum_i p_i=0\),
+\begin{equation}
+ \mathbb E[p_{w(i)}]=0,
+ \qquad
+ \mathbb E[p_{w(i)}^2]
+ =\frac{\lVert p\rVert^2}{N}.
+\label{eq:all-real-coordinate-moments}
+\end{equation}
+For \(i\ne j\), the ordered pair consists uniformly of two distinct
+coordinates, and hence
+\begin{equation}
+\begin{aligned}
+ \mathbb E[p_{w(i)}p_{w(j)}]
+ &=\frac{\sum_{a\ne b}p_ap_b}{N(N-1)}\\
+ &=-\frac{\lVert p\rVert^2}{N(N-1)}.
+\end{aligned}
+\label{eq:all-real-mixed-coordinate-moment}
+\end{equation}
+It follows first that
+\[
+ \frac1{N!}\sum_{w\in S_N}a_w=0.
+\]
+Using
+\(\sum_{i\ne j}u_iu_j=-\lVert u\rVert^2\), equations
+~\eqref{eq:all-real-coordinate-moments} and
+\eqref{eq:all-real-mixed-coordinate-moment} also give the exact second
+moment
+\[
+\begin{aligned}
+ \frac1{N!}\sum_{w\in S_N}a_w^2
+ &=\frac{\lVert p\rVert^2}{N}\sum_i u_i^2
+ -\frac{\lVert p\rVert^2}{N(N-1)}
+   \sum_{i\ne j}u_iu_j\\
+ &=\frac{\lVert p\rVert^2\lVert u\rVert^2}{N-1}.
+\end{aligned}
+\]
+
+Put \(R=\lVert p\rVert\lVert u\rVert\) and \(h=\max_w a_w\).
+Cauchy--Schwarz gives \(-R\le a_w\le h\).
+Averaging \((a_w+R)(h-a_w)\ge0\) and using the zero first moment gives
+\(\mathbb E[a_w^2]\le Rh\). Therefore
+\begin{equation}
+ h_{K_p}(u)=\max_{w\in S_N}(u,wp)
+ \ge \frac{\lVert p\rVert\lVert u\rVert}{N-1}.
+\label{eq:all-real-support-function-bound}
+\end{equation}
+The right-hand side is the support function of the ball in
+\eqref{eq:all-real-inradius}, proving the inclusion.
+The factor \(1/(N-1)\) is optimal. For \(p=(N-1,-1,\ldots,-1)\)
+and \(u=-p\), both sides of \eqref{eq:all-real-support-function-bound}
+equal \(N\).
+\end{proof}
+
+\begin{prop}
+\label{prop:all-real-level-zero}
+Assume \(k=0\).  Then either
+\[
+ \Supp V=\lambda _0+Q,
+\]
+or there are an actual \(\mu\in\Supp V\) and a nonzero
+\(f\in E^*\), with \(f(\delta)=0\), such that
+\begin{equation}
+ \Supp V
+ \subseteq\{\mu+q:q\in Q,\ f(q)\le0\}
+ \subseteq\mu+\{e\in E:f(e)\le0\}.
+\label{eq:all-real-level-zero-half-space}
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Let \(A\) be the finite projection in
+~\eqref{eq:all-real-level-zero-fibers}.  Suppose first that \(A\) is bounded
+in \(E_0\).  Since \(A\subseteq\mathcal C_0\), a translate of the discrete
+lattice \(Q_0\), the set \(A\) is finite.  Choose any nonzero
+\(\ell_0\in E_0^*\), let \(p_0\in A\) maximize \(\ell_0\) on \(A\), and
+choose an actual lift
+\[
+ \mu=p_0+r_0\delta\in\Supp V.
+\]
+Extend \(\ell_0\) to \(f\in E^*\) by
+\[
+ f(q+m\delta)=\ell_0(q).
+\]
+Then \(f\ne0\), \(f(\delta)=0\), and for every supported
+\(\lambda=p+r\delta\),
+\[
+ f(\lambda-\mu)=\ell_0(p-p_0)\le0.
+\]
+Together with the fixed-coset inclusion, this gives
+~\eqref{eq:all-real-level-zero-half-space}.  The half-space is proper and
+closed in \(\lambda _0+E\).  Its validity is unaffected by unbounded
+\(\delta\)-fibers over \(p_0\), because \(f\) vanishes on \(\delta\).
+
+Now suppose that \(A\) is unbounded.  Choose support weights
+\(p_j+r_j\delta\) such that \(\lVert p_j\rVert\to\infty\).  For all
+sufficiently large \(j\), we have \(p_j\ne0\).  By
+Lemma~\ref{lem:all-real-level-zero-fibers}, there is a finite root
+\(\alpha_j\) such that
+\[
+ b_j=p_j-\alpha_j\in B.
+\]
+Every finite type-\(A_n\) root has norm \(\sqrt2\), and therefore
+\begin{equation}
+ \lVert b_j\rVert
+ \ge\lVert p_j\rVert-\sqrt2\longrightarrow\infty.
+\label{eq:all-real-unbounded-full-fibers}
+\end{equation}
+
+Fix an arbitrary \(q\in\mathcal C_0\).  By
+~\eqref{eq:all-real-unbounded-full-fibers}, choose \(b_j\in B\) so large
+that
+\[
+ \lVert q\rVert\le
+ \frac{\lVert b_j\rVert}{N-1}.
+\]
+Lemma~\ref{lem:all-real-uniform-inradius} then gives
+\(q\in\conv(S_Nb_j)\).  Both \(q\) and \(b_j\) lie in
+\(\mathcal C_0\), so \(q-b_j\in Q_0\).  The saturation of \(B\) in
+Lemma~\ref{lem:all-real-level-zero-fibers} implies \(q\in B\).  Thus every
+finite point of \(\mathcal C_0\) has its entire integer
+\(\delta\)-fiber in support.  It follows that
+\(\Supp V=\lambda _0+Q\).
+\end{proof}
+
+
+\section{Birth-ordered forests and rank-two commutators}
+\label{app:neutral-forest-controller}
+
+Let \([N]=A\sqcup K\sqcup D\) with \(A,D\ne\varnothing\), and write
+\(x_{ij}(m)=E_{ij}t^m\) for \(i\ne j\).  Fix a weight \(\nu\) and
+\(0\ne u\in V_\nu\).  Assume that the following weight spaces vanish:
+\begin{equation}\label{eq:forest-rectangle-hypothesis}
+  V_{\nu+\varepsilon_a-\varepsilon_d+m\delta}=0
+  \qquad(a\in A,\ d\in D,\ m\in\mathbb Z).
+\end{equation}
+This hypothesis concerns the weight spaces at the original weight \(\nu\).
+Theorem~\ref{thm:projected-first-absence-loop-string} supplies this rectangle
+with singleton sets \(A,D\).  Lemma~\ref{lem:initial-rectangle} supplies
+the rectangle used in the block-quotient refinement.
+
+\begin{defn}
+\label{def:birth-ordered-forest}
+A birth-ordered \(A\)-rooted forest of length \(t\) consists of distinct
+children \(r_1,\ldots,r_t\in K\), parents
+\[
+  p_j\in A\sqcup\{r_1,\ldots,r_{j-1}\},
+\]
+and modes \(m_j\in\mathbb Z\) such that the successive updates
+\begin{equation}
+  w_0=u,
+  \qquad
+  w_j=x_{p_jr_j}(m_j)w_{j-1}\ne0
+  \quad(1\le j\le t)
+  \label{eq:forest-updates}
+\end{equation}
+are all nonzero.  Write
+\[
+  X_j=x_{p_jr_j}(m_j),
+  \qquad
+  P_F=X_t\cdots X_1,
+  \qquad
+  w_F=P_Fu,
+\]
+and
+\begin{equation}
+  S_F=A\sqcup\{r_1,\ldots,r_t\},
+  \qquad
+  U_F=K\setminus\{r_1,\ldots,r_t\}.
+  \label{eq:forest-sets}
+\end{equation}
+\end{defn}
+
+Every born vertex has one earlier parent.  Hence no directed cycle can
+occur, and every born vertex has a unique directed path from a vertex of
+\(A\).
+
+\begin{lem}
+\label{lem:forest-rank-two-closure}
+All of the following identities hold for arbitrary integer modes.
+\begin{enumerate}
+\item If two directed edges have disjoint endpoint sets, their affine
+matrix-unit operators commute.  If they have the same source and distinct
+children, they also commute:
+\[
+  [x_{pz}(\ell),x_{pr}(m)]=0
+  \qquad(z\ne r,\ p,z,r\text{ pairwise distinct}).
+\]
+In both cases the central term is zero.
+
+\item For \(a\in A\), \(d\in D\), and every forest edge \(p\to r\),
+\begin{equation}
+  [x_{ad}(n),x_{pr}(m)]=0.
+  \label{eq:A-D-forest-commute}
+\end{equation}
+
+\item Let \(v\) be born, and let \(p\to r\) be an edge that is not on the
+unique path from \(A\) to \(v\).  Then, for every \(d\in D\),
+\begin{equation}
+  [x_{vd}(n),x_{pr}(m)]=0.
+  \label{eq:v-D-off-path-commute}
+\end{equation}
+
+\item Each nonzero bracket of adjacent edges below involves a finite-type
+\(A_2\) configuration of affine real roots.
+For pairwise distinct \(y,p,r\),
+\begin{equation}
+  [x_{pr}(m),x_{yp}(\ell)]=-x_{yr}(m+\ell).
+  \label{eq:incoming-branch-closure}
+\end{equation}
+If \(p,v,d\) are pairwise distinct, then
+\begin{equation}
+  [x_{vd}(n),x_{pv}(m)]=-x_{pd}(n+m).
+  \label{eq:path-terminal-closure}
+\end{equation}
+Neither identity has a central contribution.
+\end{enumerate}
+For every birth edge \(p\to r\), a vertex \(d\in D\) is available and
+\(p,r,d\) are pairwise distinct.  Thus every nonzero commutator above is
+again either an earlier-parent-to-child root or an absorbed-to-\(D\) root.
+\end{lem}
+
+\begin{proof}
+We use the affine matrix-unit formula
+\eqref{eq:matrix-unit-bracket}.  For two operators in the order needed for
+the forest factorization, it reads
+\begin{align*}
+  [x_{yz}(\ell),x_{pr}(m)]
+  &=\delta_{zp}x_{yr}(\ell+m)
+    -\delta_{yr}x_{pz}(\ell+m)\\
+  &\quad
+    +\ell\delta_{\ell,-m}\delta_{yr}\delta_{zp}c.
+\end{align*}
+For opposite edges the two diagonal terms are understood together as
+\((E_{yy}-E_{zz})t^{\ell+m}\). No opposite pair occurs in the swaps below.
+If the endpoint sets are disjoint, \(\delta_{zp}=\delta_{yr}=0\).  If the
+edges share the source \(y=p\) and have distinct children \(z\ne r\), then
+\(\delta_{zp}=0\) because \(z\ne p\), while \(\delta_{yr}=\delta_{pr}=0\)
+because \(r\ne p\).  This proves part~(1), including the vanishing of each
+factor in the central coefficient.
+
+For part~(2), the same formula gives
+\begin{align*}
+  [x_{ad}(n),x_{pr}(m)]
+   &=\delta_{dp}x_{ar}(n+m)
+     -\delta_{ar}x_{pd}(n+m)\\
+   &\quad+n\delta_{n,-m}\delta_{ar}\delta_{dp}c.
+\end{align*}
+Here \(d\in D\) whereas \(p\in A\sqcup K\), so \(\delta_{dp}=0\);
+independently, \(a\in A\) whereas \(r\in K\), so \(\delta_{ar}=0\).
+Every term vanishes.
+
+For part~(3), an off-path child \(r\) cannot equal \(v\), because every
+born vertex has a unique incoming edge.  Also \(d\ne p\), since
+\(d\in D\) and \(p\in A\sqcup K\).  Hence
+\begin{align*}
+  [x_{vd}(n),x_{pr}(m)]
+   &=\delta_{dp}x_{vr}(n+m)
+     -\delta_{vr}x_{pd}(n+m)\\
+   &\quad+n\delta_{n,-m}\delta_{vr}\delta_{dp}c=0,
+\end{align*}
+again with the two central factors vanishing separately.
+
+Finally, substitute the pairwise-distinct triples \((y,p,r)\) and
+\((p,v,d)\) into the same bracket formula.  In the first case the only
+nonzero finite coefficient is \(-\delta_{pp}\), and in the second it is
+\(-\delta_{vv}\), giving
+\eqref{eq:incoming-branch-closure} and
+\eqref{eq:path-terminal-closure}.  The remaining endpoint delta in each
+central product is zero.  Since \(D\ne\varnothing\), one may choose
+\(d\in D\) for any birth edge \(p\to r\); the partition
+\([N]=A\sqcup K\sqcup D\) makes \(p,r,d\) distinct.  The asserted root
+types follow directly from the two displayed commutators.
+\end{proof}
+
+\begin{lem}
+\label{lem:forest-factorization}
+Let \(v\) be a born vertex, with unique path
+\[
+  a=v_0\longrightarrow v_1\longrightarrow\cdots
+  \longrightarrow v_q=v,
+  \qquad a\in A,
+\]
+and let \(j_1<\cdots<j_q\) be the birth indices of its edges.  Put
+\[
+  P_{F,v}=X_{j_q}\cdots X_{j_1}.
+\]
+There is an off-path word \(Q^{\mathrm{off}}_{F,v}\), preserving the
+relative order of all off-path factors in \(P_F\), such that
+\begin{equation}
+  P_F=Q^{\mathrm{off}}_{F,v}P_{F,v}.
+  \label{eq:stable-forest-factorization}
+\end{equation}
+Moreover, for every \(d\in D\) and \(n\in\mathbb Z\), the operator
+\(x_{vd}(n)\) commutes with every factor of
+\(Q^{\mathrm{off}}_{F,v}\).
+\end{lem}
+
+\begin{proof}
+Stably move the path factors to the right of all off-path factors, retaining
+the reverse birth order within both groups.  A required inversion has the
+adjacent form \(X_jX_i\), where \(i<j\), the edge born at \(i\) is off the
+path, and the edge born at \(j\) is on the path.  Write these edges as
+\(p\to r\) and \(y\to z\), respectively.
+
+The off-path child \(r\) cannot be a path vertex, since every born path
+vertex already has its path edge as its unique incoming edge.  If \(p\) is
+not on the path, the two edges have disjoint endpoints and commute by
+Lemma~\ref{lem:forest-rank-two-closure}(1).  Suppose that
+\(p=v_h\) lies on the path.  If \(h\ge1\), the incoming path edge to
+\(v_h\) was born before the off-path edge \(p\to r\), because \(p\) had to
+exist before it could be used as a parent.  That incoming factor already
+lies to the right of \(X_i\), so the stable rearrangement never asks the two
+to cross.  The only path edge sharing an endpoint with \(p\to r\) that must
+cross it is the outgoing edge from \(p\); the two edges have the same source
+and distinct children.  All later path edges are endpoint-disjoint from
+\(p\to r\).  The same argument applies when \(p=a\in A\), except that
+there is no incoming path edge.  Every required swap therefore has zero
+affine bracket by Lemma~\ref{lem:forest-rank-two-closure}(1), and repeated
+exact swaps prove \eqref{eq:stable-forest-factorization}.
+
+For the last assertion, each factor of the off-path word corresponds to an
+edge not on the path to \(v\).  Equation
+\eqref{eq:v-D-off-path-commute} applies to every such factor.  Thus
+\(x_{vd}(n)\) commutes with the entire off-path word factor by factor.
+\end{proof}
+
+The stable factorization deliberately does not move a branch edge
+\(p\to r\) through the incoming path edge \(y\to p\), nor does it move
+\(x_{vd}(n)\) through the final path edge \(p\to v\).  Equations
+\eqref{eq:incoming-branch-closure} and
+\eqref{eq:path-terminal-closure} show why those operations would introduce
+new root operators.  The proof below instead keeps the entire path word
+intact.
+
+\subsection{Forest annihilation and finite termination}
+
+\begin{thm}
+\label{thm:forest-annihilation}
+For every birth-ordered forest and its current nonzero vector \(w_F\),
+\begin{equation}
+  x_{vd}(n)w_F=0
+  \qquad(v\in S_F,\ d\in D,\ n\in\mathbb Z).
+  \label{eq:forest-annihilation}
+\end{equation}
+\end{thm}
+
+\begin{proof}
+First let \(v=a\in A\).  By
+\eqref{eq:A-D-forest-commute}, \(x_{ad}(n)\) commutes with every forest
+factor.  The initial rectangle \eqref{eq:forest-rectangle-hypothesis} gives
+\(x_{ad}(n)u=0\), and therefore
+\[
+  x_{ad}(n)w_F=P_Fx_{ad}(n)u=0.
+\]
+
+Now let \(v\) be born, and write its path as in
+Lemma~\ref{lem:forest-factorization}, beginning at \(a\in A\).  That lemma
+gives
+\[
+  x_{vd}(n)w_F
+  =Q^{\mathrm{off}}_{F,v}\,x_{vd}(n)P_{F,v}u.
+\]
+No operator is commuted through the path word.  If
+\(M_v=m_{j_1}+\cdots+m_{j_q}\), then the finite roots along the path
+telescopically sum to
+\[
+  \sum_{h=1}^q
+  (\varepsilon_{v_{h-1}}-\varepsilon_{v_h})
+  =\varepsilon_a-\varepsilon_v.
+\]
+Consequently
+\[
+  x_{vd}(n)P_{F,v}u
+  \in
+  V_{\nu+\varepsilon_a-\varepsilon_d+(M_v+n)\delta}.
+\]
+This weight space is zero by the original rectangle
+\eqref{eq:forest-rectangle-hypothesis}.  Hence the inner vector vanishes, and so does
+\(x_{vd}(n)w_F\).  This proves
+\eqref{eq:forest-annihilation} for every \(v\in S_F\).  Notice that the
+only support-hole statement used here is the one at the original weight
+\(\nu\); the conclusion for a later \(w_F\) is an annihilator statement.
+\end{proof}
+
+At a current forest state, consider the all-mode terminal condition
+\begin{equation}
+  \mathcal K(F,w_F):
+  \quad
+  x_{cr}(m)w_F=0
+  \quad(c\in S_F,\ r\in U_F,\ m\in\mathbb Z).
+  \label{eq:forest-terminal-condition}
+\end{equation}
+
+\begin{thm}
+\label{thm:forest-termination}
+Starting from the empty forest and \(w_0=u\), apply the following rule.  If
+\(\mathcal K(F,w_F)\) holds, stop.  Otherwise choose
+\[
+  c\in S_F,\qquad r\in U_F,\qquad m\in\mathbb Z
+\]
+such that \(x_{cr}(m)w_F\ne0\), and add the birth edge \(c\to r\) with
+mode \(m\).  The process terminates after at most \(|K|\) births.  At the
+terminal state, set
+\[
+  S_*=S_F,
+  \qquad
+  T_*=D\sqcup U_F,
+  \qquad
+  w_*=w_F.
+\]
+Then \([N]=S_*\sqcup T_*\) is a nontrivial cut, \(w_*\ne0\), and
+\begin{equation}
+  x_{st}(m)w_*=0
+  \qquad(s\in S_*,\ t\in T_*,\ m\in\mathbb Z).
+  \label{eq:terminal-complete-cut}
+\end{equation}
+\end{thm}
+
+\begin{proof}
+If \(\mathcal K(F,w_F)\) fails, its logical negation supplies the displayed
+triple \((c,r,m)\) with nonzero action.  The child \(r\) is a fresh vertex
+of \(K\), while the parent \(c\) lies in \(A\) or was born earlier.  Adding
+the edge therefore preserves all conditions in
+Definition~\ref{def:birth-ordered-forest}; in particular, it creates no
+directed cycle and the new forest vector remains nonzero.  At each
+continuation,
+\[
+  |U_{F'}|=|U_F|-1.
+\]
+Since \(K\) is finite, at most \(|K|\) continuations are possible.  If all
+vertices have been born, then \(U_F=\varnothing\) and the terminal condition
+holds vacuously, so the procedure must terminate.
+
+At termination, Theorem~\ref{thm:forest-annihilation} supplies annihilation
+from \(S_F\) to \(D\), while
+\eqref{eq:forest-terminal-condition} supplies annihilation from \(S_F\) to
+\(U_F\).  Together they give \eqref{eq:terminal-complete-cut}.  Moreover,
+\(A\subseteq S_*\) and \(D\subseteq T_*\), and both \(A\) and \(D\) are
+nonempty.  Thus both sides of the terminal cut are nonempty.  Every update
+was chosen to be nonzero, so \(w_*\ne0\).
+\end{proof}
+
+\begin{lem}
+\label{lem:forest-cut-parabolic}
+Let \([N]=S\sqcup T\) with \(S,T\ne\varnothing\).  Define
+\(f_{S\mid T}\in E^*\) by \(f_{S\mid T}(\delta)=0\) and
+\begin{equation}
+  f_{S\mid T}\!\left(\sum_{v=1}^N z_v\varepsilon_v\right)
+  =|T|\sum_{v\in S}z_v-|S|\sum_{v\in T}z_v
+  \qquad\left(\sum_vz_v=0\right).
+  \label{eq:forest-cut-functional}
+\end{equation}
+Then \(f_{S\mid T}\ne0\), and for every \(m\in\mathbb Z\),
+\[
+  f_{S\mid T}(\varepsilon_v-\varepsilon_w+m\delta)
+  =
+  \begin{cases}
+    N,&v\in S,\ w\in T,\\
+    -N,&v\in T,\ w\in S,\\
+    0,&v,w\text{ lie on the same side}.
+  \end{cases}
+\]
+All imaginary roots have value zero.  Hence
+\begin{equation}
+  \mathfrak n_{f_{S\mid T}}
+  =\bigoplus_{\substack{s\in S,\ t\in T\\m\in\mathbb Z}}
+    \widehat{\mathfrak g}_{\varepsilon_s-\varepsilon_t+m\delta}
+  \label{eq:forest-cut-nilradical}
+\end{equation}
+is exactly the positive nilradical of a proper principal natural affine
+parabolic.
+\end{lem}
+
+\begin{proof}
+The coefficient function in \eqref{eq:forest-cut-functional} takes the
+value \(|T|\) on \(S\) and \(-|S|\) on \(T\); its total coordinate sum is
+\(|S||T|-|T||S|=0\).  Subtracting the coefficient at \(w\) from the
+coefficient at \(v\) gives the three displayed root values.  Since
+\(f_{S\mid T}(\delta)=0\), the same calculation holds in every loop mode,
+and every nonzero imaginary root has value zero.  Thus the roots of positive
+value are precisely the all-mode cross roots from \(S\) to \(T\), proving
+\eqref{eq:forest-cut-nilradical}.  A finite permutation sends \(S\) and
+\(T\) to consecutive blocks, so this is a two-block natural affine
+parabolic up to finite Weyl conjugacy.  Both positive and negative cross
+roots exist because \(S,T\ne\varnothing\); consequently
+\(f_{S\mid T}\ne0\) and the parabolic is proper.
+\end{proof}
+
+\begin{prop}
+For the block partition of Section~\ref{sec:neutral-forest},\label{prop:neutral-forest-bounds}
+the internal block lattice has rank \(N-s\).  For every
+decomposition \([N]=A\sqcup K\sqcup D\) with \(A,D\ne\varnothing\),
+\begin{equation}
+  |K|\le N-2=n-1.
+  \label{eq:abstract-forest-bound}
+\end{equation}
+For the decomposition arising from the full block-quotient branch,
+\begin{equation}
+  |K|=|B_b|-2\le N-3=n-2.
+  \label{eq:actual-forest-bound}
+\end{equation}
+When \(N=3\), the actual full-branch forest has \(K=\varnothing\), although
+the abstract bound \(|K|\le N-2\) is sharp.
+\end{prop}
+
+\begin{proof}
+Equation~\eqref{eq:block-ranks} gives the rank identity.  For an abstract
+decomposition, the nonemptiness of \(A\) and \(D\) gives
+\[
+  |K|=N-|A|-|D|\le N-2=n-1,
+\]
+proving \eqref{eq:abstract-forest-bound}.  In the actual full-quotient
+construction, \eqref{eq:forest-initial-partition} gives
+\(|K|=|B_b|-2\).  Equation \eqref{eq:full-block-singular} supplies at least
+one nonempty block other than \(B_b\), so \(|B_b|\le N-1\), which proves
+\eqref{eq:actual-forest-bound}.
+
+If \(N=3\), the internal first-absence root forces \(|B_b|\ge2\), whereas
+the presence of another nonempty block forces \(|B_b|\le2\).  Hence
+\(|B_b|=2\) and \(K=\varnothing\).  On the other hand, an abstract
+partition into three singleton sets \(A,K,D\) has \(|K|=1=N-2\), so the
+abstract bound cannot be improved without the extra full-branch
+hypotheses.  The standing assumption \(N\ge3\) excludes the rank-one
+affine case.
+\end{proof}
+
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem[Bun18]{Bun18}
+Thomas Bunke,
+\emph{On the Support of Weight Modules for Affine Kac--Moody-Algebras},
+\href{https://arxiv.org/abs/1711.04843v2}{arXiv:1711.04843v2}
+[math.RT] (2018).
+
+\bibitem[Cha86]{Cha86}
+Vyjayanthi Chari,
+\emph{Integrable representations of affine Lie-algebras},
+Invent. Math. \textbf{85} (1986), no.~2, 317--335,
+\url{https://doi.org/10.1007/BF01389093}.
+
+\bibitem[CP87]{CP87}
+Vyjayanthi Chari and Andrew Pressley,
+\emph{A new family of irreducible, integrable modules for affine Lie algebras},
+Math. Ann. \textbf{277} (1987), no.~3, 543--562,
+\url{https://doi.org/10.1007/BF01458331}.
+
+\bibitem[DFG09]{DFG09}
+Ivan Dimitrov, Vyacheslav Futorny, and Dimitar Grantcharov,
+\emph{Parabolic sets of roots},
+in \emph{Groups, Rings and Group Rings}, Contemp. Math., vol.~499,
+Amer. Math. Soc., Providence, RI, 2009, pp.~61--73,
+\url{https://doi.org/10.1090/conm/499/09791}.
+
+\bibitem[DG09]{DG09}
+Ivan Dimitrov and Dimitar Grantcharov,
+\emph{Classification of simple weight modules over affine Lie algebras},
+preliminary version, arXiv:0910.0688v1 [math.RT] (2009),
+\url{https://arxiv.org/abs/0910.0688v1}.
+
+\bibitem[DMP00]{DMP00}
+Ivan Dimitrov, Olivier Mathieu, and Ivan Penkov,
+\emph{On the structure of weight modules},
+Trans. Amer. Math. Soc. \textbf{352} (2000), no.~6, 2857--2869,
+\url{https://doi.org/10.1090/S0002-9947-00-02390-4}.
+\href{https://www.queensu.ca/academia/dimitrov/sites/acaddimiwww/files/uploaded_files/Papers/DMP.pdf}{Author-hosted full text}.
+
+\bibitem[Fer90]{Fer90}
+S.~L. Fernando,
+\emph{Lie algebra modules with finite dimensional weight spaces, I},
+Trans. Amer. Math. Soc. \textbf{322} (1990), no.~2, 757--781,
+\url{https://doi.org/10.1090/S0002-9947-1990-1013330-8}.
+
+\bibitem[Fut96]{Fut96}
+V.~M. Futorny,
+\emph{Irreducible non-dense \(A_1^{(1)}\)-modules},
+Pacific J. Math. \textbf{172} (1996), no.~1, 83--99,
+\url{https://doi.org/10.2140/pjm.1996.172.83}.
+
+\bibitem[Fut97]{Fut97}
+Vyacheslav M. Futorny,
+\emph{Representations of affine Lie algebras},
+Queen's Papers in Pure and Applied Mathematics, no.~106,
+Queen's University, Kingston, ON, 1997, xi+89 pp.,
+ISBN 0-88911-756-X.
+
+\bibitem[Kac90]{Kac90}
+Victor G. Kac,
+\emph{Infinite-Dimensional Lie Algebras}, 3rd ed.,
+Cambridge University Press, Cambridge, 1990,
+\url{https://doi.org/10.1017/CBO9780511626234}.
+
+\bibitem[Mat00]{Mat00}
+Olivier Mathieu,
+\emph{Classification of irreducible weight modules},
+Ann. Inst. Fourier (Grenoble) \textbf{50} (2000), no.~2, 537--592,
+\url{https://doi.org/10.5802/aif.1765}.
+\href{https://aif.centre-mersenne.org/article/AIF_2000__50_2_537_0.pdf}{Journal full text}.
+
+\bibitem[PH22]{PH22}
+Ivan Penkov and Crystal Hoyt,
+\emph{Classical Lie Algebras at Infinity},
+Springer Monographs in Mathematics, Springer, Cham, 2022,
+\url{https://doi.org/10.1007/978-3-030-89660-7}.
+
+\end{thebibliography}
+
+\end{document}

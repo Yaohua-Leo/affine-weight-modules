@@ -1,0 +1,1140 @@
+% !TeX program = xelatex
+% Standalone source. Quantitative growth estimate and central extensions.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=29mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A growth gap for modules over loop and affine Lie algebras},
+  pdfsubject={Annihilators, universal evaluation and cyclic growth}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb Z_{\ge 0}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\GKdim}{GKdim}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\widowpenalty=5000
+\clubpenalty=5000
+
+\title[A growth gap for affine modules]{A growth gap for modules over\\loop and affine Lie algebras}
+\date{18 December 2026}
+\subjclass[2020]{17B67, 16P90, 16S30}
+\keywords{Loop algebra, module growth, annihilator, universal evaluation, finite jets}
+\begin{document}
+\begin{abstract}
+Every nonzero finitely generated module over a complex affine
+Kac--Moody algebra, with or without the degree derivation, has
+polynomial growth or growth of order \(\exp(\Theta(\sqrt n))\)
+in word length. At level zero polynomial growth is equivalent
+to a nonzero annihilator in the centreless enveloping algebra.
+The level-zero estimate uses a bound at just one radius \(Cq^2\)
+to produce a universal evaluation kernel of length \(O(q^2)\)
+killing the whole module. We pass from relations on generators
+to all translates by using symmetric polynomials on subsets
+of the variables. We also treat nonscalar central actions,
+realize every finite index of central nilpotence and compute
+the change in Gelfand--Kirillov dimension under compression
+by a commuting shift.
+\end{abstract}
+\maketitle
+
+\section{Cyclic growth and two-sided ideals}
+Let \(\s\) be a finite-dimensional simple complex Lie algebra. For a
+diagram automorphism \(\sigma\) of order \(r\), including the identity,
+put
+\[
+ \s_{\bar j}=\ker(\sigma-\exp(2\pi\mathrm i j/r)),\qquad
+ L=\bigoplus_{j\in\Z}\s_{\bar j}t^j,\qquad
+ \g=L\rtimes\C d,\qquad [d,Xt^j]=jXt^j .
+\]
+Write \(u=t^r\), \(R=\C[u,u^{-1}]\), \(A=U(L)\) and \(\A=U(\g)\).
+These are the level-zero enveloping algebras, with the central
+generator set equal to zero. For \(n\ge1\) let \(I_n\subset A\) be
+the kernel of the homomorphism
+\begin{equation}\label{eq:universal}
+ A\longrightarrow U(\s^{\oplus n})\otimes
+             \C[z_1^{\pm1},\ldots,z_n^{\pm1}],\qquad
+ Xt^j\longmapsto\sum_{\nu=1}^n X^{(\nu)} z_\nu^j ,
+ \qquad X\in\s_{\bar j}.
+\end{equation}
+Here \(X^{(\nu)}\) is in the \(\nu\)-th summand. Set \(I_0\)
+equal to the augmentation ideal.
+
+For \(\B=A\) or \(\B=\A\) use a finite-dimensional
+generating subspace \(V\) containing \(1\). For a nonzero
+finitely generated module \(M=\B W\), with \(\dim W<\infty\),
+write \(f(n)=\dim V^nW\).
+
+\begin{thm}\label{thm:main}
+In either centreless case the following are equivalent.
+\begin{enumerate}
+\item \(\GKdim_\B M<\infty\).
+\item \(I_n M=0\) for some \(n\ge0\).
+\item \(\Ann_A M\ne0\).
+\item \(\Ann_{\B}M\ne0\).
+\item \(\GKdim(\B/\Ann_{\B}M)<\infty\).
+\end{enumerate}
+There are positive integers \(C,D\) depending only on the
+algebra and \(V\) such that, for each integer \(q\ge1\),
+\begin{equation}\label{eq:finite}
+         f(Cq^2)\le 2^q\quad\Longrightarrow\quad I_{Dq^2}M=0 .
+\end{equation}
+If the five conditions fail then there are constants \(c_1,c_2>0\)
+such that, for all sufficiently large \(n\),
+\begin{equation}\label{eq:bounds}
+   \exp(c_1\sqrt n)\ \le\ f(n)\ \le\ \exp(c_2\sqrt n).
+\end{equation}
+No simplicity, grading or weight hypothesis is imposed.
+\end{thm}
+
+The same growth gap holds with the central element retained,
+without assuming that it acts by a scalar. Polynomial growth
+then requires central nilpotence as well as the level-zero
+test on the quotient by the central image
+(Theorem~\ref{thm:central}). Every nilpotence index occurs.
+For simple weight modules at level zero the polynomial branch
+is exactly the finite-jet branch after compression, apart from
+the trivial current action. Corollary~\ref{cor:jets} and
+Proposition~\ref{p:compression} make this precise.
+
+\subsection*{Growth of a module versus growth of a quotient algebra}
+
+Biswal and Sierra \cite[Theorem~1.1(0), p.~1200]{BS} give
+\((4)\Rightarrow(5)\) for both central quotients, including diagram
+twists. Finite generation gives \((5)\Rightarrow(1)\) by applying
+the quotient algebra to a finite generating space. The latter argument
+bounds module growth from above. The reverse implication from module
+growth requires a way of detecting elements that kill \emph{all}
+vectors from information on generators.
+For the filtration and the separate reduction of high positive
+and negative indices compare \cite[\S5, pp.~1222--1224,
+especially (5.2) and Lemmas~5.3--5.4]{BS}. There the reduction
+starts with a nonzero two-sided ideal. Here the estimate at
+a single radius must first produce such an ideal.
+
+For untwisted \(A\), Petukhov and Sierra
+\cite[Proposition~6.8, pp.~23--24, and Theorem~6.16, p.~26]{PS}
+describe the kernels \eqref{eq:universal} and prove their cofinality
+among nonzero two-sided ideals. For the twisted and extended versions
+see \cite[Proposition~2.2 and Theorem~3.3, pp.~2--5]{P}.
+We use the alternating generators from \cite[\S2]{P}.
+Our main step is to prove \((1)\Rightarrow(2)\) directly.
+The recurrence in Section~\ref{sec:recurrence} starts with a
+vector whose annihilator need only be a left ideal. Section~\ref{sec:alt}
+adapts the alternation argument of \cite[\S\S5--6]{PS}
+and \cite[\S3]{P} to such a vector.
+
+\subsection*{Word length}
+Choose a finite-dimensional generating subspace \(V\subset\B\)
+containing \(1\), and a finite-dimensional generating space
+\(W\subset M\). Write \(f(n)=\dim V^nW\). Then
+\(\GKdim_{\B} M=\limsup_{n\to\infty}\log f(n)/\log n\).
+Finiteness is equivalent to \(f(n)=O((1+n)^D)\) for some
+integer \(D\ge0\). Enlarging \(V\) or \(W\) by finitely many
+elements only changes the argument of the growth bound by a
+linear rescaling and a bounded translation.
+
+We record finite generation and the cost of shifting a fixed current.
+Take a \(\sigma\)-eigenbasis \(X_a\in\s_{\bar c_a}\),
+\(0\le c_a<r\), and set \(b_a=t^{c_a}X_a\). These elements form
+an \(R\)-basis of \(L\). Since \([\s,\s]=\s\), projection to
+\(\s_{\bar c_a}\) expresses \(X_a\) as a linear combination of
+\([X_b,X_c]\) with \(c_b+c_c\equiv c_a\bmod r\).
+Consequently \(b_a\) is a linear combination of
+\([b_b,t^{c_a-c_b}X_c]\). Include in \(V\) the \(b_b\), all
+\(u^{\pm1}t^{c_a-c_b}X_c\) occurring here, \(1\), and \(d\)
+when present. For \(i\ne0\) put \(\epsilon=\operatorname{sgn}(i)\).
+In the bracket for \(u^i b_a\) put \(u^{i-\epsilon}\) on the first
+factor and \(u^\epsilon\) on the second. Induction gives
+\(u^i b_a\in V^{1+|i|}\). Thus this \(V\) generates, and for
+each fixed \(x\in L\) we have
+\begin{equation}\label{eq:length}
+                  u^i x\in V^{C_x+|i|}\qquad(i\in\Z)
+\end{equation}
+for a constant \(C_x\).
+
+For any of the algebras here, including the central extension,
+give a mode of degree \(i\) filtration weight \(1+|i|\), and
+\(d,c\) weight one when present. The brackets respect this
+filtration. The number of PBW letters of any given weight is
+bounded by a constant \(b\). As in \cite[\S4]{Gro}, for \(x>0\)
+the space of weighted degree at most \(n\) has log dimension
+at most
+\[
+       xn-b\sum_{j\ge1}\log(1-e^{-jx})
+           =xn+b\sum_{a\ge1}\frac1{a(e^{ax}-1)}
+           \le xn+\frac b x\sum_{a\ge1}a^{-2}.
+\]
+Take \(x=n^{-1/2}\). Every fixed finite-dimensional generating
+subspace is contained in a bounded piece. This gives the upper
+bound in \eqref{eq:bounds} for all finitely generated modules.
+
+\subsection*{The issue with a finite word bound}
+A dimension comparison gives a relation between products of
+commuting root modes on a finite word space. This alone need
+not yield a relation at all translates. Even when a coefficient
+polynomial kills the given generators, a Cartan mode on the
+right can move them out of its kernel. Our first step uses
+the annihilator of the generators for the commuting Cartan
+modes to shorten arbitrary tuples of shifts until at least
+half their entries are small. We then choose one symmetric
+relation with sufficiently many vanishing coefficients to
+work for \emph{any} such half. Its order and the allowed
+shift sizes are both linear in \(q\).
+
+\section{A recurrence at every translate}\label{sec:recurrence}
+Fix \(x,h\in L\) with \([h,x]=x\),
+and write \(Y_i=u^i x\), \(H_j=u^j h\). Thus
+\[
+ [Y_i,Y_l]=[H_j,H_l]=0,\qquad [H_j,Y_i]=Y_{i+j}.
+\]
+For \(v\in M\) and \(k\ge1\) consider the sequence
+\[
+ \Psi_v(\alpha)=Y_{\alpha_1}\cdots Y_{\alpha_k}v
+                       \qquad(\alpha\in\Z^k).
+\]
+Each \(T_a\) translates the argument by \(+1\) in position \(a\).
+The \(H_j\) act on the values and commute with the translations.
+For \(j\ne0\) set \(p_j(T)=\sum_{a=1}^k T_a^j\). Then
+\begin{equation}\label{eq:shift}
+           (H_j-p_j(T))\Psi_v=\Psi_{H_jv}.
+\end{equation}
+For the power sums describing the adjoint action, see
+Petukhov and Sierra \cite[(4.5) and Lemma~4.6, pp.~13--14]{PS}.
+The term on the right of \eqref{eq:shift} retains the action on
+the vector. A relation on \(v\) need not hold on \(H_jv\).
+
+Use integers \(q\ge1\), \(k=4q\), and put \(b=64q\).
+Choose an integer \(K\ge1\) so that
+\[
+        H_i,Y_i\in V^{K(1+|i|)}\qquad(i\in\Z),
+\]
+using \eqref{eq:length} and enlarging \(K\) for any other
+generating space. Throughout this section assume just
+\begin{equation}\label{eq:small}
+                       f(512Kq^2)\le 2^q .
+\end{equation}
+The same calculation will be used for finitely many pairs
+\(x,h\), with a single \(K\).
+
+\subsection*{Symmetric polynomials on a subset}
+Write \(S_k=\C[z_1,\ldots,z_k]^{\mathfrak S_k}\).
+For a subset \(J\) of \(q\) positions write \(S(J)\) for the
+symmetric polynomials in just those positions.
+The following spanning calculation uses the classical rectangular
+list of Schur polynomials. For a basis theorem in symmetric
+polynomial quotients compare \cite[Theorem~2.7, p.~6]{Gr}.
+We include the calculation with the full symmetric ring as
+coefficient ring.
+
+\begin{lem}\label{l:rect}
+The space \(S(J)\) is contained in the \(S_k\)-span of
+\(\binom{k}{q}\) homogeneous polynomials in \(S(J)\).
+For any homogeneous ideal \(I\subset S_k\), the image of
+\(S(J)_{\le n}\) in \(\C[z_1,\ldots,z_k]/(I)\) has dimension
+at most
+\[
+                         \binom{k}{q}\dim(S_k/I)_{\le n}.
+\]
+Here \((I)\) denotes the extended ideal.
+\end{lem}
+\begin{proof}
+Multiply the subset polynomial by the Vandermonde determinant
+in those \(q\) positions. In auxiliary variables \(Z_i\), \(i\in J\),
+reduce the resulting alternant separately in each variable
+modulo \(\prod_{\nu=1}^k(Z_i-z_\nu)\). The reductions commute
+and use only coefficients from \(S_k\). The remainder is
+alternating in the \(Z_i\)'s, of degree less than \(k\) in
+each. Thus it is a combination of determinants
+\(\det(Z_i^{a_j})\) with \(0\le a_1<\cdots<a_q<k\).
+Substitute \(Z_i=z_i\) and divide by the subset Vandermonde.
+Each determinant is divisible by that polynomial, giving the
+claimed list. Total homogeneity is preserved before division,
+so the coefficients needed for a homogeneous input of degree
+\(n\) have degrees at most \(n\). Passing to the quotient
+gives the estimate.
+\end{proof}
+
+\begin{lem}\label{lem:sparse}
+For each \(v\in W\), every translate \(T^\alpha\Psi_v\),
+\(\alpha\in\Z^k\), is a finite linear combination of translates
+\(T^\beta\Psi_v\) with coefficients polynomial in the commuting
+\(H_j\)'s, where at least \(2q\) entries of \(\beta\) satisfy
+\(|\beta_i|\le b\).
+\end{lem}
+\begin{proof}
+For \(\epsilon=1,-1\), consider the polynomial ring in \(k\)
+variables \(\xi_j\) of weights \(j=1,\ldots,k\).
+Let \(J_\epsilon\) be the ideal of polynomials vanishing
+on \(W\) when \(\xi_j=H_{\epsilon j}\). It is an ideal since
+the Cartan modes commute. In the weighted filtration the
+quotient in degrees through \(n=qb=64q^2\) has dimension at most
+\begin{equation}\label{eq:image}
+  \dim\operatorname{Hom}_\C(W,V^{2Kn}W)
+                  \le f(512Kq^2)^2\le 4^q .
+\end{equation}
+The same bound holds for the quotient by the homogeneous ideal
+of highest parts, since it is the associated graded quotient.
+
+Identify the weighted polynomial ring with \(S_k\) via
+\(\xi_j\mapsto-\sum_{i=1}^k z_i^j\). This is a graded
+isomorphism by Newton's identities over \(\C\).
+Write \(I_\epsilon\subset S_k\) for the image of the ideal of
+highest parts. For each given \(q\)-subset \(J\), the symmetric
+polynomials in its variables of individual degrees at most
+\(b\) have dimension
+\[
+            \binom{b+q}{q}>64^q\ge \binom{4q}{q}4^q .
+\]
+Indeed their monomial orbits are multisets of size \(q\)
+in \(0,\ldots,b\). All have total degree at most \(n\).
+By Lemma~\ref{l:rect} some nonzero such polynomial belongs to
+the extended ideal \((I_\epsilon)\). Take a nonzero homogeneous
+component \(G\) of degree \(a\), and let \(z^\nu\) be its
+lexicographically greatest monomial. The exponent vector
+\(\nu\) is supported on \(J\) with every entry at most \(b\).
+
+Write \(G\) as a homogeneous sum of polynomial multiples
+of images of highest parts \(P_{\rm top}\) with
+\(P\in J_\epsilon\). For each such \(P\), equation
+\eqref{eq:shift} gives the exact relation
+\[
+       P\bigl(H_{\epsilon j}-p_{\epsilon j}(T):
+                                1\le j\le k\bigr)\Psi_v=0 .
+\]
+Its highest shift part in the variables \(T_i^\epsilon\)
+is \(P_{\rm top}(-p_{\epsilon j}(T):1\le j\le k)\).
+Lifting the sum giving \(G\) therefore gives
+\begin{equation}\label{eq:lift}
+ G(T^\epsilon)\Psi_v
+       =\sum_{\gamma\in\NN^k,\ |\gamma|<a}
+                B_\gamma(H)T^{\epsilon\gamma}\Psi_v .
+\end{equation}
+The shift variables in the right side all have this same
+orientation, although their positions need not lie in \(J\).
+In particular no division by a function of a Cartan mode
+or a translation is involved.
+
+If at least \(q\) entries of \(\alpha\) have
+\(\epsilon\alpha_i>b\), choose those positions for \(J\).
+Multiply \eqref{eq:lift} by \(T^{\alpha-\epsilon\nu}\)
+and solve for \(T^\alpha\Psi_v\). Order tuples first by
+\(\sum|\alpha_i|\), then lexicographically by the tuple
+\((|\alpha_1|,\ldots,|\alpha_k|)\).
+Every term from the right side decreases the sum, by the
+triangle inequality. The other terms in \(G\) preserve
+the sum and decrease the lexicographic tuple, since all
+positions in \(J\) still have sign \(\epsilon\). This is
+a well-founded induction. At termination fewer than \(q\)
+entries exceed \(b\) in each sign, proving the lemma.
+\end{proof}
+
+\subsection*{An identity on any half of the variables}
+For a finite set of positions \(J\) let
+\(\Lambda_J\) send the Laurent monomial \(z^\alpha\) in these
+positions to \(\prod_{i\in J} Y_{\alpha_i}\in A\), extending
+linearly. It is unchanged under permutations of the positions.
+For products in disjoint variables the images multiply.
+It is not necessary for \(\Lambda_J\) to be a ring map.
+
+\begin{prop}\label{prop:rec}
+There is a nonzero symmetric polynomial \(F\) in \(k\) variables
+of individual degrees at most \(b\) such that
+\begin{equation}\label{eq:rec}
+           F(T)\Psi_v=0 \quad\text{as a sequence on }\Z^k
+                                        \qquad(v\in W).
+\end{equation}
+\end{prop}
+\begin{proof}
+Put \(m=2q\). Expand a symmetric polynomial \(F\) of individual
+degrees at most \(b\) in the last \(m\) variables. Its coefficient
+polynomials \(Q\) in the first \(m\) variables are symmetric
+there, with at most \(\binom{b+m}{m}\) coefficient positions
+up to permutations of the last \(m\) variables.
+For \(J=\{1,\ldots,m\}\) impose the linear conditions
+\begin{equation}\label{eq:local}
+                \Lambda_J(Q) V^{2Kmb}W=0
+                              \qquad\text{for every such }Q.
+\end{equation}
+Each image takes values in \(V^{K m(1+3b)}W\), with
+\(K m(1+3b)\le512 Kq^2\). Thus each coefficient position
+costs at most \(4^q\) scalar equations by \eqref{eq:small}.
+The ratio of the dimension of the unknown space to the number
+of positions is
+\[
+        \binom{b+k}{k}\bigg/\binom{b+m}{m}
+            =\prod_{l=m+1}^k(1+b/l)\ \ge\ 17^{2q}>4^q .
+\]
+Fix a nonzero solution \(F\). By symmetry the same conditions
+hold for every \(m\)-subset \(J\).
+
+For \(Q\) as above and a shift \(\beta\) on \(J\) with
+\(|\beta_i|\le b\), we claim that
+\begin{equation}\label{eq:smallshift}
+                       \Lambda_J(z^\beta Q)W=0 .
+\end{equation}
+One can average \(z^\beta\) over the permutations of \(J\)
+before applying \(\Lambda_J\). The resulting symmetric Laurent
+polynomial is a linear combination of products of power sums
+\(\sum_{i\in J}z_i^j\) of total cost at most \(mb\), using
+cost \(|j|\) for a power sum. Indeed, sum over distinct
+positions for the nonzero exponents and impose distinctness
+by inclusion-exclusion. When positions are identified the
+exponents add, so the cost does not increase. The zeroth
+power sum is a scalar. Multiplication by the \(j\)-th power
+sum before \(\Lambda_J\) corresponds to \(\ad H_j\) on
+its image. In each expanded iterated commutator the word
+on the right of \(\Lambda_J(Q)\) has length at most \(2Kmb\)
+in the original generating space. This proves
+\eqref{eq:smallshift} by \eqref{eq:local}.
+
+To evaluate \(F(T)T^\alpha\Psi_v\) at zero, first apply
+Lemma~\ref{lem:sparse} to \(T^\alpha\Psi_v\). Its coefficients
+commute with \(F(T)\). For each remaining \(\beta\) choose
+any \(m\) bounded entries. Expand \(F\) using their positions
+as \(J\). All the other root modes can be placed on the left,
+since the \(Y_i\)'s commute. Each coefficient now kills \(v\)
+by \eqref{eq:smallshift}. Since \(\alpha\) was arbitrary this
+proves \eqref{eq:rec}.
+\end{proof}
+
+\section{From a recurrence to an annihilator}\label{sec:alt}
+For \(a_i\in L\), \(f_i\in R\) define
+\begin{equation}\label{eq:word}
+ D_m(a_1,\ldots,a_m;f_1,\ldots,f_m)=
+ \sum_{\pi\in\mathfrak S_m}\operatorname{sgn}(\pi)
+      (f_{\pi(1)}a_1)\cdots(f_{\pi(m)}a_m)\in A .
+\end{equation}
+These words alternate in both lists. For the first list it
+suffices to swap adjacent entries. On commuting them back, the
+commutator contributions cancel in pairs because
+\([fa,gb]=fg[a,b]\). Under \eqref{eq:universal}, an assignment
+of the \(m\) positions to fewer than \(m\) points has two equal
+rows in the determinant of the \(f_i\)-values. Thus the words
+belong to \(I_{m-1}\). By \cite[Proposition~2.2, pp.~2--3]{P},
+they generate this ideal, even with \(f_i=u^{i-1}\).
+The case \(m=1\) is the augmentation ideal. We recall a proof
+of generation below.
+
+\begin{lem}\label{lem:one}
+Under \eqref{eq:small}, for the chosen \(x,h\),
+every word \eqref{eq:word} of length \(m=k(b+1)\)
+with \(a_i\in Rx\) kills \(W\). This holds also at
+every larger length.
+
+\end{lem}
+\begin{proof}
+For \(\ell\ge1\) let \(\Lambda_\ell\colon
+\C[z_1^{\pm1},\ldots,z_\ell^{\pm1}]\to\operatorname{Hom}_\C(W,M)\)
+send \(z^\alpha\) to the restriction of
+\(Y_{\alpha_1}\cdots Y_{\alpha_\ell}\). This map is invariant
+under permutations of the variables. By Proposition~\ref{prop:rec}
+it kills every Laurent multiple of \(F(z_1,\ldots,z_k)\) for
+\(\ell=k\). For \(\ell\ge k\) it still kills every such multiple,
+since extra factors act on the left, and the same is true after
+any permutation of the variables. This is where the conclusion
+at \emph{every} translate in \eqref{eq:rec} is used.
+
+We spell out the alternation from \cite[Lemma~3.2, p.~4]{P}.
+Compare \cite[Proposition~2.5, p.~8, Theorems~5.8 and~5.15,
+pp.~20--21, and Lemma~6.13, pp.~24--25]{PS}.
+The underlying result for symmetric ideals is due to
+Nagpal and Snowden \cite[Proposition~2.6, p.~6]{NS}.
+Take \(a=b\), which bounds the degree of \(F\) in each variable, and set
+\(m=k(a+1)\). Multiply \(F\) by
+\(\prod_{i=1}^k z_i^{(i-1)(a+1)}\). The new exponents at the
+first \(k\) positions occupy disjoint intervals in
+\(\{0,\ldots,m-1\}\). Choose a monomial with nonzero coefficient
+and assign its unused exponents from this set, once each, to
+the remaining \(m-k\) variables by a further monomial multiplier.
+In the alternation in \(m\) variables only the chosen monomial
+survives. Any different one has a repeated exponent. The
+alternation is therefore a nonzero multiple of
+\(\Delta_m=\det(z_i^{j-1})_{i,j=1}^m\).
+
+It follows that \(\Lambda_m\) kills every Laurent multiple of
+\(\Delta_m\), by multiplying the alternating sum before applying
+\(\Lambda_m\). For \(a_i=g_i(u)x\), the word \eqref{eq:word}
+acts on \(W\) as
+\[
+             \Lambda_m\left(\prod_i g_i(z_i)
+                              \det(f_j(z_i))_{i,j=1}^m\right).
+\]
+The determinant is a Laurent multiple of \(\Delta_m\).
+For a larger word expand by the subset of \(f_i\)'s assigned
+to the last \(m\) positions. Each summand has a right factor
+of the size just proved to kill \(W\).
+\end{proof}
+
+\begin{lem}\label{lem:span}
+There are finitely many pairs \(x_l,h_l\in L\) with
+\([h_l,x_l]=x_l\) and \(\sum_l Rx_l=L\).
+\end{lem}
+\begin{proof}
+Use a Cartan subalgebra and simple roots for which \(\sigma\)
+acts by the given diagram symmetry. Let \(h_0\) be the sum of
+the fundamental coweights. It is fixed by \(\sigma\), and
+\(\ad h_0\) acts on a root space by its height.
+Choose simultaneous eigenbases for \(\sigma,\ad h_0\)
+in the positive and negative nilpotent subalgebras. For each
+such eigenvector \(X\in\s_{\bar c}\) of height \(a\ne0\),
+take \(x=t^c X\), \(h=h_0/a\). They belong to \(L\)
+and satisfy the required bracket.
+
+For every two of the chosen \(x,z\), also use the pairs
+\[
+     \big(\exp(s\ad z)x,\ \exp(s\ad z)h\big),\qquad s\in\C .
+\]
+These are obtained by \(R\)-linear Lie automorphisms of \(L\).
+Indeed \(\ad z\) shifts height by a fixed nonzero integer and
+is nilpotent. Only finitely many \(s\) are needed to recover
+the coefficient \([z,x]\) of \(s\) by interpolation.
+The parent Cartan is spanned by brackets of opposite root
+spaces. Expanding those root vectors in the chosen eigenbases
+and projecting to any \(\sigma\)-eigenspace expresses the
+corresponding Cartan component by brackets of compatible
+eigenvectors. Their lifts have the desired loop degree modulo
+\(r\), so powers of \(u\) supply every lift. Together with
+the initial root directions this gives the asserted \(R\)-span.
+No automorphism on \(M\) is required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take a common \(K\) as in Section~\ref{sec:recurrence} for
+the \(l_0\) pairs of Lemma~\ref{lem:span}. Set \(C=512K\)
+and \(D=260l_0\). If \(f(Cq^2)\le 2^q\), apply
+Lemma~\ref{lem:one} to each pair with
+\(m_l=4q(64q+1)\le260q^2\).
+Put \(m=1+\sum_l(m_l-1)\). Expand a word \eqref{eq:word}
+of length \(m\) by multilinearity in the first list.
+Each term has at least \(m_l\) positions from some \(Rx_l\).
+By alternation in that list move these positions to the end.
+Expanding by the subset of the second list assigned there
+shows that the term kills \(W\). Compare the argument for
+two-sided ideals in \cite[Proposition~6.15, pp.~25--26]{PS}
+and \cite[Theorem~3.3, pp.~4--5]{P}.
+
+Let \(E_m\) be the linear span of \emph{all} words of length
+\(m\) in \eqref{eq:word}. For \(y\in L\) the commutator of
+\(y\) with a word is the sum obtained by replacing one \(a_i\)
+at a time by \([y,a_i]\). Also \([d,E_m]\subseteq E_m\).
+Indeed, on taking homogeneous \(a_i\) and Laurent monomials
+\(f_i\), the total loop degree is independent of the permutation.
+Hence the common kernel of \(E_m\) in \(M\) is a \(\B\)-submodule
+containing \(W\). It equals \(M\). This gives \(I_{m-1}M=0\)
+by the kernel generation statement. The ideals \(I_i\) decrease
+with \(i\) by applying augmentation at the last point.
+Since \(m-1\le Dq^2\), \eqref{eq:finite} follows.
+Polynomial growth satisfies the hypothesis for all large \(q\),
+proving (1) implies (2).
+
+For every \(m\ge1\), \(E_m\ne0\). Take \(a_i=u^{i-1}x\)
+for a fixed nonzero \(x\in L\), and \(f_i=u^{i-1}\).
+The commuting letters \(Y_j=u^jx\) are linearly independent.
+The determinant \(\det(Y_{i+j-2})_{i,j=1}^m\) contains the
+monomial \(Y_{m-1}^m\) only on its antidiagonal, so it is
+nonzero by PBW. Thus (2) implies (3), which implies (4)
+by \(A\subseteq\B\). The implications (4) to (5) and (5)
+to (1) were established in Section~1.
+
+If (2) fails, take \(q=\lfloor\sqrt{n/C}\rfloor\). Then
+\(f(n)>2^q\) for \(n\ge C\), giving the lower bound in
+\eqref{eq:bounds}. The upper bound was proved in Section~1.
+
+\end{proof}
+
+\subsection*{The kernel generation statement}
+For completeness, the following is the argument of
+\cite[Lemma~2.1 and Proposition~2.2, pp.~2--3]{P}.
+In the untwisted case compare \cite[Theorem~5.10, p.~20,
+and Proposition~6.8, pp.~23--24]{PS}.
+In \(a\) scalar variables, the ideal of tuples with at most
+\(n\) distinct entries is generated by the Vandermonde products
+on subsets of size \(n+1\). This diagonal ideal theorem is
+attributed to Lov\'asz in \cite[Theorem~5.10]{PS}. See also
+\cite[Proposition~2.1 and Corollary~2.7, pp.~180, 184]{WY}.
+Here is a direct proof for polynomials.
+The claim is immediate for \(a\le n\), and for \(n=0<a\) the
+size-one product is \(1\). For \(a>n>0\), write a vanishing
+polynomial as a polynomial in its last variable \(z_a\).
+Its coefficients vanish whenever the first \(a-1\) entries take
+at most \(n-1\) values. By induction on \(a\) it is
+\(\sum_{|J|=n}\Delta_J F_J\) with \(J\subseteq\{1,\ldots,a-1\}\).
+Divide each \(F_J\) by \(\prod_{i\in J}(z_a-z_i)\) in the last
+variable. The discarded terms have the required factors. The sum
+of the remainders multiplied by \(\Delta_J\) has degree below
+\(n\) and vanishes at all \(n\) values when the first \(a-1\)
+positions take exactly \(n\) values. For fewer values each
+\(\Delta_J\) vanishes. Apply induction to its coefficients.
+Inverting the variables gives the Laurent statement, since the
+nonzero tuples are dense on each diagonal.
+
+Now take the PBW symbol of an element of \(I_n\), using PBW
+degree only on the enveloping factor of \eqref{eq:universal}.
+In length \(a\) fix a multiset of basis labels \(b_{l_1},\ldots,b_{l_a}\)
+from Section~1. Identify \(\prod_{i=1}^a u^{j_i}b_{l_i}\) in
+the symmetric algebra with the monomial \(\prod_i y_i^{j_i}\)
+averaged over permutations of positions with the same label.
+For an assignment \(\nu\) to evaluation points the corresponding
+coefficient in symmetric evaluation is this average at
+\(y_i=z_{\nu(i)}^r\) times a nonzero integer and a Laurent
+unit from the \(t^{c_{l_i}}\). Indeed assignments giving the
+same output basis monomial differ precisely by those permutations,
+and different multisets have disjoint outputs. The symbol
+therefore vanishes at tuples with at most \(n\) distinct values.
+By the Laurent statement and averaging, it is a sum of averages
+of Laurent monomials times Vandermonde products on \(n+1\)
+positions. Each is the symbol of a word \eqref{eq:word} with
+\(f_i=u^{i-1}\) times the remaining letters, up to a scalar.
+Subtract these lifts and descend in PBW degree.
+
+\section{Simple modules and compression}
+\begin{cor}\label{cor:jets}
+Assume \(L\) acts nontrivially.
+\begin{enumerate}
+\item A simple \(L\)-module has finite GK dimension exactly when
+it is killed by \(p(u)L\) for some nonzero \(p\in R\).
+\item A simple \(\g\)-module \(M\) with diagonalizable \(d\) has
+finite GK dimension exactly when it admits an invertible
+\(L\)-linear map \(P\) with \([d,P]=sP\), \(s\) a positive
+integer, such that \(p(u)L\) kills \(M/(P-1)M\) for some
+nonzero \(p\in R\). One may use any such shift of least
+positive degree. At that degree the compression is simple over \(L\).
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{thm:main} and the nonfaithfulness criterion
+of \cite[Theorem~1.1, pp.~1--2, proved on pp.~5--6]{P}.
+\end{proof}
+
+There is also a bound on the degree needed in this corollary.
+Under the hypothesis of \eqref{eq:finite}, the least \(n\)
+with \(I_n M=0\) is at most \(Dq^2\). By
+\cite[Corollary~4.4]{P} this least \(n\) equals the degree
+of the monic generator with nonzero constant term of the
+coefficient annihilator in \(R\), on the ordinary module
+or on its least-period compression, respectively. In the latter
+case the least positive shift degree divides \(rn\).
+
+The first assertion allows repeated roots of \(p\), hence jets
+of arbitrary finite order. In the second assertion it is the
+compressed action that factors through \(L/pL\). The original
+action can be faithful on \(L\) while its enveloping algebra
+annihilator is nonzero. For example \(L=\s[t,t^{-1}]\) acts on
+\(\s\otimes\C[z,z^{-1}]\) by
+\[
+    (Xt^j)(a\otimes z^i)=[X,a]\otimes z^{i+j},\qquad
+    d(a\otimes z^i)=i\,a\otimes z^i.
+\]
+The module is simple with \(d\), since a nonzero submodule
+contains a homogeneous vector and each copy of the adjoint
+module is simple, with all copies reached by the currents.
+It is faithful on \(L\) by linear independence of powers of \(z\)
+and faithfulness of the adjoint action. Multiplication by \(z\)
+gives a shift with evaluation at \(1\) on compression.
+
+\begin{prop}\label{p:compression}
+Let \(M\) be a simple \(\g\)-module with diagonalizable \(d\),
+and let \(P\) be a commuting shift of any positive degree \(s\).
+Put \(N=M/(P-1)M\). Choose a nonzero \(d\)-eigenvector \(v\)
+and a finite-dimensional homogeneous generating subspace
+\(V\) of \(A\) containing one. With
+\[
+    f(n)=\dim(V+\C d)^n v,\qquad
+    g(n)=\dim V^n\bar v
+\]
+there are positive integers \(a,b\) such that for every \(n\ge1\)
+\begin{equation}\label{eq:comp}
+       f(n)\le (2bn+1)g(n),\qquad
+       (n+1)g(n)\le f((a+1)n).
+\end{equation}
+Consequently
+\[
+          \GKdim_\A M=1+\GKdim_A N
+\]
+with the usual convention for infinity. The same estimates hold
+with the centre retained and a homogeneous generating space for
+the derived enveloping algebra. No minimality of the shift is
+required.
+\end{prop}
+\begin{proof}
+The \(d\)-spectrum lies in a single integral coset by simplicity.
+The direct sum of the degree spaces in each residue class modulo
+\(s\) is the free Laurent repetition of any representative
+space by \(P\). In particular the quotient map is injective
+in each degree. Compare the loop module construction of
+\cite[Definition~3.1 and Proposition~3.4]{EK}.
+Since \(v\) is homogeneous, moving \(d\) to the right shows
+\((V+\C d)^n v=V^n v\) and \(Av=M\).
+Take \(b\) bounding the absolute degrees in \(V\).
+There are at most \(2bn+1\) degrees in \(V^n v\), giving
+the first inequality and cyclicity of \(N\).
+
+Conversely choose \(w\in V^a\) with \(wv=Pv\).
+Then \(w^j v=P^j v\) since \(P\) commutes with \(A\).
+Lift a basis of \(V^n\bar v\) by homogeneous words \(x_i\in V^n\),
+using a spanning list of such words and keeping independent
+images. The vectors
+\[
+               x_i w^j v=P^j x_i v\qquad(0\le j\le n)
+\]
+are independent. At any given degree there is at most one
+occurrence of each \(i\), and projection to \(N\) separates
+the resulting list. This proves the second bound. Taking
+logarithms and upper limits proves the dimension identity.
+The same argument works in the central extension.
+\end{proof}
+
+In particular, when Corollary~\ref{cor:jets}(2) applies,
+the last summand in the dimension identity can be computed
+over the finite-dimensional jet Lie algebra. Indeed quotienting
+the acting algebra by any ideal killing the module gives the
+same word spaces for the images of its generators.
+
+\section{Arbitrary central actions}
+
+Let \(\widehat L=L\oplus\C c\) have bracket
+\[
+ [Xt^i,Yt^j]_{\widehat L}
+     =[X,Y]t^{i+j}+i\delta_{i+j,0}(X,Y)c
+\]
+for a nonzero invariant symmetric form on \(\s\). The choice
+of its normalization only rescales \(c\). Let \(\widehat\B\)
+be \(U(\widehat L)\) or \(U(\widehat L\rtimes\C d)\), with
+\([d,c]=0\) in the latter case. Thus \(\widehat\B/(c)=\B\).
+Finite generation follows by lifting the generators in Section~1
+and adjoining \(c\).
+
+\begin{prop}\label{prop:central}
+If \(c\) does not act nilpotently on a finitely generated
+\(\widehat\B\)-module \(M\), its growth satisfies
+\eqref{eq:bounds}.
+
+\end{prop}
+\begin{proof}
+For any \(l\ge1\) there are loop Cartan modes
+\(P_i,Q_i\), \(1\le i\le l\), with
+\[
+ [P_i,Q_j]=\delta_{ij}c,\qquad [P_i,P_j]=[Q_i,Q_j]=0 .
+\]
+Take opposite modes of degrees \(\pm ri\) of a fixed
+\(\sigma\)-invariant Cartan element of nonzero squared length,
+rescaling one member of each pair by the cocycle coefficient.
+For example, the sum of the fundamental coweights has nonzero
+length on the real span of the coroots. Compare the Weyl algebra
+in \cite[proof of Theorem~6.2(1), p.~1226]{BS}. At nonzero
+scalar level the finite-rank obstruction is Bernstein's inequality
+\cite[Theorem~1.3, p.~275]{Ber}. The following adaptation of the
+restriction argument in \cite[pp.~6, 10--11]{Bav} also works for
+a central element acting without a scalar character.
+
+Suppose \(c^jv\ne0\) for all \(j\ge0\). Let \(U_n\) be the
+span of ordered monomials \(P^\alpha Q^\beta\) of total degree
+at most \(n\), and \(W_n\) the span of all words of length at
+most \(n\) in these \(2l\) modes applied to \(v\).
+Restriction gives an injection
+\[
+               U_n\ \longrightarrow\ \operatorname{Hom}_\C(W_n,W_{2n}).
+\]
+Indeed, if a nonzero linear combination of these monomials
+kills \(W_n\), choose a term of maximal degree \(m\).
+Commute with \(Q_i\) as often as the exponent of \(P_i\)
+in this term and with \(P_i\) as often as the exponent of
+\(Q_i\). The result is a nonzero scalar times \(c^m\), by
+the displayed commutation rules. It kills \(v\) since each
+right factor in the expanded commutators has length at most
+\(m\le n\). This contradicts the choice of \(v\).
+By PBW, \(\dim U_n=\binom{n+2l}{2l}\), so
+\((\dim W_{2n})^2\ge\binom{n+2l}{2l}\).
+
+There is a constant \(C_1\) such that all these pairs have
+word length at most \(C_1(l+1)\) in a fixed finite generating
+space. Indeed lift the current expressions of \eqref{eq:length}
+and correct any central discrepancy by a multiple of \(c\).
+If no common power of \(c\) kills \(M\), at least one member
+\(v\) of a finite generating list has \(c^j v\ne0\) for every
+\(j\), by centrality. Taking \(l=n\) gives
+\[
+          f(2C_1 n(n+1))\ge\sqrt{\binom{3n}{n}}\ge 3^{n/2}.
+\]
+This proves the lower bound. The upper bound follows as before.
+\end{proof}
+
+In particular, a simple affine module of finite GK dimension
+is at level zero, since the kernel of a nilpotent central
+operator is a nonzero submodule. Theorem~\ref{thm:main}
+then applies in the central quotient. Its equivalence with
+finite jet compression in Corollary~\ref{cor:jets}(2)
+uses diagonalizability of \(d\).
+
+The next growth estimate also follows from Lewin's triangular
+matrix embedding for products of ideals \cite[Lemma~3(i), p.~295,
+and Theorem~2, p.~299]{Lew}. Indeed the universal derivation
+of a word is a sum of products of two quotient words with
+one of the finitely many generator derivatives between
+them. We give the direct word-space argument.
+
+\begin{lem}\label{lem:power}
+Let \(B\) be a finitely generated unital complex algebra and \(J\)
+a proper two-sided ideal. If \(B/J\) has polynomial growth, so
+does \(B/J^a\) for every \(a\ge1\).
+\end{lem}
+\begin{proof}
+Let \(V\) be a finite-dimensional generating subspace containing
+\(1\), write bars for reduction modulo \(J\), and choose a
+linear section \(\tau\colon B/J\to B\) with \(\tau(1)=1\).
+For \(n\ge0\) set \(S_n=\tau(\overline{V^n})\) and let \(D_n\)
+be the span of
+\[
+  \delta(b,x)=\tau(b)x-\tau(b\bar x)\in J
+       \qquad (b\in\overline{V^n},\ x\in V).
+\]
+Writing \(g(n)=\dim\overline{V^n}\), we have
+\(\dim S_n=g(n)\), \(\dim D_n\le g(n)\dim V\).
+For a word \(w=x_1\cdots x_m\) of length \(m\le n\), telescoping gives
+\[
+  w=\tau(\bar w)+\sum_{j=1}^m
+  \delta(\overline{x_1\cdots x_{j-1}},x_j)\,x_{j+1}\cdots x_m .
+\]
+Repeat on each residual suffix. Modulo \(J^a\) the terms with
+\(a\) errors vanish, so the image of \(V^n\) is spanned by
+the images of \(\sum_{i=0}^{a-1}D_n^i S_n\). Its dimension is
+\(O(g(n)^a)\) with \(a,V\) fixed. This argument requires no
+finite generation of the ideal \(J\).
+\end{proof}
+
+\begin{thm}\label{thm:central}
+A nonzero finitely generated \(\widehat\B\)-module \(M\) has
+finite GK dimension if and only if
+\begin{equation}\label{eq:central}
+              c^a M=0,\qquad I_n(M/cM)=0
+             \quad\text{for some }a\ge1,\ n\ge0 .
+\end{equation}
+
+If the criterion fails, the growth satisfies \eqref{eq:bounds}.
+There are constants \(C',D'\) independent of \(M,W\) for the
+chosen finite-dimensional algebra generating space such that
+\[
+ f(C'q^2)\le2^q\quad\Longrightarrow\quad
+             c^{2q}M=0,\qquad I_{D'q^2}(M/cM)=0
+                                  \qquad(q=1,2,\ldots).
+\]
+\end{thm}
+\begin{proof}
+Necessity follows from Proposition~\ref{prop:central} and
+Theorem~\ref{thm:main} applied to the quotient \(M/cM\),
+which is nonzero if \(c\) acts nilpotently and \(M\ne0\).
+Conversely let \(J\) be the annihilator of \(M/cM\) in
+\(\widehat\B\), the preimage of its annihilator in \(\B\).
+The algebra \(\widehat\B/J\) has polynomial growth by
+Theorem~\ref{thm:main}. Since \(JM\subseteq cM\) and \(c\)
+is central, \(J^a M\subseteq c^a M=0\).
+Now use Lemma~\ref{lem:power} and finite generation of \(M\).
+
+If \(c\) is not nilpotent, apply Proposition~\ref{prop:central}.
+Otherwise, on failure of the criterion \(M/cM\) has growth
+\eqref{eq:bounds} by Theorem~\ref{thm:main}. Its word spaces
+are quotients of those of \(M\). This gives the required
+lower bound and the PBW estimate gives the upper bound.
+
+For the last assertion take \(l=n=2q\) in the restriction
+argument of Proposition~\ref{prop:central}. If \(c^{2q}M\ne0\)
+there is \(v\in W\) with \(c^{2q}v\ne0\). The argument needs
+only the powers through \(2q\) and yields \(f(C'q^2)\ge3^q\)
+for a sufficiently large fixed \(C'\). Apply \eqref{eq:finite}
+to the images of the generating spaces in the central quotient,
+increasing \(C'\) once more if needed.
+\end{proof}
+
+\subsection*{Realizing the central nilpotence index}
+The nilpotence condition in \eqref{eq:central} cannot in general
+be replaced by \(cM=0\). We construct the first nontrivial case
+using a left presentation of the universal evaluation kernel.
+
+\begin{prop}\label{prop:examples}
+For every integer \(a\ge1\) there is a cyclic \(\widehat\B\)-module
+of finite GK dimension with \(c^aM=0\) and \(c^{a-1}M\ne0\).
+When \(d\) is present one can take it diagonalizable.
+\end{prop}
+\begin{proof}
+Let \(U=U(\widehat L)\) and let \(U^+\) be its augmentation ideal.
+Put \(E=U/cU^+\), with augmentation ideal \(E^+\).
+By PBW the natural projection \(\pi\colon E\to A\) has kernel
+the line \(\C c\), and \(cE^+=E^+c=0\). Thus multiplication on
+\(E^+\) on either side factors through \(A\), giving it an
+\(A\)-bimodule structure.
+
+We construct an \(A\)-bimodule section of \(\pi\) over \(I_2\).
+Write \(D_3(x_1,x_2,x_3)\) for \eqref{eq:word} with the second
+list \(1,u,u^2\), and write \(\widetilde D_3\) for the same
+ordered expression in \(E^+\), lifting currents by the displayed
+vector space decomposition of \(\widehat L\).
+This lift is alternating. Indeed when two adjacent letters are
+interchanged each central correction is multiplied by the
+remaining letter, hence vanishes. Likewise
+\[
+ [z,\widetilde D_3(x_1,x_2,x_3)]
+   =\sum_{i=1}^3\widetilde D_3(x_1,\ldots,[z,x_i]_L,\ldots,x_3)
+                    \qquad(z\in L).
+\]
+
+By \cite[Theorem~3.1 and (3.2), pp.~3--4]{UK}, the surjection
+\(A\otimes\bigwedge^3 L\to I_2\) defined by \(D_3\) has kernel
+generated as a left module by
+\begin{equation}\label{eq:syzygy}
+ \sum_{i=1}^4(-1)^{i-1}(u^b x_i)\otimes x_{\widehat i}
+   +\sum_{i<j}(-1)^{i+j}1\otimes
+         (u^b[x_i,x_j]_L\wedge x_{\widehat i\widehat j}),
+       \quad b=0,1,2 ,
+\end{equation}
+where hats denote omissions from the ordered wedge of four letters.
+The map defined by \(\widetilde D_3\) kills these relations.
+To check this, in the term indexed by \(j\) of the first sum,
+move \(u^b x_j\) into position \(j\) within each product.
+The terms without commutators cancel by alternation of the
+exponents \(b,0,1,2\), which have a repetition. Each crossing
+with \(i<j\) gives a bracket with the exponent at position \(i\)
+added to \(b\). Its central part vanishes against the other
+two letters. Moving the bracket to the front by alternation
+of \(\widetilde D_3\) and reversing its arguments gives the sign
+\((-1)^{j-1}(-1)^{i-1}(-1)=(-1)^{i+j+1}\), cancelling the
+corresponding term of the second sum.
+
+We obtain a left \(A\)-linear section \(\iota\colon I_2\to E^+\).
+The commutator identity for the generators extends to their
+left multiples by the derivation rule. Consequently \(\iota\)
+also respects right multiplication by \(z\in L\), and hence by
+\(A\). Its image is a two-sided ideal in \(E\), homogeneous for
+the loop grading because the terms of each lifted determinant on
+homogeneous inputs have the same degree. The quotient
+\[
+                  B=E/\iota(I_2)\longrightarrow A/I_2
+\]
+still has kernel \(\C c\), since \(\pi\iota\) is the identity
+on \(I_2\). In particular \(c\ne0\) and \(c^2=0\) in \(B\).
+The algebra \(A/I_2\) has polynomial growth by
+\eqref{eq:universal}, and the dimension of each word space in
+\(B\) exceeds that of its image by at most one. The regular
+module of \(B\), pulled back to \(U\), is cyclic on \(1\).
+The degree operator defines \(d\) when needed, without increasing
+the growth bound since it preserves word spaces for homogeneous
+generators.
+
+For \(a\ge2\) put \(q=a-1\) and take the cyclic submodule of
+\(B^{\otimes q}\) generated by \(1^{\otimes q}\) for the diagonal
+Lie action. Its word spaces are contained in tensor powers of
+the corresponding word spaces in \(B\), so growth remains
+polynomial. On this tensor product \(c\) is the sum of \(q\)
+commuting square-zero operators. Thus \(c^{q+1}=0\) and
+\[
+          c^q(1^{\otimes q})=q!\,c^{\otimes q}\ne0.
+\]
+The one-dimensional trivial module covers \(a=1\).
+\end{proof}
+
+\subsection*{Why one evaluation point does not suffice}
+
+\begin{prop}\label{p:onecentral}
+Let \(M\) be a module for this central extension, with or without
+the degree derivation. If \(c\) acts nilpotently and
+\(I_1(M/cM)=0\), then \(cM=0\).
+No finite generation or weight assumption is required.
+\end{prop}
+\begin{proof}
+First replace \(M\) by \(M/c^2M\). Proving the assertion there
+gives \(cM=c^2M\) in the original module, which implies \(cM=0\)
+by nilpotence. Thus assume \(c^2M=0\).
+
+For \(X\in\s^\sigma\) write \(X_i=Xu^i\).
+Take a \(\sigma\)-fixed principal triple \(H,E,F\) with
+\([H,E]=2E,\ [H,F]=-2F,\ [E,F]=H\).
+Indeed take \(H=2\rho^\vee\), twice the sum of the fundamental
+coweights. For a compatible system of Chevalley generators
+write \(H=\sum_l b_l h_l\), \(E=\sum_l e_l\), \(F=\sum_l b_l f_l\).
+The coefficients \(b_l\) are constant on diagram orbits.
+We have \((H,H)=2(E,F)\ne0\).
+
+Every lift of a member of \(I_1\) in the enveloping algebra
+of the central extension takes \(M\) into \(cM\) and kills
+\(cM\). The first assertion is the hypothesis on the quotient.
+The second follows by centrality and \(c^2M=0\).
+In particular \(H_0 H_2-H_1^2\) and
+\(H_0 H_{-2}-H_{-1}^2\) have zero commutator on \(M\).
+In its expansion the only contributions come from
+\([H_2,H_{-2}]=2r(H,H)c\) and
+\([H_1^2,H_{-1}^2]=2r(H,H)c(H_1H_{-1}+H_{-1}H_1)\).
+Hence
+\[
+  0=r(H,H)c(2H_0^2+4H_1H_{-1})=6r(H,H)cH_0^2 .
+\]
+The last equality uses \(H_1H_{-1}-H_0^2\in I_1\) after
+setting \(c=0\). Consequently \(H_0^2\) kills \(cM\).
+On \(\operatorname{End}_\C(cM)\) the induced commutator with
+\(H_0\) has cube zero. The relations for the triple imply
+that all \(E_i,F_i\) kill \(cM\), and so do the \(H_i=[E_i,F_0]\).
+In particular \(c\) times any of these modes acts by zero.
+
+For \(X,Y\) in the triple's span and \(x=X_i,y=Y_j\), define
+\[
+    D(x,y)=x(uy)-(ux)y,\qquad
+    D_n(X,Y)=D(X_n,Y_{-1-n}).
+\]
+Each \(D(x,y)\) takes \(M\) into \(cM\), since its two terms
+have the same one-point evaluation. Computing
+\([X_n,Y_{-n}]-[X_{n+1},Y_{-1-n}]\) gives
+\begin{equation}\label{eq:sym}
+ D_n(X,Y)+D_{-1-n}(Y,X)=-r(X,Y)c .
+\end{equation}
+For comparison, in the three-letter lift in
+Proposition~\ref{prop:examples}, multiplication by the remaining
+letter removes this central term.
+
+\Needspace{15\baselineskip}
+For \(x=X_i,y=Y_j,z=Z_k\) and \(b=0,1\) we have
+\begin{align*}
+ 0&=(u^b x)D(y,z)-(u^b y)D(x,z)+(u^b z)D(x,y)\\
+  &=D(u^b[x,y]_L,z)+D(u^b[z,x]_L,y)-D(x,u^b[y,z]_L).
+\end{align*}
+Indeed the first line vanishes by the action on \(cM\).
+Moving the leading letters into their natural positions cancels
+the six ordered terms because the list \(b,0,1\) has a repetition.
+Each central part of a crossed bracket is multiplied by a remaining
+mode and acts by zero. This is the two-letter computation behind
+\cite[(3.2), p.~3]{UK}, before the final interchange of arguments.
+
+Set \(i+j+k=-1-b\). Applying \eqref{eq:sym} to the final
+term gives
+\begin{equation}\label{eq:cyclic}
+ D_\alpha([X,Y],Z)+D_\beta([Y,Z],X)+D_\gamma([Z,X],Y)
+          =-r(X,[Y,Z])c ,
+\end{equation}
+where \(\alpha=-1-k\), \(\beta=-1-i\), \(\gamma=-1-j\).
+The indices range over every triple with sum \(-2\) or \(-1\).
+Fixing two indices and comparing the two allowed sums proves
+that each term is independent of its index, since the remaining
+index can be any integer and then its successor.
+
+Apply \eqref{eq:cyclic} with \(X=E,Y=F,Z=H\). Its left side is
+the sum of the constant values of
+\(D_\alpha(H,H),2D_\beta(F,E),2D_\gamma(E,F)\).
+By \eqref{eq:sym} this sum is
+\[
+        -\tfrac12 r(H,H)c-2r(E,F)c=-\tfrac32 r(H,H)c .
+\]
+Its right side is \(-r(H,H)c\). Hence \(c=0\) on \(M\).
+\end{proof}
+
+In Proposition~\ref{prop:examples} the cyclic example of nilpotence
+index two satisfies \(M/cM\simeq U(L)/I_2\) over \(L\).
+Thus two is the least number of universal evaluation points
+allowing nonzero nilpotent central action.
+
+\section{Consequences for weight modules}
+For an ordinary simple affine weight module with \(d\) fixed,
+let \(S\) be its support, \(F\) its finite-multiplicity locus
+and \(D\) its group of commuting shift degrees. Use \(\mathbf c\)
+for the scalar by which \(c\) acts. At level zero, call a module
+faithful if its annihilator after taking the central quotient
+is zero. We exclude the one-dimensional trivial-current
+representations in the following list.
+
+\begin{cor}\label{c:weight}
+The alternatives of \eqref{eq:bounds} and polynomial growth
+for simple affine weight modules obey the following rules.
+\begin{enumerate}
+\item If \(\mathbf c\ne0\) or \(D=0\), the growth satisfies
+\eqref{eq:bounds}.
+\item At level zero with a positive shift and \(F\ne\varnothing\),
+growth is polynomial precisely for \(F=S\).
+\item At level zero with a positive shift and \(F=\varnothing\),
+fix any realizable triple \((S,F,D)\). Isomorphism on the
+polynomial-growth part has Borel degree \(E_0\). On the part
+of growth \eqref{eq:bounds} it has an invariant Borel subclass
+of degree \(E_1\). Both growth types therefore occur on each
+such triple.
+\end{enumerate}
+Here \(E_0\) denotes eventual equality of binary sequences
+and \(E_1\) eventual equality of sequences of reals.
+\end{cor}
+\begin{proof}
+Use Theorems~\ref{thm:main} and~\ref{thm:central} and
+Corollary~\ref{cor:jets}. A commuting shift of positive
+degree gives a period in the null-root direction. Thus in
+(2) apply \cite[Corollary~4.1]{Per} to the annihilator, and
+in (3) apply \cite[Theorem~1.1]{Per}. The growth tests are
+Borel in the column-finite coding since dimensions of word
+spans are finite rank tests and polynomial boundedness uses
+only countably many comparisons.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{thebibliography}{Bav}
+\raggedright
+\bibitem[Bav]{Bav}
+V. Bavula, \emph{Filter dimension},
+\href{https://arxiv.org/abs/math/0506066v1}{arXiv:math/0506066v1}.
+\bibitem[Ber]{Ber}
+I. N. Bernshtein, \emph{The analytic continuation of generalized
+functions with respect to a parameter}, Funct. Anal. Appl.
+\textbf{6} (1972), \href{https://doi.org/10.1007/BF01077645}{273--285}.
+\bibitem[BS]{BS}
+R. Biswal and S. J. Sierra,
+\emph{Ideals in enveloping algebras of affine Kac--Moody algebras},
+Algebra Number Theory \textbf{19} (2025),
+\href{https://doi.org/10.2140/ant.2025.19.1199}{1199--1230}.
+
+\bibitem[EK]{EK}
+A. Elduque and M. Kochetov, \emph{Graded simple modules and
+loop modules}, \href{https://arxiv.org/abs/1601.03008v2}{arXiv:1601.03008v2}.
+\bibitem[Gr]{Gr}
+D. Grinberg, \emph{A basis for a quotient of symmetric polynomials},
+\href{https://arxiv.org/abs/1910.00207v2}{arXiv:1910.00207v2}.
+\bibitem[Gro]{Gro}
+\emph{Strong ergodicity and simple modules of subexponential growth},
+companion manuscript, 18 December 2026.
+\bibitem[Lew]{Lew}
+J. Lewin, \emph{A matrix representation for associative algebras.
+I}, Trans. Amer. Math. Soc. \textbf{188} (1974),
+\href{https://doi.org/10.1090/S0002-9947-1974-0338081-5}{293--308}.
+
+\bibitem[NS]{NS}
+R. Nagpal and A. Snowden, \emph{Symmetric subvarieties of infinite
+affine space}, \href{https://arxiv.org/abs/2011.09009v2}{arXiv:2011.09009v2}.
+\bibitem[P]{P}
+\emph{Nonfaithful simple modules for loop algebras and their degree
+extensions}, companion manuscript, 18 December 2026.
+
+\bibitem[Per]{Per}
+\emph{Commuting shifts and isomorphism on a prescribed affine
+support}, companion manuscript, 18 December 2026.
+
+\bibitem[PS]{PS}
+A. V. Petukhov and S. J. Sierra,
+\emph{Ideals in enveloping algebras of loop algebras},
+\href{https://arxiv.org/abs/2610.22040v1}{arXiv:2610.22040v1}.
+\bibitem[UK]{UK}
+\emph{Finite generation of universal evaluation kernels for loop
+algebras}, companion manuscript, 18 December 2026.
+\bibitem[WY]{WY}
+J. Watanabe and K. Yanagawa, \emph{Vandermonde determinantal ideals},
+Math. Scand. \textbf{125} (2019),
+\href{https://doi.org/10.7146/math.scand.a-114906}{179--184}.
+\end{thebibliography}
+\end{document}

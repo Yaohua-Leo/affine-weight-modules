@@ -1,0 +1,282 @@
+\chapter{仿射 Weyl 几何：完整证明与补充}\label{ch:appA}
+
+第 \ref{ch:allreal} 章使用了两个几何事实：整单位移动（引理
+\ref{lem:ar-unit-transfers}）与一致内切球（引理
+\ref{lem:ar-inradius}）。正文只给了证明思路，本附录补全细节，并给出
+内切球常数的改进。
+
+\section{整单位移动的完整证明}
+
+\subsection{设定与不变量}
+
+令
+\[
+  E_0=\{x\in\R^N:\textstyle\sum_i x_i=0\},\qquad
+  L=\{x\in E_0:x_i-x_j\in\Z\ \ \forall i,j\}.
+\]
+设 $p,q\in E_0$ 满足
+\[
+  p,q\in L,\qquad q-p\in Q_0,\qquad q\in\conv(S_Np).
+\]
+我们要证明：$q$ 可由 $p$ 经有限次坐标置换与“单位移动”
+\[
+  x\longmapsto x-(\eps_i-\eps_j)
+  \qquad(\text{仅当 }x_i-x_j\ge2)
+\]
+到达。
+
+\begin{lemma}\label{lem:appA-invariants}
+  若 $x\in L$ 且 $w\in S_N$，则 $wx-x\in Q_0$。并且每个单位移动与
+  坐标置换都保持 $L$ 与公共的 $Q_0$-陪集。
+\end{lemma}
+
+\begin{proof}
+  $wx-x$ 的每个坐标是 $x$ 的两个坐标之差，故为整数；其坐标和为零，
+  故属于 $Q_0$。单位移动 $x\mapsto x-\eps_i+\eps_j$ 改变 $x$ 的
+  $Q_0$-陪集（减去 $\eps_i-\eps_j\in Q_0$），而 $L$ 中两点之差属于
+  $Q_0$；移动后的点仍在 $L$ 中，因为坐标差仍是整数，坐标和仍为零。
+  置换不改变坐标差集合，故保持 $L$；且 $wx-x\in Q_0$，故不改变
+  $Q_0$-陪集。
+\end{proof}
+
+\subsection{优超不等式}
+
+把 $p,q$ 分别降序排列。对 $x\in E_0$，令 $F_a(x)$ 为 $x$ 的最大 $a$
+个坐标之和。$F_a$ 是有限个线性泛函的最大值，故凸且 $S_N$-不变。
+由 $q\in\conv(S_Np)$，得
+\begin{equation}\label{eq:appA-majorization}
+  D_a:=\sum_{i=1}^{a}(p_i-q_i)\ge0
+  \quad(1\le a<N),\qquad D_N=0 .
+\end{equation}
+
+\begin{lemma}[多面体的支撑函数刻画]\label{lem:appA-permutahedron}
+  对任意 $c\in\R^N$，设 $c^{\downarrow}$ 为其降序重排。则
+  \[
+    (c,q)\le(c^{\downarrow},q),\qquad
+    \max_{w\in S_N}(c,wp)=(c^{\downarrow},p),
+  \]
+  且
+  \[
+    (c^{\downarrow},p-q)
+    =\sum_{a=1}^{N-1}(c_a^{\downarrow}-c_{a+1}^{\downarrow})D_a\ge0 .
+  \]
+  因此 $q\in\conv(S_Np)$ 当且仅当优超不等式 \eqref{eq:appA-majorization}
+  成立。
+\end{lemma}
+
+\begin{proof}
+  第一式是重排不等式（同序和最大）。第二式由“最大值在把 $p$ 的最大
+  坐标配给 $c$ 的最大坐标时取到”得到。第三式是分部求和：
+  \[
+    \sum_i c_i^{\downarrow}(p_i-q_i)
+    =\sum_{a=1}^{N-1}(c_a^{\downarrow}-c_{a+1}^{\downarrow})
+      \sum_{i=1}^{a}(p_i-q_i),
+  \]
+  因为 $c_N^{\downarrow}$ 乘上总和 $D_N=0$。由 $D_a\ge0$ 与
+  $c_a^{\downarrow}-c_{a+1}^{\downarrow}\ge0$，右边非负。于是对每个
+  $c$，$(c,q)\le(c^{\downarrow},p)=h_{\conv(S_Np)}(c)$。紧凸集由支撑
+  函数决定，故 $q\in\conv(S_Np)$。重复坐标不影响论证（重排仍良定义）。
+\end{proof}
+
+\subsection{构造移动}
+
+维护一个已排序的当前点 $x\in L$，它在目标 $Q_0$-陪集中，并且相对
+排序后的目标 $q$ 满足所有前缀不等式
+\[
+  \sum_{i=1}^{a}(x_i-q_i)\ge0\qquad(1\le a<N).
+\]
+若 $x\ne q$，取第一个不同的指标 $i$。前面坐标相同，第 $i$ 个前缀
+盈余是正整数，故
+\[
+  x_i\ge q_i+1 .
+\]
+由总坐标和相等，存在 $j>i$ 使 $x_j<q_j$；取第一个这样的 $j$，则
+\[
+  x_j\le q_j-1 .
+\]
+对每个 $i\le a<j$，前缀盈余是至少 $1$ 的整数。
+
+\begin{lemma}\label{lem:appA-transfer}
+  令 $y=x-\eps_i+\eps_j$。则：
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item $y$ 在旧的坐标顺序下仍满足所有前缀不等式；
+  \item 把 $y$ 排序只会增大每个前缀和；
+  \item $x_i-x_j\ge2$，故这是一次允许的单位移动。
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  (i) 对 $a<i$，前缀不变。对 $i\le a<j$，前缀和减少 $1$，但原来是
+  至少 $1$ 的整数，故仍 $\ge0$。对 $a\ge j$，前缀不变。
+
+  (ii) 排序后的前缀和 $\ge$ 原顺序的前缀和（重排不等式）。
+
+  (iii) $x_i-x_j\ge(q_i+1)-(q_j-1)\ge2$，因为 $q$ 降序，$q_i\ge q_j$。
+\end{proof}
+
+\subsection{终止性}
+
+令
+\[
+  \mathcal M(x)=N\|x\|^2=\sum_{a<b}(x_a-x_b)^2 .
+\]
+最后一个等式用了 $\sum_i x_i=0$：展开
+$\sum_{a<b}(x_a-x_b)^2=N\sum_a x_a^2-(\sum_a x_a)^2$。
+由于 $x\in L$，坐标差是整数，故 $\mathcal M(x)\in\Z_{\ge0}$。
+
+若 $m=x_i-x_j\ge2$，则
+\[
+  \|y\|^2-\|x\|^2
+  =(x_i-1)^2+(x_j+1)^2-x_i^2-x_j^2
+  =-2m+2\le-2 .
+\]
+置换保持范数，故 $\mathcal M$ 在每一步严格下降。非负整数不能无限
+下降，故过程终止。
+
+终止时 $x=q$：若 $x\ne q$，上面的“捐赠--接收”构造仍能产生一步，
+与终止矛盾。最后撤销初始的置换，即得原命题。
+
+\begin{remark}[为什么需要“第一个不同”与“第一个欠账”]
+  “第一个不同”保证前面的前缀已经相等，从而第 $i$ 个前缀盈余严格
+  为正；“第一个欠账”保证 $j>i$ 且 $x_j<q_j$，使移动方向与排序方向
+  一致。两个“第一个”合起来，才使每一步都严格靠近目标。
+\end{remark}
+
+\section{仿射 Weyl 正规形的推导细节}
+
+第 \ref{ch:allreal} 章的引理 \ref{lem:ar-weyl-formula} 给出了公式；
+这里补两个常被跳过的计算。
+
+\subsection{\texorpdfstring{$t_\alpha$}{t\_alpha} 的显式公式}
+
+设 $\lambda=\bar\lambda+r\delta$，$\gamma=\alpha+m\delta$。反射公式为
+\[
+  s_\gamma\lambda=\lambda-\lambda(h_\gamma)\gamma,
+  \qquad
+  \lambda(h_\gamma)=(\bar\lambda,\alpha)+mk .
+\]
+先作用 $s_{\alpha+\delta}$：
+\[
+  \bar\lambda\mapsto
+  \bar\lambda-\bigl((\bar\lambda,\alpha)+k\bigr)\alpha,
+  \qquad
+  r\mapsto r-\bigl((\bar\lambda,\alpha)+k\bigr).
+\]
+再作用 $s_\alpha$：有限部分的内积变为
+\[
+  \bigl(\bar\lambda-\bigl((\bar\lambda,\alpha)+k\bigr)\alpha,\alpha\bigr)
+  =(\bar\lambda,\alpha)-2\bigl((\bar\lambda,\alpha)+k\bigr)
+  =-(\bar\lambda,\alpha)-2k .
+\]
+故
+\[
+  \bar\lambda\mapsto
+  \bar\lambda-\bigl((\bar\lambda,\alpha)+k\bigr)\alpha
+  +\bigl((\bar\lambda,\alpha)+2k\bigr)\alpha
+  =\bar\lambda+k\alpha,
+\]
+而次数不变。于是
+\[
+  t_\alpha(\bar\lambda+r\delta)
+  =\bar\lambda+k\alpha+
+  \bigl(r-(\bar\lambda,\alpha)-k\bigr)\delta .
+\]
+
+\subsection{平移的复合}
+
+定义
+\[
+  F_\beta(\bar\lambda,r)
+  =\Bigl(\bar\lambda+k\beta,\,
+    r-(\bar\lambda,\beta)-\frac{k}{2}\|\beta\|^2\Bigr).
+\]
+直接计算：
+\begin{align*}
+  F_\eta(F_\beta(\bar\lambda,r))
+  &=\Bigl(\bar\lambda+k\beta+k\eta,\,
+    r-(\bar\lambda,\beta)-\frac{k}{2}\|\beta\|^2
+    -(\bar\lambda+k\beta,\eta)-\frac{k}{2}\|\eta\|^2\Bigr)\\
+  &=\Bigl(\bar\lambda+k(\beta+\eta),\,
+    r-(\bar\lambda,\beta+\eta)
+    -\frac{k}{2}\|\beta+\eta\|^2\Bigr)\\
+  &=F_{\beta+\eta}(\bar\lambda,r).
+\end{align*}
+故 $F_\beta F_\eta=F_{\beta+\eta}$。由于有限根及其相反根生成 $Q_0$，
+根平移的乘积只依赖和 $\beta$，给出 $W_{\mathrm{aff}}$ 的正规形与次数
+公式。
+
+\section{内切球常数的改进}
+
+第 \ref{ch:allreal} 章用 $(N!-1)\sqrt{N-1}$ 作为内切球半径。这里证明
+更优的常数 $N-1$，并说明它是最优的。
+
+\begin{theorem}[改进的内切球]\label{thm:appA-inradius}
+  对每个 $0\ne p\in E_0$，
+  \[
+    \overline B_{E_0}\Bigl(0,\frac{\|p\|}{N-1}\Bigr)
+    \subseteq\conv(S_Np).
+  \]
+\end{theorem}
+
+\begin{proof}
+  令 $K_p=\conv(S_Np)$，$0\ne u\in E_0$，$a_w=(u,wp)$，
+  $T=\|u\|\|p\|$，$M=\max_w a_w$。对每个 $w$，
+  \[
+    (M-a_w)(T+a_w)\ge0,
+  \]
+  因为两个因子都非负。展开：
+  \[
+    MT+Ma_w-Ta_w-a_w^2\ge0 .
+  \]
+  对 $w$ 取平均。由第 \ref{ch:allreal} 章的矩计算，
+  $\mathbb E[a_w]=0$、$\mathbb E[a_w^2]=T^2/(N-1)$，故
+  \[
+    MT-\frac{T^2}{N-1}\ge0 .
+  \]
+  若 $T\ne0$，则 $M\ge T/(N-1)=\|p\|\|u\|/(N-1)$。若 $T=0$，则
+  $u=0$ 或 $p=0$，分别平凡。于是
+  \[
+    h_{K_p}(u)=\max_w(u,wp)\ge\frac{\|p\|\|u\|}{N-1}
+  \]
+  对一切 $u$ 成立。右边是半径 $\|p\|/(N-1)$ 的球的支持函数，故球
+  包含于 $K_p$。
+\end{proof}
+
+\begin{example}[常数最优]\label{ex:appA-sharp}
+  取 $p=(N-1,-1,\dots,-1)$，$u=-p/\|p\|$。则
+  $\|p\|^2=N(N-1)$。对置换 $w$，
+  \[
+    (p,wp)=N^2\delta_{1,w(1)}-N .
+  \]
+  若 $w(1)=1$，值为 $N(N-1)$；否则为 $-N$。故
+  \[
+    M=\max_w(u,wp)
+    =\max_w-\frac{(p,wp)}{\|p\|}
+    =\frac{N}{\|p\|},
+  \]
+  $T=\|p\|$，于是 $M/T=N/\|p\|^2=1/(N-1)$。任何更大的半径都会把
+  $u$ 方向上的支撑函数超过 $M$，故常数不可改进。
+\end{example}
+
+\begin{remark}[论文为什么不用最优常数]
+  论文的 $(N!-1)\sqrt{N-1}$ 来自一个更初等的“鸽巢”论证，优点是只
+  用一阶矩与二阶矩，不需要 $(M-a)(T+a)\ge0$ 这个小技巧。两种常数
+  对主定理都足够；改进版能让零 level 的估计更紧，但不改变逻辑。
+\end{remark}
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{A.\arabic*}]
+\item 证明 $L$ 是 $E_0$ 中的格，并求其秩。
+\item 验证分部求和公式 \eqref{eq:appA-majorization} 的每一步。
+\item 在移动构造中，若 $x_i-x_j=1$，为什么不允许移动？举例说明。
+\item 证明 $\mathcal M(x)$ 在置换下不变、在单位移动下严格下降。
+\item 补全 $t_\alpha$ 的两次反射计算，特别是内积
+      $(\bar\lambda-((\bar\lambda,\alpha)+k)\alpha,\alpha)$。
+\item 验证 $F_\beta F_\eta=F_{\beta+\eta}$ 的每一步。
+\item 证明改进内切球定理中的不等式 $(M-a_w)(T+a_w)\ge0$。
+\item 在最优性例子中，计算 $M$ 与 $T$，并说明为什么 $w(1)=1$ 给出
+      最大值。
+\item （论证型）若把 $S_N$ 换成子群 $H$，内切球常数会怎样变化？
+      给出一个下界。
+\end{enumerate}

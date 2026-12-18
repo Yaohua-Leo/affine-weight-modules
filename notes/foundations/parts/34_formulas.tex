@@ -1,0 +1,68 @@
+\chapter{公式速查}\label{ch:formulas}
+
+本附录把全书最常用的公式集中列出，供复习时快速查阅。
+
+\section{仿射代数}
+
+\begin{align}
+  [At^m,Bt^n]&=[A,B]t^{m+n}+m\delta_{m+n,0}\tr(AB)c,\\
+  [d,At^m]&=mAt^m,\qquad [c,\cdot]=0,\\
+  [E_{ij}t^r,E_{kl}t^s]
+  &=\delta_{jk}E_{il}t^{r+s}-\delta_{li}E_{kj}t^{r+s}
+    +r\delta_{r+s,0}\delta_{jk}\delta_{li}c.
+\end{align}
+
+\section{根与余根}
+
+\begin{align}
+  \Delta_0&=\{\eps_i-\eps_j:i\ne j\},\\
+  \Dre&=\{\eps_i-\eps_j+m\delta:i\ne j,\ m\in\Z\},\\
+  \Dim&=\{m\delta:m\ne0\},\\
+  h_{\alpha+m\delta}&=\alpha^\vee+mc,\\
+  Q&=Q_0\oplus\Z\delta,\qquad
+  Q_0=\{z\in\Z^N:\textstyle\sum z_i=0\}.
+\end{align}
+
+\section{权与支撑}
+
+\begin{align}
+  \g_qV_\mu&\subseteq V_{\mu+q},\\
+  \Supp V&\subseteq\lambda_0+Q,\\
+  H^-_{\mu,f}&=\{\mu+x:f(x)\le0\},\\
+  (\mu+Q)\cap H^-_{\mu,f}&=\{\mu+q:f(q)\le0\}.
+\end{align}
+
+\section{颜色与入口}
+
+\begin{align}
+  \Dre&=F(V)\dot\cup I(V),\\
+  \alpha,\beta\in F,\ \alpha+\beta\in\Dre
+  &\Longrightarrow\ \alpha+\beta\in F,\\
+  C&=\cone_{\R_{\ge0}}I(V),\qquad
+  \P=C^\circ,\\
+  \Z I(V)&=Q\quad(N\ge3,\ I\ne\varnothing).
+\end{align}
+
+\section{PBW 与半空间}
+
+\begin{align}
+  U(\n_f^-)\otimes U(\l_f)\otimes U(\n_f^+)
+  &\cong U(\g),\\
+  \n_f^\pm&=\bigoplus_{f(\gamma)\gtrless0}\g_\gamma,\\
+  \n_f^+v=0&\Longrightarrow
+  \Supp V\subseteq\{\mu+q:f(q)\le0\}.
+\end{align}
+
+\section*{习题}
+
+\begin{exercise}\label{exe:formulas-1}
+  默写仿射括号与矩阵单位括号，并说明中心项出现的条件。
+\end{exercise}
+
+\begin{exercise}\label{exe:formulas-2}
+  默写余根公式与配对 \((h_\gamma|x)=\gamma(x)\) 的三种情形。
+\end{exercise}
+
+\begin{exercise}\label{exe:formulas-3}
+  默写 PBW 出口的陈述，并指出 \(f\) 必须在 \(E\) 上非零。
+\end{exercise}

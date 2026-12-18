@@ -1,0 +1,132 @@
+\chapter*{阅读指南}
+\addcontentsline{toc}{chapter}{阅读指南}
+\markboth{阅读指南}{阅读指南}
+
+\section*{本书的目的}
+
+本书是对论文
+
+\begin{quote}
+\itshape
+A Dense-Support versus Half-Space Dichotomy for Simple Weight Modules over
+\(A_n^{(1)}\)
+\end{quote}
+
+的逐节研读笔记。论文正文共九节、两个附录；本书的目标是把其中的每一个
+定义、引理、命题、定理都重新陈述并证明一遍，并且\textbf{把论文默认读者
+已经掌握的全部前置内容补在前面}。
+
+本书的写作遵循三条原则：
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \textbf{认知顺序优先。} 如果解释命题 $A$ 需要先知道概念 $B$，
+      那么 $B$ 必须出现在 $A$ 之前；即使 $B$ 在论文中被当作常识。
+\item \textbf{定义—定理—证明。} 每一个数学对象先给定义，每一个断言
+      先给准确陈述，再给证明。证明中不允许出现“显然”“类似地”而不
+      交代理由；若某步确实标准，会明确指出它依赖哪一条已证结论。
+\item \textbf{追根溯源。} 外部结果（例如 PBW 定理、凸集分离定理、
+      仿射 Weyl 群的结构）都给出完整陈述与证明，或明确指出它在哪一章
+      被证明。
+\end{enumerate}
+
+\section*{前置假设}
+
+本书只假设读者掌握：
+
+\begin{itemize}[leftmargin=1.8em]
+\item 集合、映射、等价关系、商集；
+\item 群、环、域、模的最基本定义；
+\item 线性代数：向量空间、基、维数、线性映射、矩阵、特征值。
+\end{itemize}
+
+其余概念——李代数、包络代数、PBW、根空间、仿射 Kac--Moody 代数、
+权模、凸锥、\(\mathfrak{sl}_2\)-表示——都在第一部分从零定义。
+
+\section*{全书结构}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{0.16\textwidth}p{0.48\textwidth}p{0.28\textwidth}@{}}
+\toprule
+部分 & 内容 & 对应论文 \\
+\midrule
+第一部分 & 前置基础：集合与代数、线性代数、李代数与 PBW、
+          \(\mathfrak{sl}_N\)、仿射代数、权模、凸几何、
+          \(\mathfrak{sl}_2\)-表示 & 论文的隐含前置 \\
+第二部分 & 论文正文 §1--§9 的逐节笔记 & 第 1--9 节 \\
+第三部分 & 附录 A、B 的完整证明、逐条对照表、开放问题 & 附录 A、B \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{依赖关系图}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,font=\small},
+  arr/.style={-{Stealth[length=2mm]},thick}
+]
+\node[box] (alg) {代数结构\\第 1 章};
+\node[box,right=of alg] (lin) {线性代数\\第 2 章};
+\node[box,right=of lin] (lie) {李代数/PBW\\第 3 章};
+\node[box,below=of lie] (sln) {\(\mathfrak{sl}_N\)\\第 4 章};
+\node[box,below=of sln] (aff) {仿射代数\\第 5 章};
+\node[box,left=of aff] (wt) {权模与支撑\\第 6 章};
+\node[box,left=of wt] (conv) {凸几何\\第 7 章};
+\node[box,below=of conv] (sl2) {\(\mathfrak{sl}_2\)\\第 8 章};
+\node[box,right=of sl2] (paper) {论文正文\\第 9--17 章};
+\node[box,right=of paper] (app) {附录/对照\\第 18--21 章};
+\draw[arr] (alg)--(lin);
+\draw[arr] (lin)--(lie);
+\draw[arr] (lie)--(sln);
+\draw[arr] (sln)--(aff);
+\draw[arr] (aff)--(wt);
+\draw[arr] (wt)--(conv);
+\draw[arr] (conv)--(sl2);
+\draw[arr] (sl2)--(paper);
+\draw[arr] (paper)--(app);
+\end{tikzpicture}
+\end{center}
+
+箭头只表示“主要依赖”，不是全部依赖；每章开头会列出该章所需的前置
+章节。
+
+\section*{约定}
+
+\begin{convention}\label{conv:field}
+  除非另有说明，基域固定为复数域 \(\C\)。所有向量空间、李代数、模都
+  是 \(\C\)-向量空间。一般域 \(k\) 的情形会在定义中明确指出。
+\end{convention}
+
+\begin{convention}\label{conv:ring}
+  “环”指有单位元的结合环；“模”指左模；“代数”指有单位元的结合
+  代数。李代数不必结合，其乘法记为 \([\cdot,\cdot]\)。
+\end{convention}
+
+\begin{convention}\label{conv:paper}
+  论文中的结果以 \paperref{引理 3.1} 的形式标注；本书自身的编号按章
+  连续。第三部分的对照表给出逐条对应。
+\end{convention}
+
+\begin{convention}\label{conv:proof}
+  证明结束用 \(\square\)。若一个命题的证明依赖前面某条结论，会写出
+  其编号；“标准事实”若未给证明，会在首次使用时说明出处或给出证明
+  所在章节。
+\end{convention}
+
+\section*{关于“全量”}
+
+本书覆盖论文的全部编号结果，包括：
+
+\begin{itemize}[leftmargin=1.8em]
+\item 正文的定理 1.1、引理 2.1、引理 3.1--3.5、定理 3.6、
+      引理 4.1--4.3、定理 4.4、引理 5.1--5.2、推论 5.3、命题 5.4、
+      引理 6.1--6.13、命题 6.14、引理 7.1--7.11、推论 7.10、
+      引理 8.1--8.11、命题 8.12、引理 9.1、定理 9.2--9.3；
+\item 附录 A 的几何引理与三个 level 的计算；
+\item 附录 B 的森林控制器。
+\end{itemize}
+
+论文中没有编号但被反复使用的构造（例如 \(\mathfrak{sl}_2\)-三元组、
+\(Q\)-分次、半空间 \(H^-_{\mu,f}\)）也都在本书中给出定义与性质。

@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "support_check",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

@@ -1,0 +1,335 @@
+\chapter{线性代数}\label{ch:linear}
+
+本章收集论文中反复使用的线性代数事实：基与维数、线性映射、对偶、
+双线性型、张量积、特征值与广义特征空间。读者若学过标准的线性代数，
+可以跳过证明，但要记住 \S\ref{sec:dual} 的迹形式与
+\S\ref{sec:tensor} 的张量积泛性质——它们是后面 \(\mathfrak{sl}_N\)
+的 Killing 型与包络代数 \(U(\g)\) 的基础。
+
+\section{向量空间与基}
+
+\begin{definition}[向量空间]\label{def:vector-space}
+  设 \(k\) 是域。一个\emph{\(k\)-向量空间}是交换群 \(V\) 连同
+  数乘 \(k\times V\to V\)，\((a,v)\mapsto av\)，满足
+  \[
+    a(v+w)=av+aw,\quad (a+b)v=av+bv,\quad (ab)v=a(bv),\quad 1v=v.
+  \]
+\end{definition}
+
+\begin{definition}[线性组合、张成、线性无关]\label{def:span}
+  设 \(S\subseteq V\)。\(S\) 的\emph{张成}是全体有限线性组合
+  \[
+    \Span S=\Bigl\{\sum_{i=1}^n a_i v_i:\ n\ge0,\ a_i\in k,\ v_i\in S\Bigr\}.
+  \]
+  称 \(S\) \emph{线性无关}，若
+  \(\sum_i a_i v_i=0\)（有限和）蕴含所有 \(a_i=0\)。
+  称 \(S\) 是 \(V\) 的\emph{基}，若它线性无关且张成 \(V\)。
+\end{definition}
+
+\begin{theorem}[基的存在与维数]\label{thm:basis-dim}
+  设 \(V\) 是有限维 \(k\)-向量空间（即存在有限张成集）。
+  则 \(V\) 有基，且任意两组基的基数相同；这个基数称为 \(V\) 的
+  \emph{维数}，记 \(\dim V\)。
+\end{theorem}
+
+\begin{proof}
+  取有限张成集，不断删去可由其余元素线性表示的元素，得到极小张成集
+  \(B\)。若 \(B\) 线性相关，则某个元素是其余元素的线性组合，与极小性
+  矛盾；故 \(B\) 是基。
+
+  唯一性用交换论证：设 \(B=\{b_1,\dots,b_m\}\)、\(C=\{c_1,\dots,c_n\}\)
+  是两组基。把 \(c_1\) 用 \(B\) 表示，其系数不全为零；用 \(c_1\) 替换
+  某个系数非零的 \(b_i\)，仍得基。重复，若 \(n>m\)，最终会用 \(C\) 的
+  元素替换光 \(B\)，得到 \(m+1\) 个元素线性无关，矛盾；故 \(n\le m\)。
+  对称地 \(m\le n\)，故 \(m=n\)。
+\end{proof}
+
+\begin{proposition}\label{prop:basis-extension}
+  设 \(V\) 有限维，\(S\subseteq V\) 线性无关。则 \(S\) 可扩充为 \(V\)
+  的基。
+\end{proposition}
+
+\begin{proof}
+  取有限张成集 \(T\)，把 \(T\) 中可由 \(S\) 线性表示的元素删去，再将
+  \(S\) 并入，得到张成集；不断删去多余元素至极小，即得包含 \(S\) 的基。
+\end{proof}
+
+\section{线性映射}
+
+\begin{definition}[线性映射]\label{def:linear-map}
+  映射 \(f\colon V\to W\) 称为\emph{线性映射}（或同态），若
+  \[
+    f(av+bw)=af(v)+bf(w)\qquad(a,b\in k,\ v,w\in V).
+  \]
+  记 \(\Hom_k(V,W)\) 为全体线性映射，它按逐点加法与数乘成为
+  \(k\)-向量空间。核 \(\ker f=f^{-1}(0)\)，像 \(\operatorname{im}f\)。
+\end{definition}
+
+\begin{theorem}[秩--零化度]\label{thm:rank-nullity}
+  设 \(V\) 有限维，\(f\colon V\to W\) 线性。则
+  \[
+    \dim V=\dim\ker f+\dim\operatorname{im}f.
+  \]
+\end{theorem}
+
+\begin{proof}
+  取 \(\ker f\) 的基 \(u_1,\dots,u_r\)，扩充为 \(V\) 的基
+  \(u_1,\dots,u_r,v_1,\dots,v_s\)。证明 \(f(v_1),\dots,f(v_s)\) 是
+  \(\operatorname{im}f\) 的基。张成：任意 \(f(v)\) 把 \(v\) 用基表示，
+  核部分被杀死，只剩 \(f(v_j)\) 的组合。无关：若
+  \(\sum a_jf(v_j)=0\)，则 \(\sum a_jv_j\in\ker f\)，故是 \(u_i\) 的
+  组合；由基的无关性，所有 \(a_j=0\)。于是
+  \(\dim V=r+s\)，\(\dim\ker f=r\)，\(\dim\operatorname{im}f=s\)。
+\end{proof}
+
+\begin{corollary}\label{cor:injective-surjective}
+  设 \(V,W\) 是有限维且 \(\dim V=\dim W\)，\(f\colon V\to W\) 线性。
+  则 \(f\) 单 \(\iff\) \(f\) 满 \(\iff\) \(f\) 双射。
+\end{corollary}
+
+\begin{proof}
+  由秩--零化度，\(f\) 单（\(\ker=0\)）\(\iff\dim\operatorname{im}f=\dim V
+  =\dim W\)\(\iff\) 满。
+\end{proof}
+
+\begin{definition}[矩阵]\label{def:matrix}
+  设 \(V\) 有基 \(v_1,\dots,v_n\)，\(W\) 有基 \(w_1,\dots,w_m\)。
+  线性映射 \(f\colon V\to W\) 由
+  \(f(v_j)=\sum_i a_{ij}w_i\) 唯一确定；矩阵 \(A=(a_{ij})\) 称为
+  \(f\) 在这两组基下的矩阵。反之每个 \(m\times n\) 矩阵给出线性映射。
+\end{definition}
+
+\section{商空间与直和}
+
+\begin{definition}[商空间]\label{def:quotient-space}
+  设 \(U\subseteq V\) 是子空间。商群 \(V/U\) 以
+  \(a(v+U)=av+U\) 成为向量空间，称为\emph{商空间}；自然映射
+  \(\pi\colon V\to V/U\) 是线性满射，核为 \(U\)。
+\end{definition}
+
+\begin{theorem}[线性映射的同构定理]\label{thm:linear-iso}
+  设 \(f\colon V\to W\) 线性。则 \(f\) 诱导同构
+  \[
+    V/\ker f\;\cong\;\operatorname{im}f,\qquad v+\ker f\longmapsto f(v).
+  \]
+\end{theorem}
+
+\begin{proof}
+  与群同构定理相同：良定义、线性、单、满逐项验证。
+\end{proof}
+
+\begin{definition}[直和]\label{def:direct-sum}
+  设 \(U_1,\dots,U_m\subseteq V\) 是子空间。称 \(V\) 是它们的
+  \emph{直和}，记 \(V=U_1\oplus\cdots\oplus U_m\)，若每个 \(v\in V\)
+  唯一地写成 \(v=u_1+\cdots+u_m\)（\(u_i\in U_i\)）。等价地，
+  \(V=\sum_iU_i\) 且 \(U_i\cap\sum_{j\ne i}U_j=0\) 对每个 \(i\)。
+\end{definition}
+
+\begin{proposition}\label{prop:direct-sum-dim}
+  若 \(V=U_1\oplus\cdots\oplus U_m\) 且 \(V\) 有限维，则
+  \(\dim V=\sum_i\dim U_i\)。
+\end{proposition}
+
+\begin{proof}
+  把各 \(U_i\) 的基并起来；直和条件保证它们线性无关且张成 \(V\)。
+\end{proof}
+
+\section{对偶空间与双线性型}\label{sec:dual}
+
+\begin{definition}[对偶空间]\label{def:dual}
+  设 \(V\) 是 \(k\)-向量空间。其\emph{对偶空间}为
+  \(V^{*}=\Hom_k(V,k)\)。对线性映射 \(f\colon V\to W\)，其对偶
+  \(f^{*}\colon W^{*}\to V^{*}\) 定义为 \(f^{*}(\varphi)=\varphi\circ f\)。
+\end{definition}
+
+\begin{proposition}\label{prop:dual-basis}
+  设 \(V\) 有限维，基 \(v_1,\dots,v_n\)。则存在唯一的
+  \(\eps^1,\dots,\eps^n\in V^{*}\) 使 \(\eps^i(v_j)=\delta^i_j\)；
+  它们构成 \(V^{*}\) 的基，称为对偶基。特别地 \(\dim V^{*}=\dim V\)。
+\end{proposition}
+
+\begin{proof}
+  由自由模的泛性质（把 \(v_j\) 映到 \(\delta^i_j\)）存在唯一的
+  \(\eps^i\)。若 \(\sum a_i\eps^i=0\)，作用在 \(v_j\) 上得 \(a_j=0\)；
+  又任意 \(\varphi\) 满足 \(\varphi=\sum\varphi(v_i)\eps^i\)，故是基。
+\end{proof}
+
+\begin{definition}[双线性型]\label{def:bilinear-form}
+  映射 \(B\colon V\times V\to k\) 称为\emph{双线性型}，若它对每个
+  变量分别线性。称 \(B\) \emph{非退化}，若
+  \[
+    B(v,w)=0\ \forall w\ \Longrightarrow\ v=0,
+    \qquad
+    B(v,w)=0\ \forall v\ \Longrightarrow\ w=0.
+  \]
+  称 \(B\) \emph{对称}，若 \(B(v,w)=B(w,v)\)。
+\end{definition}
+
+\begin{proposition}\label{prop:bilinear-map-dual}
+  非退化双线性型 \(B\) 给出线性同构
+  \[
+    V\longrightarrow V^{*},\qquad v\longmapsto B(v,\cdot).
+  \]
+\end{proposition}
+
+\begin{proof}
+  线性性由双线性性。核为零正是非退化的第一半；有限维时单射即同构。
+\end{proof}
+
+\begin{example}[迹形式]\label{ex:trace-form}
+  在 \(M_N(k)\) 上定义
+  \[
+    (A|B)=\tr(AB).
+  \]
+  这是对称双线性型。它在 \(\gl_N\) 上非退化；限制到
+  \(\sln=\{A:\tr A=0\}\) 上仍非退化。
+\end{example}
+
+\begin{proposition}\label{prop:trace-invariance}
+  对 \(A,B,C\in M_N(k)\)，
+  \[
+    ([A,B]|C)+(B|[A,C])=0.
+  \]
+\end{proposition}
+
+\begin{proof}
+  展开：\(([A,B]|C)=\tr(ABC-BAC)\)，
+  \((B|[A,C])=\tr(BAC-BCA)\)。由迹的循环性
+  \(\tr(BCA)=\tr(ABC)\)，两式相加为零。
+\end{proof}
+
+\section{张量积}\label{sec:tensor}
+
+\begin{definition}[张量积]\label{def:tensor-product}
+  设 \(V,W\) 是 \(k\)-向量空间。一个\emph{张量积}是 \(k\)-向量空间
+  \(V\otimes W\) 连同双线性映射
+  \(\otimes\colon V\times W\to V\otimes W\)，满足泛性质：
+  对每个双线性映射 \(\beta\colon V\times W\to U\)，存在唯一线性映射
+  \(\bar\beta\colon V\otimes W\to U\) 使
+  \(\bar\beta(v\otimes w)=\beta(v,w)\)。
+\end{definition}
+
+\begin{theorem}[张量积的存在性]\label{thm:tensor-existence}
+  张量积存在，且在同构意义下唯一。
+\end{theorem}
+
+\begin{proof}
+  存在性：令 \(F\) 是以符号 \(e_{(v,w)}\)（\((v,w)\in V\times W\)）
+  为基的自由向量空间，\(R\) 为由
+  \[
+    e_{(av+bv',w)}-ae_{(v,w)}-be_{(v',w)},\qquad
+    e_{(v,aw+bw')}-ae_{(v,w)}-be_{(v,w')}
+  \]
+  张成的子空间。令 \(V\otimes W=F/R\)，\(v\otimes w=e_{(v,w)}+R\)。
+  则 \(\otimes\) 双线性，且任意双线性 \(\beta\) 在 \(F\) 上诱导线性映射，
+  它在 \(R\) 上为零，故下降到商；唯一性由 \(v\otimes w\) 张成。
+
+  唯一性：若 \((T,\otimes)\) 与 \((T',\otimes')\) 都满足泛性质，
+  则用泛性质得到互逆的线性映射。
+\end{proof}
+
+\begin{proposition}\label{prop:tensor-basis}
+  若 \(V\) 有基 \(v_1,\dots,v_m\)，\(W\) 有基 \(w_1,\dots,w_n\)，则
+  \(\{v_i\otimes w_j\}\) 是 \(V\otimes W\) 的基；特别地
+  \(\dim(V\otimes W)=mn\)。
+\end{proposition}
+
+\begin{proof}
+  张成：任意 \(v\otimes w\) 展开为 \(\sum a_ib_jv_i\otimes w_j\)，
+  再由双线性性张成全体。无关：对每个 \((i,j)\) 定义双线性型
+  \(\beta_{ij}\) 取对应系数，泛性质给出线性泛函，作用在
+  \(\sum c_{ij}v_i\otimes w_j\) 上得 \(c_{ij}\)；若和为零则所有
+  \(c_{ij}=0\)。
+\end{proof}
+
+\begin{definition}[线性映射的张量积]\label{def:tensor-map}
+  设 \(f\colon V\to V'\)、\(g\colon W\to W'\) 线性。由
+  \((v,w)\mapsto f(v)\otimes g(w)\) 的双线性性，得到唯一线性映射
+  \(f\otimes g\colon V\otimes W\to V'\otimes W'\)。
+\end{definition}
+
+\begin{proposition}\label{prop:tensor-map-functorial}
+  \((f'\circ f)\otimes(g'\circ g)=(f'\otimes g')\circ(f\otimes g)\)，
+  且 \(\id_V\otimes\id_W=\id_{V\otimes W}\)。
+\end{proposition}
+
+\begin{proof}
+  两边在生成元 \(v\otimes w\) 上取值相同，由线性性相等。
+\end{proof}
+
+\section{特征值与广义特征空间}
+
+\begin{definition}[特征值、特征向量]\label{def:eigen}
+  设 \(T\colon V\to V\) 线性。若存在 \(0\ne v\in V\) 与
+  \(\lambda\in k\) 使 \(Tv=\lambda v\)，称 \(\lambda\) 为
+  \emph{特征值}，\(v\) 为特征向量。特征多项式为
+  \(\det(T-\lambda\id)\)。
+\end{definition}
+
+\begin{theorem}[广义特征空间分解]\label{thm:generalized-eigenspace}
+  设 \(V\) 有限维，\(T\colon V\to V\) 线性，特征多项式在 \(k\) 上分裂
+  \[
+    \det(T-\lambda\id)=\prod_{i=1}^r(\lambda-\lambda_i)^{m_i}
+  \]
+  （\(\lambda_i\) 互异）。令
+  \(V_i=\{v:(T-\lambda_i\id)^{m_i}v=0\}\)。则
+  \[
+    V=V_1\oplus\cdots\oplus V_r,
+  \]
+  且每个 \(V_i\) 是 \(T\)-不变子空间，\(T|_{V_i}\) 的特征值只有
+  \(\lambda_i\)。
+\end{theorem}
+
+\begin{proof}
+  令 \(p_i(x)=\prod_{j\ne i}(x-\lambda_j)^{m_j}\)。多项式
+  \(p_1,\dots,p_r\) 互素，故存在 \(q_i\) 使
+  \(\sum_iq_ip_i=1\)。对 \(v\in V\)，令 \(v_i=q_i(T)p_i(T)v\)。
+  则 \(v=\sum v_i\)，且 \((T-\lambda_i)^{m_i}v_i=0\)（因为
+  \((x-\lambda_i)^{m_i}p_i(x)\) 是特征多项式的倍数，由
+  Cayley--Hamilton 为零）。故 \(V=\sum V_i\)。若
+  \(v\in V_i\cap\sum_{j\ne i}V_j\)，则 \(v\) 同时被
+  \((T-\lambda_i)^{m_i}\) 与 \(p_i(T)\) 杀死；由
+  \(\sum a(x)(x-\lambda_i)^{m_i}+b(x)p_i(x)=1\) 得 \(v=0\)。
+  故是直和。不变性与特征值由定义直接得到。
+\end{proof}
+
+\begin{corollary}\label{cor:commuting-diagonalizable}
+  设 \(T_1,\dots,T_r\) 是有限维复向量空间 \(V\) 上两两交换的线性算子。
+  则存在 \(V\) 的一个直和分解，使每个 \(T_i\) 在每块上只有一个特征值。
+\end{corollary}
+
+\begin{proof}
+  对 \(r\) 归纳。\(r=1\) 是定理 \ref{thm:generalized-eigenspace}。
+  设已对 \(T_1,\dots,T_{r-1}\) 分解；每个块在 \(T_r\) 下不变（因为
+  \(T_r\) 与 \(T_i\) 交换，保持广义特征空间），再对 \(T_r\) 在该块上
+  用定理 \ref{thm:generalized-eigenspace}。
+\end{proof}
+
+\section*{习题}
+
+\begin{exercise}\label{exe:linear-1}
+  证明基扩充定理 \ref{prop:basis-extension} 的细节：为什么“极小张成集”
+  一定线性无关？
+\end{exercise}
+
+\begin{exercise}\label{exe:linear-2}
+  证明秩--零化度定理的“像的基”部分，写出所有线性组合的展开。
+\end{exercise}
+
+\begin{exercise}\label{exe:linear-3}
+  证明迹形式在 \(\sln\) 上非退化。
+\end{exercise}
+
+\begin{exercise}\label{exe:linear-4}
+  验证张量积的泛性质在同构意义下唯一：写出两个方向的互逆映射。
+\end{exercise}
+
+\begin{exercise}\label{exe:linear-5}
+  证明命题 \ref{prop:tensor-basis} 的线性无关性，使用对偶基与
+  双线性型 \(\beta_{ij}\)。
+\end{exercise}
+
+\begin{exercise}\label{exe:linear-6}
+  举例说明：若特征多项式不分裂，定理 \ref{thm:generalized-eigenspace}
+  的直和分解在 \(k\) 上不成立。
+\end{exercise}

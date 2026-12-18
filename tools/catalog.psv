@@ -1,0 +1,49 @@
+[A] 周期与同构分类
+A01|Periodic-supports|固定支撑、有限重数位置与移位后的分类判据
+A02|Nonperiodic-supports|非周期支撑的末级 Levi 与同构类计数
+A03|One-finite-weight|有一个有限维权空间的单模及支撑二分短证
+A04|Growth-gap|循环模增长的两种可能与评价核
+[B] 同构不变量与可测复杂度
+B01|Isomorphism-complexity|同构关系、矩阵编码与非零水平的下界
+B02|Subexponential-modules|次指数增长的单模与强遍历性
+B03|Finite-presentations|在自身原始商上有限表示的单模
+B04|Presentations-and-jets|有限表示与有限阶评价的可数归约
+B05|Graded-recognition|如何从旋转与次数识别分次提升
+B06|Heisenberg-reductions|分次 Heisenberg 模与无穷 Weyl 代数
+B07|Hyperfinite-prefixes|可数 Weyl 代数及有限维李代数的同构上界
+B08|First-Weyl-algebra|第一 Weyl 代数与三阶特殊线性李代数
+B09|Holonomic-isomorphism|Holonomic 模、微分系统与 Weyl 模的增长分层
+[C] 零水平的无限重数构造
+C01|Tail-Hankel|尾部 Hankel 行列式与局部化的局限
+C02|Simple-socle|有正移位时如何得到普通单模
+C03|Shift-free-socle|没有非零移位的单模
+C04|Twisted-socle|扭仿射秩一的全体移位
+C05|Beyond-jets|压缩后不经有限阶评价的模
+[D] 原始理想、有限阶评价与增长
+D01|Primitive-loop-ideals|环路代数及其次数扩张的原始理想
+D02|Universal-kernels|普遍评价核何时有限生成
+D03|Loop-modules-with-jets|有限阶评价上的环路模、旋转与分次
+D04|Zero-level-lower-bound|固定移位的零水平下界与非张量积例子
+D05|Jet-growth|截断流代数上的最优增长下界
+D06|Jet-primes|截断流代数包络代数的素理想
+D07|Diagonal-weight-jets|对角 Cartan 权条件与最小增长
+D08|Cyclic-growth-injective|固定最小移位时，哪些增长维数可以出现
+D09|Current-finite-weight|无次数导子的流代数与一个有限维权空间
+D10|Fixed-ideal-shifts|固定原始理想和最小移位的秩一构造
+[E] 受限模与导子的作用
+E01|Current-dependence|逐向量线性相关对流作用的限制
+E02|Restricted-sl2|受限秩一单模的结构
+E03|Critical-shifts|临界水平与指定的移位
+E04|Restricted-full-support|每个水平上满支撑的受限单模
+E05|Horizontal-no-d|忘去次数导子后的水平权分解
+E06|Restricted-zero-shifts|零移位群下的受限模同构问题
+E07|Mixed-rank-one|受限秩一作用与其余振子
+[F] 有限维 Levi 子代数
+F01|Type-A-weight-complexity|A 型与任意约化李代数的总判据
+F02|Two-A2-factors|两个 A₂ 因子的联合单模
+F03|Symplectic-weight-modules|辛李代数的非光滑族
+F04|Rank-two-symplectic|C₂ 型的每个中心特征
+F05|Exceptional-rank-two|G₂ 型的每个满陪集
+[R] 前期论文与支撑二分
+R01|Affine-weight-support|支撑与有限重数权集合的分类，含原证明的定量补充
+R02|From-support-to-isomorphism|从支撑到同构的第一篇补注

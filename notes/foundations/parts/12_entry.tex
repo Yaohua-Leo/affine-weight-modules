@@ -1,0 +1,463 @@
+\chapter{格–锥几何与入口三分}\label{ch:entry}
+
+第 \ref{ch:shadow} 章给了我们两种颜色。本章要把“颜色”变成“几何”：
+把单射根放进向量空间 $E$，取它们生成的锥 $C$，然后证明只有三种可能的
+入口。这是全文第一次、也是唯一一次使用 $N\ge3$ 的地方。
+
+本章对应论文第 4 节，包含三个技术引理与一个三分定理：
+\begin{enumerate}[leftmargin=2em]
+\item 第三顶点整格引理（引理 \ref{lem:third-vertex}）：$N\ge3$ 时
+      $\Z I(V)=Q$；
+\item 真锥分离引理（引理 \ref{lem:cone-separation}）：真锥总能被非零泛函
+      负向分离；
+\item 有限精确幺半群引理（引理 \ref{lem:monoid}）：锥满 + 整格张成
+      $\Rightarrow$ 有限个元素就能非负生成整个格；
+\item 入口三分（定理 \ref{thm:entry}）。
+\end{enumerate}
+
+\section{第三顶点：为什么需要 \texorpdfstring{$N\ge3$}{N>=3}}
+
+\subsection{引理的陈述与证明}
+
+\begin{lemma}[第三顶点整格引理，论文引理 4.1]\label{lem:third-vertex}
+  设 $V$ 是非零单权 $\g$-模，$F(V),I(V)$ 如定义 \ref{def:colors}。
+  若 $N\ge3$ 且 $I(V)\ne\varnothing$，则
+  \[
+    \Z I(V)=Q .
+  \]
+\end{lemma}
+
+\begin{proof}
+  记 $L=\Z I(V)$。取一个单射根
+  \[
+    \gamma=\rho_{ik}(t)=\eps_i-\eps_k+t\delta\in I(V)
+  \]
+  （$i\ne k$，$t\in\Z$）。因为 $N\ge3$，存在第三个指标
+  $j\notin\{i,k\}$。对每个 $r\in\Z$，有分解
+  \begin{equation}\label{eq:third-vertex}
+    \gamma=\rho_{ij}(r)+\rho_{jk}(t-r).
+  \end{equation}
+  三个指标 $i,j,k$ 两两不同，所以 $\rho_{ij}(r),\rho_{jk}(t-r)$
+  与它们的和 $\gamma$ 构成一个有限型 $A_2$ 构型（定义
+  \ref{def:a2-config}）。
+
+  对这三根用颜色律的逆否形式 \eqref{eq:color-contrapositive}：
+  因为 $\gamma\in I(V)$，至少有一个加项属于 $I(V)$。不妨设
+  $\rho_{ij}(r)\in I(V)$（另一情形完全对称）。则
+  $\rho_{ij}(r)\in L$；又 $\gamma\in L$，故
+  \[
+    \rho_{jk}(t-r)=\gamma-\rho_{ij}(r)\in L .
+  \]
+  注意：我们只得到“另一个加项属于 $L$”，\emph{不}断言它也属于 $I(V)$。
+  这一点在下面的推导中很重要。
+
+  于是对每个 $r$，两个加项都在 $L$ 中。取 $r=0$ 与 $r=1$，相减得
+  \begin{equation}\label{eq:delta-in-L}
+    \delta=\rho_{ij}(1)-\rho_{ij}(0)\in L .
+  \end{equation}
+  再取 $r=0$：$\eps_i-\eps_j=\rho_{ij}(0)\in L$。由
+  $\gamma=\eps_i-\eps_k+t\delta\in L$ 与 $\delta\in L$ 得
+  \begin{equation}\label{eq:star-root}
+    \eps_i-\eps_k=\gamma-t\delta\in L .
+  \end{equation}
+  对每个 $a\ne i$，若 $a=k$ 用 \eqref{eq:star-root}，若 $a\ne k$ 取
+  $j=a$ 用 $r=0$ 的结论，得到
+  \[
+    u_a:=\eps_i-\eps_a\in L\qquad(a\ne i).
+  \]
+
+  现在证明 $\{u_a:a\ne i\}$ 是 $Q_0$ 的整基。线性无关性：若
+  $\sum_{a\ne i}c_a u_a=0$，读第 $a$ 个坐标（$a\ne i$）得 $-c_a=0$。
+  张成性：对 $z=(z_1,\dots,z_N)\in Q_0$，
+  \[
+    z=-\sum_{a\ne i}z_a u_a,
+  \]
+  因为
+  \[
+    \sum_{a\ne i}z_a u_a
+    =\Bigl(\sum_{a\ne i}z_a\Bigr)\eps_i-\sum_{a\ne i}z_a\eps_a
+    =-z_i\eps_i-(z-z_i\eps_i)=-z .
+  \]
+  故 $Q_0\subseteq L$。结合 $\delta\in L$ 得
+  $Q=Q_0\oplus\Z\delta\subseteq L$。反向包含显然：每个单射根都是根，
+  属于 $Q$。所以 $L=Q$。
+\end{proof}
+
+\subsection{引理在说什么}
+
+这个引理是全文的“秩一致”枢纽。它说：
+
+\begin{quote}
+\itshape
+只要有\emph{一个}单射根，并且秩至少为 3，那么单射根生成的整格就是整个根格。
+\end{quote}
+
+为什么需要第三个指标？看分解 \eqref{eq:third-vertex}：要把
+$\eps_i-\eps_k$ 拆成两段，必须有一个中间指标 $j$。$N=2$ 时只有
+$i,k$ 两个指标，没有中间顶点，分解不存在；这就是主定理要求 $n\ge2$
+的根本原因。
+
+\begin{warning}[常见误读]
+  引理的结论是 $\Z I(V)=Q$，即 $I(V)$ 作为\emph{整系数}生成元生成 $Q$。
+  它不断言 $I(V)$ 是 $Q$ 的\emph{非负}生成元，也不断言 $I(V)$ 包含
+  某个具体的根。第 \ref{ch:entry} 章后面会看到，非负生成是另一个
+  引理（引理 \ref{lem:monoid}）在“锥满”假设下才能得到的。
+\end{warning}
+
+\begin{remark}[为什么分解对每个 $r$ 都成立]
+  $\rho_{ij}(r)=\eps_i-\eps_j+r\delta$ 与
+  $\rho_{jk}(t-r)=\eps_j-\eps_k+(t-r)\delta$ 都是实根（$i\ne j$、$j\ne k$），
+  它们的和是 $\eps_i-\eps_k+t\delta=\gamma$。$r$ 任意，所以这是一整族
+  分解，而不是一个固定的分解。正是“$r$ 任意”让我们能取 $r=0,1$ 得到
+  $\delta$。
+\end{remark}
+
+\section{真锥的分离}
+
+\subsection{陈述}
+
+\begin{lemma}[真锥分离，论文引理 4.2]\label{lem:cone-separation}
+  设 $C$ 是有限维实向量空间 $W$ 中的凸锥。若 $C\subsetneq W$，则
+  $\overline C\subsetneq W$，且存在非零 $f\in W^{*}$ 使
+  \[
+    f(x)\le0\qquad(x\in C).
+  \]
+\end{lemma}
+
+注意 $C$ 不必是闭的。证明分两步：先证闭包也真，再对闭包用标准的
+“最近点分离”。
+
+\subsection{第一步：闭包也真}
+
+\begin{proof}[证明（第一步）]
+  取内积与基 $b_1,\dots,b_d$，令 $B$ 为闭单位球。十字多面体
+  \[
+    P_0=\conv\{\pm b_1,\dots,\pm b_d\}
+  \]
+  含 $0$ 为内点，故存在 $r>0$ 使 $rB\subseteq P_0$。
+
+  反设 $\overline C=W$。取 $0<\eps<r$。由稠密性，对每个 $i$ 存在
+  $c_i^{\pm}\in C$ 使
+  \[
+    \norm{c_i^{\pm}\mp b_i}<\eps .
+  \]
+  令 $P_\eps=\conv\{c_i^{\pm}:1\le i\le d\}$。对紧凸集 $P'$ 记
+  \[
+    h_{P'}(u)=\max_{p\in P'}\langle u,p\rangle
+  \]
+  为其支撑函数。若 $\norm u=1$，比较对应顶点：
+  \[
+    h_{P_\eps}(u)\ge h_{P_0}(u)-\eps\ge r-\eps .
+  \]
+  第一不等式因为 $P_\eps$ 的每个顶点都离 $P_0$ 的对应顶点不超过 $\eps$；
+  第二不等式因为 $rB\subseteq P_0$ 蕴含 $h_{P_0}(u)\ge r\norm u=r$。
+
+  于是 $(r-\eps)B\subseteq P_\eps$。若不然，取球内一点 $x\notin P_\eps$，
+  令 $p$ 为 $P_\eps$ 上的最近点，$u=(x-p)/\norm{x-p}$。最近点不等式给出
+  $\langle u,k-p\rangle\le0$ 对一切 $k\in P_\eps$，于是
+  \[
+    h_{P_\eps}(u)=\langle u,p\rangle<\langle u,x\rangle
+    \le\norm x\le r-\eps,
+  \]
+  与前面的下界矛盾。
+
+  $P_\eps$ 的顶点都在 $C$ 中，$C$ 凸，故 $P_\eps\subseteq C$。于是 $C$
+  含 $0$ 的一个邻域。对任意 $w\in W$，取充分小的 $\lambda>0$ 使
+  $\lambda w$ 落在该邻域中；由锥对非负缩放的封闭性，$w=(1/\lambda)(\lambda w)\in C$。
+  故 $C=W$，与 $C\subsetneq W$ 矛盾。所以 $\overline C\ne W$。
+\end{proof}
+
+\subsection{第二步：分离闭包}
+
+\begin{proof}[证明（第二步）]
+  令 $K=\overline C$。$K$ 是闭凸锥且 $K\ne W$。取 $y\notin K$，令
+  $k_0\in K$ 为使 $\norm{y-k}$ 最小的点（$K$ 闭、距离函数强制，故存在）。
+  令 $w=y-k_0\ne0$。最近点不等式：
+  \[
+    \langle w,k-k_0\rangle\le0\qquad(k\in K).
+  \]
+  由于 $K$ 是锥，$0\in K$ 与 $2k_0\in K$。代入 $k=0$ 得
+  $\langle w,-k_0\rangle\le0$，即 $\langle w,k_0\rangle\ge0$；
+  代入 $k=2k_0$ 得 $\langle w,k_0\rangle\le0$。故
+  $\langle w,k_0\rangle=0$。于是
+  \[
+    f(k):=\langle w,k\rangle\le0\quad(k\in K),
+    \qquad f(y)=\norm w^2>0 .
+  \]
+  所以 $f\ne0$ 在 $K$ 上非正，从而在 $C\subseteq K$ 上非正。
+\end{proof}
+
+\begin{remark}[“负向极”]
+  引理给出的是 $f\le0$ 在 $C$ 上，即 $f$ 属于 $C$ 的\emph{负向极}
+  \[
+    C^\circ=\{f\in W^{*}: f(x)\le0\ \ \forall x\in C\}.
+  \]
+  有的书把极锥定义为 $f(x)\ge0$ 或 $|f(x)|\le1$，符号不同；本讲义
+  一律用论文的约定。
+\end{remark}
+
+\section{有限精确幺半群}
+
+\subsection{为什么需要这个引理}
+
+在入口三分的第二支（$C=E$）中，我们想证明：若单射根的非负锥是整个 $E$，
+则只用有限个单射根就能非负生成整个根格 $Q$。这样就能用“有限次应用单射算子”
+把任意 $q\in Q$ 实现出来。
+
+直觉上，$C=E$ 意味着 $\pm e_h$ 都能写成 $I(V)$ 中元素的非负实系数组合；
+$\Z I(V)=Q$ 意味着 $e_h$ 也有整系数组合。两者合起来应当能推出有限非负生成。
+但“实系数”与“整系数”之间需要一座桥：下面的引理就是这座桥。
+
+\begin{lemma}[有限精确幺半群，论文引理 4.3]\label{lem:monoid}\label{lem:finite-monoid}
+  设 $Q'$ 是有限秩格，$W=Q'\otimes_\Z\R$，$A\subseteq Q'$。若
+  \[
+    \cone_{\R_{\ge0}}(A)=W,\qquad \Z A=Q',
+  \]
+  则存在有限子集 $S\subseteq A$ 使
+  \[
+    \N S=Q',
+  \]
+  其中 $\N=\Z_{\ge0}$，$\N S$ 表示 $S$ 生成的加法幺半群。
+\end{lemma}
+
+\begin{proof}
+  取 $Q'$ 的整基 $e_1,\dots,e_d$。
+
+  \textbf{第一步：造一个有限的 $B'$，它同时满足锥满与整格张成。}
+  因为 $\cone(A)=W$，每个 $e_h$ 与 $-e_h$ 都有以 $A$ 中元素为非负实系数
+  的有限表达式。把这些表达式出现的元素并起来，得到有限集
+  $B_c\subseteq A$，满足 $\cone(B_c)=W$。又因为 $\Z A=Q'$，每个 $e_h$
+  有以 $A$ 中元素为整系数的有限表达式；把出现的元素并起来，得到有限集
+  $B_\ell\subseteq A$，满足 $\Z B_\ell=Q'$。令
+  $B'=B_c\cup B_\ell$。则 $B'$ 有限，
+  $\cone(B')=W$，$\Z B'=Q'$。
+
+  \textbf{第二步：对每个 $b\in B'$，把 $-b$ 写成 $B'$ 的非负实组合，
+  并证明系数可取有理数。}
+  因 $-b\in W=\cone(B')$，存在
+  \[
+    -b=\sum_{u\in B'}\lambda_{b,u}u,\qquad \lambda_{b,u}\ge0 .
+  \]
+  在所有这样的表达式中选一个“正支撑”$J=\{u:\lambda_{b,u}>0\}$ 极小的。
+  若 $J$ 中的整向量线性相关，则存在非零整系数关系
+  $\sum_{u\in J}c_u u=0$。把系数向量 $\lambda$ 沿 $c$ 方向扰动
+  $\lambda+t c$：选 $t$ 的符号与大小，使所有系数保持非负，并让至少一个
+  正系数变成 $0$；关系式保持不变，但正支撑变小，矛盾。故 $J$ 中的向量
+  线性无关。于是坐标矩阵有一个可逆的方子式；被支撑的系数由这个方子式
+  唯一决定，而右端是整向量，由 Cramer 法则，系数是有理数。
+
+  \textbf{第三步：清分母，得整系数零关系。}
+  对每个非零 $b\in B'$，把有理系数乘以公分母 $d_b>0$，得到
+  \[
+    d_b\,b+\sum_{u\in B'}a_{b,u}u=0,\qquad
+    d_b\in\Z_{>0},\quad a_{b,u}\in\N .
+  \]
+  若 $0\in B'$，单独给它形式关系 $d_0\,0=0$，$d_0=1$。把所有关系
+  对 $b\in B'$ 求和：
+  \begin{equation}\label{eq:positive-zero-relation}
+    \sum_{u\in B'}c_u u=0,\qquad c_u\in\Z_{>0}.
+  \end{equation}
+  每个系数严格为正：$u$ 在自己的关系里贡献 $d_u>0$，在别人的关系里
+  贡献非负整数。
+
+  \textbf{第四步：用这条“正零关系”吸收负系数。}
+  设 $q\in Q'=\Z B'$，写 $q=\sum_{u}m_u u$，$m_u\in\Z$。取
+  $M\in\N$ 充分大，使 $m_u+Mc_u\ge0$ 对一切 $u$ 成立。把 $M$ 倍
+  \eqref{eq:positive-zero-relation} 加到 $q$ 的表达式上：
+  \[
+    q=\sum_{u\in B'}(m_u+Mc_u)u\in\N B' .
+  \]
+  故 $\N B'=Q'$；取 $S=B'$ 即得结论。
+\end{proof}
+
+\begin{remark}[“精确”的含义]
+  结论 $\N S=Q'$ 是\emph{精确}的：不是“某个有限指数的子格”，不是
+  “饱和化”，也不是“充分大的元素都能生成”。它说每一个 $q\in Q'$
+  都能写成 $S$ 中元素的非负整系数组合。这个强度在后面用来把
+  “$\lambda+q$ 可达”对每个 $q$ 逐一实现，而不是只实现“大部分 $q$”。
+\end{remark}
+
+\begin{remark}[为什么不能直接用 $A$]
+  $A$ 可能是无限的（例如 $I(V)$ 在稠密分支中通常是无限的）。
+  引理的价值在于：锥满 + 整格张成这两个“全局”条件，足以把生成元
+  压缩到有限个。
+\end{remark}
+
+\section{入口三分}
+
+现在把三个引理拼起来。
+
+\begin{theorem}[秩一致入口三分，论文定理 4.4]\label{thm:entry}
+  设 $V\ne0$ 是单权 $\g$-模，$N=n+1\ge3$，$Q,E$ 如前。则存在
+  $\lambda\in\Supp V$ 使 $\Supp V\subseteq\lambda+Q$。每个实根恰属于
+  $F(V)$ 或 $I(V)$，且颜色满足 $F+F\subseteq F$。令
+  \[
+    C=\cone_{\R_{\ge0}}I(V)\subseteq E .
+  \]
+  则下列三条恰有一条成立：
+  \begin{enumerate}[label=(\Roman*),leftmargin=2.6em]
+  \item \textbf{全实根局部幂零}：$I(V)=\varnothing$，所有实根算子局部幂零；
+  \item \textbf{稠密}：$I(V)\ne\varnothing$，$C=E$，且存在有限
+        $S\subseteq I(V)$ 使 $\N S=Q$、$\Supp V=\lambda+Q$；
+  \item \textbf{真锥与尖极}：$I(V)\ne\varnothing$，$C\subsetneq E$，
+        负向极
+        \[
+          P=C^\circ=\{f\in E^{*}: f(\gamma)\le0\ \ \forall\gamma\in I(V)\}
+        \]
+        非零且尖（$P\cap(-P)=\{0\}$）。而且，对每个
+        $0\ne\ell\in P$，
+        \[
+          \ell(\gamma)>0\ \Longrightarrow\ \gamma\in F(V)
+          \qquad(\gamma\in\Dre).
+        \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  支撑的陪集性质是引理 \ref{lem:single-coset}；颜色划分是定理
+  \ref{thm:real-root-dichotomy}；颜色律是定理 \ref{thm:color-law}。
+
+  若 $I(V)=\varnothing$，由划分，所有实根在 $F(V)$ 中，即 (I)。
+
+  以下设 $I(V)\ne\varnothing$。由引理 \ref{lem:third-vertex}，
+  \begin{equation}\label{eq:ZI=Q}
+    \Z I(V)=Q .
+  \end{equation}
+
+  \textbf{情形 $C=E$。} 把引理 \ref{lem:monoid} 用于 $Q'=Q$、
+  $A=I(V)$：锥条件 $C=E$ 与整格条件 \eqref{eq:ZI=Q} 都满足，故存在
+  有限 $S=\{\gamma_1,\dots,\gamma_s\}\subseteq I(V)$ 使 $\N S=Q$。
+
+  固定 $0\ne v\in V_\lambda$。任给 $q\in Q$，写
+  \[
+    q=a_1\gamma_1+\cdots+a_s\gamma_s,\qquad a_i\in\N .
+  \]
+  取非零根向量 $x_{\gamma_i}$，按固定顺序作用：
+  \[
+    x_{\gamma_s}^{a_s}\cdots x_{\gamma_1}^{a_1}v .
+  \]
+  每个 $x_{\gamma_i}$ 单射，故每一步的中间向量都非零，最终向量也非零。
+  最终权为 $\lambda+q$（根分次作用）。所以
+  $\lambda+Q\subseteq\Supp V$；反向包含是引理 \ref{lem:single-coset}。
+  故 $\Supp V=\lambda+Q$，即 (II)。
+
+  \textbf{情形 $C\subsetneq E$。} 由引理 \ref{lem:cone-separation}，
+  存在非零 $f\in E^{*}$ 使 $f\le0$ 在 $C$ 上，即 $f\in P$。故 $P\ne\{0\}$。
+
+  若 $\ell\in P$ 且 $\gamma\in\Dre$ 满足 $\ell(\gamma)>0$，则
+  $\gamma\notin I(V)$（因为 $\ell\le0$ 在 $I(V)$ 上），故由划分
+  $\gamma\in F(V)$。
+
+  $P$ 是尖的：若 $f,-f\in P$，则 $f(\gamma)\le0$ 且 $-f(\gamma)\le0$，
+  故 $f(\gamma)=0$ 对一切 $\gamma\in I(V)$。由 \eqref{eq:ZI=Q}，
+  $f$ 在 $Q$ 上为零，从而在 $E=Q\otimes_\Z\R$ 上为零，即 $f=0$。
+  所以 $P\cap(-P)=\{0\}$。
+
+  \textbf{穷尽性与互斥性。} $I(V)$ 空或非空；非空时 $C$ 或等于 $E$
+  或真包含于 $E$，故三条穷尽。互斥：第一条 $I=\varnothing$，后两条
+  $I\ne\varnothing$；若第二、三条同时成立，则
+  \[
+    Q=\N S\subseteq\cone(S)\subseteq C,
+  \]
+  而 $\cone(Q)=E$（$Q$ 含 $E$ 的一组基的两个符号），故 $C=E$，
+  与第三条的 $C\subsetneq E$ 矛盾。
+\end{proof}
+
+\begin{remark}[三条入口对应三条证明路线]
+  \begin{itemize}[leftmargin=1.8em]
+  \item (I) 没有单射根：第 \ref{ch:allreal} 章用仿射 Weyl 几何直接处理；
+  \item (II) 稠密：定理本身已经给出 $\Supp V=\lambda+Q$，主定理的第一款
+        成立，无需再证；
+  \item (III) 真锥：第 \ref{ch:nonneutral}、\ref{ch:neutral} 章分别处理
+        “非中性极”与“中性极”。
+  \end{itemize}
+  换句话说，\textbf{入口三分把主定理化简为：在 (I) 与 (III) 两种情形下
+  证明半空间结论}。(II) 已经被入口定理解决了。
+\end{remark}
+
+\begin{remark}[第三款的“scope”]
+  论文在定理后特意加了一段说明：第三款只是一个“入口”陈述——它告诉我们
+  每个在 $\ell$ 正侧的实根都局部幂零，但
+  \begin{itemize}[leftmargin=1.6em]
+  \item 它不控制虚根算子；
+  \item 它不直接把支撑放进半空间。
+  \end{itemize}
+  把入口信息变成半空间，需要第 \ref{ch:nonneutral} 章（非中性）与
+  第 \ref{ch:neutral} 章（中性）的额外工作。
+\end{remark}
+
+\section{例子}
+
+\subsection{可积最高权模}
+
+$I(V)=\varnothing$，属于 (I)。这与第 \ref{ch:shadow} 章的例子一致。
+
+\subsection{Verma 模}
+
+取 $V=M(\lambda)$（非单，但颜色划分仍成立）。正根局部幂零，负根单射。
+于是 $I(V)=\Delta^-$，
+\[
+  C=\cone(\Delta^-)=\text{负锥},
+\]
+它是真锥。负向极 $P$ 由在负根上非正的泛函组成，即正对偶锥；它是尖的。
+这属于 (III)。注意 $M(\lambda)$ 不是单模，所以主定理不直接适用，
+但入口三分的几何图像在这里看得很清楚。
+
+\subsection{稠密模}
+
+若 $V$ 是稠密单模且所有实根单射（cuspidal 型），则 $I(V)=\Dre$，
+$C=\cone(\Dre)=E$，属于 (II)，且支撑为整个陪集。这与定理的结论一致。
+
+\section{本章小结}
+
+本章的逻辑链是：
+\[
+  \text{一个单射根}+N\ge3
+  \ \Rightarrow\ \Z I(V)=Q
+  \ \Rightarrow\
+  \begin{cases}
+    C=E: & \text{有限非负生成}\Rightarrow\text{稠密},\\
+    C\ne E: & \text{真锥分离}\Rightarrow\text{非零尖极}.
+  \end{cases}
+\]
+再加上 $I=\varnothing$ 的情形，就得到入口三分。下一章开始处理第一条分支：
+$I(V)=\varnothing$，即所有实根都局部幂零。
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{4.\arabic*}]
+\item 验证分解 \eqref{eq:third-vertex}：对任意 $r$，
+      $\rho_{ij}(r)+\rho_{jk}(t-r)=\rho_{ik}(t)$。
+\item 证明 $\{u_a=\eps_i-\eps_a:a\ne i\}$ 是 $Q_0$ 的整基
+      （线性无关 + 张成）。
+\item 在引理 \ref{lem:third-vertex} 的证明中，为什么只能断言
+      “另一个加项属于 $L$”，而不能断言它属于 $I(V)$？举一个具体情形说明。
+\item 补全引理 \ref{lem:cone-separation} 第一步中
+      “$(r-\eps)B\subseteq P_\eps$”的最近点论证，逐步写出不等号。
+\item 证明：闭凸锥 $K$ 的负向极 $K^\circ$ 是尖的当且仅当 $K$ 张成整个空间。
+\item 在引理 \ref{lem:monoid} 的第二步中，为什么“正支撑极小”能推出
+      正支撑中的向量线性无关？写出扰动系数的细节。
+\item 用 Cramer 法则说明：若 $J$ 中向量线性无关，则被支撑的系数是有理数。
+\item 证明 $\cone(Q)=E$：$Q$ 含有 $E$ 的一组基及其相反数。
+\item （论证型）证明入口三分三条互斥，特别写出第二、三条不能同时成立的
+      全部细节。
+\item （论证型）若 $N=2$，第三顶点引理的证明会断在哪一步？能否构造一个
+      反例说明 $\Z I(V)\ne Q$ 可能发生？（提示：$A_1^{(1)}$ 的根只有
+      $\pm(\eps_1-\eps_2)+m\delta$，没有中间顶点。）
+\end{enumerate}
+
+\section*{研究型讨论}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{$N=2$ 的补救。} 第三顶点论证在 $N=2$ 失效，但主定理对
+      $A_1^{(1)}$ 是否仍成立？论文不作断言。若成立，需要完全不同的
+      组合论证（例如直接用 $\mathfrak{sl}_2$-链）。这是一个自然的
+      后续问题。
+\item \textbf{有限生成的算法。} 引理 \ref{lem:monoid} 是存在性的；
+      能否给出一个从 $A$ 中提取 $S$ 的算法？在稠密分支中，这等价于
+      问“最少需要几个单射根就能非负生成 $Q$”。
+\item \textbf{尖极的几何。} 第三款说 $P$ 是尖的。尖性在非中性分支中
+      被用来定义“方向”；在稠密分支中 $P=\{0\}$。能否用 $P$ 的
+      面结构（face lattice）来细分中性/非中性分支？这是第
+      \ref{ch:nonneutral}、\ref{ch:neutral} 章的几何背景。
+\end{enumerate}

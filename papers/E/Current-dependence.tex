@@ -1,0 +1,944 @@
+% !TeX program = xelatex
+% Standalone source for independent review. No external figures or bibliography.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=27.5mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A vectorwise dependence test for affine currents},
+  pdfsubject={Affine Lie algebras, one-sided current recurrences and isomorphism}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\bfb}{\mathfrak b}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\La}{\widehat L}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calK}{\mathcal K}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\ad}{ad}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Dependence of affine currents]{A vectorwise dependence test for affine currents}
+\date{18 December 2026}
+\subjclass[2020]{17B67, 17B10, 03E15}
+\keywords{Affine Lie algebra, current, restricted module, evaluation module, Borel reducibility}
+\begin{document}
+\begin{abstract}
+Fix one real root vector of an ordinary affine Lie algebra, twisted
+or untwisted, and translate it by all powers of the loop coefficient
+variable. Suppose the resulting vectors are linearly dependent on
+each input vector. Both the coefficients and the length of the
+relation may depend on the input. We prove that at one common end
+of the loop every current has finite-dimensional span on each
+vector. For cyclic modules this characterizes the union of the two
+orientations of the polynomial truncation category of Li and of
+Gao and Fu. The proof uses the stabilizers of two polynomial
+families of lines. We also give a criterion for simplicity of a
+graded lift. For affine \(\mathfrak{sl}_2\), a restricted-module
+bound implies an \(E_0\) upper bound on the isomorphism problem
+selected by the dependence test, including its application after
+compression by a commuting shift.
+\end{abstract}
+\maketitle
+
+\section{One real root string}\label{sec:main}
+
+Work over \(\C\) with algebraic vector spaces. Let \(\s\) be a
+finite-dimensional simple Lie algebra, \(\sigma\) a diagram
+automorphism of order \(r\), possibly the identity, and
+\(\s_{\bar j}\) its eigenspace of eigenvalue
+\(\exp(2\pi\mathrm i j/r)\). Put
+\[
+ L=\bigoplus_{j\in\Z}\s_{\bar j}t^j,\qquad
+ u=t^r,\qquad R=\C[u,u^{-1}],\qquad
+ \La=L\oplus\C c,\qquad \g=\La\rtimes\C d .
+\]
+For \(X\in\s_{\bar i}\), \(Y\in\s_{\bar j}\) use
+\[
+ [Xt^i,Yt^j]=[X,Y]t^{i+j}+i\delta_{i+j,0}(X,Y)c,
+ \qquad [d,Xt^i]=iXt^i .
+\]
+Here \((\, ,\, )\) is the normalized invariant form of the parent
+algebra. We use the integral loop degree, so \(\delta(d)=1\).
+In Kac's twisted realization these \(c,d\) are \(K',d'\)
+\cite[pp.~96--101, 126--132]{Kac}. In particular the coefficient
+variable advances degrees by \(r\), even on a string on which
+other translations are available.
+
+Let \(M\) be a module for \(\La\), with central scalar \(k\) of
+any value. We use the vector space inclusion \(L\to\La\) for
+the action of a current. Choose the image \(E\in L\) of a nonzero
+real root vector. The corresponding root triple projects to a
+triple \(E,F,H\in L\) of degrees \(a,-a,0\) satisfying
+\([E,F]=H,\ [H,E]=2E,\ [H,F]=-2F\) in \(L\).
+For \(b\in R\) write \(e(b)=bE,\ f(b)=bF,\ h(b)=bH\).
+Their span over \(R\) is a copy of
+\(\mathfrak{sl}_2\otimes R\) inside the centreless loop algebra.
+
+\begin{thm}\label{t:test}
+The following are equivalent, with no simplicity, weight or
+dimension hypothesis on \(M\).
+\begin{enumerate}
+\item For every \(v\in M\) there is \(0\ne b_v\in R\) with
+\(e(b_v)v=0\).
+\item For every \(v\in M\) there is \(0\ne b_v\in R\) with
+\(e(b_v)v\in\C v\).
+\item There is a sign \(\epsilon\in\{1,-1\}\) such that
+\begin{equation}\label{eq:rank}
+      \dim\Span\{(u^{\epsilon n}X)v:n\in\NN\}<\infty
+                       \qquad (X\in L,\ v\in M).
+\end{equation}
+\end{enumerate}
+If the allowed coefficients in the first two assertions are
+restricted to \(\C[u^\epsilon]\) for a prescribed sign, the same
+equivalence holds with that sign in the third. The test can also
+use any fixed nonzero member of the complex span of \(E,F,H\)
+in place of \(E\).
+\end{thm}
+
+In (1) the translates are indexed by \emph{all} integers. One
+finite dependence is required on each vector. No translate of
+that dependence is assumed. For instance, a dependence among just
+the \(u^{j^2}E\)-images indexed by distinct squares \(j^2\),
+\(j\ge0\), on each vector suffices for the positive
+conclusion.
+
+For a sign \(\epsilon\) put \(w=u^\epsilon\). We write
+\(M\in\calC_\epsilon\) if there exists one \(0\ne p\in\C[w]\)
+such that
+\begin{equation}\label{eq:rec}
+       (w^n p(w) X)v=0\qquad(n\gg0)
+                             \qquad (X\in L,\ v\in M).
+\end{equation}
+The threshold may depend on \(X,v\). It suffices to test a fixed
+homogeneous \(R\)-basis of \(L\). We call the action restricted
+at that end if \(p=1\) works.
+
+\begin{thm}\label{t:rec}
+Suppose that \(M\) is cyclic for \(\La\), or cyclic with a finite
+group of loop rotations adjoined.
+\begin{enumerate}
+\item For fixed \(\epsilon\), \eqref{eq:rank} is equivalent to
+\eqref{eq:rec}. Thus the two-sided dependence test characterizes
+\(\calC_+\cup\calC_-\).
+\item The intersection \(\calC_+\cap\calC_-\) on nonzero modules
+consists precisely of the level-zero modules with finite-dimensional
+Lie image. Equivalently \(k=0\) and \(pL\) acts by zero for some
+\(0\ne p\in R\).
+\item In \(\calC_\epsilon\) the action is the sum of commuting
+actions, one restricted at that end and one factoring through
+\(L/pL\), where \(p\) is the minimal monic polynomial in
+\eqref{eq:rec}. The central charge belongs to the restricted
+action. The two actions preserve all submodules and all
+intertwiners, and are equivariant for the given rotations.
+\end{enumerate}
+\end{thm}
+
+For the positive end, \eqref{eq:rec} is the coefficient form of
+Li's category \(\calC\) in the untwisted case
+\cite[Definition~2.6, p.~7]{Li} and of Gao and Fu's category
+\(\calC\) in the twisted case \cite[Definition~7, p.~1085]{GF}.
+Indeed a field for \(X=xt^a\), \(0\le a<r\), has coefficients
+\(u^n X\) at \(z^{-n-a/r-1}\) in the fractional notation of
+\cite[(1)--(3), p.~1075]{GF}. Multiplying by \(p(z)\) replaces
+that coefficient by \(u^n p(u)X\). In passing to integral loop
+indices, the central generator of their bracket corresponds to
+\(rc\) with the same form. The negative condition reverses the
+loop orientation.
+
+Li's Theorem~3.10 and Proposition~3.11 \cite[pp.~16--18]{Li}
+give the decomposition and its compatibility with intertwiners
+in the untwisted case. Gao and Fu's Theorem~14
+\cite[pp.~1090--1092]{GF} states it with integrability in the
+twisted case. We give a coefficient proof without integrability,
+including the minimal polynomial and the rotation data. The main
+issue here is how to recognize the category starting from one
+root string and no given polynomial. We use the direct sum of
+the two Lie actions and do not assume an external tensor product
+description of the module.
+
+For vanishing of the central charge on the polynomially
+annihilated part compare \cite[Lemma~2.9]{Li} and
+\cite[Lemma~5]{GF}. For the ideal structure of the
+centreless loop algebra see \cite[Lemma~8.6]{Kac}.
+
+\section{From a dependence to a polynomial ideal}\label{sec:line}
+
+For \(0\ne v\in M\) let
+\[
+  \calS_v=\{X\in L:Xv\in\C v\},\qquad
+  \calK_v=\{b\in R:e(b),h(b),f(b)\in\calS_v\}.
+\]
+Since \(c\) acts by a scalar, \(\calS_v\) is a Lie subalgebra of
+the \emph{centreless} algebra \(L\). Thus all brackets inside
+\(\calS_v\) in this section are taken without central terms.
+Perfectness of \(\mathfrak{sl}_2\) makes \(\calK_v\) a subalgebra
+of \(R\), possibly without a unit. The use of lines allows the
+same argument at nonzero level.
+
+\begin{lem}\label{l:line}
+Let \(v(z)\in M[z]\), \(v(0)\ne0\), and fix finitely many
+\(X_1,\ldots,X_l\in L\). For uncountably many \(z\in\C\) suppose
+there is a nonzero \(b\in R\) such that
+\((bX_j)v(z)\in\C v(z)\) for every \(j\). Then there are
+\(Q(z)\in R[z]\) with \(Q(0)\ne0\) and
+\(\lambda_j(z)\in\C[z]\) satisfying identically
+\[
+            (Q(z)X_j)v(z)=\lambda_j(z)v(z)\quad(1\le j\le l).
+\]
+The result holds also with \(R\) replaced by \(\C[u^\epsilon]\).
+\end{lem}
+\begin{proof}
+One fixed finite interval of allowed exponents works at infinitely
+many points. Treat the coefficients of \(b\) in that interval and
+the \(l\) scalars as unknowns. All equations lie in a fixed
+finite-dimensional space, by expanding \(v(z)\) and its finitely
+many specified translates. The resulting polynomial matrix has
+dependent columns at infinitely many points, hence over \(\C(z)\)
+by its minors. Clear denominators in a nonzero kernel vector and
+remove its common power of \(z\). If \(Q(0)=0\), every scalar
+coordinate also vanishes at zero because \(v(0)\ne0\), a
+contradiction.
+\end{proof}
+
+\begin{lem}\label{l:triple}
+Assume Theorem~\ref{t:test}(2). At every \(v\) with
+\(Ev\notin\C v\), the algebra \(\calK_v\) contains a nonconstant
+Laurent polynomial. If only nonnegative exponents are allowed in
+the hypothesis, it contains a nonconstant polynomial in \(u\).
+\end{lem}
+\begin{proof}
+Apply Lemma~\ref{l:line} with \(X_1=E\) to
+\[
+             v(z)=v+zFv+\tfrac12 z^2 F^2v .
+\]
+Write \(Q(z)=q+zb+z^2g+\cdots\). Multiply the resulting identity
+on the left by \(1-zF+z^2 F^2/2\) and compare coefficients through
+degree two. The product of this last operator with \(v(z)\) is
+\(v\) modulo \(z^3\). Projecting the brackets to \(L\), we obtain
+three elements of \(\calS_v\),
+\[
+          A=e(q),\qquad B=h(q)+e(b),\qquad
+          C=-f(q)+h(b)+e(g).
+\]
+Indeed the first two commutators of \(e(q)\) on the right with
+\(F\) give \(h(q)\) and \(-2f(q)\) modulo the centre. The element
+\(q\) is nonconstant since \(Ev\notin\C v\).
+
+Bracketing with \(B\) gives \(e(q^j)\in\calS_v\) for every \(j\ge1\).
+For these \(j\) compute
+\[
+  D_j=[e(q^j),C]=-h(q^{j+1})-2e(bq^j),\qquad
+  [B,D_j]=-2e(bq^{j+1}).
+\]
+Using \(D_{j+1}\) now gives \(h(q^{j+2})\in\calS_v\). Finally
+\[
+         2[h(q^6),C]-[h(q^3),[h(q^3),C]]=8f(q^7).
+\]
+Thus \(q^7\in\calK_v\). All these operations preserve the
+nonnegative exponent restriction when imposed.
+\end{proof}
+
+\begin{lem}\label{l:ring}
+Under the hypotheses of Lemma~\ref{l:triple}, at each such \(v\)
+there exist a sign \(\epsilon\) and a nonzero \(b\in R\) with
+\[
+                         b\C[u^\epsilon]\subseteq\calK_v .
+\]
+In the positive case one can take \(\epsilon=1\).
+\end{lem}
+\begin{proof}
+Use \(v(z)=v+z h(u)v\). The condition \(Ev(z)\notin\C v(z)\)
+holds outside a finite set, since \(v(z)\wedge Ev(z)\) is a
+polynomial nonzero at zero. Apply Lemma~\ref{l:triple} there and
+then Lemma~\ref{l:line} simultaneously to \(E,H,F\). For
+\(Q(z)=p+za+\cdots\) we get \(0\ne p\in\calK_v\), nonconstant.
+Multiplying by \(1-zh(u)\) and comparing the linear terms gives
+\[
+             aX+up[X,H]\ \in\calS_v\qquad(X=E,H,F).
+\]
+In particular \(h(a),e(a-2up)\) belong to \(\calS_v\).
+Subtract the brackets \([h(a),e(p)]\) and
+\([h(p),e(a-2up)]\) to obtain \(4e(up^2)\). Bracketing
+\(e(up^2)\) with \(f(p),f(p^2)\) gives \(h(up^3),h(up^4)\).
+Bracketing \(h(up^3)\) with \(e(p),f(p)\) proves
+\begin{equation}\label{eq:two}
+                             p,\ up^4\in\calK_v.
+\end{equation}
+
+For every finite list in \(\C[p,u]\), one common sufficiently
+large power of \(p\) multiplies the list into \(\calK_v\), by
+\eqref{eq:two} applied to its monomials. If \(p\in\C[u]\) has
+degree \(l>0\), the list \(1,u,\dots,u^{l-1}\) spans \(\C[u]\)
+over \(\C[p]\). This proves the positive case.
+
+Otherwise write the lowest exponent of \(p\) as \(-l<0\).
+In the expansion of \(u^{l-1}p\) only its lowest term has
+negative degree, giving \(u^{-1}\in\C[p,u]\). If \(p\) has no
+positive exponents, use the list \(1,u^{-1},\dots,u^{1-l}\),
+which spans \(\C[u^{-1}]\) over \(\C[p]\). If \(p\) has both
+signs of exponents, it suffices to observe that \(u\) is integral
+over \(\C[p]\). Indeed for \(p=\sum_{i=-l}^m c_i u^i\), \(m>0\),
+it satisfies
+\(\sum_{i=-l}^m c_i T^{i+l}-p T^l=0\)
+with nonzero constant leading coefficient \(c_m\). Now
+\(R=\C[p,u]\) is finite over \(\C[p]\), so the same argument
+even gives \(p^D R\subseteq\calK_v\) for some \(D\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:test}]
+It remains to prove that (2) implies (3). Define
+\[
+ M_\epsilon=\{v:\dim\Span\{(u^{\epsilon n}E)v:n\in\NN\}<\infty\}.
+\]
+These are linear subspaces. By Lemma~\ref{l:ring} each \(v\)
+with \(Ev\notin\C v\) belongs to at least one of them. Indeed,
+after an index shift the polynomial supplied there gives a linear
+recurrence in \(M/\C v\) for the sequence in the corresponding
+direction. The recurrence gives finite span in the quotient and
+then in \(M\). In the positive case this gives \(v\in M_+\).
+
+If \(E\) is scalar on \(M\), it acts by zero by \([H,E]=2E\),
+and \([u^n H,E]=2u^n E\) gives both signs. Otherwise a vector
+with \(Ev\notin\C v\) exists, by testing sums of two independent
+vectors. If both \(M_+,M_-\) were proper, take a finite-dimensional
+subspace containing such a vector and a vector outside each
+\(M_\epsilon\). It would be covered by two proper linear subspaces
+and the proper closed algebraic set \(v\wedge Ev=0\). This is
+impossible over \(\C\). The positive case uses just one subspace
+and the same closed set. The negative version follows by interchanging
+\(u,u^{-1}\) throughout the proof, including the perturbation in
+Lemma~\ref{l:ring}.
+
+Fix the resulting sign. The currents \(X\in L\) satisfying
+\eqref{eq:rank} for every vector form an \(R\)-submodule of \(L\)
+since translation by a fixed integer changes a half-string by
+only finitely many terms. It is a Lie ideal. Indeed
+\((w^n[X,Y])v\) differs from \([(w^nX),Y]v\) by a scalar
+multiple of \(v\), and one uses the rank condition at \(v,Yv\).
+This ideal contains \(E=xt^a\), hence it is \(L\). To see this,
+the iterated brackets of \(x\) with homogeneous elements of \(\s\),
+including the initial element, span \(\s\) by simplicity.
+Take homogeneous components and lift each such bracket to \(L\).
+The resulting powers of \(t\) in a prescribed component differ by
+multiples of \(r\), so multiplication by powers of \(u\) adjusts
+them to any desired lift.
+
+For a nonzero nilpotent member of the indicated complex triple,
+change the triple within its complex span. The same proof applies
+modulo central terms. In the scalar case the brackets with the
+translated Cartan element show that all translates of the new
+nilpotent element act by scalars, which suffices. The rank ideal
+containing a nonzero constant
+combination of the triple contains all three members by simplicity
+of \(\mathfrak{sl}_2\). For a semisimple member we can thus take
+\(H\) in a suitable triple. Apply Lemma~\ref{l:line} to
+\(v+z Ev\), \(v\ne0\), with this \(H\). Comparison through degree
+one after multiplication by \(1-zE\) gives
+\(h(q),h(b)+2e(q)\in\calS_v\) with \(q\ne0\). Their bracket
+is \(4e(q^2)\). This gives (2) for \(E\), preserving any sign
+restriction. The converse implications are immediate from (3).
+\end{proof}
+
+\begin{cor}\label{c:independent}
+If neither sign works in \eqref{eq:rank}, one vector \(v\) can
+be chosen so that for each real root string, separately, its
+translates on \(v\) are linearly independent even modulo \(\C v\).
+Here strings are indexed up to translation by \(u\), with one
+choice of root vector per string.
+\end{cor}
+\begin{proof}
+There are finitely many strings since there are finitely many
+horizontal roots and residues modulo \(r\), and real root spaces
+are one dimensional \cite[Chapters~7--8]{Kac}. Choose a witness
+against (2) separately for each string. In their finite-dimensional
+span, dependence of a vector and its translates in one prescribed
+finite interval is a proper closed algebraic condition, by the
+minors of a finite matrix. The countable union of these sets has
+empty interior by Baire's theorem.
+\end{proof}
+
+\section{Uniform recurrences and the two orientations}\label{sec:rec}
+
+Fix \(\epsilon\) and \(w=u^\epsilon\). Choose a homogeneous
+\(R\)-basis \(X_1,\ldots,X_l\) of \(L\) by taking bases of the
+\(\s_{\bar a}t^a\) with \(0\le a<r\). In particular there is no
+assumption that a given horizontal root occurs in every degree.
+
+\begin{lem}\label{l:hankel}
+Assume \eqref{eq:rank}. For every \(v\in M\) there is a monic
+polynomial \(q_v\in\C[w]\) of least degree with
+\[
+          (w^n q_v X_j)v=0\qquad(n\in\NN,\ 1\le j\le l).
+\]
+All polynomials with this property form the ideal \((q_v)\).
+\end{lem}
+\begin{proof}
+The bracket span of \(L\) is \(L\), by decomposing the brackets
+spanning \(\s\) into homogeneous components and lifting each
+component to its required total degree. For \(X=[Y,Z]\) in \(L\)
+consider the columns of
+\[
+                 \big((w^{i+j}X)v\big)_{i,j\ge0}.
+\]
+They span a finite-dimensional subspace of \(M^{\NN}\).
+Indeed the central correction in comparing with the brackets of
+\(w^iY,w^jZ\) is supported at finitely many values of \(i+j\).
+For the terms \((w^iY)(w^jZ)v\) use the finite span of
+\((w^j Z)v\) and the linear map
+\(b\mapsto((w^iY)b)_{i\ge0}\). Write
+\((w^iY)v=\sum_d \alpha_{id} b_d\) in a fixed finite basis.
+The columns of the reversed products belong to the sum over \(d\)
+of the images of the finite-dimensional spaces
+\(\Span_{j\ge0}(w^j Z)b_d\) under
+\(b\mapsto(\alpha_{id}b)_{i\ge0}\).
+This proves the claim. Stacking the arrays for the finitely many
+\(X_j\) gives a column dependence, which supplies the desired
+polynomial. The ideal assertion follows by shifting the rows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:rec}(1)]
+At a cyclic generator \(v\), remove all powers of \(w\) from
+\(q_v\), leaving \(p_0\). A polynomial \(b\) gives eventual
+vanishing at \(v\) for all the \(X_j\) exactly when \(p_0\mid b\),
+since this means \(q_v\mid w^M b\) for some \(M\ge0\). For a
+rotation group generated by \(K\), with
+\(K(Xt^n)K^{-1}=\zeta^n Xt^n\), \(\zeta=\exp(2\pi\mathrm i/s)\),
+take the monic least common multiple of the
+\[
+                  p_0(\zeta^{\epsilon r j}w),\qquad 0\le j<s .
+\]
+Use \(s=1\) in the absence of a group. The resulting polynomial
+\(p\) is necessary and sufficient at the generators \(K^j v\).
+It propagates to all their current translates by
+\[
+  (w^n pX)Yb=Y(w^n pX)b+(w^n p[X,Y])b\qquad(n\gg0),
+\]
+where for fixed \(X,Y,p\) the central term is eventually zero.
+Thus \(p\) is the intrinsic monic generator of the ideal of all
+polynomials satisfying \eqref{eq:rec}, and \(p(0)\ne0\). Its
+ideal is rotation-stable under the given group. Conversely
+\eqref{eq:rec} gives finite span by the recurrence on the tail.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:rec}(2)]
+Let \(p_+,p_-\) work for the two ends, and put
+\(b=p_+(u)p_-(u^{-1})\). For fixed homogeneous \(X,Y\in L\),
+\(m\in\Z\) and \(v\in M\), both currents
+\[
+          u^i p_+(u)X,\qquad u^{m-i}p_-(u^{-1})Y
+\]
+kill \(v\) for all large \(i\). The loop part of their bracket
+is \(u^m b[X,Y]\), independent of \(i\). Choose \(X,Y\) of
+degree zero with \((X,Y)\ne0\) and choose \(m\) so that
+\([u^0]u^m b\ne0\). These \(X,Y\) exist because the form on
+\(\s_{\bar0}\) is nondegenerate. The central scalar in the bracket
+is affine in \(i\) with slope
+\[
+                  kr(X,Y)[u^0]u^m b .
+\]
+Comparing two large indices at a nonzero \(v\) forces \(k=0\).
+Now use arbitrary \(X,Y,m,v\) in the bracket. Perfectness gives
+\((bL)M=0\), so the Lie image is finite dimensional by finite
+freeness over \(R\). Finite image implies both rank tests directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:rec}(3)]
+Let \(\rho\) denote the original action and put \(\bfb_p=L/pL\),
+regarded as zero for \(p=1\). To each \(\bar X\in\bfb_p\) assign
+representatives \(X_M\in\sum_j w^M\C[w]X_j\) for \(M\ge0\).
+For instance, multiply the coordinates of \(X\) by \(w^{-M}\),
+reduce modulo \(p\), and then multiply by \(w^M\). This is possible
+since \(p(0)\ne0\). Define
+\[
+        \rho_{\rm f}(\bar X)v
+                 =\text{the eventual value of }\rho(X_M)v .
+\]
+Representatives in the indicated space with the same residue
+differ by an element of \(\sum_j p w^M\C[w]X_j\), by coprimality
+of \(p,w\). This proves stabilization, independence of choices
+and linearity by \eqref{eq:rec}.
+
+In a bracket of approximants, the central term is eventually zero.
+The loop part represents the correct bracket and its least exponent
+in \(w\) tends to positive infinity, since the structure constants
+of the basis are fixed Laurent polynomials. On a fixed vector first
+stabilize the two rightmost actions and then the two leftmost
+actions on the resulting fixed images. This proves that
+\(\rho_{\rm f}\) is a Lie action. Taking one argument fixed instead
+gives
+\[
+          [\rho(X),\rho_{\rm f}(\bar Y)]
+                            =\rho_{\rm f}(\overline{[X,Y]}).
+\]
+Consequently \(\rho_{\rm r}(X)=\rho(X)-\rho_{\rm f}(\bar X)\),
+\(\rho_{\rm r}(c)=k\), defines a commuting action of \(\La\).
+It is restricted at the prescribed end. Indeed \(w^nX_j\) itself
+represents its class above the threshold in \eqref{eq:rec}.
+Any decomposition with these properties must give the same
+eventual values. The ideal in \(R\) of polynomials annihilating
+the finite action is exactly \((p)\), by minimality in
+\eqref{eq:rec} after clearing powers of \(w\).
+
+All subspaces stable under currents are stable under the eventual
+values. For intertwiners between modules with different polynomials
+one uses representatives modulo their product in both modules.
+The rotations
+preserve both the congruence and the support condition on the
+approximants, so the two actions are equivariant.
+\end{proof}
+
+\begin{rem}\label{r:uniform}
+The distinction between \eqref{eq:rec} and a polynomial annihilating
+the entire action already occurs for a nontrivial level-zero
+restricted module. For example take the simple affine highest
+weight module of horizontal label \(1\) in type \(A_1^{(1)}\).
+High currents kill the highest vector and then every fixed PBW
+word by commutation. A common nonzero Laurent polynomial killing
+the action in all degrees would propagate this vanishing backwards
+on every vector, since its trailing coefficient is nonzero.
+This would force the horizontal action to vanish. For comparison,
+with the central element factored out and \(L\) acting nontrivially,
+the companion result \cite[Theorem~1.1]{P} identifies a nonzero
+\(U(L)\)-annihilator on a simple loop module with finite Lie image.
+On simple \(L\rtimes\C d\)-modules with diagonalizable \(d\) it
+identifies a nonzero enveloping annihilator with existence of a
+positive commuting shift giving finite Lie image \emph{after
+compression}. We do not use either assertion here.
+\end{rem}
+
+\section{Modules with the derivation}\label{sec:compression}
+
+Take a simple \(\g\)-module \(V\) with diagonalizable \(d\).
+The eigenvalues of \(d\) lie in \(\tau+\Z\) by cyclicity of an
+eigenvector. Choose \(0\le\operatorname{Re}\tau<1\) and write
+\(V_m\) for the eigenspace of eigenvalue \(\tau+m\). A commuting
+shift of degree \(s\) is a bijection \(P\) commuting with
+\(\La\) such that \([d,P]=sP\). The possible degrees form a
+subgroup \(D(V)\) of \(\Z\).
+
+On \(V\) itself \eqref{eq:rank} is equivalent to restriction at
+the corresponding end. Indeed, on a \(d\)-eigenvector the
+nonzero terms of each homogeneous string lie in distinct
+eigenspaces. If a positive shift exists we will instead apply
+the test on its compression. The distinction matters even for
+finite-point evaluation data.
+
+Put
+\[
+     B_{k,s}=\big(U(\La)/(c-k)\big)\rtimes\langle K\rangle,\quad
+     K^s=1,\quad KX_nK^{-1}=\zeta^n X_n,\quad
+     \zeta=\exp(2\pi\mathrm i/s),
+\]
+where \(X_n\) denotes an arbitrary current of degree \(n\).
+The following construction is the loop construction and character
+twist of Elduque and Kochetov
+\cite[Definition~3.1 and Propositions~3.9, 4.11]{EK}.
+We recall the details for arbitrary level, as in the level-zero
+argument of \cite[Section~4]{J}.
+
+\begin{prop}\label{p:comp}
+If \(P\) has degree \(s>0\), the compression \(N=V/(P-1)V\)
+is simple over \(B_{k,s}\). At fixed \(k,\tau,s\), isomorphism
+of the original modules is equivalent to isomorphism of the
+compressions up to a common rotation \(X_n\mapsto z^n X_n\),
+\(z\in\C^\times\), fixing \(K,c\). The two rank tests and the
+dependence test on \(N\) are independent of the positive shift,
+including its degree.
+\end{prop}
+\begin{proof}
+Write \(N=\bigoplus_{j=0}^{s-1}V_j\) using \(P^{-q}\) to identify
+\(V_{j+qs}\) with \(V_j\). This is the quotient by \(P-1\).
+On \(V_j\) give \(K\) the value \(\zeta^j\), and let a degree
+\(n\) current act as \(P^{-q}X_n\) for
+\(j+n=j'+qs,\ 0\le j'<s\). A \(B_{k,s}\)-submodule splits by
+residues, so repeating by all integral powers of \(P\) gives an
+affine submodule. This proves simplicity. Conversely the original
+module is recovered by putting the \(\zeta^m\)-eigenspace of \(K\)
+at degree \(\tau+m\) for each \(m\in\Z\), with the compressed
+currents shifting the degree by their indices.
+
+Any two shifts of the same degree differ by a nonzero scalar.
+Indeed the ratio commutes with the full action, and the simple
+module has scalar commutant since it has at most countable
+dimension. For the latter assertion the resolvents of a
+nonscalar endomorphism applied to a fixed nonzero vector would
+be an uncountable independent family, by clearing denominators
+and factoring polynomials. Replacing \(P\) by \(bP\) changes
+the compressed action by \(b^{-q}\). This is rotation by \(z\)
+with \(z^s=b^{-1}\) followed by conjugation by \(z^{-j}\) on
+residue \(j\). Rotation on the repeated module is implemented
+by \(z^m\) in degree \(\tau+m\).
+
+Every positive shift has the form \(bP_0^l\), where \(P_0\) has
+least positive degree and \(l\ge1\). The polynomial Chinese
+remainder theorem, applied to \(P_0\), gives an isomorphism of
+\(\La\)-modules
+\[
+      V/(bP_0^l-1)V\simeq\bigoplus_{a^l=b^{-1}} V/(P_0-a)V .
+\]
+Each summand is a rotation of the least compression up to
+isomorphism. For a fixed sign, \eqref{eq:rank} is invariant under
+rotation and holds on a finite direct sum exactly when it holds
+on every summand. Now apply Theorem~\ref{t:test}.
+\end{proof}
+
+The converse construction on a proposed simple
+\(B_{k,s}\)-module needs an additional simplicity check. The
+following test uses one homogeneous operator on one vector.
+For the thinness criterion see \cite[Proposition~3.9]{EK}.
+Use the grading of \(U(\La)\) in
+which \(c\) has degree zero.
+
+\begin{prop}\label{p:return}
+Let \(N\) be simple over \(B_{k,s}\) and put
+\[
+       W=\bigoplus_{m\in\Z}N_m y^m,\qquad N_m=\ker(K-\zeta^m).
+\]
+Act by \(X_n(vy^m)=(X_nv)y^{m+n}\), \(d(vy^m)=(\tau+m)vy^m\),
+and let \(P\) be multiplication by \(y^s\). Suppose
+\begin{equation}\label{eq:pos}
+               P^a b\in U(\La)b
+                  \qquad(b\in W,\ a\gg_b0).
+\end{equation}
+Then \(W\) is simple over \(\g\) if and only if for some \(m\)
+and \(l>0\) there exist
+\[
+               0\ne v\in N_m,\quad A\in U(\La)_{-ls},
+               \qquad Av=v\quad\text{on }N.
+\]
+\end{prop}
+\begin{proof}
+If \(W\) is simple, send \(vy^m\) to \(vy^{m-s}\), moving \(d\)
+to the right and keeping the component of degree \(-s\).
+Conversely, for a nonzero affine submodule \(T\subseteq W\) put
+\[
+         T^*=\{b:P^a b\in T\text{ for every sufficiently large }a\}.
+\]
+It is a nonzero affine submodule by \eqref{eq:pos} and
+\([d,P^a]=asP^a\), and is stable under \(P^{\pm1}\). Such a
+submodule is all of \(W\), since by interpolation in \(d\) it
+is graded and hence corresponds to a nonzero \(B_{k,s}\)-submodule
+of \(N\). Thus all high translates of \(vy^m\) belong to \(T\).
+Repeated application of \(A\) supplies every translate. Together
+they generate a nonzero submodule stable under both shifts, which
+is \(W\) by the same argument.
+\end{proof}
+
+\begin{rem}
+For example, in the untwisted case suppose the two actions of
+Theorem~\ref{t:rec}(3) are positive restricted and evaluation at
+one nonzero point \(b\), respectively. Suppose a quadratic
+Casimir of the evaluation action has nonzero scalar value \(c_0\).
+For dual bases \(X_i,X^i\) in that Casimir, the element
+\(\sum_i(X_i)_j(X^i)_{as-j}\) realizes \(b^{as}c_0 P^a\)
+on any fixed vector once both \(j\) and \(as-j\) exceed its
+restricted cutoff. Indeed the two actions commute. This gives
+\eqref{eq:pos}. It gives no negative-degree identity. In
+particular a bound depending on one vector does not supply a
+common cutoff on an infinite-dimensional space.
+\end{rem}
+
+\begin{prop}\label{p:free}
+At \(s=1\) let \(N=H\otimes C\) have the diagonal action, where
+\(C\ne0\) is a level-zero module and \(H\ne0\) embeds in a module
+induced from the nonnegative currents and the centre. Then the
+repeated module \(W\) in Proposition~\ref{p:return} is reducible.
+\end{prop}
+\begin{proof}
+Write \(\mathfrak p=\La_{\ge0}\), including \(c\), and embed \(H\)
+in \(I=U(\La)\otimes_{U(\mathfrak p)}H_0\). The repeated module
+of \(I\otimes C\) identifies with
+\[
+      U(\La)\otimes_{U(\mathfrak p)}
+           \big(H_0\otimes C\otimes\C[y,y^{-1}]\big),
+\]
+where each inducing current acts diagonally on the first two
+coefficient factors and shifts the exponent by its degree. The
+map induced by the coefficient inclusion is bijective. Filter by
+the number of negative PBW factors on the induced module. Acting
+with a negative word wholly on \(I\) gives that word in the
+leading component and translates the exponent by its degree,
+a bijection for each word. Every other term has smaller length.
+Finite triangular elimination proves the assertion and the map
+respects total degree.
+
+Cutting the coefficient exponents to those at least \(a\) gives
+an affine submodule by induction. For \(0\ne v\in H\otimes C\)
+the PBW expansion of \(vy^m\) in this description has a fixed
+finite nonempty set of coefficient exponents translated by \(m\),
+since the map commutes with multiplication by \(y\). Thus the
+intersection of the cutoff with \(W\) contains \(vy^m\) for large
+positive \(m\) and excludes it for large negative \(m\).
+\end{proof}
+
+\section{A conditional isomorphism bound in rank one}\label{sec:borel}
+
+We now take type \(A_1^{(1)}\). Write \(E_0\) for eventual equality
+of binary sequences and \(E_1\) for eventual equality of sequences
+of binary sequences. A Borel reduction preserves and reflects
+equivalence. We use algebraic action matrices on a fixed basis
+in each finite or countably infinite dimension, with Borel structure
+generated by the entries. All columns have finite support.
+
+Use the following input, stated separately to make the dependence
+of the bound explicit.
+
+\smallskip
+\noindent\emph{Restricted-module hypothesis.}
+For \(\La\) of type \(A_1^{(1)}\), with or without \(d\), adjoin
+a commuting finite-dimensional complex Lie algebra and a finite
+cyclic group acting by loop rotations and by automorphisms of
+the finite-dimensional Lie algebra. Isomorphism of simple modules
+for the combined action, restricted at the positive end on
+\(\La\), reduces to \(E_0\). This holds at arbitrary level,
+uniformly for Borel families with their parameters retained as
+equality coordinates.
+\smallskip
+
+This is the comparison in \cite[Theorem~1.1]{S} with its
+finite-dimensional input. In particular it allows a joint simple
+module without simplicity on restriction to either direct summand.
+
+For a simple weight module \(V\) including \(d\), set
+\[
+      N(V)=
+      \begin{cases}
+       V\big|_{\La}, & D(V)=0,\\
+       V/(P-1)V, & \deg P=\min(D(V)\cap\Z_{>0}) .
+      \end{cases}
+\]
+Let \(\mathcal D\) be the class where the translates of one real
+root vector on \(N(V)\) satisfy Theorem~\ref{t:test}(1).
+The definition is independent of the real root vector and of the
+shift by Theorem~\ref{t:test} and Proposition~\ref{p:comp}.
+
+\begin{thm}\label{t:borel}
+The class \(\mathcal D\) is Borel. Under the restricted-module
+hypothesis, isomorphism on \(\mathcal D\) reduces to \(E_0\).
+The same conditional bound holds for simple \(\La\)-modules
+without \(d\) passing the dependence test on the module itself.
+\end{thm}
+
+\begin{proof}
+We include the selection details, adapting the compression and
+rotation arguments in \cite[Sections~4--6]{J}. The space of
+simple modules is Borel. Indeed a simple module has scalar
+commutant by the resolvent argument above. The simultaneous
+action of the enveloping algebra on each finite independent tuple
+then fills the direct sum of the corresponding copies of the
+module. A proper image would be killed by a nonzero homomorphism
+to the simple module, by semisimplicity of this finite direct
+sum, giving a scalar dependence. Conversely, this simultaneous
+action property on the initial segments of a basis implies
+simplicity. Membership of each elementary target in the span of
+the word translates uses only countably many finite rank tests.
+For a fixed Cartan operator diagonalizability means that every
+basis vector has finite-dimensional cyclic span with square-free
+minimal polynomial there. Commuting diagonalizable operators give
+the weight decomposition by successive eigenspace projections.
+These are Borel tests.
+
+The degree representative \(\tau\) can be read from any root of
+the minimal polynomial on the first cyclic \(d\)-span, subtracting
+the integer part of its real part. Finite root lists can be chosen
+Borelly by the Luzin--Novikov theorem
+\cite[Theorem~14.6, p.~54]{Tse}. For each \(s>0\) a shift is
+precisely an isomorphism to the module with \(d\) replaced by
+\(d-s\). To test for it, enumerate a spanning list of the annihilator
+of the first basis vector in the source by finite kernels on growing
+word spans. Its possible images in the target form the common
+kernel of this list. On each finite coordinate space this kernel
+is found by taking the first finite intersection attaining the
+minimum dimension over all initial intersections. Thus existence
+of a nonzero image is Borel, and one can choose a first such
+image by finite elimination. Simplicity makes the resulting map
+an isomorphism. Its columns are computed by expressing the source
+basis vectors in the cyclic span, and those of the inverse by
+finite span tests. Bases of the degree eigenspaces are obtained
+by extending their bases on successive finite coordinate spaces.
+Hence the least positive shift, when it exists, and the compression
+of Proposition~\ref{p:comp} are Borel choices.
+
+By Theorem~\ref{t:test} it suffices to test the two one-sided
+ranks. It even suffices to test each rank on \(E\) and each
+basis vector, since the rank ideal in the proof of that theorem
+then contains \(E\). A bound on rank is vanishing of all minors
+of the next size. This proves Borelness without quantifying over
+all complex vectors. Choose the positive end if available.
+On the remaining class apply the fixed change
+\[
+       X_n\longmapsto X_{-n},\qquad c\longmapsto-c,\qquad
+       d\longmapsto-d
+\]
+omitting \(d\) when absent. In type \(A_1^{(1)}\) this is an
+automorphism. It reverses the sign of the level, and the
+compression can be chosen anew after the change. Equivalently
+one may invert the shift and recompute the degree representative.
+Keep the choice of end as an equality coordinate.
+
+For \(D(V)=0\) the original action is now restricted, by the
+observation at the start of Section~\ref{sec:compression}. When
+\(D(V)\ne0\) and the minimal polynomial of the compression in
+\eqref{eq:rec} is \(1\), the original action is restricted as
+well. Indeed projection to the compression is injective on each
+individual degree. Apply the hypothesis with \(d\) in both cases.
+
+For the remaining compressions, and for the problem without
+\(d\), the polynomial \(p\) and the two actions of
+Theorem~\ref{t:rec} are Borel. Use a first basis vector as cyclic
+generator. In Lemma~\ref{l:hankel} find the first joint column
+dependent on its predecessors by finite minors. Its coordinates
+in the preceding independent columns are computed on a first
+nonsingular minor, with polynomial \(1\) when the first column
+is zero. Remove the power of \(w\) and take the finite least
+common multiple as in Section~\ref{sec:rec}. Each column of
+the finite action is an eventual value of Borel columns. Use the
+quotient basis of three currents times
+\(1,t,\ldots,t^{\deg p-1}\) for \(\bfb_p\), omitting this factor
+for \(p=1\). Reduction modulo \(p\) gives its structure constants,
+and \(K\) acts by the powers of \(\zeta\) on this basis.
+For the problem without \(d\) simply retain the level and \(p\)
+as equality coordinates and apply the hypothesis with no group.
+There is no rotation to remove in that problem.
+
+For a compression with \(p\ne1\), rotation of the action by
+\(\rho_z(X_n)=z^n\rho(X_n)\) changes \(p(t)\) to
+\(z^{\deg p}p(t/z)\), by minimality in \eqref{eq:rec}. Thus
+\[
+       C_\rho=\{z\in\C^\times:p(z^{-1})=0\}
+             \quad\text{satisfies}\quad C_{\rho_b}=b^{-1}C_\rho .
+\]
+This is a finite nonempty Borel list. Rotate in every way on this
+list. For each result apply the hypothesis to the direct sum of
+the restricted and finite actions, retaining \(k,s,\tau\) and
+the normalized polynomial as equality parameters. This comparison
+is exact at fixed parameters by Theorem~\ref{t:rec}(3). Changing
+the initial rotation permutes the resulting list up to entrywise
+\(E_0\), and even one matching pair implies isomorphism up to
+rotation by Proposition~\ref{p:comp}.
+
+For completeness, compare lists of length \(l\) as infinite
+words over the alphabet \(\{0,1\}^l\). Let \(m(n)\) be least
+such that positions \(n+1,\ldots,m(n)\) contain every letter
+appearing after position \(n\). At \(n\) record \(l\) and the
+permutation orbit of the block from \(n\) through \(m(n)\). This
+is Borel and eventually agrees for lists matched by one permutation
+up to entrywise \(E_0\). Conversely, when the records eventually
+agree, choose matching permutations for consecutive blocks.
+The endpoints \(m(n)\) are nondecreasing, so the overlap contains
+all letters of the remaining tail. Consecutive permutations agree
+on these letters, hence one permutation matches a tail. Code the
+integer records by the indicator of their graph in \(\NN^2\).
+The branch labels and equality parameters can be included by
+repeating their binary coordinates infinitely often. This proves
+the reduction.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{cor}\label{c:sharp}
+Assume the restricted-module hypothesis.
+\begin{enumerate}
+\item Using \cite[Theorem~6.1 and Section~5]{Z}, on each prescribed
+full level-zero coset with all multiplicities countably infinite
+and \(D(V)=s\Z\), \(s>0\), isomorphism on \(\mathcal D\) is Borel
+bireducible with \(E_0\).
+\item Using \cite[Theorem~1.1(2)]{I}, on each prescribed full
+nonzero-level coset with all multiplicities countably infinite
+and \(D(V)=s\Z\), \(s\ge0\), isomorphism on the complement of
+\(\mathcal D\) still admits a Borel reduction \emph{from} \(E_1\).
+In particular the witness of Corollary~\ref{c:independent} on
+\(N(V)\) can be required throughout this lower bound.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+In the first case the cited lower bound already uses finite
+evaluation points on the compression. In the second case pull
+\(\mathcal D\) back under the cited reduction from \(E_1\).
+The resulting Borel set in \(2^{\NN\times\NN}\) is invariant
+under finite bit changes and hence is meagre or comeagre. Indeed
+if it is nonmeagre it is comeagre in a basic open set, whose
+finite bit translates cover the space.
+
+Every comeagre subset of this space contains the image of a
+continuous embedding of \(E_1\) into itself. To see this, take
+open dense sets whose intersection is contained in the subset.
+Enumerate the bit positions. At stage \(n\) reserve one fresh
+position in a prescribed row beyond the finite prefix already
+used, visiting every row infinitely often. Extend the prefix
+through that position. Choose a common finite block following it
+which, for every possible prefix, forces membership in the first
+\(n\) open dense sets. Such a block is obtained by extending in
+turn for the finitely many possible prefixes, always keeping the
+extensions already made. Fix the common blocks, use the reserved
+places in each row for the successive input bits of that row,
+and set any spare bits to zero. The map is continuous and two
+output rows agree exactly when the corresponding input rows agree.
+
+If the pullback were comeagre, this embedding and
+Theorem~\ref{t:borel} would give \(E_1\le_B E_0\), contrary to
+\cite[Proposition~1.4, p.~220]{KL}. Hence the complement is
+comeagre and the same construction gives the second assertion.
+\end{proof}
+
+The first lower bound includes the finite-jet subclass. It gives
+no lower bound on the strictly one-sided part. At level zero
+the isomorphism problem outside \(\mathcal D\) is left open here.
+The algebraic dependence criterion holds in all ordinary affine
+types. The conditional Borel bound uses the restricted-module
+hypothesis only in type \(A_1^{(1)}\).
+
+\Needspace{22\baselineskip}
+\begin{thebibliography}{Kac}
+\raggedright
+\bibitem[EK]{EK} A. Elduque and M. Kochetov,
+\emph{Graded simple modules and loop modules},
+\href{https://arxiv.org/abs/1601.03008v2}{arXiv:1601.03008v2},
+pp.~6, 10--11, 16--17.
+\bibitem[GF]{GF} Y. Gao and J. Fu,
+\emph{Certain categories of modules for twisted affine Lie algebras},
+Front. Math. China \textbf{7} (2012),
+\href{https://doi.org/10.1007/s11464-012-0203-8}{1073--1093}.
+\bibitem[I]{I} \emph{The Borel complexity of isomorphism for simple
+affine weight modules}, companion manuscript, 18 December 2026.
+\bibitem[J]{J} \emph{Essential countability for finitely presented
+modules and affine jets}, companion manuscript, 18 December 2026.
+\bibitem[Kac]{Kac} V. G. Kac, \emph{Infinite-Dimensional Lie Algebras},
+3rd ed., Cambridge University Press, 1990.
+\bibitem[KL]{KL} A. S. Kechris and A. Louveau,
+\emph{The classification of hypersmooth Borel equivalence relations},
+J. Amer. Math. Soc. \textbf{10} (1997),
+\href{https://doi.org/10.1090/S0894-0347-97-00221-X}{215--242}.
+\bibitem[Li]{Li} H. Li,
+\emph{On certain categories of modules for affine Lie algebras},
+\href{https://arxiv.org/abs/math/0306293v1}{arXiv:math/0306293v1},
+pp.~7--8, 16--18.
+\bibitem[P]{P} \emph{Nonfaithful simple modules for loop algebras
+and their degree extensions}, companion manuscript, 18 December 2026.
+\bibitem[S]{S} \emph{Restricted simple modules over affine
+\(\mathfrak{sl}_2\)}, companion manuscript, 18 December 2026.
+\bibitem[Tse]{Tse} A. Tserunyan,
+\emph{Introduction to descriptive set theory},
+\href{https://www.math.mcgill.ca/atserunyan/Teaching_notes/dst_lectures.pdf}{lecture notes},
+25 October 2026, p.~54.
+\bibitem[Z]{Z} \emph{Nonsmooth isomorphism at level zero with prescribed
+commuting shifts}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,333 @@
+\chapter{PBW 出口与主定理装配}\label{ch:pbw}
+
+前面四章（第 \ref{ch:allreal}、\ref{ch:nonneutral}、\ref{ch:neutral}、
+\ref{ch:forest} 章）各自在不同的假设下造出了原始向量。本章做最后的
+翻译：把“存在一个被某个正幂零部分湮灭的非零权向量”变成“支撑落在一张
+以该权为锚点的真闭半空间中”。这一步是纯代数的，只用 PBW 定理与单性，
+不依赖前面分支的任何细节。
+
+本章对应论文第 9 节。结构是：
+\begin{enumerate}[leftmargin=2em]
+\item 主符号 PBW 分解（引理 \ref{lem:pbw-decomposition}）；
+\item 从原始向量到格截面（定理 \ref{thm:pbw-exit}）；
+\item 分支穷尽（定理 \ref{thm:global-exhaustion}）；
+\item 主定理的最终证明。
+\end{enumerate}
+
+\section{主符号 PBW 分解}
+
+\subsection{正、负、零三部分}
+
+对 $f\in E^{*}$，定义
+\begin{align*}
+  \n_f^+
+    &=\bigoplus_{\substack{\gamma\in\Delta\\ f(\gamma)>0}}\g_\gamma,\\
+  \n_f^-
+    &=\bigoplus_{\substack{\gamma\in\Delta\\ f(\gamma)<0}}\g_\gamma,\\
+  \l_f
+    &=\widehat{\h}\oplus
+      \bigoplus_{\substack{\gamma\in\Delta\\ f(\gamma)=0}}\g_\gamma .
+\end{align*}
+这些定义同时包含实根与非零虚根。记 $\n_f=\n_f^+$。
+
+\begin{lemma}[主符号 PBW 分解，论文引理 9.1]\label{lem:pbw-decomposition}
+  对每个 $f\in E^{*}$，$\n_f^-$、$\l_f$、$\n_f^+$ 都是 $\g$ 的李子代数，
+  且
+  \[
+    [\l_f,\n_f^\pm]\subseteq\n_f^\pm .
+  \]
+  乘法诱导向量空间同构
+  \begin{equation}\label{eq:pbw-factorization}
+    U(\n_f^-)\otimes U(\l_f)\otimes U(\n_f^+)
+    \xrightarrow{\ \sim\ }U(\g).
+  \end{equation}
+  因此正因子可以放在右边。注意 \eqref{eq:pbw-factorization} 是
+  \emph{向量空间}的分解，不是结合子代数的张量分解。
+\end{lemma}
+
+\begin{proof}
+  把根分次延拓为 $\widehat{\h}$ 的零次。对齐次次数 $a,b\in Q$，
+  \[
+    [\g_a,\g_b]\subseteq\g_{a+b},
+  \]
+  其中右边在 $a+b$ 既不是根也不是零时为零。
+
+  若 $f(a)>0$、$f(b)>0$，则 $f(a+b)>0$，且 $a+b=0$ 不可能。故两个
+  正齐次元素的非零括号仍在 $\n_f^+$ 中。反号的不等式给出 $\n_f^-$
+  是子代数。
+
+  若 $f(a)=f(b)=0$。若 $a+b$ 是非零根，则其 $f$-值为零；若 $b=-a$，
+  括号落在 $\widehat{\h}$ 中（包括相反根括号产生的中心项）。由
+  $[\widehat{\h},\g_a]\subseteq\g_a$ 与 $[\widehat{\h},\widehat{\h}]=0$，
+  $\l_f$ 是子代数。同样的次数计算（一个零次、一个正/负次）给出
+  $[\l_f,\n_f^\pm]\subseteq\n_f^\pm$。这个论证也覆盖非零虚根空间：
+  唯一可能的零次括号被 $\widehat{\h}\subseteq\l_f$ 吸收。
+\end{proof}
+
+\begin{proof}[分解的证明]
+  取根齐次的 Hamel 基
+  \[
+    \mathcal B_-\subset\n_f^-,\qquad
+    \mathcal B_0\subset\l_f,\qquad
+    \mathcal B_+\subset\n_f^+,
+  \]
+  其中 $\mathcal B_0$ 中的 Cartan 元素取零次。给每个基全序，并把并
+  按块排序
+  \[
+    \mathcal B_-<\mathcal B_0<\mathcal B_+ .
+  \]
+  无限维李代数的 PBW 定理说：这个基上的有限弱序单项式连同 $1$ 构成
+  $U(\g)$ 的基。每个这样的单项式唯一地是“负块 + 零块 + 正块”；反之，
+  三个包络代数中 PBW 基单项式的乘积恰是这样一个有序单项式。故乘法在
+  对应的张量积基上是双射，\eqref{eq:pbw-factorization} 成立。整个过程
+  只涉及有限单项式，不需要对 $f(Q)$ 排序、局部有限性假设或完备化。
+\end{proof}
+
+\begin{remark}[为什么不能要求 $f$ 有理]
+  证明只用了 $f$ 在根上的符号，没有用 $f(Q)$ 的离散性。即使 $f(Q)$
+  在 $\R$ 中稠密，三部分仍然是良定义的子代数，PBW 分解仍然成立。
+  这一点在后面“任意实泛函”的结论中很关键。
+\end{remark}
+
+\section{从原始向量到格截面}
+
+\begin{theorem}[主 PBW 半空间出口，论文定理 9.2]\label{thm:pbw-exit}
+  设 $V\ne0$ 是单权 $\g$-模。假设 $0\ne v\in V_\mu$ 且
+  $0\ne f\in E^{*}=(Q\otimes_\Z\R)^{*}$ 满足 $\n_f^+v=0$。则
+  \begin{equation}\label{eq:pbw-lattice-section}
+    \Supp V
+    \subseteq\{\mu+q:q\in Q,\ f(q)\le0\}
+    \subseteq H^-_{\mu,f}=\mu+\{e\in E:f(e)\le0\}.
+  \end{equation}
+  $H^-_{\mu,f}$ 是 $\mu+E$ 中的真闭仿射半空间，锚点 $\mu$ 是实际支撑
+  权，且 $\mu$ 在其边界上。
+\end{theorem}
+
+\begin{proof}
+  由 $v$ 生成的循环子模非零；单性给出
+  \begin{equation}\label{eq:cyclic}
+    V=U(\g)v .
+  \end{equation}
+  用引理 \ref{lem:pbw-decomposition}（正因子在右）。正长度的正 PBW
+  单项式杀死 $v$：它最右边的生成元属于 $\n_f^+$，先作用在 $v$ 上。
+  故 $U(\n_f^+)v=\C v$，且
+  \begin{equation}\label{eq:negative-zero-span}
+    V=U(\n_f^-)U(\l_f)v .
+  \end{equation}
+
+  用引理证明中选取的根齐次基。\eqref{eq:negative-zero-span} 中每个
+  单项式有良定义的次数
+  \[
+    q=\alpha_1+\cdots+\alpha_a+\beta_1+\cdots+\beta_b\in Q,
+  \]
+  其中 $f(\alpha_i)<0$、$f(\beta_j)=0$，Cartan 因子贡献零次。故
+  $f(q)\le0$。作用在 $v$ 上，这样的单项式要么为零，要么落在单个权
+  空间 $V_{\mu+q}$ 中。
+
+  现在固定 $\nu\in\Supp V$，取 $0\ne w\in V_\nu$。由
+  \eqref{eq:negative-zero-span}，$w$ 是有限个根齐次 PBW 单项式作用在
+  $v$ 上的和。把这个有限和投影到直和项 $V_\nu$；投影是非零的 $w$，
+  故至少有一个存活的单项式次数 $q=\nu-\mu$。于是 $q\in Q$ 且
+  $f(q)\le0$。由 $\nu$ 任意，得 \eqref{eq:pbw-lattice-section} 的第一个
+  包含；第二个包含由 $Q\subset E$ 得到。等价地，
+  \[
+    \{\mu+q:q\in Q,\ f(q)\le0\}=(\mu+Q)\cap H^-_{\mu,f}.
+  \]
+  这个等式说明第一个集合是第二个的\emph{格截面}，不是整个连续半空间。
+
+  $f$ 在 $E=Q\otimes_\Z\R$ 上非零，故存在 $e\in E$ 使 $f(e)>0$。于是
+  $\mu+e\notin H^-_{\mu,f}$，半空间真。它是闭的，因为它是连续仿射
+  泛函 $\mu+e\mapsto f(e)$ 对 $(-\infty,0]$ 的原像。最后，
+  $0\ne v\in V_\mu$ 给出 $\mu\in\Supp V$，而 $f(0)=0$ 把 $\mu$ 放在
+  边界上。
+\end{proof}
+
+\begin{remark}[三个容易忽略的点]
+  \begin{enumerate}[leftmargin=2em]
+  \item 这里的 $f$ 可以取任意实泛函；结论里的 $q$ 是整格点，所以
+        $f(q)\le0$ 是一个“半格”条件。
+  \item “正因子在右”不是习惯问题：如果正因子在左，最右的生成元可能
+        属于负部分，就不会杀死 $v$。PBW 分解的方向决定了论证的方向。
+  \item 定理只用了单性（$V=U(\g)v$）与 $\n_f^+v=0$，没有用权空间的
+        有限维性，也没有用 $V$ 是权模以外的结构。
+  \end{enumerate}
+\end{remark}
+
+\begin{example}[Verma 模的 PBW 出口]\label{ex:verma-pbw}
+  设 $M(\lambda)$ 是 Verma 模，$v$ 是最高权向量。正根空间湮灭 $v$，
+  故 $\n_f^+v=0$（取 $f$ 为高度泛函：$f(\alpha_i)=1$，$f(\delta)=0$）。
+  定理 \ref{thm:pbw-exit} 给出
+  \[
+    \Supp M(\lambda)
+    \subseteq\{\lambda-\mu:\mu\in\N\Delta^+,\ f(-\mu)\le0\}
+    =\lambda-\N\Delta^+,
+  \]
+  这正是 Verma 模的经典权集。注意 $M(\lambda)$ 不是单模，但定理
+  \ref{thm:pbw-exit} 的证明只用了 $V=U(\g)v$ 与 $\n_f^+v=0$；
+  对 Verma 模，$U(\g)v=M(\lambda)$ 仍成立，故结论适用。
+\end{example}
+
+\section{分支穷尽}
+
+\subsection{装配}
+
+\begin{theorem}[全局分支穷尽，论文定理 9.3]\label{thm:global-exhaustion}
+  设 $n\ge2$，$V\ne0$ 是 $\widehat{\mathfrak{sl}}_{n+1}$ 上的单权模。
+  固定引理 \ref{lem:single-coset} 给出的实际
+  $\lambda_0\in\Supp V$。则下列两条结论恰有一条成立：
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item $\Supp V=\lambda_0+Q$；
+  \item 存在实际 $\mu\in\Supp V$ 与非零
+        $f\in E^{*}=(Q\otimes_\Z\R)^{*}$，使
+        \[
+          \Supp V\subseteq\{\mu+q:q\in Q,\ f(q)\le0\}
+          \subseteq\mu+\{e\in E:f(e)\le0\},
+        \]
+        且最后一个集合是 $\lambda_0+E$ 中的真闭仿射半空间。
+  \end{enumerate}
+  不对权空间作任何有限维假设。
+\end{theorem}
+
+\begin{proof}
+  入口三分从穷尽的分裂 $I(V)=\varnothing$ 或 $I(V)\ne\varnothing$ 开始。
+
+  \textbf{情形一：$I(V)=\varnothing$。} 命题 \ref{prop:allreal-main}
+  直接给出满陪集或锚定半空间。全实根分支处理完毕。
+
+  \textbf{情形二：$I(V)\ne\varnothing$ 且 $C=E$。} 入口定理给出有限
+  集 $S=\{\gamma_1,\dots,\gamma_s\}\subseteq I(V)$ 满足 $\N S=Q$。
+  为完整起见，取 $0\ne v\in V_{\lambda_0}$。给定 $q\in Q$，写
+  $q=\sum_i a_i\gamma_i$（$a_i\in\N$），按固定顺序作用：
+  \[
+    x_{\gamma_s}^{a_s}\cdots x_{\gamma_1}^{a_1}v .
+  \]
+  每个因子单射，故每个中间向量、从而最终向量非零。最终权为
+  $\lambda_0+q$。故 $\lambda_0+Q\subseteq\Supp V$；反向包含来自
+  引理 \ref{lem:single-coset}。所以支撑是满陪集。
+
+  \textbf{情形三：$I(V)\ne\varnothing$ 且 $C\subsetneq E$。} 入口定理
+  给出非零尖极 $P$。分两种子情形。
+
+  \emph{(a) $P\cap\delta^\perp=\{0\}$。} 取任意 $0\ne\ell\in P$。
+  命题 \ref{prop:nn-main} 给出满陪集，或实际非零 $w\in V_\mu$ 满足
+  \[
+    \n_\ell^+w=0 .
+  \]
+  在后一情形，用定理 \ref{thm:pbw-exit}（取 $f=\ell$）得到所需的格
+  截面与以 $\mu$ 为锚点的真闭半空间。因为 $\mu-\lambda_0\in Q\subset E$，
+  其仿射空间 $\mu+E$ 就是 $\lambda_0+E$。
+
+  \emph{(b) $P\cap\delta^\perp\ne\{0\}$。} 若支撑已满，得 (i)。
+  否则取 $0\ne\ell\in P\cap\delta^\perp$。入口定理给出
+  $\Z I(V)=Q$，故 Setup \ref{setup:neutral} 的全部假设成立。推论
+  \ref{cor:neutral-cut} 给出非平凡切割 $S\mid T$ 与被所有跨块根空间
+  杀死的非零权向量。由引理 \ref{lem:forest-cut-parabolic}，这些恰是
+  $f_{S\mid T}\ne0$ 的正根空间。定理 \ref{thm:pbw-exit} 给出经过该
+  向量权的支撑半空间。分支穷尽。
+
+  \textbf{互斥性。} 设 $\Supp V=\lambda_0+Q$，并任取
+  $\mu\in\Supp V$、$0\ne f\in E^{*}$。因为 $Q$ 张成
+  $E=Q\otimes_\Z\R$，存在 $q\in Q$ 使 $f(q)\ne0$；把 $q$ 换成 $-q$
+  可设 $f(q)>0$。由于 $\mu\in\lambda_0+Q$，满支撑给出
+  $\mu+kq\in\Supp V$ 对一切 $k\ge1$，而 $f(kq)>0$。故满陪集不能落在
+  过 $\mu$、由 $f\le0$ 切出的闭半空间中。两条结论互斥。
+\end{proof}
+
+\subsection{主定理}
+
+\begin{theorem}[主定理，重述]\label{thm:main-final}
+  设 $n\ge2$，$N=n+1$，$V\ne0$ 是 $\widehat{\mathfrak{sl}}_N$ 上的
+  单权模，不对权空间作有限维假设。则存在实际支撑权
+  $\lambda_0\in\Supp V$ 使 $\Supp V\subseteq\lambda_0+Q$，并且下列
+  两条互斥结论恰有一条成立：
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item $\Supp V=\lambda_0+Q$；
+  \item 存在实际 $\mu\in\Supp V$ 与非零 $f\in E^{*}$，使
+        \[
+          \Supp V\subseteq\{\mu+q:q\in Q,\ f(q)\le0\}
+          \subseteq H^-_{\mu,f},
+        \]
+        且 $H^-_{\mu,f}$ 在 $\lambda_0+E$ 中真且闭。
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  引理 \ref{lem:single-coset} 给出实际支撑权 $\lambda_0$ 与包含
+  $\Supp V\subseteq\lambda_0+Q$。定理 \ref{thm:global-exhaustion}
+  给出：或者与该陪集相等，或者一个格截面包含在一张过实际支撑权的
+  真闭半空间中。在第二种情形，泛函在 $E$ 上非零：全实根分支由命题
+  \ref{prop:allreal-main} 保证，极分支由定理 \ref{thm:pbw-exit} 保证。
+  定理 \ref{thm:global-exhaustion} 证明的最后一段给出两条结论不能
+  同时成立。
+\end{proof}
+
+\begin{warning}[PBW 因子的方向]
+  \eqref{eq:pbw-factorization} 把正因子放在最右边。这个方向是本质的：
+  单模 $V=U(\g)v$ 的展开中，最右边的生成元先作用；只有正因子在右边，
+  “正长度的正单项式杀死 $v$”才成立。若把正因子放在左边，论证会
+  立刻失效。不要把 PBW 分解写成 $U(\n_f^+)U(\l_f)U(\n_f^-)$。
+\end{warning}
+
+\section{一页纸的证明回顾}
+
+把全书的主线压缩成一页：
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{单陪集}（第 \ref{ch:root} 章）：单性 + $Q$-分次
+      $\Rightarrow\Supp V\subseteq\lambda_0+Q$。
+\item \textbf{实根二分}（第 \ref{ch:shadow} 章）：每个实根算子单射或
+      局部幂零；颜色律 $F+F\subseteq F$。
+\item \textbf{入口三分}（第 \ref{ch:entry} 章）：$I=\varnothing$，
+      或 $C=E$（稠密），或 $C\subsetneq E$（非零尖极）。
+\item \textbf{三条分支}：
+  \begin{itemize}
+  \item 全实根（第 \ref{ch:allreal} 章）：仿射 Weyl 几何按 level 分
+        正、负、零三套论证；
+  \item 非中性极（第 \ref{ch:nonneutral} 章）：conductor + 截断 +
+        同步化造原始向量；
+  \item 中性极（第 \ref{ch:neutral}、\ref{ch:forest} 章）：对偶塔 +
+        洞传播 + 投影首次缺失 + 森林造原始向量。
+  \end{itemize}
+\item \textbf{PBW 出口}（本章）：原始向量 $\Rightarrow$ 格截面
+      $\Rightarrow$ 真闭半空间。
+\item \textbf{互斥}：满陪集不可能落在真半空间中（$Q$ 张成 $E$，
+      $f\ne0$）。
+\end{enumerate}
+
+每一步的假设都在对应章节中明确；主定理只把六步串起来。
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{9.\arabic*}]
+\item 证明 $\n_f^\pm$ 是李子代数，特别处理虚根括号与中心项。
+\item 证明 $[\l_f,\n_f^\pm]\subseteq\n_f^\pm$，并说明为什么零次括号
+      被 $\widehat{\h}$ 吸收。
+\item 写出无限维 PBW 定理的准确陈述，并说明为什么只需有限弱序单项式。
+\item 证明：正长度的正 PBW 单项式杀死 $v$，并解释“最右生成元先作用”。
+\item 在定理 \ref{thm:pbw-exit} 中，为什么投影到 $V_\nu$ 后至少有一个
+      存活单项式次数为 $\nu-\mu$？
+\item 证明 $(\mu+Q)\cap H^-_{\mu,f}=\{\mu+q:f(q)\le0\}$。
+\item 在分支穷尽中，为什么 $C=E$ 情形可以直接用有限 $S$ 与单射算子
+      填满整个陪集？
+\item 证明互斥性，并说明 $f$ 必须在 $E$ 上非零。
+\item （论证型）若把 $f$ 换成只在 $Q$ 上有定义的泛函，定理
+      \ref{thm:pbw-exit} 还成立吗？为什么？
+\item （论证型）把本章的 PBW 出口与第 \ref{ch:nonneutral} 章的
+      同步化结合，写出“conductor $\to$ 原始向量 $\to$ 半空间”的
+      完整逻辑链。
+\end{enumerate}
+
+\section*{研究型讨论}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{有理法向。} 本章的 $f$ 可以是任意实泛函。若能把 $f$ 取成
+      有理系数（$f(Q)\subseteq\Z$），半空间与根格的交互会更可控。哪些
+      分支已经自动给出有理 $f$？全实根分支的 $f$ 由 level 或有限投影
+      构造，通常是有理的；中性分支的 $f_{S\mid T}$ 由整数块大小定义，
+      也是有理的。非中性分支的 $\ell$ 取自极锥，可能不是有理的。
+\item \textbf{原始向量的抛物类型。} PBW 出口只关心 $\n_f^+$，不关心
+      $\l_f$ 的 Levi 结构。若想得到 Bunke 意义下“相对于某个 Levi 的
+      原始向量”，需要额外控制 $\l_f$ 的零色部分。
+\item \textbf{逆向问题。} 给定一个落在半空间中的单模，能否反推出它的
+      原始向量所在权空间？PBW 出口只给“存在”，没有给“定位”。
+\end{enumerate}

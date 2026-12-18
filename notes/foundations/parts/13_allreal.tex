@@ -1,0 +1,917 @@
+\chapter{全实根局部幂零分支}\label{ch:allreal}
+
+本章处理入口三分的第一条分支：
+\[
+  I(V)=\varnothing,
+\]
+即每个实根算子都在 $V$ 上点态局部幂零。此时 $V$ 是通常意义下的
+\emph{可积}模，仿射 Weyl 群的作用、实根 $\mathfrak{sl}_2$-串、
+整性都变得可用。证明的目标是命题 \ref{prop:allreal-main}：
+支撑要么是整个陪集，要么被一张以实际支撑权为锚点的真闭半空间挡住。
+
+本章的结构：
+\begin{enumerate}[leftmargin=2em]
+\item 实根串与有限 $\mathfrak{sl}_2$-模（\S\ref{sec:ar-strings}）；
+\item 整性与仿射 Weyl 不变性（\S\ref{sec:ar-weyl}）；
+\item 正 level（\S\ref{sec:ar-positive}）；
+\item 负 level（\S\ref{sec:ar-negative}）；
+\item 零 level（\S\ref{sec:ar-zero}）；
+\item 命题的装配与互斥性（\S\ref{sec:ar-assembly}）。
+\end{enumerate}
+
+\section{分支设定：可积性}\label{sec:ar-strings}
+
+本章始终设 $V\ne0$ 是单权 $\g$-模，$\lambda_0\in\Supp V$，
+$\Supp V\subseteq\lambda_0+Q$，并且
+\[
+  I(V)=\varnothing .
+\]
+由定理 \ref{thm:real-root-dichotomy}，每个实根算子 $x_\gamma$ 都在 $V$
+上点态局部幂零；正负两个方向都如此。因此 $V$ 是可积模。
+
+\begin{remark}[“可积”在这里的含义]
+  通常可积模要求所有实根向量局部幂零；在单权模的框架下，这正是
+  $I(V)=\varnothing$。它与“最高权可积模”不是同一个概念：本章不假设
+  $V$ 有最高权，也不假设权空间有限维。
+\end{remark}
+
+\subsection{实根三元组}
+
+对实根 $\gamma=\alpha+m\delta$，取标准 $\mathfrak{sl}_2$-三元组
+\[
+  e_\gamma\in\g_\gamma,\qquad
+  f_\gamma\in\g_{-\gamma},\qquad
+  h_\gamma=\alpha^\vee+mc .
+\]
+它们满足
+\[
+  [h_\gamma,e_\gamma]=2e_\gamma,\qquad
+  [h_\gamma,f_\gamma]=-2f_\gamma,\qquad
+  [e_\gamma,f_\gamma]=h_\gamma .
+\]
+记 $\mathfrak s_\gamma=\C e_\gamma\oplus\C h_\gamma\oplus\C f_\gamma
+\cong\mathfrak{sl}_2$。
+
+\begin{lemma}[有限实根循环模，论文引理 5.1]\label{lem:ar-cyclic}
+  对每个实根 $\gamma$、每个权 $\mu\in\Supp V$、每个
+  $0\ne v\in V_\mu$，循环模
+  \[
+    U(\mathfrak s_\gamma)v
+  \]
+  有限维。
+\end{lemma}
+
+\begin{proof}
+  由 $e_\gamma$ 局部幂零，存在 $R>0$ 使 $e_\gamma^Rv=0$。对每个
+  $0\le q<R$，由 $f_\gamma$ 局部幂零，存在 $S_q>0$ 使
+  \[
+    f_\gamma^{S_q}e_\gamma^qv=0 .
+  \]
+  PBW 定理把 $U(\mathfrak s_\gamma)$ 写成
+  $f_\gamma^a h_\gamma^b e_\gamma^q$ 的线性组合；作用在 $v$ 上，只需
+  $q<R$、$a<S_q$。又 $e_\gamma^qv$ 是 $h_\gamma$-权向量，$h_\gamma^b$
+  只贡献标量。故只需有限多个向量
+  $f_\gamma^a e_\gamma^qv$（$0\le q<R$，$0\le a<S_q$）即可张成
+  $U(\mathfrak s_\gamma)v$。有限维。
+\end{proof}
+
+\begin{remark}[指数不一致]
+  证明中的 $R$ 依赖 $v$，$S_q$ 依赖 $q$ 与 $v$。引理没有给出关于
+  $\gamma,\mu,v$ 一致的指数；第 \ref{ch:shadow} 章已经强调过这一点。
+\end{remark}
+
+\subsection{整根串}
+
+\begin{lemma}[整根串，论文引理 5.2]\label{lem:ar-strings}
+  设 $\gamma$ 是实根，$\mu\in\Supp V$，令
+  $m_\gamma=\mu(h_\gamma)$。则 $m_\gamma\in\Z$。更精确地：
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item 若 $m_\gamma\ge0$，则对每个 $0\le r\le m_\gamma$，
+    \[
+      f_\gamma^r\colon V_\mu\longrightarrow V_{\mu-r\gamma}
+    \]
+    单射；
+  \item 若 $m_\gamma\le0$，则对每个 $0\le r\le-m_\gamma$，
+    \[
+      e_\gamma^r\colon V_\mu\longrightarrow V_{\mu+r\gamma}
+    \]
+    单射。
+  \end{enumerate}
+  特别地，$s_\gamma\mu=\mu-m_\gamma\gamma\in\Supp V$。
+\end{lemma}
+
+\begin{proof}
+  固定 $0\ne v\in V_\mu$。由引理 \ref{lem:ar-cyclic}，
+  $W=U(\mathfrak s_\gamma)v$ 有限维。有限维 $\mathfrak{sl}_2$-模完全可约，
+  故
+  \[
+    W\cong\bigoplus_\nu L(a_\nu),
+  \]
+  其中 $L(a)$ 是 $a+1$ 维单模，权为 $a,a-2,\dots,-a$。
+
+  把 $v$ 按这个分解写成 $v=\sum_\nu v_\nu$（$v_\nu$ 是 $v$ 在第 $\nu$
+  个直和项中的分量）。每个非零 $v_\nu$ 都是 $h_\gamma$-权向量，权为
+  $m_\gamma$。而 $L(a_\nu)$ 的权是 $a_\nu-2j$（$0\le j\le a_\nu$），
+  故
+  \[
+    m_\gamma=a_\nu-2j_\nu
+  \]
+  对某个整数 $j_\nu$。于是 $m_\gamma\in\Z$。
+
+  (i) 设 $m_\gamma\ge0$。对每个 $v_\nu\ne0$，写
+  $m_\gamma=a_\nu-2j_\nu$。若 $0\le r\le m_\gamma$，则
+  \[
+    j_\nu+r\le j_\nu+\frac{a_\nu+m_\gamma}{2}
+    =\frac{a_\nu+m_\gamma}{2}
+    \le a_\nu
+  \]
+  （因为权 $m_\gamma$ 在 $L(a_\nu)$ 中，故 $m_\gamma\le a_\nu$）。因此
+  $f_\gamma^rv_\nu\ne0$：在 $L(a_\nu)$ 中，$f^r$ 把权
+  $a_\nu-2j_\nu$ 降到 $a_\nu-2(j_\nu+r)\ge -a_\nu$，未到零。
+
+  不同直和项中的像不会相互抵消：若 $\sum_\nu f_\gamma^rv_\nu=0$，
+  则每个 $f_\gamma^rv_\nu=0$（直和），故所有 $v_\nu=0$，与 $v\ne0$
+  矛盾。所以 $f_\gamma^rv\ne0$。
+
+  由于 $v\in V_\mu$ 是任意的非零向量，映射 $f_\gamma^r$ 在整个
+  $V_\mu$ 上单射。
+
+  (ii) 设 $m_\gamma\le0$。同样的权串计算用升算子 $e_\gamma$：若
+  $0\le r\le-m_\gamma$，则 $e_\gamma^rv_\nu\ne0$。故 $e_\gamma^r$ 单射。
+
+  最后，取 $r=|m_\gamma|$：$f_\gamma^{m_\gamma}v$（$m_\gamma>0$）或
+  $e_\gamma^{-m_\gamma}v$（$m_\gamma<0$）非零，其权为
+  $\mu-m_\gamma\gamma=s_\gamma\mu$。故 $s_\gamma\mu\in\Supp V$。
+\end{proof}
+
+\begin{remark}[“整串”的几何意义]
+  根串说：从权 $\mu$ 出发，沿着 $\pm\gamma$ 方向走，在到达反射点
+  $s_\gamma\mu$ 之前，每一步都非零。这就像有限维 $\mathfrak{sl}_2$ 的
+  权串：中间没有“洞”。这是把仿射 Weyl 群作用到支撑上的关键。
+\end{remark}
+
+\section{整性与仿射 Weyl 不变性}\label{sec:ar-weyl}
+
+\begin{corollary}[整性与仿射 Weyl 不变性，论文推论 5.3]\label{cor:ar-weyl}
+  $V$ 是点态可积的；其支撑在仿射 Weyl 群下不变：
+  \[
+    W_{\mathrm{aff}}\Supp V=\Supp V .
+  \]
+  对每个实际支撑权的有限部分 $p$，
+  \begin{equation}\label{eq:ar-finite-integrality}
+    p_i-p_j\in\Z\qquad(1\le i,j\le N),
+  \end{equation}
+  且中心 level
+  \begin{equation}\label{eq:ar-level}
+    k:=\lambda_0(c)=\mu(c)
+      =\sum_{i=0}^{n}\mu(h_i)\in\Z
+      \qquad(\mu\in\Supp V)
+  \end{equation}
+  与支撑权的选取无关。
+\end{corollary}
+
+\begin{proof}
+  仿射 Chevalley 生成元都是实根算子；$I(V)=\varnothing$ 使它们局部幂零，
+  故 $V$ 可积。由引理 \ref{lem:ar-strings}，每个实反射 $s_\gamma$ 把
+  支撑权送到支撑权：$s_\gamma(\Supp V)\subseteq\Supp V$。$s_\gamma$ 是
+  对合，故等号成立。实反射生成 $W_{\mathrm{aff}}$，故
+  $W_{\mathrm{aff}}\Supp V=\Supp V$。
+
+  对模式为零的根 $\eps_i-\eps_j$，引理 \ref{lem:ar-strings} 中的
+  $m_\gamma$ 正是 $p_i-p_j$（$p=\bar\mu$），故为整数。
+
+  每个仿射单根都是实根，故所有单余根值 $\mu(h_i)$ 都是整数。在
+  $A_n^{(1)}$ 型中
+  \[
+    c=h_0+h_1+\cdots+h_n .
+  \]
+  于是
+  \[
+    \mu(c)=\sum_{i=0}^{n}\mu(h_i)\in\Z .
+  \]
+  最后，$Q$ 中每个元素在 $c$ 上取零（$c$ 不是根方向），故同一陪集中
+  所有权的 $c$-值相同；$\Supp V\subseteq\lambda_0+Q$ 给出独立性。
+\end{proof}
+
+\begin{remark}[中心 level 是整数]
+  这是仿射表示论的基本事实：单权模的中心荷是整数。证明只用到了
+  “仿射单根是实根”与“$c$ 是单余根之和”，没有用最高权理论。
+\end{remark}
+
+\section{仿射 Weyl 正规形与多面体饱和}\label{sec:ar-weyl-formula}
+
+本节补上两件在正、负、零 level 中都会用到的几何工具：仿射 Weyl 群的
+正规形与次数公式，以及固定次数上的 Weyl 多面体饱和。前者把“仿射 Weyl
+作用”化归为“有限置换 + 平移”；后者把“凸包包含”升级为“支撑包含”。
+
+\subsection{正规形}
+
+记
+\[
+  \cC_0=\bar\lambda_0+Q_0\subseteq E_0 ,
+\]
+即固定有限部分的 $Q_0$-陪集。对 $\lambda\in\lambda_0+Q$，唯一地写
+\[
+  \lambda=\lambda_0+q+r\delta,\qquad q\in Q_0,\ r\in\Z,
+\]
+并把有限部分记为 $\bar\lambda=\bar\lambda_0+q$。称 $r$ 为\emph{相对
+$\delta$-次数}。
+
+\begin{lemma}[仿射 Weyl 正规形与次数公式，论文附录 A.1]\label{lem:ar-weyl-formula}
+  对有限根 $\alpha$ 与 $m\in\Z$，
+  \begin{equation}\label{eq:ar-reflection}
+    s_{\alpha+m\delta}(\bar\lambda+r\delta)
+    =\bar\lambda-\bigl((\bar\lambda,\alpha)+mk\bigr)\alpha
+     +\Bigl(r-m\bigl((\bar\lambda,\alpha)+mk\bigr)\Bigr)\delta .
+  \end{equation}
+  若 $t_\alpha=s_\alpha s_{\alpha+\delta}$，则对每个 $\beta\in Q_0$，
+  \begin{equation}\label{eq:ar-translation}
+    t_\beta(\bar\lambda+r\delta)
+    =\bar\lambda+k\beta+
+    \Bigl(r-(\bar\lambda,\beta)-\frac{k}{2}\|\beta\|^2\Bigr)\delta .
+  \end{equation}
+  并且
+  \begin{equation}\label{eq:ar-normal-form}
+    W_{\mathrm{aff}}=\{t_\beta u:\beta\in Q_0,\ u\in S_N\},
+  \end{equation}
+  其中 $u$ 先作用，且
+  \begin{equation}\label{eq:ar-degree-formula}
+    \deg_\delta\bigl(t_\beta u(\bar\lambda+r\delta)\bigr)
+    =r-(u\bar\lambda,\beta)-\frac{k}{2}\|\beta\|^2 .
+  \end{equation}
+  对实际支撑权的有限部分，右边是整数。
+\end{lemma}
+
+\begin{proof}
+  由 $h_{\alpha+m\delta}=\alpha^\vee+mc$ 与 $(\alpha,\alpha)=2$，
+  反射公式 $s_\gamma\lambda=\lambda-\lambda(h_\gamma)\gamma$ 直接给出
+  \eqref{eq:ar-reflection}：因为
+  $\lambda(h_{\alpha+m\delta})=(\bar\lambda,\alpha)+mk$，而
+  $\lambda-\bigl((\bar\lambda,\alpha)+mk\bigr)(\alpha+m\delta)$
+  正是右边。
+
+  先算 $s_{\alpha+\delta}$ 再算 $s_\alpha$，得到
+  \begin{equation}\label{eq:ar-root-translation}
+    t_\alpha(\bar\lambda+r\delta)
+    =\bar\lambda+k\alpha+
+    \bigl(r-(\bar\lambda,\alpha)-k\bigr)\delta .
+  \end{equation}
+  验证：$s_{\alpha+\delta}$ 把 $\bar\lambda$ 变为
+  $\bar\lambda-((\bar\lambda,\alpha)+k)\alpha$，次数变为
+  $r-((\bar\lambda,\alpha)+k)$；再用 $s_\alpha$，其有限部分内积
+  $((\bar\lambda,\alpha)+k)$ 贡献 $-\bigl((\bar\lambda,\alpha)+2k\bigr)$
+  倍的 $\alpha$，合起来正是 $\bar\lambda+k\alpha$。
+
+  对 $\beta\in Q_0$ 定义
+  \[
+    F_\beta(\bar\lambda,r)
+    =\Bigl(\bar\lambda+k\beta,\,
+      r-(\bar\lambda,\beta)-\frac{k}{2}\|\beta\|^2\Bigr).
+  \]
+  直接代入可验证 $F_\beta F_\eta=F_{\beta+\eta}$。有限根及其相反根
+  生成 $Q_0$，故 \eqref{eq:ar-root-translation} 中的根平移的乘积只依赖
+  于它们的和 $\beta$，并作用为 $F_\beta$。这给出
+  \eqref{eq:ar-translation}。
+
+  由 \eqref{eq:ar-reflection} 还有
+  \[
+    s_{\alpha+m\delta}=t_{-m\alpha}s_\alpha,
+    \qquad
+    u t_\beta u^{-1}=t_{u\beta}\quad(u\in S_N).
+  \]
+  第一式把每个仿射实反射写成“平移 + 有限反射”；由于有限根生成 $Q_0$，
+  得正规形 \eqref{eq:ar-normal-form}。对 $u$ 作用后的权用
+  \eqref{eq:ar-translation} 即得 \eqref{eq:ar-degree-formula}。
+
+  整数性：对实际支撑权，$(u\bar\lambda,\beta)
+  =(\bar\lambda,u^{-1}\beta)\in\Z$（推论 \ref{cor:ar-weyl}）；
+  若 $\beta=(z_1,\dots,z_N)\in Q_0$，则
+  \[
+    \|\beta\|^2=\sum_i z_i^2\equiv\sum_i z_i=0\pmod 2,
+  \]
+  故 $\frac{k}{2}\|\beta\|^2\in\Z$（$k\in\Z$）。于是次数是整数。
+\end{proof}
+
+\subsection{固定次数的多面体饱和}
+
+\begin{lemma}[整单位移动，论文附录 A.1]\label{lem:ar-unit-transfers}
+  设 $p,q\in E_0$，满足
+  \[
+    p_i-p_j\in\Z\ \ (\forall i,j),\qquad
+    q-p\in Q_0,\qquad
+    q\in\conv(S_Np).
+  \]
+  则 $q$ 可由 $p$ 经过有限次坐标置换与“单位移动”
+  \[
+    x\longmapsto x-(\eps_i-\eps_j)
+    \qquad(\text{仅当 }x_i-x_j\ge2)
+  \]
+  到达。
+\end{lemma}
+
+\begin{proof}[证明思路]
+  这是“整置换多面体”的标准连通性。完整证明放在附录
+  \ref{ch:appA}：先把 $p,q$ 降序排列，用优超不等式
+  \[
+    D_a=\sum_{i=1}^{a}(p_i-q_i)\ge0\quad(1\le a<N)
+  \]
+  控制每一步；再构造“捐赠--接收”移动 $x\mapsto x-\eps_i+\eps_j$，
+  其中 $i$ 是第一个不同位置、$j$ 是第一个“欠账”位置；移动保持所有
+  前缀不等式，且使
+  \[
+    \mathcal M(x)=N\|x\|^2=\sum_{a<b}(x_a-x_b)^2
+  \]
+  严格下降。$\mathcal M$ 是非负整数，故过程终止于排序后的 $q$。
+\end{proof}
+
+\begin{corollary}[固定次数 Weyl 多面体饱和，论文附录 A.1]\label{cor:ar-saturation}
+  设 $p+r\delta\in\Supp V$（$p$ 为有限部分）。若 $q\in p+Q_0$ 且
+  $q\in\conv(S_Np)$，则
+  \[
+    q+r\delta\in\Supp V .
+  \]
+\end{corollary}
+
+\begin{proof}
+  引理 \ref{lem:ar-unit-transfers} 的整性假设由推论 \ref{cor:ar-weyl}
+  给出。坐标置换是模式为零的 Weyl 变换，故保持支撑与相对次数 $r$。
+  在一次允许的单位移动处，令 $\alpha=\eps_i-\eps_j$，
+  $m=p_i-p_j\ge2$；由引理 \ref{lem:ar-strings}，第一下降映射
+  \[
+    f_\alpha\colon V_{p+r\delta}\longrightarrow V_{p-\alpha+r\delta}
+  \]
+  单射，故移动后的权仍在支撑中。逐步迭代即得结论。注意：这里用到了
+  “单射”，而不只是“凸包含”；凸包含本身不能推出支撑。
+\end{proof}
+
+\section{正 level}\label{sec:ar-positive}
+
+本节设 $k>0$。
+
+\subsection{闭 alcove 代表}
+
+\begin{lemma}[正 level 的 alcove 代表]\label{lem:ar-positive-alcove}
+  存在有限个有限部分 $\Lambda_1,\dots,\Lambda_t\in\cC_0$，每个都落在
+  实际与 $\Supp V$ 相交的仿射 Weyl 轨道中，满足
+  \[
+    \Lambda_{j,1}\ge\Lambda_{j,2}\ge\cdots\ge\Lambda_{j,N},
+    \qquad
+    \Lambda_{j,1}-\Lambda_{j,N}\le k,
+  \]
+  使每个支撑权都仿射 Weyl 共轭于 $\widetilde\Lambda_j+s\delta$
+  （某个 $j$、某个 $s\in\Z$），其中
+  $\widetilde\Lambda_j=\lambda_0+(\Lambda_j-\bar\lambda_0)$。
+  于是集合
+  \begin{equation}\label{eq:ar-positive-degree-sets}
+    A_j^+=\{s\in\Z:\widetilde\Lambda_j+s\delta\in\Supp V\}
+  \end{equation}
+  非空，且对应的仿射 Weyl 轨道覆盖 $\Supp V$。
+\end{lemma}
+
+\begin{proof}
+  由仿射 Weyl 正规形（引理 \ref{lem:ar-weyl-formula}），$x\in\cC_0$ 的
+  轨道的有限投影是
+  \[
+    \mathcal O_x=\{ux+k\beta:u\in S_N,\ \beta\in Q_0\}.
+  \]
+  这是有限多个离散格 $kQ_0$ 的平移之并，故范数在 $\mathcal O_x$ 上取到
+  最小值。取最小点 $y$，重排坐标使 $y_1\ge\cdots\ge y_N$。若
+  $y_1-y_N>k$，则 $y+k(-\eps_1+\eps_N)$ 在同一轨道中，且
+  \[
+    \|y+k(-\eps_1+\eps_N)\|^2-\|y\|^2
+    =2k\bigl(k-(y_1-y_N)\bigr)<0,
+  \]
+  与最小性矛盾。故 $y_1-y_N\le k$。
+
+  由整性 \eqref{eq:ar-finite-integrality}，整数
+  \[
+    a_i=y_i-y_{i+1}\ (1\le i\le n),\qquad
+    a_0=k-(y_1-y_N)
+  \]
+  非负，且 $a_0+a_1+\cdots+a_n=k$。这样的元组只有有限多个；坐标差与
+  $\sum_i y_i=0$ 一起决定 $y$，故只有有限多个可能的闭 alcove 代表。
+
+  只保留那些在实际支撑权的仿射 Weyl 轨道中出现的代表。这个筛选很
+  重要：单靠有限余根整性，不能断定两个有限权在同一 $Q_0$-陪集中；
+  每个实反射把权改变一个实根的整数倍，所以保留下来的代表都在
+  $\cC_0$ 中，零次提升 $\widetilde\Lambda_j$ 有定义。
+
+  给定任意支撑权，选仿射 Weyl 元素把它的有限部分送到某个保留代表；
+  由推论 \ref{cor:ar-weyl}，变换后的权仍在支撑中。其有限部分是
+  $\Lambda_j$，且仍在 $\lambda_0+Q$ 中，故形如
+  $\widetilde\Lambda_j+s\delta$，$s\in\Z$ 唯一。这就证明了
+  \eqref{eq:ar-positive-degree-sets} 非空与覆盖性。
+\end{proof}
+
+\subsection{共尾向下可达}
+
+\begin{lemma}[共尾向下可达，论文附录 A.2]\label{lem:ar-positive-reach}
+  设 $k>0$，$p+s\delta\in\Supp V$。对每个 $q\in Q_0$，存在整数
+  $D_0=D_0(p,q,k)$（与 $s$ 无关），使
+  \begin{equation}\label{eq:ar-positive-reach}
+    p+q+(s-D)\delta\in\Supp V
+    \qquad\text{对一切整数 }D\ge D_0 .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  把目标有限位移写成
+  \begin{equation}\label{eq:ar-path}
+    q=\sum_{a=1}^{L}\sigma_a\alpha_{i_a},
+    \qquad \sigma_a\in\{1,-1\},
+  \end{equation}
+  其中 $\alpha_i$ 是有限单根。设前 $a-1$ 步后的有限部分是 $p_{a-1}$。
+  取正整数 $R_a$ 充分大，使
+  \[
+    -\sigma_a(p_{a-1},\alpha_{i_a})+R_ak>0 .
+  \]
+  左边是整数。对实根
+  \[
+    \gamma_a=-\sigma_a\alpha_{i_a}+R_a\delta,
+  \]
+  它正是权 $p_{a-1}+s_{a-1}\delta$ 的 $h_{\gamma_a}$-特征值。由引理
+  \ref{lem:ar-strings} 的第一款（$m_\gamma>0$），下降映射
+  $f_{\gamma_a}$ 单射。减去 $\gamma_a$ 给有限部分加上
+  $\sigma_a\alpha_{i_a}$，并把次数降低 $R_a$。
+
+  沿路径 \eqref{eq:ar-path} 走完，得到
+  \[
+    p+q+(s-D_q)\delta\in\Supp V,
+    \qquad D_q=\sum_{a=1}^{L}R_a .
+  \]
+  每个 $R_a$ 只依赖前面的有限部分，故只依赖 $p,q,k$，不依赖 $s$。
+
+  还需在不改变有限部分的前提下填满所有足够低的次数。令 $x=p+q$，
+  取任意有限根 $\alpha$，选 $R>0$ 使
+  \[
+    -(x,\alpha)+Rk>0 .
+  \]
+  沿实根 $-\alpha+R\delta$ 下降一次：有限部分变为 $x+\alpha$，次数
+  降低 $R$。再取 $S_0>0$，使对一切连续整数 $S\ge S_0$，
+  \[
+    (x+\alpha,\alpha)+Sk=(x,\alpha)+2+Sk>0 .
+  \]
+  对根 $\alpha+S\delta$，第一下降映射单射；它把有限部分送回 $x$，并把
+  次数降低 $S$。固定 $R$，让 $S$ 取遍所有 $\ge S_0$ 的整数，就实现了
+  所有总降低量
+  \[
+    D=D_q+R+S\ge D_q+R+S_0 .
+  \]
+  故 \eqref{eq:ar-positive-reach} 成立，且对 $D$ 没有同余限制。
+\end{proof}
+
+\begin{remark}[两步技巧]
+  为什么要“先加 $\alpha$ 再减 $\alpha+S\delta$”？下降一次会改变有限
+  部分；为了回到原来的有限部分，需要用一条“补偿”根。补偿根的模 $S$
+  可以任意大，于是总降低量可以取到所有足够大的整数，而不只是某个
+  同余类。这是“无同余限制”的关键。
+\end{remark}
+
+\subsection{正 level 的二分}
+
+\begin{proposition}[正 level 二分，论文命题 5.4]\label{prop:ar-positive}
+  设 $k>0$。则要么 $\Supp V=\lambda_0+Q$，要么存在实际
+  $\mu\in\Supp V$ 与非零 $f\in E^{*}$，$f(\delta)=1$，使
+  \begin{equation}\label{eq:ar-positive-halfspace}
+    \Supp V\subseteq\{\mu+q:q\in Q,\ f(q)\le0\}
+    \subseteq\mu+\{e\in E:f(e)\le0\}.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  用引理 \ref{lem:ar-positive-alcove} 的代表与集合 $A_j^+$。
+
+  \textbf{情形一：每个 $A_j^+$ 都有上界。} 由于它是 $\Z$ 的非空子集，
+  有最大值。对 $u\in S_N$、$\beta\in Q_0$，引理 \ref{lem:ar-weyl-formula}
+  中的次数修正为
+  \[
+    -(u\Lambda_j,\beta)-\frac{k}{2}\|\beta\|^2
+    =-\frac{k}{2}\left\|\beta+\frac{u\Lambda_j}{k}\right\|^2
+     +\frac{\|\Lambda_j\|^2}{2k},
+  \]
+  它关于 $\beta$ 有上界。$j$ 与 $u$ 只有有限多个选择，起始次数
+  $s\in A_j^+$ 有上界，故所有相对支撑次数有上界。它们是整数，故上确界
+  在某实际支撑权 $\mu$ 处取到。
+
+  定义
+  \[
+    f(q+m\delta)=m\qquad(q\in E_0,\ m\in\R).
+  \]
+  则 $f\in E^{*}$、$f(\delta)=1$，且 $\mu$ 的次数最大给出
+  $f(\lambda-\mu)\le0$ 对一切 $\lambda\in\Supp V$。由固定陪集包含
+  $\Supp V\subseteq\lambda_0+Q=\mu+Q$ 得 \eqref{eq:ar-positive-halfspace}。
+  $f\ne0$，故连续半空间在 $\lambda_0+E$ 中真且闭。
+
+  \textbf{情形二：某个 $A_j^+$ 无上界。} 任取目标权
+  $\widetilde\Lambda_j+q+t\delta$（$q\in Q_0$，$t\in\Z$）。取
+  $s\in A_j^+$ 充分大，使
+  $s-t\ge D_0(\Lambda_j,q,k)$，其中 $D_0$ 来自引理
+  \ref{lem:ar-positive-reach}。从支撑权
+  $\widetilde\Lambda_j+s\delta$ 出发，用精确降低量 $D=s-t$，目标被
+  达到，故在支撑中。于是 $\lambda_0+Q\subseteq\Supp V$，反向包含
+  已知，故 $\Supp V=\lambda_0+Q$。
+\end{proof}
+
+\section{负 level}\label{sec:ar-negative}
+
+本节设 $k=-\ell<0$，$\ell>0$。
+
+\subsection{反支配 alcove}
+
+\begin{lemma}[负 level 的反支配 alcove，论文附录 A.2]\label{lem:ar-negative-alcove}
+  存在有限个有限部分 $P_1,\dots,P_t\in\cC_0$，每个落在实际与
+  $\Supp V$ 相交的仿射 Weyl 轨道中，满足
+  \[
+    P_{j,1}\le P_{j,2}\le\cdots\le P_{j,N},
+    \qquad
+    P_{j,N}-P_{j,1}\le\ell,
+  \]
+  使每个支撑权都仿射 Weyl 共轭于 $\widetilde P_j+s\delta$，其中
+  $\widetilde P_j=\lambda_0+(P_j-\bar\lambda_0)$。集合
+  \[
+    A_j^-=\{s\in\Z:\widetilde P_j+s\delta\in\Supp V\}
+  \]
+  都非空。
+\end{lemma}
+
+\begin{proof}
+  此时轨道有限投影为
+  \[
+    \mathcal O_x=\{ux-\ell\beta:u\in S_N,\ \beta\in Q_0\}.
+  \]
+  仍是有限多个离散格平移之并，有范数最小点。取最小点 $p$，重排为
+  $p_1\le\cdots\le p_N$。若 $p_N-p_1>\ell$，取
+  $\beta=-\eps_1+\eps_N$，则平移加 $\ell\eps_1-\ell\eps_N$，且
+  \[
+    \|p-\ell\beta\|^2-\|p\|^2
+    =2\ell\bigl(\ell-(p_N-p_1)\bigr)<0,
+  \]
+  与最小性矛盾。故 $p_N-p_1\le\ell$。
+
+  令
+  \[
+    b_i=p_{i+1}-p_i\ (1\le i\le n),\qquad
+    b_0=\ell+p_1-p_N .
+  \]
+  它们非负且 $b_0+\cdots+b_n=\ell$。只有有限多个元组；坐标差与零和
+  决定 $p$。只保留来自实际支撑轨道的代表，即得结论；覆盖性与
+  $A_j^-$ 非空的论证与正 level 相同。
+\end{proof}
+
+\subsection{共尾向上可达}
+
+\begin{lemma}[共尾向上可达，论文附录 A.3]\label{lem:ar-negative-reach}
+  设 $k=-\ell<0$，$p+s\delta\in\Supp V$。对每个 $q\in Q_0$，存在
+  $D_0=D_0(p,q,k)$（与 $s$ 无关），使
+  \begin{equation}\label{eq:ar-negative-reach}
+    p+q+(s+D)\delta\in\Supp V
+    \qquad\text{对一切整数 }D\ge D_0 .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  仍把 $q$ 写成 \eqref{eq:ar-path}。在有限部分 $p_{a-1}$ 处，取
+  $R_a>0$ 使
+  \[
+    \sigma_a(p_{a-1},\alpha_{i_a})+R_ak
+    =\sigma_a(p_{a-1},\alpha_{i_a})-\ell R_a<0 .
+  \]
+  对 $\gamma_a=\sigma_a\alpha_{i_a}+R_a\delta$，这是
+  $h_{\gamma_a}$-特征值。由引理 \ref{lem:ar-strings} 的第二款
+  （$m_\gamma<0$），第一上升映射 $e_{\gamma_a}$ 单射；它给有限部分
+  加上 $\sigma_a\alpha_{i_a}$，并把次数升高 $R_a$。
+
+  走完有限路径，次数共升高 $D_q=\sum R_a$，与 $s$ 无关。
+
+  在得到的有限部分 $x=p+q$ 处，取有限根 $\alpha$ 与 $R>0$ 使
+  \[
+    (x,\alpha)-\ell R<0 .
+  \]
+  沿 $\alpha+R\delta$ 上升一次，到达有限部分 $x+\alpha$。对消去根
+  $-\alpha+S\delta$，在新的有限部分处的余根值为
+  \[
+    -(x+\alpha,\alpha)+Sk
+    =-(x,\alpha)-2-\ell S<0
+  \]
+  对一切充分大的连续整数 $S$。对应的上升映射把有限部分送回 $x$，
+  并把次数升高 $S$。固定 $R$，让 $S$ 取遍所有足够大的整数，就实现了
+  所有足够大的整数升高量，没有同余限制。
+\end{proof}
+
+\begin{proposition}[负 level 二分，论文命题 5.5]\label{prop:ar-negative}
+  设 $k<0$。则要么 $\Supp V=\lambda_0+Q$，要么存在实际
+  $\mu\in\Supp V$ 与非零 $f\in E^{*}$，$f(\delta)=-1$，使
+  \begin{equation}\label{eq:ar-negative-halfspace}
+    \Supp V\subseteq\{\mu+q:q\in Q,\ f(q)\le0\}
+    \subseteq\mu+\{e\in E:f(e)\le0\}.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  用反支配代表。对 $s\in A_j^-$，权
+  $t_\beta u(\widetilde P_j+s\delta)$ 的次数是
+  \[
+    s-(uP_j,\beta)+\frac{\ell}{2}\|\beta\|^2
+    =s+\frac{\ell}{2}\left\|\beta-\frac{uP_j}{\ell}\right\|^2
+     -\frac{\|P_j\|^2}{2\ell}.
+  \]
+  修正项在离散格 $Q_0$ 上下有界并取到最小值。若每个 $A_j^-$ 有下界，
+  则各有整数最小值；$j,u$ 只有有限多个，故所有相对支撑次数有全局
+  下界，并在实际支撑权 $\mu$ 处取到。
+
+  定义
+  \[
+    f(q+m\delta)=-m\qquad(q\in E_0,\ m\in\R).
+  \]
+  $\mu$ 的次数最小给出 $f(\lambda-\mu)\le0$ 对一切支撑权 $\lambda$，
+  再结合固定陪集包含得 \eqref{eq:ar-negative-halfspace}。$f(\delta)=-1$，
+  故半空间真且闭。
+
+  若某个 $A_j^-$ 无下界，任取目标
+  $\widetilde P_j+q+t\delta$。取 $s\in A_j^-$ 充分低，使
+  $t-s\ge D_0(P_j,q,k)$；由引理 \ref{lem:ar-negative-reach}，用精确
+  升高量 $D=t-s$ 从 $\widetilde P_j+s\delta$ 到达目标。故支撑是整个
+  陪集。
+\end{proof}
+
+\section{零 level}\label{sec:ar-zero}
+
+本节设 $k=0$。此时仿射 Weyl 作用不改变次数，故次数方向没有“上界”
+或“下界”可用；需要新的几何工具：Weyl 多面体饱和与内切球估计。
+
+\subsection{纤维与满纤维}
+
+对 $r\in\Z$，令
+\begin{equation}\label{eq:ar-fibers}
+  A_r=\{p\in\cC_0:p+r\delta\in\Supp V\},
+  \qquad
+  A=\bigcup_{r\in\Z}A_r .
+\end{equation}
+$A$ 是 $\Supp V$ 的有限投影。再令
+\[
+  B=\{p\in\cC_0:\ p+r\delta\in\Supp V\ \text{对一切 }r\in\Z\}
+\]
+为\emph{满纤维}点集。
+
+\begin{lemma}[饱和与相邻满纤维，论文附录 A.4]\label{lem:ar-zero-fibers}
+  在零 level 下：
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item 每个 $A_r$ 是 $S_N$-不变的，且
+    \begin{equation}\label{eq:ar-saturation}
+      p\in A_r,\quad q-p\in Q_0,\quad q\in\conv(S_Np)
+      \ \Longrightarrow\ q\in A_r .
+    \end{equation}
+  \item $B$ 是 $S_N$-不变的，且满足同样的饱和性质。
+  \item 若 $p+r\delta\in\Supp V$ 且 $p\ne0$，则存在有限根 $\alpha$
+        使 $p-\alpha\in B$。
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  模式为零的反射保次数，有限 Weyl 群是 $S_N$，故 $A_r$ 是 $S_N$-不变的。
+  \eqref{eq:ar-saturation} 正是固定次数的 Weyl 多面体饱和（推论
+  \ref{cor:ar-saturation}）。对每个整数次数应用，得 $B$ 的相应性质。
+
+  (iii) 若 $p\ne0$ 且 $\sum p_i=0$，则有两个坐标不等。交换后不妨设
+  $p_i>p_j$，取 $\alpha=\eps_i-\eps_j$，$m=p_i-p_j\in\Z_{>0}$。
+  对每个 $R\in\Z$，实根 $\gamma_R=\alpha+R\delta$ 的余根值在权
+  $p+r\delta$ 处为
+  \[
+    (p+r\delta)(h_{\gamma_R})=(p,\alpha)+Rk=m>0 .
+  \]
+  由引理 \ref{lem:ar-strings} 的第一款，下降映射给出
+  \[
+    (p-\alpha)+(r-R)\delta\in\Supp V .
+  \]
+  当 $R$ 取遍 $\Z$，$r-R$ 取遍所有整数次数，故 $p-\alpha$ 的整条
+  $\delta$-纤维都在支撑中，即 $p-\alpha\in B$。
+\end{proof}
+
+\begin{remark}
+  (iii) 是“洞的传播”的零 level 版本：从一个支撑点出发，沿一个有限根
+  走一步，就能得到一整条满纤维。这条满纤维随后会被内切球估计“放大”成
+  整个陪集。
+\end{remark}
+
+\subsection{Weyl 轨道的内切球}
+
+\begin{lemma}[一致内切球，论文附录 A.4]\label{lem:ar-inradius}
+  对每个 $0\ne p\in E_0$，
+  \begin{equation}\label{eq:ar-inradius}
+    \overline B_{E_0}\left(0,
+      \frac{\|p\|}{(N!-1)\sqrt{N-1}}\right)
+    \subseteq\conv(S_Np).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  令 $K_p=\conv(S_Np)$。对 $0\ne u\in E_0$ 与 $w\in S_N$，令
+  $a_w=(u,wp)$。在 $S_N$ 上取均匀分布。每个坐标在每一位置出现的次数
+  相同，且 $\sum_i p_i=0$，故
+  \begin{equation}\label{eq:ar-moments}
+    \mathbb E[p_{w(i)}]=0,\qquad
+    \mathbb E[p_{w(i)}^2]=\frac{\|p\|^2}{N},
+  \end{equation}
+  且对 $i\ne j$，
+  \begin{equation}\label{eq:ar-mixed}
+    \mathbb E[p_{w(i)}p_{w(j)}]
+    =\frac{\sum_{a\ne b}p_ap_b}{N(N-1)}
+    =-\frac{\|p\|^2}{N(N-1)} .
+  \end{equation}
+  于是
+  \[
+    \frac1{N!}\sum_{w}a_w=0,
+  \]
+  且由 $\sum_{i\ne j}u_iu_j=-\|u\|^2$，
+  \[
+    \frac1{N!}\sum_{w}a_w^2
+    =\frac{\|p\|^2}{N}\sum_i u_i^2
+     -\frac{\|p\|^2}{N(N-1)}\sum_{i\ne j}u_iu_j
+    =\frac{\|p\|^2\|u\|^2}{N-1}.
+  \]
+  故存在 $w_0$ 使
+  $|a_{w_0}|\ge L:=\|p\|\|u\|/\sqrt{N-1}$。若 $a_{w_0}\ge L$，则
+  $h_{K_p}(u)\ge L$。若 $a_{w_0}\le-L$，由零均值
+  \[
+    \sum_{w\ne w_0}a_w=-a_{w_0}\ge L,
+  \]
+  故其余 $N!-1$ 项中有一项至少 $L/(N!-1)$。无论哪种情形，
+  \begin{equation}\label{eq:ar-support-bound}
+    h_{K_p}(u)=\max_{w}(u,wp)
+    \ge\frac{\|p\|\|u\|}{(N!-1)\sqrt{N-1}} .
+  \end{equation}
+  左边球的支持函数正是
+  $u\mapsto\frac{\|p\|}{(N!-1)\sqrt{N-1}}\|u\|$。$K_p$ 是紧凸集，等于
+  其支撑半空间的交；\eqref{eq:ar-support-bound} 对一切 $u$ 成立，故球
+  包含于 $K_p$。
+\end{proof}
+
+\begin{remark}[常数可以改进]
+  $N!-1$ 来自“最坏情况”的鸽巢估计，不是最优常数。用
+  $(M-a_w)(T+a_w)\ge0$ 与二阶矩可以证明更强的
+  \[
+    \overline B\left(0,\frac{\|p\|}{N-1}\right)\subseteq K_p,
+  \]
+  且常数 $\|p\|/(N-1)$ 是最优的（取 $p=(N-1,-1,\dots,-1)$）。本讲义
+  采用论文的常数，因为它足够用；改进版本见章末习题。
+\end{remark}
+
+\subsection{零 level 的二分}
+
+\begin{proposition}[零 level 二分，论文命题 5.6]\label{prop:ar-zero}
+  设 $k=0$。则要么 $\Supp V=\lambda_0+Q$，要么存在实际
+  $\mu\in\Supp V$ 与非零 $f\in E^{*}$，$f(\delta)=0$，使
+  \begin{equation}\label{eq:ar-zero-halfspace}
+    \Supp V\subseteq\{\mu+q:q\in Q,\ f(q)\le0\}
+    \subseteq\mu+\{e\in E:f(e)\le0\}.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  设 $A$ 是 \eqref{eq:ar-fibers} 中的有限投影。
+
+  \textbf{情形一：$A$ 在 $E_0$ 中有界。} 由于 $A\subseteq\cC_0$ 是离散
+  格 $Q_0$ 的平移，$A$ 有限。取任意非零 $\ell_0\in E_0^{*}$，令
+  $p_0\in A$ 为 $\ell_0$ 在 $A$ 上的最大点，取实际提升
+  $\mu=p_0+r_0\delta\in\Supp V$。把 $\ell_0$ 延拓为
+  \[
+    f(q+m\delta)=\ell_0(q)
+  \]
+  （即 $f(\delta)=0$）。则 $f\ne0$，且对每个支撑权
+  $\lambda=p+r\delta$，
+  \[
+    f(\lambda-\mu)=\ell_0(p-p_0)\le0 .
+  \]
+  结合固定陪集包含得 \eqref{eq:ar-zero-halfspace}。半空间真且闭；由于
+  $f$ 在 $\delta$ 上为零，$p_0$ 上的 $\delta$-纤维无界也不影响结论。
+
+  \textbf{情形二：$A$ 无界。} 取支撑权 $p_j+r_j\delta$ 使
+  $\|p_j\|\to\infty$。对充分大的 $j$，$p_j\ne0$。由引理
+  \ref{lem:ar-zero-fibers}(iii)，存在有限根 $\alpha_j$ 使
+  $b_j=p_j-\alpha_j\in B$。有限型 $A_n$ 根的范数是 $\sqrt2$，故
+  \[
+    \|b_j\|\ge\|p_j\|-\sqrt2\longrightarrow\infty .
+  \]
+
+  任取 $q\in\cC_0$。取 $b_j\in B$ 充分大，使
+  \[
+    \|q\|\le\frac{\|b_j\|}{(N!-1)\sqrt{N-1}} .
+  \]
+  由内切球引理 \ref{lem:ar-inradius}，$q\in\conv(S_Nb_j)$。又
+  $q,b_j\in\cC_0$，故 $q-b_j\in Q_0$。由 $B$ 的饱和性，
+  $q\in B$。于是每个有限点 $q\in\cC_0$ 的整条 $\delta$-纤维都在支撑中，
+  故 $\Supp V=\lambda_0+Q$。
+\end{proof}
+
+\begin{warning}[零 level 的有界对象]
+  零 level 分支判断的是\emph{有限投影} $A$ 是否有界，不是“每条
+  $\delta$-纤维是否有界”。满纤维按定义包含所有整数次数，永远无界；
+  真正可能有界的是“出现了哪些有限部分”。把两者混淆会导致错误的
+  分支判断。
+\end{warning}
+
+\section{装配与互斥性}\label{sec:ar-assembly}
+
+\begin{proposition}[全实根分支的支撑二分，论文命题 5.4]\label{prop:allreal-main}
+  设 $V\ne0$ 是单权 $\g$-模（权空间不必有限维），
+  $\lambda_0\in\Supp V$ 满足 $\Supp V\subseteq\lambda_0+Q$，并设
+  $I(V)=\varnothing$。则下列两条恰有一条成立：
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item $\Supp V=\lambda_0+Q$；
+  \item 存在实际 $\mu\in\Supp V$ 与非零 $f\in E^{*}$，使
+    \begin{equation}\label{eq:ar-final-halfspace}
+      \Supp V\subseteq\{\mu+q:q\in Q,\ f(q)\le0\}
+      \subseteq\mu+\{e\in E:f(e)\le0\},
+    \end{equation}
+    且连续半空间在 $\lambda_0+E$ 中真且闭。
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  由 $I(V)=\varnothing$ 得双侧点态局部幂零。引理 \ref{lem:ar-cyclic} 与
+  \ref{lem:ar-strings} 给出整根串；推论 \ref{cor:ar-weyl} 给出整数 level
+  $k$ 与仿射 Weyl 不变性。
+
+  若 $k>0$，用命题 \ref{prop:ar-positive}；若 $k<0$，用命题
+  \ref{prop:ar-negative}；若 $k=0$，用命题 \ref{prop:ar-zero}。每种情形
+  都给出“满陪集”或“锚定半空间”，且半空间真、闭、锚点是实际支撑权。
+
+  互斥性：若 $\Supp V=\lambda_0+Q$ 且 \eqref{eq:ar-final-halfspace} 也
+  成立，则由 $Q$ 张成 $E$ 与 $f\ne0$，存在 $q_0\in Q$ 使
+  $f(q_0)\ne0$；换 $q_0$ 为 $-q_0$ 可设 $f(q_0)>0$。每个
+  $\lambda_0+mq_0$（$m\ge0$）都在满陪集中，而半空间包含要求
+  \[
+    f(\lambda_0-\mu)+m f(q_0)\le0
+    \qquad(m\ge0),
+  \]
+  对充分大的 $m$ 不成立。故两条互斥。
+\end{proof}
+
+\begin{remark}[三条 level 分支的几何]
+  \begin{itemize}[leftmargin=1.8em]
+  \item $k>0$：次数方向有“上界”可争；若所有代表处的次数有上界，就取
+        最大次数，法向 $f(\delta)=1$；若无上界，则用共尾向下可达填满
+        整个陪集。
+  \item $k<0$：镜像；法向 $f(\delta)=-1$。
+  \item $k=0$：次数方向没有偏好；改用有限投影 $A$ 的有界性。$A$ 有界
+        时用有限分离；$A$ 无界时用“相邻满纤维 + 内切球”把一条满纤维
+        放大成整个陪集。
+  \end{itemize}
+  这三套论证互不重叠，是本章技术上的三条独立路线。
+\end{remark}
+
+\section{例子与讨论}
+
+\subsection{可积最高权模}
+
+设 $V=L(\Lambda)$ 是可积最高权模。所有实根局部幂零，故属于本章分支。
+它的 level $k=\Lambda(c)$ 是整数；若 $k>0$，则命题 \ref{prop:ar-positive}
+适用。$L(\Lambda)$ 的支撑不是整个陪集（它是 $\Lambda-\N\Delta^+$ 的
+子集），所以必落在某张锚定半空间中。这与最高权理论一致：取 $f$ 为
+高度泛函，$f(\delta)=0$ 或适当调整，可以把支撑罩住。
+
+\subsection{Verma 模不属于本章}
+
+Verma 模的负根单射，故 $I(V)\ne\varnothing$，不属于全实根分支。
+这说明“可积”是一个实质性的限制。
+
+\subsection{零 level 的“放大”机制}
+
+零 level 的证明值得再读一遍：它先用一个实根把一条纤维变成满纤维，
+再用内切球把“任意远的点”拉进 $b_j$ 的 Weyl 多面体，最后用饱和性把
+$q$ 变成满纤维。三步都不需要权空间有限维。这是本章最漂亮的技术。
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{5.\arabic*}]
+\item 补全引理 \ref{lem:ar-cyclic} 中 PBW 展开的细节：为什么只需
+      $q<R$、$a<S_q$，而 $h_\gamma^b$ 只给标量？
+\item 在引理 \ref{lem:ar-strings} 中，证明“不同直和项的像不能抵消”。
+\item 验证 $c=h_0+\cdots+h_n$，并用它证明 level 是整数。
+\item 证明正 level 的代表满足 $\Lambda_{j,1}-\Lambda_{j,N}\le k$，
+      并说明为什么这个界保证代表只有有限多个。
+\item 在共尾向下可达的证明中，为什么 $D_0$ 与初始次数 $s$ 无关？
+\item 写出负 level 版本的所有符号，验证 $f(\delta)=-1$ 时的半空间方向。
+\item 证明零 level 的饱和性质 \eqref{eq:ar-saturation} 就是推论
+      \ref{cor:ar-saturation}。
+\item 补全内切球引理中的矩计算：$\mathbb E[a_w]=0$、
+      $\mathbb E[a_w^2]=\|p\|^2\|u\|^2/(N-1)$。
+\item （改进）证明内切球常数可改为 $\|p\|/(N-1)$，并验证
+      $p=(N-1,-1,\dots,-1)$ 时最优。
+\item （论证型）证明命题 \ref{prop:allreal-main} 的互斥性，并说明
+      为什么 $f$ 必须在 $E$ 上非零。
+\end{enumerate}
+
+\section*{研究型讨论}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{零 level 的常数。} 论文用 $(N!-1)\sqrt{N-1}$，主要为了
+      证明简单；最优常数是 $N-1$。常数改进是否能让零 level 的论证更
+      直接（例如不用“取充分大的 $b_j$”）？这是可以形式化验证的小改进。
+\item \textbf{正 level 的同余限制。} 共尾可达证明中，两步技巧消去了
+      同余限制。如果没有这一步，会得到什么？能否用更少的步骤达到同样
+      效果？
+\item \textbf{可积性的边界。} 本章假设 $I(V)=\varnothing$。若只有
+      “部分实根局部幂零”，能否仍得到半空间结论？这正是非中性/中性
+      分支要处理的问题。
+\end{enumerate}

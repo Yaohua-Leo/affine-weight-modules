@@ -1,0 +1,106 @@
+% ============================================================
+%  讲义版：A_n^{(1)} 上单权模支撑的稠密—半空间二分
+%  编译方式：xelatex（ctexbook）
+% ============================================================
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.6cm,right=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage{longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{imakeidx}
+\makeindex[columns=2,title=索引]
+
+% ---------- 数学记号（与论文一致） ----------
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\h}{\mathfrak{h}}
+\newcommand{\n}{\mathfrak{n}}
+\renewcommand{\l}{\mathfrak{l}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\Dre}{\Delta^{\mathrm{re}}}
+\newcommand{\Dim}{\Delta^{\mathrm{im}}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wtbar}{\overline}
+\newcommand{\paper}[1]{\textnormal{\footnotesize（论文 #1）}}
+\newcommand{\src}[1]{\textnormal{\footnotesize【#1】}}
+
+% ---------- 定理环境（中文） ----------
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{conjecture}[theorem]{猜想}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{setup}[theorem]{设定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{construction}[theorem]{构造}
+\newtheorem{exercise}[theorem]{习题}
+\newtheorem{problem}[theorem]{问题}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{warning}[theorem]{易错点}
+
+% 习题环境：按章编号，独立计数器
+\newenvironment{ex}[1][]{\begin{exercise}[#1]}{\end{exercise}}
+
+% ---------- 页面风格 ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[RO]{\small\itshape\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% 章节样式稍作压缩，避免标题占过多空间
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\centering}
+  {\chaptertitlename\ \thechapter}{12pt}{\Large}
+\titlespacing*{\chapter}{0pt}{-10pt}{22pt}
+
+% 脚注编号按章
+\renewcommand{\thefootnote}{\arabic{footnote}}
+
+% 行距
+\linespread{1.18}
+\setlength{\headheight}{13.6pt}
+\raggedbottom
+
+% 常用：集合内大括号、范数
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+
+% 证明环境中文标签
+\renewcommand{\proofname}{\normalfont\textbf{证明}}
+\renewcommand{\qedsymbol}{$\square$}

@@ -1,0 +1,3174 @@
+% !TeX program = xelatex
+% Standalone manuscript.  Run latexmk -xelatex on this file.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=28mm,bottom=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,array,xcolor,needspace}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{navy}{HTML}{194E67}
+\usepackage[unicode,colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+  bookmarksnumbered=true,linktoc=all]{hyperref}
+\hypersetup{pdftitle={Simple affine weight modules with one finite weight space},
+pdfsubject={Isomorphism classes, periodic tops and multiplicities}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.7em}
+\setcounter{tocdepth}{1}
+\widowpenalty=5000
+\clubpenalty=5000
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\ba}{\mathfrak a}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\lieL}{\mathfrak l}
+\newcommand{\bz}{\mathfrak z}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb Z_{\geq0}}
+\newcommand{\re}{\Delta^{\mathrm{re}}}
+\newcommand{\de}{\delta_*}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bR}{\overline R}
+\newcommand{\bs}{\overline S}
+\newcommand{\Sf}{S_{\mathrm{fin}}}
+\newcommand{\bLa}{\overline\Lambda}
+\newcommand{\Ht}{H}
+\newcommand{\Di}{D}
+\newcommand{\Ot}{O}
+\newcommand{\ovG}{\overline\Gamma}
+\newcommand{\sh}{\mathcal X}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\spanR}{span_{\mathbb R}}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\relint}{relint}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\Wt}{\Sf}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\rank}{rank}
+
+\title[One finite weight space]{Simple affine weight modules\\with one finite weight space}
+\date{18 December 2026}
+\subjclass[2020]{17B67, 17B10}
+\keywords{Affine Kac--Moody algebra, weight module, parabolic induction}
+\begin{document}
+\begin{abstract}
+We classify simple weight modules for ordinary complex affine
+Kac--Moody algebras, including twisted types, under the assumption
+that at least one nonzero weight space is finite dimensional.
+The other weight spaces may be infinite dimensional.
+For each support we specify a common parabolic top which determines
+the module and has finite multiplicities throughout. A second
+cut or a periodicity argument gives the parameters. The periodic
+case involves a shared scaling of evaluation points and Cartan
+sequences. A power-sum condition detects integrable nodes, and a
+recurrence condition determines precisely which weights have
+finite multiplicity. In the periodic case we determine the
+coefficient ideal on this finite locus after compression and
+give finite matrices for its multiplicities.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let \(\g\) be an indecomposable affine Kac--Moody algebra over
+\(\C\). We include the centre and the degree derivation \(d\)
+in the Cartan subalgebra \(\h\). All modules are algebraic.
+A weight module is the direct sum of its simultaneous
+\(\h\)-eigenspaces. For a nonzero simple weight module \(V\) put
+\[
+ S=\Supp V,\quad \Sf=\{\nu\in S: \dim V_\nu<\infty\},
+ \qquad \Lambda=\lambda+Q,\quad\lambda\in S ,
+\]
+where \(Q=\Z\Delta\) is the root lattice. Cyclicity gives
+\(S\subseteq\Lambda\) and at most countable multiplicities.
+We fix the algebra and its Cartan, and compare modules up to
+isomorphism, with the action of \(d\) included.
+
+We assume \(\Sf\ne\varnothing\). Already in rank one an imaginary
+highest weight module can have a one-dimensional highest line,
+multiplicity one on the first layer and infinite multiplicity
+at every deeper weight \cite{F92,Fut94,Fut}.
+
+Let \(\delta\) be the positive primitive null root and \(\pi\)
+projection modulo \(\Z\delta\), identified with restriction to
+the horizontal Cartan at fixed level. The degrees at \(q\in\pi S\)
+form its \emph{fibre}. We call \(V\) dense when \(S=\Lambda\).
+A degree period means a positive integer \(t\) with
+\(S+t\delta=S\).
+
+\begin{thm}[Classification]\label{t:class}
+For each support \(S\) the following procedure parametrizes,
+without repetition after the specified identifications, all
+simple modules with \(\Sf\ne\varnothing\).
+\begin{enumerate}
+\item Choose the horizontal presentation of
+Theorem~\ref{t:outer} once for \(S\). The part \(T\) over
+its maximal set \(F=p+\Z H\) is simple for the neutral Levi
+\(L(H)\), and every weight space of \(T\) is finite dimensional.
+For a full projection take \(T=V\).
+\item If \(S\) has no degree period, use Theorem~\ref{t:joint}
+for \(\Supp T\) when \(H\ne\varnothing\), and the endpoint
+in Lemma~\ref{l:imag} otherwise. The remaining parameter is a simple
+finite-multiplicity module of a finite-dimensional reductive
+Levi on a prescribed full coset. A Cartan weight is included
+as the empty-root case.
+\item If \(S\) has a degree period and \(\Sf\ne\varnothing\),
+the level is zero.
+The parameters are those of Theorem~\ref{t:parameters}.
+Each real component of the top contributes a tuple of evaluation
+modules and the orthogonal Cartan contributes scalar sequences.
+Use Theorem~\ref{t:node} to test the simple roots outside \(H\).
+The evaluation points and sequences are considered up to
+\emph{one} simultaneous scaling, as in \eqref{eq:scale}.
+\end{enumerate}
+In either case recover the module by taking unique simple
+quotients of parabolic inductions in reverse order.
+\end{thm}
+
+Empty parameter sets mean that no such module occurs. The
+tests for a prescribed nonempty \(\Sf\) are given in
+Section~\ref{sec:locations}.
+
+The finite-dimensional Lie algebras in this theorem may have
+infinite-dimensional simple modules. The inputs with a full
+coset and finite weight spaces are precisely the cuspidal
+ones of Fernando and Mathieu \cite{Fer,Mat}. We use only
+their finite-dimensional Lie algebra theory and the theorem of
+Britten, Lau and Lemire for uniformly bounded current modules
+\cite[Theorem~4.6]{BLL}. The reduction from one finite space to
+these inputs, including the twisted and shared-degree cases,
+is proved below.
+
+\subsection*{Earlier results and the scope of the argument}
+Futorny's rank-one classification \cite[Theorem~6.2]{Fut}
+concerns nondense modules with a nonzero finite-dimensional
+weight space. See also \cite[Theorems~16--17]{Bun}. At nonzero
+level the classification under finite dimensionality of all
+weight spaces is due to Futorny and Tsylke, as recalled in
+\cite[Theorem~4.4(ii)]{RF}. At level zero the preprint
+\cite{DG} gives a classification statement under the same
+global finiteness assumption. Compare \cite[Theorem~4.15]{Gra}
+and the discussion in \cite[p.~2]{FGXZ}. We prove the
+reduction here without assuming the classification in \cite{DG}.
+
+When the neutral top has no real directions, a graded Cartan
+character and a degree offset already occur in Chari's category
+\(\widetilde{\mathcal O}\) and its twisted counterpart
+\cite[Theorem~3.5 and Propositions~3.8--3.9]{Cha} and
+\cite[Theorem~2.1]{CPtw}. The character criterion below uses this
+description also on the boundary of a top that itself has
+real roots. We distinguish an integrability test from a
+finite-multiplicity test. Finite sums of exponentials with
+positive integer coefficients and general exponential-polynomial
+sequences play different roles.
+
+For example, a sequence \(n a^n\) on \(\Z\), \(a\ne0\),
+has finite translate span, yet is not a sum of pure exponentials.
+This distinction is essential already in the scalar case. We
+prove integrability by passing to a finite-dimensional simple
+quotient before removing repeated factors. In the periodic
+case our rank calculation goes further. If the character
+sequences in the relevant directions are given by recurrences,
+there is a single finite set of allowed modes from which
+one computes every finite multiplicity (Theorem~\ref{t:periodic}).
+The size of the matrices still depends on the weight.
+
+The proofs develop the arguments of our working manuscripts
+\cite{S,Iso}. No unproved assertion of those manuscripts is
+needed here. Sections~\ref{sec:data}--\ref{sec:outer} supply
+the root and support arguments. Sections~\ref{sec:shift}
+and~\ref{sec:node} treat periodicity and the boundary.
+Section~\ref{sec:param} proves the parameter equivalence.
+Section~\ref{sec:locations} gives multiplicities and examples.
+The last section gives a second description by traces which
+requires only a single weight and no choice of parabolic.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning\\\midrule
+\(k,\tau,\de\) & Level, degree offset, oriented null root\\
+\(H,D,O\) & Free, integrable and exterior nodes of the horizontal base\\
+\(T,Y,F\) & Maximal part, its support, its projection\\
+\(m_i,b_i\) & Mode spacing and coroot factor of a horizontal simple root\\
+\(e_j\) & Degree unit of the \(j\)-th component on \(H\)\\
+\(U_j,D_j,A_j\) & Partition of the actual affine base of that component\\
+\(P,t,\chi_i\) & Commuting shift, least period, complementary Cartan data\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Root coordinates and operators}\label{sec:data}
+
+Write \(E=Q\otimes_\Z\R\), \(\bs=\pi S\) and \(\bLa=\pi\Lambda\).
+A functional on \(E\) is evaluated on differences. We write
+\(f(\nu)\) for \(f(\nu-\lambda)\), so no reality of a general
+weight is presumed.
+
+\subsection*{Loop coordinates}
+Let \(\widetilde\ba\) be a finite-dimensional simple Lie algebra with
+a diagram automorphism \(\sigma\) of order \(r\in\{1,2,3\}\).
+The untwisted case has \(\sigma=1\). For a primitive \(r\)-th root
+of unity \(\omega\), let \(\widetilde\ba_j\) be the
+\(\omega^j\)-eigenspace, with the subscript read modulo \(r\).
+We use the realization
+\[
+ \g=\left(\bigoplus_{m\in\Z}\widetilde\ba_m\otimes t^m\right)
+       \oplus\C c\oplus\C d,
+ \qquad \h=\h_0\oplus\C c\oplus\C d.
+\]
+Here \(\ba=\widetilde\ba_0\) is the horizontal simple algebra and
+\(\h_0\) its Cartan subalgebra. Write \(x(m)=x\otimes t^m\). With
+an invariant form normalized to give the long parent roots squared
+length two, we take the loop bracket of \cite[(7.2.2), \S8.3]{Kac}
+\begin{equation}\label{e:current}
+ [x(m),y(n)]=[x,y](m+n)+m\delta_{m+n,0}(x,y)c,\qquad
+ [d,x(m)]=m x(m).
+\end{equation}
+The element \(c\) is central. Pair \(c,d\) to one and take both
+isotropic and orthogonal to \(\h_0\). Thus \(\delta(d)=1\),
+\(\delta(\h_0+\C c)=0\), and \(k=(\nu,\delta)=\nu(c)\) is the
+level in this normalization. We restrict the parent loop form
+to the twisted subalgebra, using \(c=K'\) and \(d=d'\) in
+the notation of \cite[\S8.2]{Kac}. A different choice of
+central generator does not change the coroot evaluations.
+
+Write \(Q=Q_0\oplus\Z\delta\), with \(Q_0\) the root lattice
+of \(\ba\), \(E_0=\R Q_0\) and \(R\) its reduced root system.
+In a fixed coset the finite part \(\pi\nu=\nu|_{\h_0}\) belongs to
+\(\pi\lambda+Q_0\subset E_0\otimes_\R\C\), and the degree
+\(\nu(d)\) belongs to \(\tau+\Z\), where \(\tau=\lambda(d)\).
+Together they determine the weight. We call
+\[
+ D_S(q)=\{\nu(d):\nu\in S,\ \pi\nu=q\}
+\]
+the fibre over \(q\). Degree inequalities refer to differences in
+\(\Z\). For a choice \(\de=\epsilon\delta\), \(\epsilon=\pm1\),
+we measure oriented degree by \(\epsilon(\nu(d)-\tau)\).
+
+The finite parts of real roots form a set \(\bR\).
+For \(\alpha\in\bR\), put \(M_\alpha=\{m\in\Z:\alpha+m\delta\in\re\}\).
+The root lists in \cite[Proposition~6.3 and \S8.3]{Kac} and
+\cite[\S\S2.1--2.2]{FM} give the following table in loop coordinates.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Type & Gradients & Allowed modes\\
+\midrule
+Untwisted & \(R\) & \(\Z\) for all roots\\
+Reduced twist & \(R\) & \(\Z\) for short roots, \(r\Z\) for long roots\\
+\(A_{2l}^{(2)}\) & \(B_l\cup\{\pm2\eps_i\}\) &
+\(\Z\) on \(B_l\), \(2\Z+1\) on \(\pm2\eps_i\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(B_1=\{\pm\eps_1\}\). In the alternative coordinates for
+\(A_{2l}^{(2)}\) of \cite[pp.~83--84, 132]{Kac} with short
+gradients \(\pm e_i\) at half-integral
+modes, use \(e_i+\delta/2\) as the lattice lift of the \(i\)-th
+coordinate. This puts short and middle gradients at integral modes
+and doubled gradients at odd ones. The nonzero imaginary roots are
+the nonzero multiples of \(\delta\). All root spaces are finite
+dimensional and every real root space is one-dimensional.
+
+Let \(R_*\) be the roots of \(R\) available in every mode. They contain
+both signs, span \(E_0\), and generate \(Q_0\) over \(\Z\).
+Indeed in a two-length system, for an adjacent long simple root
+\(\alpha\) and short simple root \(\beta\) one has
+\(s_\alpha\beta-\beta=\alpha\). Weyl conjugation gives every long
+root. This explains why no path below requires consecutive modes
+on a long-root string in a reduced twisted type.
+
+For \(\gamma=\alpha+m\delta\in\re\) use the standard invariant form.
+Write \(\langle\theta,\alpha^\vee\rangle=2(\theta,\alpha)/(\alpha,\alpha)\)
+even for a doubled gradient. Then
+\begin{equation}\label{e:coroot}
+ \nu(h_\gamma)=\frac{2((\nu,\alpha)+m k)}{(\alpha,\alpha)},
+ \qquad k=(\nu,\delta),\qquad
+ s_\gamma(\theta+j\delta)=s_\alpha\theta+
+          (j-m\langle\theta,\alpha^\vee\rangle)\delta.
+\end{equation}
+The level \(k\) is constant on \(\Lambda\). The form on
+\(E\) has radical \(\R\delta\).
+
+\subsection*{Real-root actions}
+Let \(I\) be the set of real roots for which a nonzero root vector
+is injective on \(V\). This is independent of its normalization.
+An injective root transports every weight, so
+\(S+\NN I=S\). For a set \(B\) we write \(\NN B\), \(\Z B\)
+and \(\R B\) for its additive monoid, group and real span.
+Its cone \(\cone B=\R_{\ge0}B\) consists of finite nonnegative
+real combinations, including zero.
+
+A real root vector \(x\) is ad-locally nilpotent on \(\g\) by
+the real-root string property \cite[Proposition~5.1]{Kac}.
+The binomial identity
+\[
+ x^m y=\sum_{j=0}^m\binom mj(\ad x)^j(y)x^{m-j}
+\]
+shows that \(\bigcup_{s\ge1}\ker x^s\) is a submodule.
+Indeed if \(x^sv=0\) and \((\ad x)^b y=0\), take \(m=s+b-1\).
+If \(\gamma\notin I\) is real, every vector in \(\g_\gamma\)
+therefore acts locally nilpotently, by simplicity. The same argument
+works in a Levi or a finite-dimensional semisimple algebra.
+
+Call \(\gamma\) an \emph{integrable root} when
+\(\gamma,-\gamma\notin I\). The \(\slie_2\)-module generated by any
+weight vector is then finite dimensional. PBW first gives finitely
+many raising powers, then finitely many lowering powers on each
+of the resulting vectors. Thus \(\nu(h_\gamma)\in\Z\) for
+\(\nu\in S\), and
+\begin{equation}\label{e:lower}
+ \nu(h_\gamma)>0\quad\Longrightarrow\quad \nu-\gamma\in S .
+\end{equation}
+In fact lowering is injective on \(V_\nu\) in this case, since
+no nonzero vector of positive label can be a lowest weight vector
+in a finite-dimensional \(\slie_2\)-module.
+Moreover \(s_\gamma\) preserves both \(S\) and \(I\).
+Indeed, for a normalized triple \(e,h_\gamma,f\), the product
+\(\exp(e)\exp(-f)\exp(e)\) on \(V\) intertwines the action with
+the corresponding product of adjoint exponentials. This follows
+from the binomial identity above, with finite sums on each vector.
+On the Cartan the product acts by \(h\mapsto h-\gamma(h)h_\gamma\),
+so it transports weight spaces and real root operators by the reflection.
+
+\begin{lem}[A string through a finite weight space]\label{l:onefinite}
+Suppose \(0<\dim V_\nu<\infty\). If \(\nu+n\gamma\in S\)
+for arbitrarily large positive integers \(n\) and \(\gamma\) is
+real, then \(\gamma\in I\). This applies also to a simple Levi
+weight module.
+\end{lem}
+\begin{proof}
+Write \(e,h,f\) for the triple of \(\gamma\), and put \(a=\nu(h)\).
+If \(e\) were locally nilpotent, it would have a uniform vanishing
+power on \(V_\nu\). Raising from the given weights to the ends of
+their strings gives nonzero \(w_m\in\ker e\) at \(\nu+m\gamma\)
+for unbounded \(m\). But
+\[
+ e^m f^m w_m=m!\prod_{j=0}^{m-1}(a+2m-j)w_m\ne0
+ \qquad(m>|a|).
+\]
+Since \(f^m w_m\in V_\nu\), this contradicts the uniform
+vanishing power of \(e\) on \(V_\nu\).
+\end{proof}
+
+Compare \cite[Proposition~1.2]{DG}, where the shadow category
+requires all weight spaces to be finite dimensional. The lemma
+uses finiteness only at the specified point.
+
+\subsection*{Parabolic signs}
+For \(0\ne f\in E^*\), let \(\n_f^+\) and \(\n_f^-\) be the sums
+of root spaces of positive and negative value, respectively.
+Put \(\lieL_f=\h\oplus\bigoplus_{f(\gamma)=0}\g_\gamma\),
+where the sum runs over roots. The proper principal parabolic
+\(\p_f=\lieL_f\oplus\n_f^+\) has positive radical \(\n_f^+\).
+This root-space terminology makes no assertion of nilpotence
+of that Lie algebra. We call a nonzero weight vector killed by
+\(\n_f^+\) primitive for this sign. For such \(v\in V_\mu\)
+PBW gives
+\begin{equation}\label{e:pbw}
+ V=U(\n_f^-)U(\lieL_f)v,\qquad f(S-\mu)\le0 .
+\end{equation}
+Conversely every maximizing weight has its whole weight space
+annihilated by the positive radical. We call \(f\) neutral when
+\(f(\delta)=0\). A form on \(E_0\) will also denote its neutral
+extension.
+
+A parabolic set of roots \(P'\) is closed under addition whenever
+the sum is a root, and satisfies \(P'\cup(-P')=\Delta\). Its Levi
+roots are \(P'\cap(-P')\), and the roots of the positive radical
+are \(P'\setminus(-P')\). We also use signs given by successive
+linear forms. The second form is tested only on roots on which
+the first vanishes. These are instances of the strongly parabolic
+construction in \cite[\S1]{DFG}. We call the sum of the weight
+spaces of maximal value the \emph{top} for a form, or for a
+lexicographically ordered pair of forms.
+
+\begin{prop}\label{p:quotient}
+Let \(f\) be a nonzero supporting normal. The maximal part
+\[
+ T_f=\bigoplus_{f(\nu)=\max f(S)}V_\nu=V^{\n_f^+}
+\]
+is a simple \(\lieL_f\)-module. The module \(V\) is the unique simple
+quotient of \(U(\g)\otimes_{U(\p_f)}T_f\), where the positive
+radical acts trivially on \(T_f\).
+
+Conversely, starting with a simple weight module for the Levi
+and trivial action of the positive radical, this induction
+has a unique simple quotient and the given module is its top.
+Both assertions hold for lexicographic signs as well.
+
+\end{prop}
+\begin{proof}
+The top is killed by \(\n_f^+\). Conversely a weight vector killed
+by \(\n_f^+\) has maximal weight value by \eqref{e:pbw}. Annihilation
+can be tested on each weight component since every homogeneous
+operator preserves distinctness of weights. Any nonzero weight
+vector in the top generates the whole top under \(U(\lieL_f)\)
+by projection in \eqref{e:pbw}. Every submodule is a sum of weight
+spaces relative to the submodule, by polynomial interpolation on
+the finitely many components of each vector. This proves simplicity.
+
+For a simple Levi weight module \(T\) its weights lie in a single
+Levi root-lattice coset. PBW identifies \(T\) with the maximal
+part in \(U(\g)\otimes_{U(\p_f)}T\). Any proper submodule misses
+\(T\), since \(T\) is simple and generates the induced module.
+It also has zero projection there, by the weight decomposition.
+The sum of all proper submodules is therefore proper. The simple
+quotient retains its full top. For \(T=T_f\) the action map onto
+\(V\) realizes this quotient. The same proof uses the first
+nonzero entry of a degree tuple for a lexicographic sign.
+Compare \cite[Proposition~1.8]{DG} and \cite[Proposition~1.9]{DFG}.
+\end{proof}
+
+We will need a condition for a simple root in a finite or affine
+base to be integrable along a top. It is important here that the
+weight on the top can vary in the Levi directions.
+
+\begin{lem}[A simple root outside the Levi]\label{l:singular}
+Let \(\Sigma\) be a full simple system of a finite-dimensional
+semisimple or an affine Lie algebra and \(V\) a simple weight
+module for that algebra. In the affine case \(\Sigma\) is an
+affine base. Suppose \(g\) is nonnegative on \(\Sigma\), with
+zero nodes \(U\), and \(T\) is its nonzero top. Let \(i\notin U\)
+be orthogonal to \(U\). If \(0\ne v\in T\) has \(h_i\)-value
+\(m\in\NN\), then \(f_i^{m+1}v=0\), where
+\(e_i,h_i,f_i\) is the simple triple. In particular the pair is
+integrable. For any \(i\notin U\), if some top weight has
+\(h_i\)-value outside \(\NN\), then \(f_i\) is injective.
+\end{lem}
+\begin{proof}
+Take \(v\) homogeneous, the general assertion following by
+decomposition. Every positive root space for \(g\) is spanned by
+brackets of positive simple generators involving a letter outside
+\(U\). This includes the positive imaginary spaces in affine type.
+In each word write the rightmost outside letter as \(e_j\), with
+a suffix \(B\) consisting of \(U\)-letters. This suffix commutes
+with \(f_i\), preserves \(T\) and leaves the \(h_i\)-value equal
+to \(m\). If \(j\ne i\) then \(e_j\) commutes with \(f_i\)
+and kills \(Bv\). For \(j=i\) use
+\[
+             e_i f_i^a Bv=a(m-a+1)f_i^{a-1}Bv .
+\]
+Thus \(f_i^{m+1}v\) is killed by the positive radical. If nonzero,
+it would be primitive below the maximum, contradicting
+\eqref{e:pbw}. Both \(e_i\) and \(f_i\) now have nonzero kernels
+on a nonzero module. For the last assertion, if \(f_i\) were
+locally nilpotent, every weight in \(T\subseteq\ker e_i\) would
+have nonnegative integral label by the finite
+\(\slie_2\)-strings.
+\end{proof}
+
+The proof also applies to several commuting current components
+with a common degree and centre, using their actual affine bases
+in a common orientation with \(g(\de)>0\). Any additional positive
+Cartan currents orthogonal to the components commute with \(f_i\)
+and kill \(T\). No simplicity on a single component is needed.
+For a neutral form the horizontal simple generators alone do
+not span the positive radical by brackets. We treat that case
+in Lemma~\ref{l:boundary}.
+
+\section{A missing fibre}\label{sec:projected}
+
+The arguments through Theorem~\ref{t:joint} apply without a
+multiplicity assumption, except where one is explicitly made.
+For a finite-dimensional antecedent of the ordering argument
+see \cite[Lemma~3.1 and Proposition~3.2]{DMP}.
+We start from a single weight vector and control an entire
+family of modes at once.
+
+\begin{lem}\label{l:lattice}
+If a set \(B\) in a lattice has cone equal to its real span, then
+\(\NN B=\Z B\). A proper convex cone in a finite-dimensional space
+admits a nonzero linear functional nonpositive on it.
+\end{lem}
+\begin{proof}
+For \(b\ne0\) in \(B\), express \(-b\) as a nonnegative combination
+with minimal support. The columns used are independent, by varying
+coefficients along any dependence. The coefficients are rational,
+so \(-d b\in\NN B\) for some \(d\ge1\). Add \((d-1)b\).
+For the second claim annihilate the span if it is proper. Otherwise
+separate the nonempty open interior from zero. The closure of that
+interior contains the cone, by convexity.
+\end{proof}
+
+For each \(\alpha\in\bR\) put
+\[
+ \g[\alpha]=\bigoplus_{j\in M_\alpha}\g_{\alpha+j\delta},\qquad
+ J=\{\alpha\in\bR:\bs+\alpha\subseteq\bs\}.
+\]
+Only \(J\) is defined by the projected support. We have
+\(\pi I\subseteq J\) by injectivity. Membership in \(J\)
+alone asserts no injectivity of a particular lift.
+Write \(\g[0]\) for the Cartan and all imaginary root spaces.
+
+\begin{lem}[Uniform bound for a missing step]\label{l:joint}
+For \(\alpha\notin J\), \(\alpha\in\bR\), and \(v\in V\), there
+is \(b_\alpha(v)\ge1\) such that every product of \(b_\alpha(v)\)
+elements of \(\g[\alpha]\) kills \(v\). There is also a constant \(c_\alpha\)
+independent of \(v\) such that \(b_\alpha(v)+c_\alpha m\) factors
+suffice on every \(y_1\cdots y_m v\) with \(y_i\in\g\).
+\end{lem}
+\begin{proof}
+The grading of \(\g\) by the finite set \(\bR\cup\{0\}\) gives
+\(c_\alpha\) such that any \(c_\alpha+1\) successive adjoints
+from \(\g[\alpha]\) kill \(\g\). Each adjoint adds \(\alpha\) to
+the finite degree. This argument also covers doubled gradients.
+
+Suppose \(b\) factors kill \(v\), for every choice of the factors.
+Commute a string of \(b+c_\alpha m\) factors through \(y_1\cdots y_m\)
+by \(xy=yx+[x,y]\). In each surviving term at most \(c_\alpha\)
+adjoints have hit any one \(y_i\). At least \(b\) factors reach \(v\),
+so the term vanishes. This proves the second assertion whenever
+the first is known at \(v\).
+
+Since \(\alpha\notin J\), some \(p\in\bs\) has \(p+\alpha\notin\bs\).
+Choose \(0\ne u\) in any supported weight space above \(p\).
+Then \(\g[\alpha]u=0\), so \(b=1\) works at \(u\). Every \(v\) is a
+finite sum of words on \(u\) by simplicity. The preceding estimate
+with their largest length proves the first assertion at \(v\).
+\end{proof}
+
+\begin{prop}\label{p:finite}
+There exists a nonempty finite \(F\subseteq\bs\) such that
+\begin{equation}\label{e:finite}
+                  \bs= F+\NN J.
+\end{equation}
+Consequently the real functionals bounded above on \(\bs\) are
+exactly those nonpositive on \(J\). Each such functional attains its supremum.
+\end{prop}
+\begin{proof}
+Fix a nonzero weight vector \(v\). Order a homogeneous PBW basis
+in blocks, with the directions in \(J\) on the left, then \(\g[0]\),
+then the finitely many directions in \(\bR\setminus J\), one block
+per direction. In a nonzero PBW word on \(v\) read the latter blocks
+from the right. If the suffix already read has length \(m\), the next
+block of direction \(\alpha\) has length at most
+\(b_\alpha(v)-1+c_\alpha m\), by Lemma~\ref{l:joint}.
+Starting with \(m=0\), this bounds the total length of the latter
+blocks independently of the modes. Their nonzero products on \(v\)
+therefore have only finitely many projected weights. Take these,
+including the empty product, as \(F\).
+
+The middle block does not change the projection. The left blocks add
+elements of \(\NN J\), proving one inclusion in \eqref{e:finite}
+by cyclicity. The reverse follows from the definition of \(J\).
+A functional nonpositive on \(J\) takes its maximum on \(F\).
+A positive value on a member of \(J\) gives an unbounded ray.
+\end{proof}
+
+\begin{prop}\label{p:neutral}
+If \(\bs\ne\bLa\), it admits a nonzero integral supporting functional
+with a maximum at a point of \(\bs\).
+\end{prop}
+\begin{proof}
+Suppose \(\cone J=E_0\). By Lemma~\ref{l:lattice}, \(\bs\) is
+invariant under translation by \(L=\Z J\), a finite-index subgroup
+of \(Q_0\). If some \(\alpha\in\bR\) is outside \(L\), so is
+\(-\alpha\). No real root above either sign is injective, since
+injectivity implies projected translation. Fix a real lift \(\gamma\)
+of \(\alpha\). It is integrable.
+
+Given \(\nu\in S\), take an arbitrarily large positive \(M\) with
+\(M\alpha\in L\). Some lift \(\xi\in S\) of \(\pi\nu+M\alpha\)
+exists, and \(\xi(h_\gamma)=\nu(h_\gamma)+2M>0\).
+Lower once by \(\gamma\) and translate the projection back by
+\(-M\alpha\). This gives \(\pi\nu-\alpha\in\bs\) for every \(\nu\),
+so \(-\alpha\in J\), a contradiction. Thus \(L=Q_0\) and \(\bs\)
+is full.
+
+For a proper projection the finite rational cone \(\cone J\) is
+therefore proper. A nonzero separating form can be taken rational
+by rational polyhedrality, then scaled to be primitive integral.
+Apply Proposition~\ref{p:finite} and lift the maximizing point
+to an actual weight. The normal vanishes on \(\delta\).
+\end{proof}
+
+\section{Full projection and a missing weight}\label{sec:full}
+
+We now consider \(\bs=\bLa\) and \(S\ne\Lambda\). We state
+the string and orbit lemmas with their own hypotheses, since
+we will also use them for affine components of a Levi. The
+root operators will act on the whole module even when the
+restriction to one component is reducible.
+
+\subsection*{The integrable case}
+\begin{lem}\label{l:path}
+Suppose all real roots are integrable, without any hypothesis
+on the size of the projection. At level zero full projection
+implies full support. At nonzero level choose \(\de\) with
+\((\lambda,\de)>0\). From any supported weight one can realize
+any given finite displacement in \(Q_0\) with every sufficiently
+large decrease in oriented degree. The threshold depends only on
+the initial finite part, the displacement and the level.
+\end{lem}
+\begin{proof}
+Formula~\eqref{e:coroot} at modes zero and one of a root in
+\(R_*\) shows that \(k\) is real. At \(k=0\), fix
+\(\eta\in\Lambda\). Choose the sign of \(\alpha\in R_*\)
+so that \(\eta(h_\alpha)\ge0\), which is possible by integrality on
+the coset. By full projection some \(\eta+\alpha+j\delta\) is
+supported. Its pairing with \(h_{\alpha+j\delta}\) is
+\(\eta(h_\alpha)+2>0\). Lower once to reach \(\eta\).
+
+For \(k\ne0\), write the required displacement as
+\(-\beta_1-\cdots-\beta_s\) with \(\beta_i\in R_*\), using a
+cancelling pair for zero. At step \(i\) subtract
+\(\beta_i+m_i\de\). Formula~\eqref{e:coroot} gives positive
+pairing for all sufficiently large \(m_i\), independently of
+the current degree. The finite path fixes all thresholds.
+Increase the last \(m_i\) freely to realize the prescribed total.
+\end{proof}
+
+\subsection*{Some real root is injective}
+Let \(I\ne\varnothing\), \(C=\cone I\), and put
+\(P=C^\circ=\{f:f(I)\le0\}\).
+We show that \(P\ne0\) and its nonzero forms agree in sign on~\(\delta\).
+
+\begin{lem}\label{l:spanning}
+The projected injective roots span \(E_0\), and \(I\) spans \(E\).
+If \(C=E\), then \(S=\Lambda\).
+\end{lem}
+\begin{proof}
+Let \(U=\spanR(\pi I)\). For \(\alpha\in R\cap U\) the reflection
+\(s_\alpha\) preserves \(U\). For \(\alpha\in R\setminus U\), its
+mode-zero lift is integrable and its reflection preserves \(I\).
+Thus \(U\ne0\) is invariant under the irreducible finite Weyl group,
+so \(U=E_0\). If a real root \(\gamma\) were outside \(\spanR I\),
+it would be integrable. Some \(\beta\in I\) has
+\(\beta(h_\gamma)\ne0\) by the projected spanning property.
+Now \(\beta-s_\gamma\beta=\beta(h_\gamma)\gamma\) contradicts
+\(\gamma\notin\spanR I\). Real roots generate \(Q\), proving the claim.
+
+If \(C=E\), Lemma~\ref{l:lattice} makes \(S\) invariant under
+\(L=\Z I=\NN I\). For a real \(\gamma\notin L\), both signs are
+locally nilpotent. Choose \(u\in L\) with \(u(h_\gamma)>0\).
+Translate any supported weight by a large positive multiple of
+\(u\), lower by \(\gamma\), and translate back. This realizes
+\(-\gamma\) as a support shift. Apply the same argument to
+\(-\gamma\). All real shifts are therefore available, giving
+\(S=\Lambda\) even if one has not identified \(L\) with \(Q\).
+\end{proof}
+
+\begin{lem}\label{l:sign}
+The cone \(P\) is nonzero and pointed, and \(P\cap\delta^\perp=\{0\}\).
+\end{lem}
+\begin{proof}
+Use Lemmas~\ref{l:lattice} and \ref{l:spanning} and nondensity for
+the first two assertions. Suppose \(0\ne p\in P\cap\delta^\perp\).
+The finite reflections induced by all integrable real roots generate
+a subgroup of the finite Weyl group preserving \(P\cap\delta^\perp\).
+Average \(p\) over this subgroup. The average \(p_0\) is nonzero,
+since a sum of nonzero vectors in a pointed cone cannot vanish.
+
+Take \(\alpha\in R_*\) with \(p_0(\alpha)>0\). All
+\(\alpha+j\delta\) lie outside \(I\). If any of their opposites
+also lay outside \(I\), the reflection in that pair would force
+\(p_0(\alpha)=0\). Hence every \(-\alpha+j\delta\) acts injectively.
+Any target is then reached from some lift above its projection plus
+\(\alpha\), contradicting nondensity.
+\end{proof}
+
+Opposite signs on \(\delta\) would yield a nonzero neutral combination
+by pointedness. Choose \(\de\) so that \(f(\de)>0\) for all
+\(0\ne f\in P\).
+
+\begin{lem}[Tails of real roots]\label{l:tails}
+In each gradient, all sufficiently negative allowed modes relative
+to \(\de\) are injective. For every \(q\in Q\),
+\[
+                    q-m\de\in\NN I\qquad(m\gg0).
+\]
+Every fibre of \(S\) has a largest \(\de\)-degree.
+\end{lem}
+\begin{proof}
+Fix \(0\ne f\in P\). In any gradient \(\alpha\), sufficiently high
+allowed modes have positive \(f\)-value. At most one mode in that
+gradient is an integrable root. Indeed, reflections in two such
+roots \(\alpha+r\de,\alpha+s\de\) with \(r\ne s\) would preserve \(I\).
+Their product translates the mode of a root of gradient \(\theta\)
+by \((r-s)\langle\theta,\alpha^\vee\rangle\). Choose a gradient in
+\(\pi I\) with nonzero pairing, using Lemma~\ref{l:spanning}.
+Iteration in both directions contradicts \(f(I)\le0\). Taking
+opposites of the high modes proves the first claim.
+
+Decompose \(\pi q\) as a nonempty sum of elements of \(R_*\).
+Choose sufficiently low modes for all but the last summand,
+then use the last, unrestricted mode to obtain \(q-m\de\)
+exactly for all large \(m\). If \(\xi+r\de\) were supported for
+unbounded \(r\) in one fibre, every \(\eta\in\Lambda\) would be
+reached by the shift \((\eta-\xi)-r\de\) for large such \(r\).
+Full projection ensures every fibre is nonempty.
+\end{proof}
+
+\begin{lem}[A finite-dimensional cyclic space]\label{l:orbit}
+Let \(f(\de)>0\) and let the module be a weight module
+in one root-lattice coset, without any assumption on its
+projection. Suppose every nonempty fibre is bounded above in
+the \(\de\)-orientation and every \(f\)-positive real root
+vector acts locally nilpotently. Then \(U(\n_f^+)v\) is finite
+dimensional for each weight vector \(v\). On a simple module
+\(f\) attains a maximum. The assertion holds also inside a Levi
+containing the Cartan and the imaginary root spaces.
+\end{lem}
+\begin{proof}
+
+Fix \(0\ne v\in V_\nu\). Only finitely many positive root spaces
+for \(f\) can act nontrivially on \(v\). For each of the finitely
+many possible gradients, including zero, positivity bounds the
+mode below and the target fibre bounds it above. Each positive
+real root vector acts locally nilpotently by hypothesis.
+Every vector in a positive imaginary root space acts locally
+nilpotently by the fibre bound.
+
+Order a root basis of \(\n_f^+\) with bases of the finitely many
+exceptional spaces first. Any PBW monomial involving another basis
+element kills \(v\) at its right end. For the finite initial list
+\(x_1,\ldots,x_s\), the span of \(x_1^{j_1}\cdots x_s^{j_s}v\)
+is finite dimensional. Starting on the right, powers of a locally
+nilpotent operator on a finite spanning set give a finite span
+at each step. A weight vector of maximal \(f\)-value in this
+\(U(\n_f^+)v\) is killed by \(\n_f^+\). Equation~\eqref{e:pbw}
+gives maximality on a simple module.
+
+\end{proof}
+
+\begin{prop}\label{p:polar}
+Every nonzero \(f\in P\) has a maximum on \(S\). The cone \(C\)
+is rational polyhedral, and the section \(P_1=\{f\in P:f(\de)=1\}\)
+is a nonempty compact rational polytope.
+\end{prop}
+\begin{proof}
+For \(0\ne f\in P\), Lemmas~\ref{l:tails} and~\ref{l:orbit}
+give the first assertion, since \(f(I)\le0\).
+
+In every gradient the injective modes are nonempty and bounded
+above, by Lemma~\ref{l:tails} and \(f(I)\le0\). Their top modes
+together with \(-\de\) generate \(C\), since \(-\de\in C\) by
+Lemma~\ref{l:tails} at \(q=0\). Hence \(C\) and \(P\)
+are rational polyhedral. The section \(P_1\) is bounded, since
+normalizing an unbounded sequence by its norm would give a nonzero
+neutral polar in the limit. It is closed and nonempty.
+\end{proof}
+
+The last two assertions needed for the affine row below are
+the proper polyhedral cone and the positive sign on \(\de\).
+The arguments for these assertions use only the root actions,
+support shifts and reflections on the slice, not simplicity of
+the restriction to one component.
+
+\section{Integral inequalities for the support}\label{sec:exact}
+
+We use one partition argument for a finite projection and for
+an affine component with a proper injective cone.
+For related results on shadows and supports see
+\cite[Theorem~4 and Lemma~4]{DP} and \cite[Proposition~8.5]{PH}.
+For simple highest weight modules, Dhillon and Khare give
+integrable slices, lattice saturation and, under a finite
+stabilizer hypothesis, a dominant-orbit formula
+\cite[Propositions~5.1, 5.3 and~5.5]{DK}.
+We use the integrability convention preceding (3.5) there.
+See also \cite[Theorems~2.1 and~9.4]{DKF} for faces and
+tangent cones. Here the maximizing part may itself carry
+an entire coset in nonzero root directions.
+
+\subsection*{Simple-root coordinates}
+We identify nodes of a simple base with their roots. Write
+\(\Sigma=\Ht\sqcup\Di\sqcup\Ot\), with \(\Ht\perp\Di\).
+The roles of the three sets are as follows. The roots of \(\Ht\)
+will give periods, those of \(\Di\) integrable pairs and those
+of \(\Ot\) steps in the negative direction. We call nodes of
+\(\Ot\) exterior. For \(p\) with \(p_i=p(h_i)\in\NN\) on
+\(\Di\), let
+\begin{equation}\label{e:shape}
+ \sh_{\Sigma}(p;\Ht,\Di)
+  =(p+\Z\Sigma)\cap\bigcap_{w\in W_{\Di}}
+       w\bigl(p+\R\Ht-\R_{\ge0}(\Sigma\setminus\Ht)\bigr),
+\end{equation}
+where \(W_{\Di}\) is generated by the reflections in \(\Di\).
+The base can be finite or affine. For a finite base \(\Pi\)
+we abbreviate \(\sh_\Pi(p;\Ht,\Di)\) to \(X(p;\Ht,\Di)\) when
+\(\Pi\) is understood. All reflections on finite weights here
+are in mode zero.
+
+\begin{lem}[Dominant descent]\label{l:descent}
+Suppose the roots in \(\Di\) give integrable pairs and \(y\)
+is dominant on \(\Di\). Start at a supported point
+\(x=y+\sum_{\beta\in\Di}d_\beta\beta\), with \(d_\beta\in\NN\).
+If \(\R\Di\) is positive definite, one can reach \(y\) by lowering
+one simple root at a time, using exactly \(d_\beta\) steps of
+each kind. The projected version uses a subset of the finite
+horizontal base with integrable mode-zero pairs. For a full
+affine base the assertion holds at strictly positive oriented level.
+\end{lem}
+\begin{proof}
+For the current remainder \(a=x-y\ne0\),
+\begin{equation}\label{e:descend}
+ \sum_{\beta\in\Di}d_\beta\,\frac{(\beta,\beta)}2\,x(h_\beta)
+     =(x,a)=(y,a)+(a,a)>0 .
+\end{equation}
+In the affine case a nonzero isotropic remainder is a positive
+multiple of \(\de\), so \((y,a)>0\) in that case. Choose
+\(\beta\) with \(d_\beta>0\) and \(x(h_\beta)>0\).
+By \eqref{e:lower} we can subtract \(\beta\) and decrease that
+coefficient by one. For the projected assertion do this at a
+mode-zero lift. Iteration proves the lemma. Each step also lies
+on the segment from the current point to its reflection.
+\end{proof}
+
+In particular, for \(\Di\) of finite type, a \(W_{\Di}\)-invariant
+support satisfying
+\begin{equation}\label{e:sandwich}
+  p+\Z\Ht-\NN\Ot\ \subseteq\ X\
+   \subseteq\ p+\Z\Ht-\NN(\Sigma\setminus\Ht)
+\end{equation}
+equals \(\sh_\Sigma(p;\Ht,\Di)\) if the pairs of \(\Di\) are
+integrable. Indeed a point of \eqref{e:shape} has a
+\(\Di\)-dominant translate \(y\) still in that intersection.
+The simple basis gives, with integral coefficients,
+\begin{equation}\label{e:coordinates}
+ y=p+z-\sum_{i\in\Sigma\setminus\Ht}n_i\alpha_i,\qquad
+ z\in\Z\Ht,\qquad n_i\in\NN .
+\end{equation}
+Start from \(x=p+z-\sum_{i\in\Ot}n_i\alpha_i\) and apply
+Lemma~\ref{l:descent}. The reverse inclusion follows from the
+upper bound and Weyl invariance.
+
+\subsection*{The cone and its lineality}
+We use the following two settings.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Hypothesis & \(X\) & Lattice \(Q'\) & Steps \(B\) & Base \(\Sigma\)\\
+\midrule
+\(\bs\ne\bLa\) & \(\bs\) & \(Q_0\) & \(J\) & finite\\
+\(\bs=\bLa,\ S\ne\Lambda,\ I\ne\varnothing\)
+& \(S\) & \(Q\) & \(I\) & affine\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the affine row orient \(\de\) as in Section~\ref{sec:full}.
+In either row let \(K=\cone B\), \(L=K\cap(-K)\) and \(P=K^\circ\).
+We know that \(X+\NN B=X\), that \(K\) is a proper rational
+polyhedral cone and that every \(f\in P\) attains a maximum on
+\(X\). These facts follow from Propositions~\ref{p:finite}
+and~\ref{p:neutral} in the projected row and from
+Proposition~\ref{p:polar} in the affine row.
+
+\begin{lem}\label{l:partition}
+There is a choice of base and partition with \(\Ht\perp\Di\)
+and \(L=\R\Ht\) such that \(\Z\Ht\) acts by periods,
+\(\Di\) is of finite type and consists of integrable roots,
+and each \(-\alpha\), \(\alpha\in\Ot\), is injective.
+In the projected case these operator assertions hold for
+all allowed lifts. Any form zero on \(\Ht\) and positive on
+the remaining simple roots lies in \(P\).
+\end{lem}
+\begin{proof}
+
+In the projected row take the finite group induced on \(E_0\)
+by the reflections of all integrable real roots. Each generator
+acts on projected weights by an affine map with that linear part,
+by \eqref{e:coroot}. It preserves \(\bs\), hence its linear part
+preserves \(J\). In the affine row take the group generated on
+\(E\) by these reflections. This group is finite as well.
+It fixes \(\de\) and permutes the finitely many top injective
+roots from Proposition~\ref{p:polar}, since it maps each mode
+string to a mode string preserving differences of modes.
+The top roots and \(\de\) span \(E\).
+
+Average a relative interior point of \(P\) over this finite group.
+The result \(f\) is still in \(\relint P\), is invariant and vanishes
+on every integrable root in the relevant coordinates. It may be zero
+when \(B=\varnothing\) in the projected row. In the affine row it has
+\(f(\de)>0\). We have
+\begin{equation}\label{e:face}
+                    K\cap\ker f=L .
+\end{equation}
+Indeed if \(x\in K\) and \(f(x)=0\), then for any \(g\in P\),
+\(f-\epsilon g\in P\) for sufficiently small \(\epsilon>0\).
+Hence \(g(x)=0\) for all \(g\in P\), which gives \(-x\in K\)
+by closedness. Also, \emph{every strictly negative real root is
+injective}. Its opposite is excluded from \(I\) by positivity,
+and an integrable pair would force value zero. In the projected
+row this applies to each allowed lift of a strictly negative gradient.
+
+Choose \(\Sigma\) with \(f\ge0\) on its simple roots. For the
+finite row take a closed chamber containing \(f\). For the
+affine row take an alcove whose closure contains
+\(f/f(\de)\), using \cite[Propositions~5.8 and~6.6]{Kac}.
+Partition the base as
+\[
+ \Ht=\Sigma\cap L,\quad
+ \Di=(\Sigma\cap\ker f)\setminus\Ht,\quad
+ \Ot=\{\alpha\in\Sigma:f(\alpha)>0\}.
+\]
+A root of \(\Di\) has neither sign in \(B\), by \eqref{e:face},
+so is integrable (at every lift in the projected row).
+Its reflection preserves \(K\) and \(L\), and the root is not in \(L\).
+Thus it is orthogonal to \(L\), by the reflection formula.
+The zero nodes have finite type, since they are a proper subset
+of an affine base in the affine row. In particular \(W_{\Di}\)
+is finite. Equation~\eqref{e:face} shows that \(L\) is spanned by
+\(B\cap\ker f\). Each such step is supported on the zero nodes,
+by the sign of its simple coefficients. The \(\Di\)-component is
+zero by orthogonality and positive definiteness on \(\R\Di\).
+This proves \(L=\R\Ht\).
+
+\emph{Free and downward moves.}
+The monoid generated by \(B\cap L\) is a group spanning \(L\),
+by \eqref{e:face} and Lemma~\ref{l:lattice}. It acts by periods of
+\(X\). For each \(\alpha\in\Ht\) some positive multiple belongs
+to this group. If \(\alpha\) itself does not belong, both signs
+are outside \(B\). Translate by a sufficiently large multiple,
+use one integrable string step and translate back, as in
+Proposition~\ref{p:neutral}, and repeat for the other sign.
+Thus \(X+\Z\Ht=X\). For \(\alpha\in\Ot\), the strict sign rule
+above gives \(X-\alpha\subseteq X\).
+
+Every member of \(B\) either belongs to \(L\) or is a negative
+root in the chosen base, since it has nonpositive \(f\)-value.
+This gives the assertion about forms.
+\end{proof}
+
+\section{Components sharing a degree derivation}\label{sec:induced}
+
+\subsection*{The diagram and the allowed modes}
+Let \(\Pi\) be a finite simple system for the horizontal algebra
+\(\ba\). Lift the base to a \(\sigma\)-stable simple system of
+\(\widetilde\ba\). Let \(O_i\) be the orbit of parent nodes above
+\(i\in\Pi\). A node is \emph{moved} if \(|O_i|>1\), and
+\emph{fixed} otherwise. We record two different integers for
+each node. Its mode spacing \(m_i\) is the positive generator of
+\(M_{\alpha_i}\). The integer \(b_i\) is the factor in the coroot
+restriction formula \cite[\S8.3, pp.~127--131]{Kac}
+\begin{equation}\label{e:folding}
+ \widetilde\alpha_j|_{\h_0}=\alpha_i\quad(j\in O_i),\qquad
+ h_i=b_i\sum_{j\in O_i}\widetilde h_j.
+\end{equation}
+In particular \(m_i\) refers to the simple root itself, including
+when a doubled gradient occurs.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Node & \(|O_i|\) & \(m_i\) & \(b_i\)\\
+\midrule
+Untwisted & 1 & 1 & 1\\
+Fixed in a reduced twist & 1 & \(r\) & 1\\
+Moved, mutually orthogonal lifts & \(r\) & 1 & 1\\
+Short end of \(A_{2l}^{(2)}\) & 2 & 1 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For an orbit of mutually orthogonal nodes the sum of the coroots
+pairs to two with the restricted root. The adjacent pair gives one
+and accounts for \(b_i=2\). The folded simple reflection lifts
+to the product of the corresponding commuting reflections, or to
+the longest element for the adjacent pair. This justifies the choice
+of any finite base. In a reduced twist the moved nodes are short.
+Every node in \(A_{2l}^{(2)}\) is moved.
+
+\subsection*{Neutral Levis}
+For \(H\subseteq\Pi\), let \(L(H)\) consist of \(\h\), all
+imaginary root spaces and all real spaces whose gradient belongs
+to \(\Z H\). Its root lattice is \(Q_H=\Z H\oplus\Z\delta\).
+This includes \(L(\Pi)=\g\). If \(H\ne\varnothing\), let
+\(H_j\) run over its connected components and set
+\[
+        e_j=\gcd_{i\in H_j}m_i,\qquad
+        Q_j=\Z H_j\oplus\Z e_j\delta .
+\]
+In particular \(e_j=1\) or \(r\). We call \(e_j\delta\) the
+component null root. The roots of that component lie in
+\(Q_j\) with their ambient coroots.
+
+To see this, lift \(H\) to the parent diagram. A positive parent
+root restricts into \(\Z H\) precisely when all nodes of its
+support lie over \(H\), since the simple coefficients have one
+sign. The simple summands of the lifted Levi occur in
+\(\sigma\)-orbits. A summand fixed pointwise on its diagram
+contributes an untwisted algebra with modes in \(r\Z\). An orbit
+of \(r>1\) summands gives a copy of one of them in every mode
+by taking Fourier combinations in the orbit. Its bracket is the
+untwisted current bracket in unit steps, with central term from
+the restricted form. A single summand with nontrivial diagram
+action gives the corresponding diagram twist in unit steps.
+The remaining imaginary currents are Fourier components of the
+orthogonal Cartan complement. They commute with all component
+currents. These are statements about subalgebras with a common
+\(c\) and \(d\). We do not take a tensor product decomposition of
+their modules.
+
+\begin{lem}[Imaginary Levi]\label{l:imag}
+For a simple weight module over \(L(\varnothing)\) the degree set
+at nonzero level is all of \(\tau+\Z\) or an integer ray including
+its endpoint. At level zero it is \(t_0+t\Z\), with \(t\ge0\)
+an integer, and each occupied weight space is one-dimensional.
+\end{lem}
+\begin{proof}
+At nonzero level choose opposite modes of degrees \(1,-1\)
+with nonzero scalar commutator. Each is ad-locally nilpotent
+on the imaginary Levi. If neither were injective both would be
+locally nilpotent. Starting with a nonzero vector killed by the
+first and commuting it through the least vanishing power of
+the second contradicts the scalar commutator. A nonempty
+proper subset of \(\tau+\Z\) closed under a unit step is a ray.
+
+At level zero the modes commute. Each homogeneous mode has invariant
+kernel and image, since the derivation brackets it to a scalar
+multiple of itself. It is thus zero or bijective. Therefore
+the support is \(\xi+t\Z\delta\), where \(t\ge0\) generates the
+subgroup of active degrees. Both inclusions follow from cyclicity
+and invertibility. A degree-zero product of modes is a module
+endomorphism and hence scalar by the countable-dimensional Schur
+lemma over \(\C\).\footnote{For an endomorphism \(A\) of a simple
+module, if every \(A-z\) is invertible, the vectors
+\((A-z)^{-1}u\) for \(z\in\C\) and fixed \(u\ne0\) are linearly
+independent. Clearing denominators in a finite relation would give
+a nonzero polynomial in \(A\) killing \(u\), impossible by
+factorization. A cyclic module here has countable dimension.}
+PBW on a nonzero weight vector now gives a one-dimensional space
+at its weight and thus at every occupied weight.
+
+\end{proof}
+
+For the graded Heisenberg description at level zero compare
+\cite[Proposition~4.6 and Remark~4.7]{Fut}.
+
+\subsection*{A common orientation}
+For the next proposition take \(H\ne\varnothing\), and let
+\(T\) be a simple \(L(H)\)-weight module with full projection,
+that is, \(\pi\Supp T=\pi\xi+\Z H\) for some \(\xi\in\Supp T\).
+We need a statement uniform in the number of components.
+
+\begin{prop}\label{p:joint-tail}
+One of the following holds.
+\begin{enumerate}
+\item \(\Supp T=\xi+Q_H\).
+\item \(r>1,\ k=0\), all nodes of \(H\) are fixed, and
+\(\Supp T=\xi+\Z H+r\Z\delta\). All modes outside \(r\Z\)
+act by zero.
+\item For a common choice \(\de=\pm\delta\) every fibre is
+bounded above in oriented degree. There is a form \(h\) on
+\(\R Q_H\) with \(h(\de)=1\) attaining a maximum on the support.
+\end{enumerate}
+In the last case each component either is integrable with
+\((\xi,\de)>0\), or has nonempty injective set and a proper
+injective cone whose nonzero polars are strictly positive on
+\(\de\).
+\end{prop}
+\begin{proof}
+Assume the first alternative fails. Choose a missing weight
+in \(\xi+Q_H\). Fix the other finite coordinates at those
+of this weight, and within component \(j\) fix its degree
+residue modulo \(e_j\). If that slice
+has full finite projection, the arguments of
+Section~\ref{sec:full} apply in units of \(e_j\delta\).
+Here the operator dichotomy holds on the whole of \(T\).
+Injective shifts and integrable reflections in the component
+preserve the slice. The reflection of a weight changes it by
+an integral multiple of the component root. Thus the two
+contradictions from a full cone or a neutral polar in
+Lemmas~\ref{l:spanning} and~\ref{l:sign} would fill the missing
+point of that very slice. In the integrable case the level-zero
+argument in Lemma~\ref{l:path} would do the same.
+
+It follows for such a component that there is a sign in which
+every prescribed finite displacement can be made with every
+sufficiently large degree decrease in units of \(e_j\).
+This holds from \emph{every} supported starting point. For a
+component with injective roots use Lemma~\ref{l:tails}, and for
+an integrable one use Lemma~\ref{l:path}. The thresholds depend
+on the finite coordinates and the level, independently of the
+starting degree.
+
+We check the residue assumption. If some \(e_j=1\), the slice
+for that component already has full projection. Apply its
+conclusion to the zero displacement. Among \(r\) consecutive
+sufficiently large decreases we may choose any prescribed
+residue, with a bound independent of the starting degree at
+a fixed finite part. Thus every fibre meets every residue.
+This deals also with \(r=1\).
+
+Otherwise \(r>1\) and every \(e_j=r\). Modes of degree not
+divisible by \(r\) are complementary imaginary currents.
+At nonzero level a pair of degrees \(1,-1\) gives an injective
+unit step by the proof of Lemma~\ref{l:imag}. At level zero any
+such mode with nonzero action is bijective. Its degree generates
+\(\Z/r\Z\), since \(r\) is prime. Either possibility again permits
+a bounded adjustment to any residue. In the remaining case
+all these modes act by zero, and cyclicity leaves just one
+residue. If the support fills that smaller coset we are in
+case~(2). Otherwise choose the missing weight \emph{in the
+occupied residue} and use only that residue throughout.
+
+Now every component slice at the missing weight has full finite
+projection. Two opposite orientations would give every degree
+over each finite point in the retained lattice. Indeed, the
+differences of two sufficiently large multiples of \(e_i,e_j\)
+fill every multiple of \(\gcd(e_i,e_j)\), and every required
+starting residue is available. This contradicts the missing
+weight. Fix the common orientation \(\de\).
+
+If some fibre were unbounded above, move from it to the finite
+coordinates of the missing weight, choosing fixed, sufficiently
+large decreases in all but the last component. First adjust the
+starting residue to account for these decreases and the step
+of the last component. This costs a bounded amount, or is
+unnecessary in the single-residue case. The last component can
+then supply exactly the remaining decrease. This is again a
+contradiction.
+
+On each nonintegrable component choose a polar with
+\(h_j(e_j\de)=e_j\). On each integrable component take the
+oriented degree, zero on its finite lattice. The forms agree
+on the common null direction and give a form \(h\). All positive
+real roots for \(h\) act locally nilpotently, so
+Lemma~\ref{l:orbit} gives a maximum.
+\end{proof}
+
+\section{The top for a bounded degree direction}\label{sec:joint}
+
+Suppose \(H\ne\varnothing\), \(T\) is simple over \(L(H)\)
+and \(Y=\Supp T\) projects onto a full coset of \(\Z H\).
+Fix the level and the degree coset \(\tau+\Z\).
+
+\subsection*{Data for a common upper bound}
+Write \(H=\bigsqcup_j H_j\) for the connected components.
+Use the lattices \(Q_j=\Z H_j\oplus\Z e_j\delta\) from
+Section~\ref{sec:induced}. Choose a weight \(\xi\) at the given
+level and degree coset, and one orientation \(\de=\pm\delta\).
+For component \(j\), take a base \(\Sigma_j\) of its actual
+affine root system, with \(e_j\de\) positive. Choose
+\(\Sigma_j=U_j\sqcup D_j\sqcup A_j\) in either of the following
+ways.
+\begin{enumerate}
+\item \(D_j=\Sigma_j\), \((\xi,\de)>0\) and
+\(\xi(h_i)\in\NN\) for every \(i\in D_j\).
+\item \(A_j\ne\varnothing,\ U_j\perp D_j\), and the labels satisfy
+\begin{equation}\label{e:avoid}
+ \xi(h_i)\in\NN\quad(i\in D_j),\qquad
+ \xi(h_i)\notin\NN\quad(i\in A_j,\ i\perp U_j).
+\end{equation}
+\end{enumerate}
+The symbols \(U_j,D_j,A_j\) refer to an \emph{affine} base in
+a component, and \(\Ht,\Di,\Ot\) to the \emph{finite} base
+when specifying the outer face. All label tests here use
+the ambient coroots, even for a short-root component. In particular
+there is no extra parity requirement on \(D_j\).
+Put
+\[
+ K_j=\Z U_j-\NN(\Sigma_j\setminus U_j),\qquad
+ W_j=W_{D_j},\qquad W=\prod_jW_j,\qquad
+ K_{\rm im}=
+ \begin{cases}
+ -\NN\de,& k\ne0,\\
+ \{0\},& k=0 .
+ \end{cases}
+\]
+The sum of the \(K_j\) is taken in \(Q_H\), identifying all the
+null directions. Each \(K_j\) already contains \(-e_j\de\).
+The term \(K_{\rm im}\) can change the sum only if all \(e_j>1\).
+
+\begin{thm}[Full projection in a neutral Levi]\label{t:joint}
+Suppose \(\pi Y\) is a full coset of \(\Z H\). Then \(Y\)
+has one of the following forms, with \(\xi\in Y\).
+\begin{enumerate}
+\item The full coset \(\xi+Q_H\).
+\item If \(k=0\), \(r>1\) and all nodes of \(H\) are fixed,
+the set \(\xi+\Z H+r\Z\delta\) is an additional form.
+\item The sets defined by the preceding data and the formula
+\begin{equation}\label{e:joint}
+ Y=\bigcap_{w\in W} w\left(\xi+\sum_jK_j+K_{\rm im}\right).
+\end{equation}
+Each fibre in this case is a downward ray in oriented degree.
+Its step is one, except at level zero when \(r>1\) and every
+node of \(H\) is fixed. Then the step is \(r\) and all the
+fibres lie in one common residue class.
+\end{enumerate}
+
+In case (3) take the form \(g\) on \(\R Q_H\) with \(g(\de)=1\)
+which vanishes on \(U_j\) and is constant positive on
+\(\Sigma_j\setminus U_j\) for each \(j\).
+Its maximizing support is \(\xi+\sum_j\Z U_j\).
+Conversely the unique simple quotient induced from any
+simple module of this finite-dimensional reductive Levi
+with that full coset has precisely the stated support.
+\end{thm}
+\begin{proof}
+The first two alternatives need no construction here. In the
+remaining case we derive the parameters and prove the converse.
+
+Proposition~\ref{p:joint-tail} gives a
+common orientation with all fibres bounded above. In a component
+with every real root integrable, the oriented level is strictly
+positive and we take \(D_j=\Sigma_j\).
+For a component with injective roots use its polar in units of
+\(e_j\de\). The proof of Lemma~\ref{l:partition} in the affine
+row gives a base and subsets \(U_j,D_j,A_j\). Indeed, the proof
+of that lemma uses only the cone, invariant reflections, strings
+and injective translations on \(T\). It requires no simplicity
+on the component. The component cone is rational polyhedral by
+the argument with top modes in Proposition~\ref{p:polar}.
+We obtain periods \(\Z U_j\), integrable pairs at \(D_j\) and
+injective lowerings at \(A_j\), with \(U_j\perp D_j\). The
+exterior set \(A_j\) is nonempty because the polar is nonzero
+on \(e_j\de\).
+
+Take \(g_j\) zero on \(U_j\), constant positive on
+\(\Sigma_j\setminus U_j\), with \(g_j(e_j\de)=e_j\).
+These forms agree on the common imaginary direction. They give
+one form \(g\) on \(\R Q_H\), with \(g(\de)=1\).
+In each component every \(g\)-positive real root acts locally
+nilpotently. Lemma~\ref{l:orbit} gives a maximizing weight
+\(\xi\). Integrability forces dominant integral labels on \(D_j\).
+For \(i\in A_j\) orthogonal to \(U_j\), a nonnegative integral
+label would contradict injectivity by Lemma~\ref{l:singular}.
+In applying that lemma, the other components commute with
+the simple triple, as do the remaining orthogonal Cartan currents.
+This proves \eqref{e:avoid}.
+
+\emph{The imaginary steps.}
+At level zero every nonzero mode of the complementary Cartan
+acts by zero. Its kernel and image are invariant, and a
+bijection would contradict boundedness in a fibre.
+At nonzero level we need only treat the case where no component
+supplies \(-\de\) already in \(K_j\). In that case all \(e_j=r>1\).
+Choose opposite complementary modes \(Y_+,X_-\) in degrees
+\(\de,-\de\) with nonzero scalar commutator. The fibre bound
+makes \(Y_+\) locally nilpotent. If \(X_-v=0\) for \(v\ne0\),
+commuting \(X_-\) through the least vanishing power of \(Y_+\)
+gives a contradiction. Thus \(X_-\) is injective and supplies
+the extra unit step. These arguments apply whenever \(g\) has
+a maximum, since that alone bounds every fibre.
+
+\emph{Equality in \eqref{e:joint}.}
+PBW at \(\xi\) gives the bound for \(w=1\), including all
+imaginary degrees by the preceding argument. Weyl invariance
+gives every translate. Conversely, take a point of the intersection
+and move it to a point \(y\) dominant on all \(D_j\). For a
+full affine \(W_j\) this uses the strictly positive oriented
+level. Distinct component reflections commute and leave the
+other component coroot labels unchanged. Use any integral expression
+\[
+ \begin{gathered}
+ y=x-a,\qquad x=\xi+u+\sum_j z_j-\sum_j a_j,\\
+ u\in K_{\rm im},\quad z_j\in\Z U_j,\quad
+ a_j\in\NN A_j,\quad a\in\sum_j\NN D_j .
+ \end{gathered}
+\]
+If some \(e_j=1\), absorb \(u\) into that \(K_j\) before
+choosing the expression. Otherwise use the injective extra
+step when needed. Start with \(\xi+\sum_j z_j\), apply this
+degree shift and then the exterior lowerings to reach \(x\).
+For a nonzero remainder \(a\), inequality \eqref{e:descend}
+holds. Indeed, if \((a,a)=0\) then the finite projection in
+each component is zero, by orthogonality. A nonzero contribution
+with zero projection needs \(D_j=\Sigma_j\), since the marks
+of \(e_j\de\) are all positive. Thus \(a\) is a positive
+multiple of \(\de\) at strictly positive oriented level.
+Lowering the remaining simple roots as in
+Lemma~\ref{l:descent} reaches \(y\). Undo the Weyl move.
+
+\emph{Realization of the bounded sets.}
+Given the data, take in \(L(H)\) the parabolic defined by
+\(g\) above. Its Levi has finite root system with base
+\(\bigcup_j U_j\). Distinct components are independent on
+the span of the zero roots since a nonzero multiple of \(\delta\)
+is not in the kernel. The identity inequality in \eqref{e:joint}
+shows that the maximizing set is contained in
+\(\xi+\sum_j\Z U_j\), and its reverse inclusion follows from
+the periods in the necessity proof. Equivalently this reverse
+inclusion holds for the intersection itself because \(W\)
+fixes \(\sum_j\Z U_j\) pointwise and
+\(\xi-w\xi\in\sum_j\NN D_j\) by dominance. For the converse take
+the prescribed simple module of that full support. Its
+central scalars are fixed by \(\xi\). For empty base take
+the Cartan weight alone. Form the
+simple quotient of induction. The top survives, so \(g\) is
+bounded above by PBW even before we determine which imaginary
+modes act. Hence the imaginary-step argument applies.
+
+For \(i\in D_j\), Lemma~\ref{l:singular} gives integrability.
+For \(i\in A_j\) there is a top weight with label outside
+\(\NN\). This follows from \eqref{e:avoid} if \(i\perp U_j\),
+and otherwise by variation in \(\Z U_j\). The lowering is
+therefore injective. The equality argument just given applies
+using only the free translations on the initial top.
+
+The constructed support has full projection. In each component
+with \(D_j=\Sigma_j\), all real pairs are integrable by Weyl
+conjugacy from the simple pairs. Apply Lemma~\ref{l:path} in
+the component unit to reach arbitrary finite displacements
+there. For every remaining component choose
+a prescribed \(q_j\in\Z H_j\). The group \(W_j\) is finite and
+\[
+ w_j^{-1}(\xi+q_j-M_j e_j\de)-\xi\in K_j
+       \qquad(w_j\in W_j,\ M_j\gg0)
+\]
+because the differences are integral and all marks are positive.
+Add these displacements with their degree decreases to the
+point obtained in the full affine components. Each reflection
+fixes the other component lattices pointwise, so the resulting
+point satisfies every joint bound. Finally the common \(g\)-bound
+and closure under the available downward step give the asserted
+rays. In the exceptional case all the lattice differences in
+\eqref{e:joint} are confined to one residue.
+\end{proof}
+
+\subsection*{Two oscillators and full projection}
+We give a local version of the Heisenberg obstruction of
+\cite[p.~311]{BL}. It will also be useful on a single fibre.
+
+\begin{lem}\label{l:osc}
+At nonzero level fix a finite part, a degree class modulo a
+positive multiple \(L\) of \(r\), and a half-line of degrees.
+If there are infinitely many occupied degrees in this class on
+the half-line, their multiplicities admit no finite upper bound.
+The assertion holds also in any \(L(H)\).
+\end{lem}
+\begin{proof}
+Use a horizontal Cartan element of nonzero norm in modes
+\(\pm L,\pm2L\). After rescaling we have two commuting pairs
+\(x_i,y_i\) of degrees \(iL,-iL\), with \([y_i,x_i]=1\).
+Suppose the bound is \(b\). Choose an occupied degree at distance
+greater than \(2bL\) from the endpoint, and in its finite weight
+space a joint eigenvector for \(N_i=x_i y_i\).
+For each pair one of \(x_i,y_i\) has all powers nonzero on this
+vector, since
+\[
+ y_i^a x_i^a=\prod_{j=1}^a(N_i+j),\qquad
+ x_i^a y_i^a=\prod_{j=0}^{a-1}(N_i-j).
+\]
+The products in the two chosen directions are nonzero by the
+same identities, and different exponent pairs give independent
+joint eigenvectors. For equal signs use exponents
+\((2b-2j,j)\), \(0\le j\le b\), and for opposite signs use
+\((2j,j)\). In either case \(b+1\) vectors have the same weight
+in the specified half-line.
+\end{proof}
+
+\begin{prop}\label{p:finite-top}
+Let \(T\) be a simple weight module for \(L(H)\) with full
+projection onto its coset of \(\Z H\), allowing \(H=\varnothing\).
+If one occupied weight space is finite dimensional, all are.
+When the fibres are unbounded in both directions, the common
+level must then be zero and all multiplicities are equal.
+\end{prop}
+\begin{proof}
+For \(H=\varnothing\) use Lemma~\ref{l:imag}. At nonzero level
+a ray has a one-dimensional endpoint by simplicity and PBW,
+and each degree below it in the chosen orientation involves
+only finitely many imaginary partitions. For a full line one
+of the unit steps is injective. A finite multiplicity would
+bound a whole half-line, contrary to Lemma~\ref{l:osc}.
+Compare \cite[Proposition~4.3 and Remark~4.7]{Fut}.
+
+Let \(H\ne\varnothing\). In cases (1) and (2) of
+Theorem~\ref{t:joint}, each real root in \(L(H)\) translates
+the support in both directions. By Lemma~\ref{l:onefinite}
+both operators are injective. Dimensions are therefore constant
+along \(\Z H+r\Z\delta\). Lemma~\ref{l:osc} forces \(k=0\).
+If some node is moved, or \(r=1\), real shifts also generate
+\(\Z\delta\). If all nodes are fixed and more than one residue
+occurs, some complementary Cartan current of degree prime to
+\(r\) acts nontrivially by cyclicity. It is bijective by
+invariance of its kernel and image. This gives the remaining
+degree shifts.
+
+In case (3) take the actual maximizing part for the form \(g\)
+of the necessity proof of Theorem~\ref{t:joint}. Its support is
+\(\xi+\sum_j\Z U_j\) by the free shifts and the PBW bound.
+Every occupied weight space receives an injection from some
+space in this part. Indeed use the construction of the reverse
+inclusion in \eqref{e:joint}. Start at the specified free translate,
+apply the extra imaginary step if needed, then the exterior
+lowerings, the positive-label steps of Lemma~\ref{l:descent}
+and the final Weyl isomorphism. Each step is injective on the
+source space by \eqref{e:lower} and its proof.
+Thus the simple maximal part has a finite multiplicity. It is a
+full-coset module for a finite-dimensional reductive algebra,
+so Lemma~\ref{l:onefinite} makes all its multiplicities equal
+and finite. For any given drop in \(g\), only finitely many
+negative PBW monomials are possible. Indeed the positive values
+on roots have a positive minimum and each bounded positive
+interval contains only finitely many roots, since \(g(\de)=1\).
+This proves finiteness at every weight.
+\end{proof}
+
+For the full-coset case compare the bounded multiplicity
+obstruction in \cite{BL} and, in type \(A\), the earlier
+category with invertible root translations in
+\cite[Remark~2, p.~655]{Spi}. For nonzero level in type \(A\)
+compare \cite[Propositions~3.1 and~3.3(ii)]{ESI}. Proposition~3.3
+there mentions one finite weight space. Its proof invokes
+Lemma~3.2 there, stated for finite-dimensional weight spaces
+throughout. Our argument uses just one finite multiplicity.
+
+\section{The horizontal presentation and finite top}\label{sec:outer}
+
+We first give conditions on horizontal data and on a proposed
+simple \(L(H)\)-module \(T\). They are conditions on the
+parameter, not an instruction to guess a parabolic separately
+for each \(V\).
+
+\begin{thm}\label{t:outer}
+If \(\bs=\bLa\) take \(H=\Pi,\ D=O=\varnothing\),
+\(p\in\bs\), \(F=\bs\), \(Y=S\), \(T=V\). Otherwise there is a horizontal
+simple system \(\Pi=H\sqcup D\sqcup O\), \(H\perp D\), and
+\(p\in\bs\) dominant integral on \(D\), such that
+\begin{equation}\label{e:exact}
+              \bs=\sh_\Pi(p;H,D), \qquad
+              F=p+\Z H,\qquad Y=S\cap\pi^{-1}(F).
+\end{equation}
+If \(k\ne0\) then \(D=\varnothing\).
+The neutral form \(g\) equal to zero on \(H\) and one on
+the other simple roots has maximal set \(F\) on \(\bs\).
+Let \(T\) be the sum of the weight spaces over \(F\).
+With \(y\) the \(D\)-dominant translate of \(q\in\bs\), write
+\[
+            y=p+z-\sum_{i\notin H}n_i\alpha_i,\qquad
+                  z\in\Z H,\quad n_i\in\NN.
+\]
+Then
+\begin{equation}\label{e:degrees}
+ D_S(q)=D_Y(p+z)+g_q\Z,\qquad
+ g_q=\gcd\{m_i:n_i>0\},\qquad \gcd\varnothing=0 .
+\end{equation}
+For any fixed data as in \eqref{e:exact}, both signs at all
+simple lifts of \(D\) are integrable and the negative simple
+lifts of \(O\) are injective. Conversely these operator
+conditions in the simple quotient induced from a simple top
+projecting onto \(F\) suffice for \eqref{e:exact}
+and \eqref{e:degrees}. If \(\Sf\ne\varnothing\), every
+weight space of the top is finite dimensional.
+\end{thm}
+\begin{proof}
+For a full projection the assertion on dimensions is
+Proposition~\ref{p:finite-top}, and the remaining assertions
+are immediate. For a proper projection use the projected
+case of Lemma~\ref{l:partition}.
+The form \(g\) is nonzero by properness of the cone and has
+a maximizer \(p\) by Proposition~\ref{p:finite}.
+The top over a maximizer has nonnegative labels on \(D\),
+since otherwise an integrable reflection would raise it.
+PBW gives the upper inclusion in \eqref{e:sandwich}.
+The periods and exterior injections give the lower inclusion.
+Weyl invariance and Lemma~\ref{l:descent} give the projection
+and its maximal set. A simple top with these same moves gives
+the very same two inclusions.
+
+For any fixed presentation with \eqref{e:exact}, the identity
+and reflected inequalities bound both directions from \(p\)
+on the simple lines at \(D\). Thus no lift in either sign
+can act injectively. At \(i\in O\), on the other hand, all
+\(p-n\alpha_i\) occur for \(n\ge0\), since \(w\alpha_i\)
+is positive for \(w\in W_D\) and \(p-wp\in\NN D\).
+A positive lift \(\gamma\) kills the top. If its opposite
+were locally nilpotent, reflection would give
+\(p+(n-\xi(h_\gamma))\alpha_i\) for every \(n\ge0\), where
+\(\xi\) is any lift of \(p\) at the specified level. This
+contradicts the identity bound. Finally, for
+\(\alpha\in D\), integrable reflections
+\(s_\alpha s_{\alpha+e\delta}\) at any allowed \(e>0\)
+translate the projection by \(2ek\alpha/(\alpha,\alpha)\).
+The \(g\)-bound forces \(k=0\).
+
+To reach \(y\), start at any degree above \(p+z\), apply
+the exterior lowerings in arbitrary order, and then perform
+the positive-label descent on \(D\). Every step is injective
+on the source space in every allowed mode. For the integrable
+steps this uses \(k=0\). Give the required degree difference
+to one step of smallest spacing and use zero modes elsewhere.
+This suffices because all spacings are \(1\) or \(r\).
+Mode-zero Weyl moves preserve the degree. This proves the
+lower inclusion, with equality if no step was taken.
+
+For the reverse inclusion only \(g_q=r>1\) needs attention,
+and then only if the fibre over \(p+z\) misses a residue.
+By Lemma~\ref{l:imag} and Theorem~\ref{t:joint}, all of \(H\)
+is then fixed or empty and the entire top lies in one residue.
+Indeed a two-sided progression misses a residue only when
+its period is divisible by the prime \(r\). A singleton has
+the same property of lying in one residue. All negative
+PBW factors for the neutral cut reaching \(y\) must involve
+only fixed nodes. The coefficients outside \(H\) add without
+cancellation, and all steps used were fixed. Such factors
+have degrees divisible by \(r\). This proves \eqref{e:degrees}.
+
+Every occupied weight therefore receives an injection from a
+top space, even starting in any top degree compatible with
+\eqref{e:degrees}. Hence \(\Sf\ne\varnothing\) gives a finite
+nonzero top space. Apply Proposition~\ref{p:finite-top}.
+\end{proof}
+
+For a proposed \(S\) we may use one presentation
+\eqref{e:exact}--\eqref{e:degrees} for all modules on \(S\).
+For example, order the finitely many choices of base and partition,
+and order \(p\) by a Euclidean norm and then lexicographically.
+The projection lies in a translate of a lattice. This order
+has a least element on each nonempty candidate set.
+For a second, affine presentation use a fixed enumeration
+of bases and the same convention on its possible endpoint
+weights. These choices are made on the support before comparing
+two modules. Alternatively construct the support from the
+parameters and retain only the chosen presentations. Different
+presentations do not give extra labels for the same module.
+
+By Proposition~\ref{p:quotient}, an isomorphism on this fixed
+top is necessary and sufficient for isomorphism of the simple
+quotients. In particular a period of \(S\) is a period of \(Y\),
+and the converse follows from \eqref{e:degrees}.
+
+\subsection*{A calculation at the boundary}
+The next lemma determines which simple lowerings can be
+injective when the maximal fibres are bounded. In a twist,
+ordinary horizontal simple generators \(e_i,h_i,f_i\) occur
+in every mode divisible by \(r\). A lift in any other allowed
+mode means a nonzero vector in the corresponding real root space.
+
+\begin{lem}\label{l:boundary}
+Let \(T\) be the nonzero maximal part for \(g\) of a simple
+module \(V\), with \(\pi\Supp T=p+\Z\Ht\).
+Fix \(i\notin\Ht\).
+\begin{enumerate}
+\item If \(k\ne0\) or \(i\) is adjacent to a node of \(\Ht\),
+every lift of \(-\alpha_i\) is injective.
+\item If \(k=0\), \(i\perp\Ht\) and each fibre of \(T\) is
+bounded in one direction, then every lift of \(-\alpha_i\)
+kills \(T\) for \(p_i=0\). For \(p_i\ne0\) every such lift
+is injective on \(V\).
+\end{enumerate}
+\end{lem}
+\begin{proof}
+All lifts of \(\alpha_i\) kill \(T\). One injective opposite
+lift forces all other opposite lifts to be injective, since an
+integrable reflection in the same direction would take it to
+a positive lift. If \(k\ne0\), the coroot values on a fixed
+top weight cannot be nonnegative integers for all modes by
+\eqref{e:coroot}. If \(i\) touches \(\Ht\), variation of top
+weights along a neighbouring root gives the same conclusion
+for any fixed mode. This proves (1).
+
+In (2), all parent nodes of \(O_i\) are orthogonal to the
+lifted \(\Ht\)-diagram. Their Fourier Cartan modes of nonzero
+degree commute with the Levi currents at level zero. Each
+has invariant kernel and image on \(T\). Bijectivity would
+give unbounded degrees in both directions in a fibre.
+Consequently all these modes kill \(T\), and \(h_i(0)\) acts
+on \(T\) by \(p_i\).
+
+Suppose first \(p_i=0\). The positive radical kills \(f_i(0)T\).
+To see this, span the positive parent root spaces by brackets of
+positive simple generators, expand the generators in diagram
+eigencomponents, and retain the required total eigenindex.
+One can assign integer modes with these residues summing to any
+prescribed allowed total mode. This spans each required positive
+current, including those in doubled gradients. In any term with
+a letter outside \(\Ht\), take the rightmost such letter.
+The suffix belongs to the lifted \(\Ht\)-part and commutes
+with \(f_i(0)\). The outside letter kills \(T\), and its bracket
+with \(f_i(0)\) is zero or a Cartan mode from \(O_i\), also
+zero on \(T\). By \eqref{e:pbw}, a primitive vector cannot occur
+below the maximum. Thus \(f_i(0)T=0\). The reflection argument
+gives integrability of every pair in that simple gradient.
+Their coroot values on \(T\) are zero, so their lowerings kill
+\(T\) by the \(\slie_2\)-strings.
+
+Now let \(p_i\ne0\) and suppress the subscript \(i\).
+For \(s\in r\Z\), \(j\ge1\) and \(0\ne v\in T\) one has
+\begin{equation}\label{e:merge}
+ e(r-s)^{j-1}f(s)^j v
+   =(-1)^{j-1}j!(j-1)!\,f\bigl(s+(j-1)r\bigr)v .
+\end{equation}
+Indeed commute \(e(r-s)\) through a product of \(n\) factors
+\(f(s+rb_a)\), \(b_a\in\NN\). Each Cartan term
+\(h(r(1+b_a))\) kills \(v\) upon reaching it. The other terms
+are \(-2\) times a sum over unordered pairs, replacing
+\(b_a,b_b\) by \(1+b_a+b_b\). All final indices coincide and
+the coefficient is \(\prod_{n=2}^j[-2\binom n2]\).
+Apply \(e(-s-(j-1)r)\) to \eqref{e:merge}. The right side
+becomes the displayed coefficient times \(p_i v\ne0\).
+Thus \(f(0)\) is injective by the operator dichotomy.
+The first paragraph applies again.
+\end{proof}
+
+For prescribed \(Y\) with one-sided bounds the outer tests are
+therefore
+\begin{equation}\label{e:outer}
+\begin{aligned}
+ D&=\varnothing &&(k\ne0),\\
+ D&=\{i\notin H:i\perp H,\ p_i=0\} &&(k=0).
+\end{aligned}
+\end{equation}
+These are necessary and sufficient by the preceding lemma
+and Theorem~\ref{t:outer}. If \(H=\varnothing\) and \(k=0\)
+the bounded case consists of exactly one top weight. Take
+all nonzero imaginary modes to act by zero there. At \(k\ne0\)
+the finite-multiplicity case with \(H=\varnothing\) has an
+imaginary ray. The endpoint is a Cartan line and the unique
+highest or lowest quotient for the indicated sign has the
+whole ray by the unit Heisenberg pair. For \(H\ne\varnothing\)
+use Theorem~\ref{t:joint}(3). A full-coset finite Levi top
+has finite multiplicities precisely when its induced simple
+quotient in \(L(H)\) does, by the proof of
+Proposition~\ref{p:finite-top}.
+
+\subsection*{A test on a finite root system}
+For a finite semisimple root system with base \(U\), say that
+the coset through \(\xi\) satisfies the following condition
+\begin{equation}\label{e:AC}
+\begin{gathered}
+ \text{Every component is of type \(A\) or \(C\). On a component
+ of type \(C_l\), \(l\ge2\),}\\[-1pt]
+ \xi(h_{2\varepsilon_i})\notin\tfrac12+\Z
+                  \qquad(1\le i\le l).
+\end{gathered}
+\end{equation}
+Here the long roots of \(C_l\) are \(\pm2\varepsilon_i\).
+We count \(C_1\) as \(A_1\) and use the isomorphism
+\(B_2\simeq C_2\). For a finite Levi in an affine system the
+coroots in \eqref{e:AC} are the actual Levi coroots, including
+their central terms. The empty base satisfies the condition.
+
+\begin{lem}\label{l:AC}
+For a finite-dimensional reductive algebra a full root-lattice
+coset supports a simple module with finite weight spaces
+exactly under \eqref{e:AC}. In that case all multiplicities
+can be one.
+
+\end{lem}
+\begin{proof}
+For necessity on a simple factor, a finite multiplicity in a
+full coset gives bijective root actions and constant multiplicity
+by Lemma~\ref{l:onefinite}. Use Fernando's theorem
+\cite[Theorem~5.2]{Fer} and the
+description of the cuspidal cosets in type \(C\) in
+\cite[Corollaries~1.4--1.5, Proposition~1.6, Theorem~12.2(iii)]{Mat}.
+More precisely, the module occurs in its semisimple irreducible
+coherent extension by \cite[Proposition~4.8]{Mat}. Its coset
+component is the module itself, by equality of degrees.
+To isolate a factor keep the other Cartan weights fixed and
+take a simple quotient of a cyclic submodule for that factor.
+Root bijectivity passes to this quotient. Indeed on each
+submodule the two injections between finite weight spaces in
+opposite directions are isomorphisms.
+
+For sufficiency in type \(A_{l}\), choose exponents
+\(a_i\notin\Z\), \(1\le i\le l+1\), giving the prescribed
+differences on simple coroots. A common scalar shift allows
+this choice. On formal monomials \(x^{a+z}\) with
+\(\sum z_i=0\), \(z_i\in\Z\), use \(x_i\partial_j\).
+For \(C_l\), take \(a_i=\xi(h_{2\varepsilon_i})-1/2\) and
+all \(z\in\Z^l\) of even coordinate sum. Use the quadratic
+oscillator realization spanned by \(x_i x_j\),
+\(\partial_i\partial_j\) and \(x_i\partial_j+\delta_{ij}/2\).
+The Weyl relations identify their span with \(\mathfrak{sp}_{2l}\)
+by its commutator action on the linear generators. In both
+cases every root step has nonzero coefficient and the weight
+spaces are lines. These modules are simple. For related
+degree-one realizations compare \cite[pp.~568, 578]{Mat}.
+Take exterior tensor products over all components, with
+the required central scalars. Simplicity follows from
+the density theorem, since the commutants are scalar.
+\end{proof}
+
+For parameters on a prescribed coset use the irreducible
+semisimple coherent families of \cite[Propositions~4.8 and~5.4,
+Theorems~8.6, 9.3, 10.2 and~12.2]{Mat} whose component at that
+coset is cuspidal. In rank one, with fixed representative \(a\)
+of the labels modulo \(2\Z\), one can instead use
+\[
+ h v_j=(a+2j)v_j,\qquad e v_j=v_{j+1},\qquad
+ f v_j=(b-j(a+j-1))v_{j-1},\qquad j\in\Z .
+\]
+Take exactly those \(b\in\C\) for which no coefficient vanishes.
+Indeed the weight-zero algebra is generated by the Cartan and
+the Casimir, so the weight spaces are lines by cyclicity.
+Normalize the raising operator, and the bracket gives the
+displayed coefficients. For several simple factors the tensor
+factorization follows by the minimal-multiplicity argument
+in the proof of Theorem~\ref{p:shift} below, with horizontal
+algebras in place of loops.
+
+\section{A shift of the least period}\label{sec:shift}
+
+Let \(T\) be a simple \(L(H)\)-module with full projection
+and finite weight spaces. Suppose its support is periodic.
+By Proposition~\ref{p:finite-top} we have \(k=0\).
+By Lemma~\ref{l:imag} and Theorem~\ref{t:joint}, the support is
+\begin{equation}\label{eq:per}
+      Y=\{(q,0,d_0+nt):q\in p+\Z H,\ n\in\Z\},\qquad t>0 ,
+\end{equation}
+with one common residue class. In this formula \(t\) denotes
+the least positive period, and \(d_0\) is taken modulo \(t\Z\).
+When \(H\ne\varnothing\), \(t\) is one or else all nodes in
+\(H\) are fixed and \(t=r\).
+
+A shift will mean an invertible homogeneous operator of finite
+weight zero commuting with all currents. We first construct a
+shift of some positive degree. We then determine the least
+degree by compressing to the centreless loop algebra and comparing
+evaluation points under rotation.
+
+For a sequence on \(\Z\) we say that it is \emph{recurrent}
+if its integer translates span a finite-dimensional space.
+Equivalently it satisfies a constant-coefficient linear recurrence
+with nonzero first and last coefficients. The Jordan form of the
+invertible shift on this span identifies these sequences with
+finite sums of \(P(n)c^n\), where \(P\) is a polynomial and
+\(c\ne0\). Equivalently the matrix \((u(a+b))_{a,b\in\Z}\)
+has finite rank. One can test the condition separately on the
+finitely many residue classes modulo any positive integer,
+since the shift is then a permutation of classes with a unit
+shift at the wraparound.
+
+\subsection*{Cartan coordinates}
+Decompose the parent Cartan into the span of the coroots above
+\(H\) and its orthogonal complement \(\mathfrak z_H\).
+For each \(i\in\Pi\) number the parent
+nodes in \(O_i\) cyclically by \(\sigma\), starting at zero.
+For \(n\in m_i\Z\), let
+\[
+  H_i[n]=b_i\sum_{a=0}^{|O_i|-1}\omega^{-an}\widetilde h_{i,a},
+  \qquad Z_i[n]=\operatorname{pr}_{\mathfrak z_H} H_i[n] .
+\]
+Thus \(H_i[0]=h_i\). In each eigenindex the available
+\(Z_i[n]\) with \(i\notin H\) form a basis of the complementary Cartan space.
+Indeed, the parent coroots outside the lifted \(H\) project to
+a permuted basis. For simple currents take the Fourier sums of
+the parent positive and negative generators, rescaling the
+positive sum by \(b_i\). Then on our level-zero module
+\begin{equation}\label{e:fourier-pair}
+      [e_i(a),f_i(b)]=H_i[a+b](a+b)
+                       \qquad(a,b\in m_i\Z).
+\end{equation}
+Only equal parent indices contribute, also for an adjacent orbit.
+
+\subsection*{Matrices of current actions on the top}
+Let \(L\) be a positive multiple of \(r\).
+For a homogeneous parent Levi vector \(x\) of gradient \(\beta\)
+and eigenindex \(s\bmod r\), consider for any \(\eta\) the
+block matrix
+\begin{equation}\label{e:blockkernel}
+  K_x(a,b)=x\bigl(s+L(a+b)\bigr)\colon
+  T_{\eta-bL\delta}\longrightarrow T_{\eta+\beta+(s+aL)\delta},
+                   \qquad a,b\in\Z .
+\end{equation}
+Rank means the dimension of the image from the direct sum of the
+column spaces to the product of the row spaces. It is unchanged
+by separate changes of basis in each row and column.
+
+\begin{lem}\label{l:levikernel}
+For every homogeneous \(x\) in the semisimple part of the
+lifted \(H\)-Levi, the matrix \eqref{e:blockkernel} has finite
+rank for all \(s,\eta\) as above.
+\end{lem}
+\begin{proof}
+First take \(x\ne0\) with \(\beta\ne0\).
+Put \(X_n=x(s+nL)\). The \(X_n\) commute since all use the
+same parent vector. Each is invertible on \(T\), by
+Lemma~\ref{l:onefinite} applied to both signs and finite
+dimensionality at every weight. Choose \(h\in\h_0\) with
+\(\beta(h)=1\) and put
+\[
+    R=X_1 X_0^{-1},\qquad U_n=R^{-n}X_n X_0^{-1},
+    \qquad D_m=R^{-m}h(mL).
+\]
+The \(U_n,D_m\) preserve each weight space and \(U_0=U_1=1\).
+From \([h(mL),X_n]=X_{m+n}\) we obtain
+\begin{equation}\label{e:derivation}
+  [D_m,U_n]=U_{m+n}-U_m U_n-n U_n(U_{m+1}-U_m).
+\end{equation}
+Indeed \([h(mL),R]=R^{m+1}(U_{m+1}-U_m)\) commutes with \(R\),
+so the formula holds also for negative \(n\).
+
+Transport the row and column bases by \(R\). The resulting
+blocks are \(R^{-a}X_{a+b}R^{-b}=U_{a+b}X_0\). On the fixed
+finite-dimensional row space \(T_{\eta+\beta+s\delta}\),
+\eqref{e:derivation} reads
+\[
+ U_{a+b}=D_aU_b-U_bD_a+U_aU_b+(U_{a+1}-U_a)\,bU_b .
+\]
+Each entry is a finite sum of a function of \(a\) times a
+function of \(b\), by matrix multiplication. The block matrix
+therefore has finite rank.
+
+The remaining Cartan part of the lifted semisimple algebra is
+spanned in each eigenindex by Fourier sums of coroots above \(H\).
+Each is a bracket of a fixed mode-zero simple current with the
+opposite current in the required mode, as in
+\eqref{e:fourier-pair}. Composing a finite-rank matrix on its
+row or column spaces with fixed-mode operators preserves finite
+rank. This proves the lemma.
+\end{proof}
+
+\begin{prop}\label{p:someshift}
+There exists a shift of some positive degree.
+\end{prop}
+
+\begin{proof}
+For \(H=\varnothing\), products of the bijective imaginary
+actions and their inverses give a shift of degree \(t\) by
+Lemma~\ref{l:imag}. Assume \(H\ne\varnothing\), so that
+\(t\mid r\). We first produce a shift of some positive
+degree divisible by \(r\).
+
+\emph{A space of sequences.}
+We use a form of the cover construction of
+\cite[Definition~4.4 and Proposition~4.5]{BF}.
+Let \(\widehat T\) be the span of the sequences
+\[
+       j\longmapsto x(s+rj)v\qquad(j\in\Z,\ v\in T)
+\]
+for all currents in the semisimple part of the lifted \(H\)-Levi.
+Currents act pointwise and \(d\) acts in position \(j\) by
+\(d-rj\). The bracket formula at level zero shows that this is
+an \(L(H)\)-module. Indeed, commuting a current through the
+displayed one gives another such sequence, and the complementary
+currents commute. For homogeneous \(x,v\) the sequence has the
+weight of \(x(s)v\), understood as the sum of their weights.
+Each weight space of \(\widehat T\) is finite dimensional. For
+fixed gradient and \(s\bmod r\) the possible sequences at a
+fixed weight are the span of the columns in
+\eqref{e:blockkernel} with \(L=r\), using a finite basis of
+parent vectors. Apply Lemma~\ref{l:levikernel}.
+
+Evaluation at \(j\) maps onto the simple module obtained from
+\(T\) by replacing \(d\) by \(d-rj\). Surjectivity follows from
+invertibility of real currents. These quotients have the same
+support since \(t\mid r\). If infinitely many were pairwise
+nonisomorphic, the joint map to any finite selection of those
+quotients would be onto. Indeed a submodule of a finite sum of
+pairwise nonisomorphic simples is a sum of some of them.
+This contradicts finite dimension at any one common weight
+of the cover. Hence two shifts are isomorphic, giving an
+invertible homogeneous map \(S_0\) of positive degree divisible
+by \(r\) commuting with the currents.
+\end{proof}
+
+\begin{lem}[Compression]\label{l:compact}
+Suppose \(T\) has a shift \(P\) of least positive degree \(m\).
+The current module \(W=T/(P-1)T\), with \(d\) forgotten,
+is simple. As a space it is the direct sum of a single degree
+space per residue modulo \(m\).
+\end{lem}
+\begin{proof}
+The vector space statement follows by identifying successive
+copies under \(P\). Write \(A\) for the enveloping algebra of
+the current part including the horizontal Cartan. The centre
+acts by zero. The space \(T\) is a graded simple \(A\)-module.
+Every nonzero homogeneous \(A\)-endomorphism is invertible by
+its kernel and image, and every degree-zero one is scalar
+by the countable-dimensional Schur argument in Lemma~\ref{l:imag}.
+
+For a nonzero class take a representative \(\sum v_i\) with
+the nonzero \(v_i\) in pairwise distinct residues, say in degrees
+\(d_0+n_i\). Map \(a\in A\) to \((av_i)_i\).
+Its image is a submodule of a direct sum of shifted copies of
+\(T\), giving copy \(i\) the derivation \(d-n_i\). It surjects
+onto each copy since every homogeneous vector generates over
+\(A\). The copies are pairwise nonisomorphic since their shifts
+would otherwise give a commuting map with degree outside
+\(m\Z\). Hence the map is onto the whole finite sum. It follows
+that every nonzero class generates \(W\).
+Compare \cite[Theorem~4.7]{EK} for graded modules and their
+central specializations.
+\end{proof}
+
+\subsection*{The effect of a diagram twist}
+For a simple parent algebra \(\mathfrak b\) with diagram
+automorphism of order \(e\), put
+\[
+    \mathcal L=\bigoplus_{m\in\Z}\mathfrak b_{\bar m}\otimes t^m,
+    \qquad z=t^e,\qquad A=\C[z,z^{-1}].
+\]
+Here \(\mathcal L\) has neither centre nor degree derivation.
+Weights refer to the Cartan of \(\mathfrak b_{\bar0}\).
+
+\begin{lem}\label{l:cofinite}
+Every simple \(\mathcal L\)-weight module \(W\) with finite
+weight spaces factors through \(\mathcal L/P(z)\mathcal L\)
+for a nonconstant \(P\in\C[z]\) with \(P(0)\ne0\).
+This quotient is isomorphic to
+\(\mathfrak b\otimes (A/(P))\), preserving the horizontal
+subalgebra. If the weight dimensions are uniformly bounded
+and \(e>1\), then \(W\) is finite dimensional.
+\end{lem}
+\begin{proof}
+For the cofinite assertion compare \cite[Proposition~1.4]{Rao}
+and \cite[Proposition~4.3]{BLL} in the untwisted setting.
+Fix a nonzero weight vector \(v\) and homogeneous \(x,y\) in
+the parent algebra, of eigenindices \(s,t'\) and fixed gradients.
+The matrix
+\[
+       [x(s+ea),y(t'+eb)]v=[x,y](s+t'+e(a+b))v
+                       \qquad(a,b\in\Z)
+\]
+has finite rank in each coordinate of the output weight space.
+Indeed the two products factor, in opposite orders, through
+two fixed finite-dimensional weight spaces. Thus the sequence
+on the right is recurrent in \(a+b\). The parent algebra is
+perfect. Decomposing a finite list of spanning brackets by
+gradient and eigenindex and taking a common recurrence gives
+\((P(z)\mathcal L)v=0\). The annihilated subspace of this ideal
+is a nonzero submodule, hence all of \(W\).
+
+Put \(B=A/(P)\). Choose a unit \(b\in B\) with \(b^e=z\)
+by taking a root of the nonzero constant term in each local
+factor and using the finite binomial expansion on its nilpotent
+part. The map \(x(m)\mapsto x\otimes b^m\) respects brackets.
+It induces the asserted isomorphism, since on each residue
+the coefficient map is multiplication by a unit of \(B\).
+
+Let \(\widetilde{\mathfrak h}\) be the parent Cartan.
+The commuting operators of \(\widetilde{\mathfrak h}\otimes1\)
+preserve each finite horizontal weight space. A simultaneous
+eigenvector generates \(W\), so \(W\) is a weight module for
+the full parent Cartan, with the same upper bound on dimensions
+when one is given. By \cite[Theorem~4.6]{BLL}, applied to the
+simple parent and the finite-dimensional commutative unital
+algebra \(B\), a uniformly bounded \(W\) is a tensor product of
+evaluation modules, with at most one infinite-dimensional
+factor.
+
+Suppose a factor is infinite dimensional. Its injective roots
+span the parent root space by \cite[Lemma~3.1]{Mat}.
+Indeed local nilpotence of all root vectors would give a
+finite-dimensional cyclic space by PBW, and the nonzero span
+is Weyl-invariant as in Lemma~\ref{l:spanning}.
+Choose a basis of injective
+roots \(\beta_i\). When \(e>1\) restriction to the fixed Cartan
+lowers rank. There are distinct vectors of nonnegative integers
+\(a,b'\) with \(\sum_i a_i\beta_i\) and \(\sum_i b'_i\beta_i\)
+having equal restriction, by splitting an integral dependence.
+From a weight of this factor the \(n+1\) shifts with coefficients
+\(ja+(n-j)b'\), \(0\le j\le n\), give distinct parent weights
+restricting to the same horizontal weight. Holding all other
+factors fixed contradicts the uniform bound. This proves the
+last assertion. For a more general obstruction to boundedness
+upon restriction to a reductive subalgebra see
+\cite[Theorem~4.4 and Corollary~4.6]{PS}.
+\end{proof}
+
+\begin{thm}[Exact shift and evaluation factors]\label{p:shift}
+There is a shift of degree \(t\) in \eqref{eq:per}.
+For nonempty \(H\), every component on \(H_j\) is untwisted
+in its own unit \(e_j\delta\). The compression \(W\) is a
+tensor product of simple evaluation modules \(W_j\) of these
+component loops, with the complementary Cartan currents
+acting by scalars. Each \(W_j\) has precisely one infinite
+factor, which is a finite-multiplicity full-coset module
+of the corresponding finite algebra. This holds as well for
+\(H=\Pi\), \(T=V\).
+\end{thm}
+\begin{proof}
+Take the least positive shift degree \(m\) by
+Proposition~\ref{p:someshift}. The least support period \(t\)
+divides \(m\). If \(H=\varnothing\), products and inverses of
+the active modes give \(m=t\). For nonempty \(H\), by
+Lemma~\ref{l:compact} the simple module \(W\) has constant
+finite horizontal multiplicity, equal to \(m/t\) times the
+common multiplicity on \(T\). Every real current acts
+bijectively on \(T\) by Lemma~\ref{l:onefinite} and hence
+on \(W\), since its inverse also commutes with the shift.
+
+\emph{Splitting the components.}
+The complementary Cartan acts by scalars on \(W\).
+For a component \(\mathcal L_j\), restrict to a fixed nonempty
+slice at given Cartan weights of all other components.
+Restriction to the component Cartan is injective on each such
+translate of \(\Z H_j\), since the component Cartan matrix
+is nonsingular.
+Every nonzero component submodule of this slice has full
+support there and a common positive finite multiplicity.
+Both signs of each real current act injectively and opposite
+injections on finite weight spaces are bijections. Take a
+submodule of least such multiplicity. It is simple, say \(W_j\).
+Its translates by the other commuting components span \(W\)
+by simplicity and are zero or isomorphic copies of \(W_j\).
+Evaluation is an isomorphism
+\[
+ W_j\otimes\Hom_{\mathcal L_j}(W_j,W)\longrightarrow W .
+\]
+Indeed the restriction is a sum of isomorphic simples, the
+commutant on \(W_j\) is scalar, and a map out of a cyclic
+module into a direct sum lands in a finite subsum.
+The multiplicity space is simple for the remaining components.
+Fixing a nonzero weight vector of \(W_j\) embeds this space
+into \(W\) with the corresponding horizontal labels fixed.
+It is therefore a weight module with uniformly bounded
+multiplicities. Iterate over the components.
+
+Each factor has infinite support. Lemma~\ref{l:cofinite}
+excludes an internal diagram twist, and
+\cite[Theorem~4.6]{BLL} gives an evaluation tensor with
+exactly one infinite-dimensional factor. A real root operator
+on the latter cannot be locally nilpotent since the other
+factors contribute only commuting nilpotent summands to the
+corresponding mode. Hence this factor has full support in
+its finite root-lattice coset.
+
+\emph{Rotation.}
+The residue grading of \(W\) modulo \(m\) identifies its
+current action with the one obtained by multiplying each
+degree-\(n\) action by \(\zeta^n\), where \(\zeta\) is a
+primitive \(m\)-th root of unity. The intertwiner multiplies
+residue \(a\) by \(\zeta^a\). This rotation preserves the
+component algebras individually. On component \(j\) it
+multiplies every evaluation point by \(\zeta^{e_j}\).
+By uniqueness of the isotypic factor and of the evaluation
+data \cite[Theorem~4.6(3)]{BLL}, the point carrying the
+unique infinite-dimensional factor must be fixed.
+It is nonzero, so \(m\mid e_j\). The scalar complementary
+actions are likewise zero outside \(m\Z\). Thus the only
+current degrees acting nontrivially on \(W\) are multiples
+of \(m\). Simplicity forces a single occupied residue, giving
+\(m/t=1\).
+\end{proof}
+
+On the outer induced module the shift acts on the top
+tensor factor in PBW coordinates. It commutes with all
+currents and satisfies \([d,P]=tP\). It and its inverse
+preserve the unique maximal proper submodule. Thus it
+descends to the simple quotient.
+
+\begin{lem}[Reversing compression]\label{l:affinize}
+Let \(W_1\) be a simple evaluation tensor for one untwisted
+loop as in Theorem~\ref{p:shift}, with one full-coset
+infinite factor of finite multiplicities. Its entire
+affinization in component units is simple.
+\end{lem}
+\begin{proof}
+Every real mode is a Laurent shift times the sum of an
+invertible operator on the infinite factor and a commuting
+nilpotent operator on the finite factors. Thus each such
+mode is bijective. At every degree, all horizontal weights
+in the resulting coset occur with the same finite multiplicity.
+By the opposite injections any nonzero affine submodule
+also has full coset and a constant finite multiplicity.
+Choose one, \(T_1\), of least multiplicity. It is simple.
+Evaluation of its Laurent variable at one maps \(T_1\)
+onto the simple current module \(W_1\).
+
+By Theorem~\ref{p:shift} there is a commuting unit shift
+\(P\) on \(T_1\). Let \(V_0\) be its coefficient module
+under compression. In the identification of all degrees
+with \(V_0\), each current acts by its operator on \(V_0\)
+and the corresponding degree shift. To see that evaluation
+maps every degree onto \(W_1\), choose a homogeneous basis
+\(v_i\) in one degree of \(T_1\). For a finite subset, the
+map \(a\mapsto(av_i)_i\) is surjective onto a finite sum
+of copies of \(T_1\). Indeed the image is a graded submodule,
+and a proper one would be killed by a nonzero map to \(T_1\),
+contradicting linear independence by the scalar commutant.
+Every element of \(T_1\) has a unique expansion
+\(\sum_i p_i(P)v_i\) with Laurent polynomials \(p_i\).
+The preceding surjectivity shows that any current submodule
+containing this element contains each \(p_i(P)T_1\).
+Thus all current submodules are \(JT_1\) for ideals of
+\(\C[P,P^{-1}]\), with distinct ideals giving distinct
+submodules. The evaluation kernel must therefore be
+\((P-a)T_1\) for some \(a\in\C^\times\). Each degree
+surjects onto this quotient. Since evaluation on each
+ambient degree is an isomorphism of vector spaces, \(T_1\)
+is the entire affinization.
+\end{proof}
+
+\section{The test for a prescribed periodic top}\label{sec:node}
+
+\subsection*{The scalar sequences}
+For \(i\notin H\) define the sequence \(\chi_i\) on \(\Z\) by
+\begin{equation}\label{e:character}
+     Z_i[n](n)|_T=\chi_i(n)P^{n/t}
+                        \qquad(n\in m_i\Z\cap t\Z),
+\end{equation}
+and set \(\chi_i(n)=0\) elsewhere. Indeed the complementary
+currents commute with every Levi current at level zero, so
+composition with the inverse shift gives a scalar by the Schur
+argument in Lemma~\ref{l:imag}. Other degrees act by zero by the
+period of the support. Two choices of \(P\) differ by a scalar,
+and changing the initial parent node introduces a root of unity
+to the power \(n\). Thus recurrence is independent of the choices.
+In particular a nonzero sequence supported only at zero is
+not recurrent.
+
+Henceforth take \(L=\lcm(r,t)\) and identify top spaces in each
+degree class modulo \(L\) by \(P^{L/t}\). In these bases the
+blocks of \eqref{e:blockkernel} depend only on \(a+b\), because
+the shift commutes with currents. For a semisimple Levi current
+their entries are recurrent in \(a+b\) by Lemma~\ref{l:levikernel}.
+For \(Z_i[s]\) with \(t\mid s\) they give
+\((\chi_i(s+L(a+b)))_{a,b}\) times the fixed isomorphism
+\(P^{s/t}\) on occupied spaces. The other complementary
+matrices vanish.
+
+The scalar descriptions for \(H=\varnothing\) are already
+present in the untwisted and twisted highest-current categories
+\cite[Theorem~3.5 and Propositions~3.8--3.9]{Cha},
+\cite[Theorem~2.1]{CPtw}. In particular Theorem~2.1(f) there
+identifies the simple quotients by equality of the graded
+kernels and equality of degree offsets modulo the image period,
+without global finiteness of weight spaces. For the role of orbits
+in twisted evaluation see \cite[Propositions~3.6 and~3.8]{CPtw}
+and \cite[\S\S3.1--3.2 and~3.5--3.8]{CFS}.
+We keep the normalizations in \eqref{e:fourier-pair}
+throughout. A recurrence alone may have repeated characteristic
+roots, so the passage to an evaluation representation below
+uses a finite-dimensional simple module.
+
+\begin{thm}[A node test]\label{t:node}
+Suppose \(H\ne\Pi\). Induce from \(T\) for the neutral sign on \(\Pi\setminus H\)
+and take the simple quotient. For \(i\notin H,\ i\perp H\),
+the simple real lifts of \(i\) are integrable precisely when
+there exist \(b\in\NN\) and \(a_1,\ldots,a_b\in\C^\times\)
+such that
+\begin{equation}\label{eq:power}
+             \chi_i(m_i n)=b_i\sum_{j=1}^b a_j^n
+                        \qquad(n\in\Z).
+\end{equation}
+The multiset may be empty or have repetitions. In particular
+\(p_i=b_i b\). Every other node outside \(H\) has all its
+negative lifts injective. Thus the quotient has support \(S\)
+precisely when the nodes passing the test are exactly \(D\).
+\end{thm}
+
+For an untwisted loop, Chari \cite[Theorem~4.2]{Cha} gives a
+power-sum criterion for a graded highest space with one-dimensional
+occupied degrees. See \cite[Lemma~4.4]{Cha} for a rank-one return
+calculation and \cite[Theorem~2.3]{CPloop} for the criterion.
+We give the transfer to a general top as in \eqref{eq:per},
+including the adjacent orbit.
+
+\begin{proof}
+If \(i\) touches \(H\), varying the top weight along \(\Z H\)
+rules out integrability at every lift. Otherwise suppose first
+that one negative lift fails to be injective. The opposite
+positive lift kills \(T\), so the pair is integrable.
+Its reflection sends any negative lift of this gradient
+to a positive one. Thus all such pairs are integrable.
+
+\emph{Reduction to one orbit.}
+Take \(i\perp H\). Let \(B_i\) be the centreless loop algebra
+on its parent orbit, without \(d\). The parent algebra
+\(\mathfrak b_i\) here is a sum of \(|O_i|\) copies of
+\(\slie_2\) for an orthogonal orbit, and \(\slie_3\) for
+the adjacent pair. The horizontal positive sign on \(B_i\)
+uses gradients \(\alpha_i\) and, if present, \(2\alpha_i\).
+Give its commuting Cartan modes the scalar character
+\(\chi_i(n)\) on \(H_i[n](n)\). The module induced from this
+highest line has a unique simple quotient \(L_i\) with
+highest vector \(v_0\), by the grading by horizontal height.
+
+For \(0\ne v\) in a weight space of \(T\), any negative simple
+lift \(f_i(u)\) and \(j\ge1\), one has
+\begin{equation}\label{eq:return}
+   f_i(u)^jv=0\ \text{in the affine quotient}\quad
+    \Longleftrightarrow\quad f_i(u)^jv_0=0\ \text{in }L_i .
+\end{equation}
+Indeed a nonzero vector on either side can be returned to the
+top by a positive word by simplicity and PBW. In the affine
+case every letter of such a word uses only the orbit of \(i\).
+The coefficients outside \(H\) add without cancellation, and
+a positive parent root cannot connect \(i\) with its orthogonal
+set \(H\) using only those nodes. Thus we need only positive
+words in \(B_i\) of total gradient \(j\alpha_i\).
+In the product with the lowering word the terms surviving on
+the top are Cartan products. At total loop degree \(n\) their
+sum acts by the same scalar as on \(v_0\), times \(P^{n/t}\)
+if \(t\mid n\). Otherwise both actions vanish. This proves
+\eqref{eq:return}, including words using the doubled gradient.
+
+\emph{An integrable node gives a finite-dimensional quotient.}
+Write \(m=p_i\). Integrability implies \(m\in\NN\), and
+all \(f_i(u)^{m+1}\) kill the highest line of \(L_i\)
+by \eqref{eq:return}. The horizontal simple triple acts
+integrably there by ad-local nilpotence and cyclicity.
+Consequently all \(h_i\)-labels of \(L_i\) lie between
+\(-m\) and \(m\), by reflection symmetry and the highest bound.
+
+The first layer of \(L_i\) is finite dimensional. To see this
+fix \(u\in m_i\Z\) and \(a=\pm r\), and put
+\(F_j=f_i(u+ja),\,E=e_i(a-u)\). Use the Fourier normalization
+of \eqref{e:fourier-pair}. Then
+\[
+     [E,F_j]=h_i((j+1)a),\qquad
+     [h_i(la),F_j]=-2F_{j+l},\qquad [F_j,F_{j'}]=0 .
+\]
+The last identity holds even for the adjacent pair, since the
+parent vector is the same in one mode residue.
+Commute \(E^m\) through \(F_0^{m+1}\) on \(v_0\) as in \eqref{e:merge}. Each merger of two lowerings contributes
+\(-2\). The term merging at every step has coefficient
+\((-1)^m(m+1)!\,m!\) at \(F_mv_0\). Terms retaining a Cartan
+factor on the right end at \(F_jv_0\) with \(j<m\), since
+that factor retains a positive index in units of \(a\).
+All Cartan factors act on the highest line by scalars. Using
+both signs gives a spanning set of at most \(m\) consecutive
+modes per residue modulo \(r\). For \(m=0\) the layer vanishes.
+
+Pairing with all positive simple modes shows that
+\((\chi_i(m_i(a+b)))_{a,b\in\Z}\) has finite rank.
+Thus the translates of this sequence span a finite-dimensional
+space. The shift by \(r/m_i\) is invertible on it, so there
+is a nonconstant polynomial \(Q\) with \(Q(0)\ne0\) killing
+the sequence under that shift. With \(z\) denoting multiplication
+of loop modes by the step \(r\), the ideal \(Q(z)B_i\)
+annihilates the highest vector. This holds for the positive
+and Cartan parts by construction. For its negative part,
+induct on the positive height of the lowering. Commuting any
+positive generator past that lowering gives an element of the
+ideal of smaller lowering height or in its Cartan or positive
+part. Thus the image would be highest below the highest line,
+which simplicity excludes. The ideal therefore kills \(L_i\).
+The quotient algebra is finite dimensional. PBW and the bounded
+horizontal height now imply that \(L_i\) is finite dimensional.
+
+\emph{Evaluation.}
+Let \(Q_{\rm red}\) be the product of the distinct linear factors
+of \(Q\). The ideal \(Q_{\rm red}B_i/QB_i\) is nilpotent and
+is equal to its bracket with the quotient algebra because \(B_i\)
+is perfect. Here perfection follows by decomposing the perfect
+parent into eigencomponents and distributing the modes in
+each bracket. The ideal acts trivially on the finite-dimensional
+simple module. Indeed the commutator of a Lie algebra with
+its solvable radical kills any finite-dimensional simple module
+over \(\C\). For each root \(c'\) of \(Q\) choose \(u_{c'}\)
+with \(u_{c'}^r=c'\). Evaluation at these points identifies
+\(B_i/Q_{\rm red}B_i\) with the direct sum of one parent algebra
+per point, by interpolation in \(z\). Its simple module has
+nonnegative integral highest labels \(\lambda_{c',a}\) on
+the parent nodes. Evaluating \(H_i[m_i n]\) gives
+\[
+       b_i\sum_{c',a}\lambda_{c',a}
+               (u_{c'}^{m_i}\omega^{-a m_i})^n .
+\]
+This is \eqref{eq:power}. Conversely group its points by the
+common value of \(a_j^{r/m_i}\). The \(r/m_i\) possible roots
+within a group correspond exactly to the orbit indices \(a\).
+Their multiplicities define those parent labels. The resulting
+simple evaluation tensor has the required highest character,
+so it equals \(L_i\). Its simple lowering powers vanish on
+the highest line, and \eqref{eq:return} gives integrability
+in the affine quotient.
+
+Finally, the projection bounds, integrable descents and degree
+calculation of Theorem~\ref{t:outer} use exactly these moves
+and \(Y\), proving sufficiency for the prescribed \(S\).
+Necessity is Theorem~\ref{t:outer}.
+\end{proof}
+
+\begin{cor}[The first layer with a real Levi]\label{c:first}
+If \(i\perp H\), \(i\notin H\), put \(\ell_i=\operatorname{lcm}(m_i,t)\).
+Let \(b_0\) be the common finite multiplicity on the top.
+At finite part \(p+z-\alpha_i\), \(z\in\Z H\), the dimension
+at degree \(d_0+n\) is zero for \(n\notin t\Z+m_i\Z\).
+Otherwise it is
+\[
+           b_0\,\rank\bigl(\chi_i(\ell_i(a+b))\bigr)_{a,b\in\Z}.
+\]
+If \eqref{eq:power} holds, its multiset is invariant under
+the roots of unity of order \(t/\gcd(t,m_i)\), and the rank
+is the number of distinct orbits in that multiset.
+\end{cor}
+\begin{proof}
+The return-to-top pairing in \eqref{eq:return} for one step
+has only the simple lifts as possible letters. Choose a
+lowering mode \(u\in m_i\Z\) with \(n-u\in t\Z\).
+The column modes are \(u+\ell_i b\) and the row modes
+\(-u+\ell_i a\). After transport by \(P\) the matrix is exactly
+the indicated scalar matrix tensored with the identity on the
+top space. PBW gives spanning by the columns and simplicity
+gives separation by the rows. For the rank-one character compare \cite[Theorem~6.10]{Wil}.
+For the last assertion put \(d'=t/\gcd(t,m_i)\).
+The sum in \eqref{eq:power} vanishes off \(d'\Z\), so multiplying
+every point by a primitive \(d'\)-th root leaves every power
+sum unchanged. Vandermonde independence gives invariance with
+multiplicities. Taking \(d'\)-th powers then identifies exactly
+the members of each orbit. The remaining coefficients are
+positive integers times \(b_i\), and a second Vandermonde
+argument gives the stated rank.
+\end{proof}
+
+\begin{rem}[Testing a node without finite multiplicities]\label{r:allnode}
+The test in Theorem~\ref{t:node} also has a local form when
+the top has infinite multiplicities and no specified shift.
+Assume \(k=0\) and \(i\perp H\), \(i\notin H\). Each nonzero
+action of \(H_i[n](n)\) on \(T\) is invertible, since it
+commutes with the Levi currents and its kernel and image are
+\(d\)-stable. If the active degrees generate \(u\Z\) with
+\(u>0\), take a product of these actions and their inverses
+of degree \(u\) in place of \(P\), and use \(u\) in place
+of \(t\) to define this node's scalar sequence. If the group
+is zero, keep just the scalar at degree zero. In both cases
+the homogeneous return words in \eqref{eq:return} have the
+same scalar test. A product outside the degree group vanishes
+in both modules. The rest of the proof is unchanged. This
+test needs no global shift of the whole support period.
+\end{rem}
+
+\section{Parameters when one multiplicity is finite}\label{sec:param}
+
+Recall from Theorem~\ref{p:shift} that the actual component
+loops must be untwisted in units of \(e_j\delta\), and that
+\(t\mid e_j\). Permuted parent components are allowed.
+The scalar sequences refer to the fixed Cartan coordinates
+above. In the dense full-algebra case the ensuing description
+recovers the evaluation statement of \cite[Theorem~4.42]{DG}.
+We explicitly discard trivial evaluation factors.
+
+\begin{thm}[Periodic parameters]\label{t:parameters}
+Fix the presentation of Section~\ref{sec:outer} and \(Y\)
+as in \eqref{eq:per}. Under the preceding necessary conditions
+the isomorphism classes with this support and
+\(\Wt\ne\varnothing\) are given by the following data.
+\begin{enumerate}
+\item For each component choose a simple module \(W_j\) of its
+centreless loop algebra of the form
+\[
+  W_j=N_j(a_{j,0})\otimes E_{j,1}(a_{j,1})\otimes\cdots
+                       \otimes E_{j,q_j}(a_{j,q_j}).
+\]
+Here \(N_j\) is a simple full-coset horizontal module with
+finite multiplicities. The \(E_{j,l}\) are nontrivial
+finite-dimensional simple modules. The nonzero evaluation
+points are distinct within each component and refer to its
+own loop variable. The sum of the finite weight cosets
+restricts to the prescribed coset of \(p\) on that component.
+\item Choose scalar sequences \(\chi_i(n)\), \(i\notin H\),
+supported on \(m_i\Z\cap t\Z\), with
+\(\chi_i(0)=p(Z_i[0])\). Require
+\begin{equation}\label{eq:degrees}
+    \sum_j e_j\Z+\NN\{n:\chi_i(n)\ne0\text{ for some }i\}
+                        =t\Z .
+\end{equation}
+Here \(\NN\) means the generated additive monoid. Apply
+Theorem~\ref{t:node} to select exactly \(D\) when \(H\ne\Pi\).
+\end{enumerate}
+Empty products mean \(\C\), and empty sums of subgroups
+mean \(\{0\}\). Besides isomorphism of the factors and permutation
+of the finite evaluation factors within each component,
+the sole equivalence is one simultaneous rescaling
+\begin{equation}\label{eq:scale}
+ a_{j,l}\longmapsto c^{-e_j/t}a_{j,l},\qquad
+ \chi_i(n)\longmapsto c^{-n/t}\chi_i(n)\quad(t\mid n),
+                       \qquad c\in\C^\times .
+\end{equation}
+For prescribed nonempty \(\Wt\) retain precisely the tuples
+giving that set by Theorem~\ref{t:periodic} for proper projection.
+For full support require \(\Wt=S\).
+\end{thm}
+
+\begin{proof}
+By Theorem~\ref{p:shift}, take the compressed module
+\(W\) in degree \(d_0\). In this identification the
+action of a degree-\(n\) current \(x(n)\) is
+\(P^{-n/t}x(n)\) if \(t\mid n\) and zero otherwise.
+The preceding theorem on compression and evaluation gives
+exactly the component tensors specified here.
+
+The nonzero complementary actions are exactly the active
+scalar modes, and the only other degrees are component
+multiples of \(e_j\). Cyclicity therefore gives
+\eqref{eq:degrees}. For \(H=\varnothing\) using only the
+greatest common divisor would wrongly allow strictly
+positive shifts with no return.
+
+\emph{Constructing the graded module.}
+Conversely put \(W=\bigotimes_j W_j\), use the chosen scalar
+actions, and form \(T=\bigoplus_{n\in\Z}Wz^{nt}\) with \(d\)-eigenvalue \(d_0+nt\). Each current of degree \(m\) acts by its operator on \(W\) times \(z^m\), using zero when \(t\nmid m\).
+For each \(j\), the full affinization of \(W_j\) in component
+units is simple by Lemma~\ref{l:affinize}.
+It follows that given linearly independent \(w_1,\ldots,w_l\)
+in \(W_j\), arbitrary \(w'_1,\ldots,w'_l\) in \(W_j\)
+and any \(m\in\Z\), one homogeneous element of the component
+enveloping algebra of degree \(me_j\) takes all \(w_i\) to
+the corresponding \(w'_i\), with the indicated shift.
+Indeed apply the Jacobson density theorem on the simple
+affinization to the inputs in degree zero and targets in
+degree \(m\) in component units. The commutant is scalar by
+the countable Schur lemma. Keep only the homogeneous part
+of the required degree and commute the derivation to the
+right, where it acts by its initial scalar. The remaining
+current word acts identically on coefficients in every degree.
+
+In a nonzero graded submodule take a nonzero homogeneous
+vector and expand its coefficient in the first tensor factor
+with independent entries. The preceding operation isolates
+one nonzero term and prescribes its first factor arbitrarily.
+Continue through the finite list of components. We obtain
+the full coefficient space at each degree shifted by
+\(\sum_j e_j\Z\). The nonzero scalar modes and
+\eqref{eq:degrees} then give every degree. For the empty
+product only the scalar modes are needed. This proves
+simplicity. For a proper projection induce once more and
+take the simple quotient. Theorem~\ref{t:node} proves the
+support condition. The top survives with finite multiplicities.
+
+\emph{Uniqueness.}
+Two commuting degree-\(t\) shifts differ by a nonzero scalar
+by Schur's lemma for the module including \(d\).
+Changing \(P\) to \(cP\) multiplies the compressed degree-\(n\)
+operator by \(c^{-n/t}\). This gives \eqref{eq:scale}.
+An isomorphism of tops transports one shift to such a multiple
+of the other. Component isomorphism follows from the isotypic
+description above and uniqueness of the evaluation data in
+\cite[Theorem~4.6(3)]{BLL}. Conversely rescale the shift in
+one top, identify the compressed modules and transport the
+identification to all grades. Proposition~\ref{p:quotient}
+finishes the proof.
+\end{proof}
+
+\section{The finite locus and effective matrices}\label{sec:locations}
+First suppose the projection is proper. For each \(q\in\bs\)
+use the simple coordinates
+\[
+         q=p+z-\sum_{i\notin H}d_i(q)\alpha_i,\qquad
+           z\in\Z H,\quad d_i(q)\in\NN .
+\]
+These coordinates exist by the identity inequality in
+\eqref{e:shape}. The exterior coordinates \(d_i(q)\) with
+\(i\in O\) do not change under \(W_D\), and we write
+\(a(q)=\sum_{i\in O}d_i(q)\).
+By the proof of Theorem~\ref{t:outer}, each degree over \(q\)
+receives an injection starting at \emph{any} degree over
+\(p+z\) congruent to it modulo \(g_q\). For \(g_q=0\) take
+equality. For full projection all occupied spaces are finite
+by Proposition~\ref{p:finite-top}.
+
+\begin{prop}[A top with one-sided bounds]\label{p:bounded-finite}
+Suppose the fibres of \(Y\) are rays. Then every weight outside
+\(Y\) has infinite multiplicity. Thus \(\Sf=Y\) under our finiteness hypothesis.
+\end{prop}
+\begin{proof}
+In this case \(W_{\Di}\) fixes \(F\) pointwise. Indeed \(\Di\)
+is empty at nonzero level, and at level zero use \eqref{e:outer}
+and \(\Di\perp\Ht\). Thus for \(q\notin F\) at least one
+step is needed and \(g_q=1\) or \(r\). At \(k\ne0\)
+each top ray has step one. In the required residue the source
+dimensions are unbounded by Lemma~\ref{l:osc}, applied in a
+subclass modulo \(r\). The preceding injections suffice.
+
+Suppose \(k=0\). Now \(\Ht\ne\varnothing\). We first obtain
+growth along one fibre by a variant of the rank-one computation
+in \cite[Proposition~4.40]{DG}. Take \(0\ne v\in T_\nu\) with
+\(c_0=\nu(h_i)\ne0\) for some \(i\in\Ht\), possible by full
+projection. Write \(e_j,h_j,f_j\) in this paragraph for the
+horizontal triple of \(i\) in degree \(jM\) oriented by \(\de\).
+Choose a positive multiple \(M\) of \(r\) so large that all
+three operators kill \(v\) for \(j>0\), using the bounds in the
+three target fibres. For \(n\ge4b\), \(1\le l,j\le b\), let
+\[
+      w_j=e_{-(2j-1)}f_{2j-1-n}v .
+\]
+Then
+\begin{equation}\label{e:triangle}
+      h_{2l}h_{n-2l}w_j=-4c_0\,\mathbf 1_{l\ge j}\,v .
+\end{equation}
+Indeed, writing \(s=2j-1\), the first Cartan action gives
+\(2h_{-2l}v-2e_{-s}f_{s-2l}v\), since \(n-2l-s>0\).
+The second kills the first term and leaves
+\(-4e_{2l-s}f_{s-2l}v\). The indices \(2l,s\) are distinct.
+This proves \eqref{e:triangle}, so
+\(\dim T_{\nu-nM\de}\ge b\).
+
+Every component of \(\Ht\) has injective tails in this case,
+by Proposition~\ref{p:joint-tail} at level zero. They transport
+the preceding spaces to the required finite part \(p+z\)
+using fixed sufficiently large decreases in component units.
+If some \(e_j=1\), adjust one decrease to obtain the required
+residue modulo \(r\). Otherwise the whole top is in one residue
+and it already suffices. Since \(r\mid M\), this gives unbounded
+source dimensions in the required class, proving the assertion.
+\end{proof}
+
+\subsection*{A single top weight}
+Suppose \(H=\varnothing\) and \(Y\) consists of a single
+weight. By Lemma~\ref{l:imag} we have \(k=0\) and \(T=\C v\).
+Equation~\eqref{e:outer} identifies \(D\) with precisely the
+zero labels.
+
+The first layer and the deeper multiplicities in the corresponding
+imaginary Verma construction occur in
+\cite[Proposition~3 and Theorem~1]{Fut94}, with the highest line
+itself understood separately. See also \cite[Proposition~5.5]{Fut}.
+Here we start from the support condition on an arbitrary simple
+module and give a direct calculation for all allowed mode spacings.
+
+\begin{prop}\label{p:singleton-dim}
+An occupied weight over \(q\) has multiplicity one if
+\(a(q)\le1\) and countably infinite multiplicity if \(a(q)\ge2\).
+\end{prop}
+\begin{proof}
+At exterior height zero there is only the top. Indeed a
+\(\Di\)-dominant point \(y=p-b\) with \(0\ne b\in\NN\Di\)
+would give \(0=(p,b)=(y,b)+(b,b)>0\), and \(W_{\Di}\) fixes \(p\).
+Order the negative PBW factors of exterior height zero on the
+right. They kill \(v\), so a weight of height one is reached by
+a single real root space, which is one-dimensional.
+
+At height at least two use the descent of \eqref{e:degrees}.
+Give the entire required degree difference to one step of
+smallest spacing. Order the exterior steps so that the first
+two, at nodes \(j,i\) respectively, have total degree \(N\) and
+the second has degree zero. This is possible even if the step
+carrying the degree must be one of these two. Let \(f_j(N)\)
+be the chosen lowering, and use the same parent vector in
+all modes \(N+r\Z\). For \(s\in r\Z\) with \(s>N/2\) put
+\[
+                    u_s=f_i(s)f_j(N-s)v .
+\]
+For \(b\) in the same range the current brackets give
+\[
+   e_i(-b)u_s=
+     \bigl(p_i\mathbf 1_{s=b}-\alpha_j(h_i)\bigr)f_j(N-b)v .
+\]
+Here \(e_i,f_i\) in modes divisible by \(r\) are horizontal
+generators. If \(i\ne j\), the difference of the two simple
+gradients is not a root. If \(i=j\), the additional bracket
+on \(v\) has nonzero imaginary degree \(N-b-s\) and vanishes.
+No interchange of the two lowerings is needed.
+
+In a finite relation among the \(u_s\) first take \(b\)
+outside the indices used. Since \(f_j(N-b)v\ne0\), the term
+common to all coefficients vanishes. Then each coefficient
+vanishes since \(p_i\ne0\). All subsequent steps are injective
+on the spaces used. This gives the required infinite family
+at the original target after undoing the Weyl move.
+\end{proof}
+
+\subsection*{Testing all weights in the periodic case}
+Return to a periodic top with a proper projection.
+Classical exponential-polynomial tests concern finiteness of
+all weight spaces at once. See \cite[\S3.2]{Wil},
+\cite[Proposition~7.2]{CHZ} and the statement and sketch in
+\cite[Proposition~4.41(i)]{DG}. For the cofinite-ideal method
+see \cite[Lemmas~3.6--3.7]{ER}, \cite[Lemmas~1.3 and~3.2]{ERF}.
+In type \(A_1^{(1)}\) the lower layers are treated explicitly
+in \cite[pp.~169--172]{CGT}. For mirabolic induction with one
+Cartan sequence see \cite[Theorem~5.4]{CLT}.
+We use the positive-word pairing
+as in the proof of \cite[Theorem~1.5]{BZ}. We will only need
+recurrences at nodes used by the given weight.
+
+\begin{thm}[A finite mode window]\label{t:periodic}
+Let \(B\) consist of the nodes \(i\in O\) for which \(\chi_i\)
+is not recurrent. Then
+\begin{equation}\label{e:finitelocus}
+ \nu\in\Sf\quad\Longleftrightarrow\quad
+ \nu\in S\quad\text{and}\quad d_i(\pi\nu)=0\quad(i\in B).
+\end{equation}
+For a weight on this finite locus the following prescription
+computes \(\dim V_\nu\) by finite matrix rank.
+Set \(L=\lcm(r,t)\) and let \(A(X)\) be the least common
+multiple of the following polynomials, taken monic.
+\begin{enumerate}
+\item \(X-a_{j,h}^{L/e_j}\) for every evaluation point
+on the components of \(H\).
+\item For each \(i\notin H\cup B\) and \(0\le b<L\), a nonzero
+annihilator, with nonzero constant term, for the bilateral
+sequence \(n\mapsto\chi_i(b+Ln)\) under the forward shift.
+Use \(1\) for a zero sequence.
+\end{enumerate}
+The empty least common multiple is \(1\).
+Put \(M=\deg A\). In both the negative words from \(T\) and
+the positive words returning to \(T\), it suffices to use
+modes
+\begin{equation}\label{e:window}
+                     b+Lj,\qquad 0\le b<L,\quad 0\le j<M ,
+\end{equation}
+subject to the root table. Take only words whose outside
+coordinates are the required \(d_i(\pi\nu)\) in absolute
+value. Let columns be the negative words applied to a basis
+of the corresponding source space, and rows the positive words
+followed by a coordinate of the corresponding target top
+space. Use their products projected onto \(T\), evaluated in
+the parameters of Theorem~\ref{t:parameters}. The rank of this
+finite matrix is precisely the multiplicity. The mode window
+works for all finite weights of the given module. At height
+zero use the empty words, also when \(M=0\).
+\end{thm}
+\begin{proof}
+By Theorem~\ref{t:node} the sequences at \(D\) are recurrent.
+If \(i\in B\) choose \(l\in m_i\Z\cap t\Z\) such that
+\((\chi_i(l+L(a+b)))_{a,b\in\Z}\) has infinite rank.
+For a top weight \(\eta\) and \(s\in m_i\Z\), the blocks
+\[
+     e_i(l-s+La)f_i(s+Lb)|_{T_{\eta-bL\delta}}
+             =H_i[l](l+L(a+b))|_{T_{\eta-bL\delta}}
+\]
+define a matrix factoring through \(V_{\eta-\alpha_i+s\delta}\).
+Transport along powers of \(P\). The complementary part has
+infinite rank by choice of \(l\). The component Cartan part
+has finite rank by Lemma~\ref{l:levikernel}. Thus the entire
+matrix has infinite rank. This works also when \(i\) touches
+\(H\). For \(d_i(\pi\nu)>0\), choose that lowering first in
+the proof of \eqref{e:degrees}. The later moves are injective,
+so the target has infinite dimension.
+
+For the other direction, unrestricted columns span \(V_\nu\)
+by PBW and unrestricted rows separate it by simplicity.
+Indeed a nonzero vector generates the top and after ordering
+no term with a strict negative factor can reach it.
+The untruncated pairing has rank \(\dim V_\nu\).
+We use all words, so their mode indices are independent.
+Their lengths are bounded by \(\sum_{i\notin H}d_i(\pi\nu)\),
+since every strict letter has positive outside height in
+absolute value. For each sign there are finitely many lists
+of gradients and residues modulo \(L\). Within each list
+the finite parts of the corresponding top spaces are fixed.
+The degree residues determine whether these spaces occur,
+since \(t\mid L\). Transport their bases by \(P^{L/t}\).
+
+Order a row times a column by the three parabolic parts,
+keeping the order within a part when possible. At level zero
+the brackets are current brackets with coefficients independent
+of the integer indices in a fixed list. A surviving term
+consists of Levi currents. Each is an iterated bracket, whose
+mode is the sum of the modes in its group of letters.
+The groups are disjoint. No letter can have a parent node
+over \(B\), by noncancellation of the outside coordinates.
+Consequently every Cartan factor projects into the span of the
+available \(Z_i[n]\) with \(i\notin H\cup B\). This follows by
+expanding brackets in the parent subalgebra generated by nodes
+outside the inverse image of \(B\). The other Levi contributions
+lie in the component loops over \(H\).
+
+In transported bases each complementary coefficient has
+annihilator dividing \(A\). The entries for each component
+loop are linear combinations of powers of \(a_{j,h}^{L/e_j}\)
+in the variable mode index, by evaluation. Intermediate finite
+weights and residues are fixed by the ordered term and its
+letters. Fixing all integer indices but one, the free index
+occurs in exactly one factor of that term. This last point
+keeps the same polynomial \(A\) valid regardless of word
+length. The recurrence therefore holds entrywise along
+each row or column index, uniformly in the opposite words.
+Here every factor containing a variable index is either
+an evaluation term or a complementary sequence. No degree
+derivation or central scalar is created by the commutations.
+If \(A=1\), every block with a nonempty word vanishes.
+Otherwise \(A\) has nonzero leading and constant coefficients. Thus
+every integer index can be eliminated in favour of
+\(0,\ldots,M-1\) by the recurrence in both directions.
+Reducing one column index and then another proves that the
+chosen columns span the full column space. Doing the same
+for rows preserves separation. This proves both claims.
+\end{proof}
+
+The required input includes actual recurrence polynomials on
+the finite side. No finite sampling rule decides recurrence
+for an arbitrary infinite sequence. For an individual weight
+one may restrict the second list to the nodes with positive
+outside coefficient at that weight.
+
+\subsection*{The exact coefficient ideal}
+For a sharper interpretation fix \(P\) and use \emph{minimal}
+monic recurrences in the definition of \(A\). Put \(J=\Pi\setminus B\)
+and \(V^{\rm fin}=\bigoplus_{\nu\in\Sf}V_\nu\).
+Let \(\mathcal R_J\) be the centreless loop algebra of the
+semisimple part of the lifted \(J\)-diagram with the prescribed
+diagram action. It includes the corresponding Cartan modes.
+It excludes the orthogonal Cartan complement. Let \(u\) denote
+the coefficient shift by \(L\) in \(\mathcal R_J\). This is
+multiplication of the Laurent coefficient by the \(L\)-th
+power of the loop variable.
+
+\begin{thm}\label{t:ideal}
+The finite part \(V^{\rm fin}\) is a simple \(L(J)\)-module.
+The commuting shift preserves it and
+\(\overline V=V^{\rm fin}/(P-1)V^{\rm fin}\) is simple
+for the currents with the derivation forgotten. Its exact
+coefficient ideal for \(\mathcal R_J\) is
+\[
+ \bigl\{q\in\C[u,u^{-1}]:(q\mathcal R_J)\overline V=0\bigr\}
+                      = (A(u)).
+\]
+The complementary Cartan currents need not have recurrent
+scalar sequences, subject to Theorem~\ref{t:parameters}.
+The coefficient ideal assertion excludes those currents.
+\end{thm}
+\begin{proof}
+The neutral form equal to one on \(B\) and zero elsewhere has
+as its maximizing part exactly \(V^{\rm fin}\), by
+\eqref{e:finitelocus}. Use Proposition~\ref{p:quotient}
+when \(B\ne\varnothing\), and simplicity otherwise.
+Every homogeneous commuting shift of this part preserves \(T\),
+as it preserves the finite coordinates. Thus \(P\) still has
+least positive degree. Lemma~\ref{l:compact} applies.
+The top \(\overline T\) over \(F\) in \(\overline V\) is the
+compression of \(T\), since \(P\) preserves each finite part.
+It is simple for the currents of \(L(H)\).
+
+Let \(I=A(u)\mathcal R_J\). The positive part of \(I\)
+for the cut at \(H\) kills \(\overline T\). Its part of
+height zero also kills \(\overline T\). The component
+evaluations on \(H_j\) use \(u\mapsto a_{j,h}^{L/e_j}\).
+The remaining Cartan modes in \(\mathcal R_J\) are spanned,
+modulo the component Cartans, by the projected modes for
+\(i\in J\setminus H\) whose sequences are annihilated by
+\(A\). These projected modes themselves belong to
+\(\mathcal R_J\), since subtracting their \(H\)-components
+does not leave the lifted \(J\)-diagram.
+
+Induct on negative height in absolute value. For \(y\in I\)
+of height \(-h<0\), bracketing with any strict positive
+current gives an element of \(I\) of height greater than
+\(-h\). Consequently \(y\overline T\) is annihilated by
+the positive part, and a nonzero horizontal weight vector
+there would be primitive below the maximum in the simple
+module \(\overline V\). PBW excludes this. Thus \(I\)
+kills \(\overline T\), and hence all of \(\overline V\)
+since it is a Lie ideal, also under the complementary currents.
+
+Conversely any Laurent polynomial in the displayed ideal
+annihilates the indicated scalar subsequences on \(\overline T\).
+It must vanish at every \(a_{j,h}^{L/e_j}\). Indeed,
+interpolation in the component loop variable isolates
+each distinct evaluation point and the indexed simple factor
+is nontrivial. Each minimal recurrence therefore divides
+the polynomial after clearing a Laurent unit. So does their
+least common multiple. The proof includes \(J=\varnothing\),
+when \(\mathcal R_J=0\) and \(A=1\).
+\end{proof}
+
+The ring in this theorem uses a common loop variable of
+degree \(L\). Changing \(P\) to \(cP\) rescales its spectral
+points by \(c^{-L/t}\) and leaves their multiplicities unchanged.
+Repeated factors in \(A\) correspond to truncated polynomial
+local rings in the Chinese remainder decomposition, so passing
+to point evaluations alone can lose information.
+
+\begin{cor}[Repeated factors are visible on the first layer]\label{c:jets}
+Take \(H=\varnothing\), \(r=t=1\), and fix a node \(i\).
+If \(\chi_i\ne0\) has a minimal monic recurrence of degree \(b\),
+the first-layer multiplicity in each degree at \(p-\alpha_i\)
+is exactly \(b\). If \(\chi_i(n)=\sum_{j}P_j(n)a_j^n\) with
+distinct \(a_j\ne0\) and nonzero polynomials \(P_j\), it equals
+\(\sum_j(1+\deg P_j)\).
+\end{cor}
+\begin{proof}
+The dimension of the cyclic span of a bilateral sequence under
+translation is the degree of its minimal recurrence. The shift
+is invertible and the recurrence has nonzero constant term.
+For \(P(n)a^n\), subtraction of \(a\) times the original
+sequence from its unit translate takes a finite difference
+of \(P\) and lowers its degree by one. Distinct exponential
+bases have relatively prime minimal polynomials, so their
+cyclic dimensions add. Now use Corollary~\ref{c:first}.
+In rank one this also follows from the character in
+\cite[Theorem~6.10]{Wil} and the first-space quotient
+\cite[Lemma~2.4]{CGT}.
+\end{proof}
+
+\begin{ex}[Recurrence without integrability]\label{x:jet}
+Take \(A_1^{(1)}\) at level zero with \(H=D=\varnothing\),
+\(t=1\), \(p(h_1)=0\) and \(\chi_1(n)=n\).
+Both unit shifts are active, but \eqref{eq:power} would force
+the empty multiset and hence the zero sequence. Thus the
+projection is \(p-\NN\alpha_1\). Every weight space is finite
+dimensional by Theorem~\ref{t:periodic}. The first layer has
+multiplicity two by Corollary~\ref{c:jets}. In every deeper
+layer it suffices to use modes zero and one, since
+\((X-1)^2\) annihilates the sequence. This is the minimal
+polynomial for the coefficient ideal in Theorem~\ref{t:ideal}.
+\end{ex}
+
+\begin{ex}[A single support with independent first layers]\label{x:choice}
+At level zero take \(H=D=\varnothing\), \(p_i=1/2\) for all
+\(i\in\Pi\) and \(t=1\). Prescribe a positive integer \(b\)
+at a node by putting
+\[
+       \chi_i(m_i n)=\frac1{2b}\sum_{j=1}^b j^n,\quad n\in\Z.
+\]
+For an infinite first layer take instead
+\(\chi_i(m_i n)=1/2+\mathbf1_{n=1}\). Put zero off \(m_i\Z\).
+All these sequences have nonzero entries at both unit steps
+on every node with \(m_i=1\), and such a node exists.
+The power-sum test fails everywhere by its value at zero.
+Theorem~\ref{t:parameters} gives simple modules with projection
+\(p-\NN\Pi\) and all fibres full. By Corollary~\ref{c:first}
+the first choice gives first-layer multiplicity \(b\) by
+Vandermonde independence, and the second gives infinite
+multiplicity because a point mass has independent translates.
+These choices are independent at all nodes, also for twists.
+\end{ex}
+
+\begin{proof}[Proof of Theorem~\ref{t:class}]
+Theorem~\ref{t:outer} gives the first step and makes its top
+intrinsic once the support presentation is fixed. In the bounded
+case Theorem~\ref{t:joint} and Proposition~\ref{p:finite-top}
+reduce the problem to the stated finite Levi. A single degree
+or one imaginary ray was treated separately. In the periodic
+case Theorems~\ref{p:shift}, \ref{t:node} and
+\ref{t:parameters} give necessity, realization and all
+identifications. The induced quotients recover each chosen top by
+Proposition~\ref{p:quotient}. Hence comparison at the specified
+top suffices in both directions. Propositions~\ref{p:bounded-finite}
+and~\ref{p:singleton-dim} and Theorem~\ref{t:periodic} give
+the additional tests for \(\Sf\).
+\end{proof}
+
+\section{A trace test independent of the presentation}\label{sec:trace}
+The parameters above describe how to construct the module.
+For comparison without identifying any Levi, the following
+criterion works directly with one finite weight space.
+
+Let \(U=U(\g)=\bigoplus_{\beta\in Q}U_\beta\) be the root grading,
+and put \(A=U_0\). Thus \(A\) centralizes \(\h\), and
+\[
+ A_\nu=A/\bigl(h-\nu(h):h\in\h\bigr).
+\]
+Fix countable homogeneous PBW bases in all degrees.
+
+\begin{lem}\label{l:corner}
+Simple weight modules containing \(\nu\) correspond bijectively
+to simple \(A_\nu\)-modules \(E\), via \(V\mapsto V_\nu\).
+The inverse takes the unique simple quotient of \(U\otimes_A E\).
+\end{lem}
+\begin{proof}
+For \(0\ne v\in V_\nu\), the degree-zero part of \(Uv=V\)
+gives \(Av=V_\nu\). Conversely the induced module splits as
+\(\bigoplus_\beta U_\beta\otimes_A E\) with weights
+\(\nu+\beta\). Its \(\nu\)-space is exactly \(E\).
+Every submodule splits into weight spaces, by interpolation on
+the finitely many components of each vector. Every proper
+submodule has zero intersection with the generating simple
+space \(E\). Their sum is still proper, proving the assertion.
+\end{proof}
+
+This is the usual weight-space correspondence. Compare
+\cite[Lemmas~2.2--2.3]{Mat} for the correspondence and traces,
+and \cite[Proposition~2.1]{GHN} for the fixed-central-character
+version for \(\slie_3\). For the rank test at \(\beta=0\)
+compare the proof of \cite[Lemma~4.7]{Mat} for coherent families.
+Here one finite space gives a formula in every degree.
+
+\begin{thm}[Trace and all multiplicities]\label{t:trace}
+Fix \(\nu\) and \(l\in\N=\{1,2,\ldots\}\). For
+\(\dim V_\nu=l\), the functional
+\[
+                \theta(a)=\tr(a|_{V_\nu})\qquad(a\in A)
+\]
+determines \(V\) up to isomorphism. Its possible values are
+exactly the linear functionals on \(A\) satisfying
+\begin{align}
+ \theta(1)&=l,\qquad \theta(ab)=\theta(ba),\qquad
+ \theta((h-\nu(h))a)=0,                                      \label{eq:trace}\\
+ A/I_\theta&\simeq M_l(\C),\qquad
+ I_\theta=\{a\in A:\theta(ba)=0\text{ for all }b\in A\}.       \label{eq:matrix}
+\end{align}
+The variables in \eqref{eq:trace} range over \(a,b\in A\),
+\(h\in\h\). Moreover, for every \(\beta\in Q\),
+\begin{equation}\label{eq:ranks}
+   \rank\bigl(\theta(yx)\bigr)_{y\in\mathcal B_{-\beta},\,
+                                 x\in\mathcal B_\beta}
+        = l\,\dim V_{\nu+\beta},
+\end{equation}
+where \(\mathcal B_\gamma\) is the chosen basis of \(U_\gamma\).
+Rank is the dimension of the span of the columns, with finite
+linear combinations.
+\end{thm}
+\begin{proof}
+By Burnside's theorem the image of \(A\) on \(E=V_\nu\) is
+\(\End E\). Nondegeneracy of the matrix trace pairing gives
+\(I_\theta=\ker(A\to\End E)\). Conversely the trace identity
+makes \(I_\theta\) a two-sided ideal, and \eqref{eq:trace}
+puts the Cartan relations in it. On a full matrix algebra a
+trace functional with value \(l\) at the identity is the ordinary
+trace, as seen on matrix units. Its unique simple module gives
+\(E\) and hence \(V\) by Lemma~\ref{l:corner}.
+
+Put \(F=V_{\nu+\beta}\). The image of \(U_\beta\) in
+\(\Hom(E,F)\) is all of it. Fix \(0\ne v\in E\).
+For any \(w\in F\) we have \(xv=w\) for some \(x\in U_\beta\),
+by cyclicity. Precompose \(x\) by any map \(v\otimes\varphi\)
+in \(\End E\). This gives \(w\otimes\varphi\), and such maps
+span since \(E\) is finite dimensional. For a nonzero map
+\(X:E\to F\) in the image choose \(v'\) with \(Xv'\ne0\).
+Some \(y\in U_{-\beta}\) has \(yXv'\ne0\), again by cyclicity.
+Left multiplication of \(y\) by an element of \(A\) can then
+make \(\tr(yX)\ne0\). Thus the columns in \eqref{eq:ranks}
+represent \(\Hom(E,F)\) faithfully. This also treats \(F=0\).
+\end{proof}
+
+\subsection*{Canonical choices and the range}
+Fix real coordinates on \(\h^*\) and order points by squared
+Euclidean norm, breaking ties lexicographically. Any nonempty
+subset of a root-lattice coset has a least element since
+bounded subsets of the coset are finite. Take the least
+\(\nu\in\Wt\). The complete invariant is
+\((\nu,l,(\theta(a))_{a\in\mathcal B_0})\). Its range is given by
+\eqref{eq:trace}--\eqref{eq:matrix} and the requirement that
+no earlier point have finite nonzero multiplicity in
+\eqref{eq:ranks}. A prescribed pair \((S,\Wt)\) can be imposed
+by distinguishing zero, positive finite and infinite ranks.
+
+These conditions use countably many scalar tests. For example,
+require the pairing at \(\beta=0\) to have rank \(l^2\).
+Choose its first nonsingular minor of size \(l^2\) in a fixed
+enumeration. Pair products of the selected column elements
+with the selected rows to compute the multiplication table
+of \(A/I_\theta\). A finite-dimensional unital complex algebra
+of dimension \(l^2\) is a full matrix algebra precisely when its
+left and right multiplications together span, by their products,
+the full endomorphism space. This follows from Burnside applied
+to the regular bimodule and the structure theorem for finite-dimensional
+simple algebras.
+
+For fixed \(\nu,l\), these are countably many algebraic
+tests in a fixed PBW basis. Choosing \(\nu\) also uses the
+specified real order. The uniform finite window of
+Theorem~\ref{t:periodic} uses the extra recurrence data
+of an actual periodic presentation.
+
+\begin{ex}[No finite trace list in general]\label{x:traces}
+In \(A_1^{(1)}\) take the top over \(p(h_1)=1/2\) in degree
+coset \(\Z\) with period one at level zero. Put
+\(\chi(n)=1/2+\mathbf1_{n=1}\). For any fixed finite list
+of trace tests on the top line of degree zero, put each test
+in PBW order for the neutral cut. Only finitely many Cartan
+modes occur in the surviving products. At a positive index
+larger than all their absolute values and larger than one,
+add another point mass to \(\chi\). The test values are
+unchanged. Both modules have the same support and finite
+locus by Theorem~\ref{t:periodic}, and the same multiplicities
+everywhere. They are nonisomorphic by \eqref{eq:scale}, since
+the nonzero value at one fixes the common scaling.
+\end{ex}
+
+\Needspace{12\baselineskip}
+\begin{thebibliography}{FGXZ}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem[BF]{BF}
+Y. Billig and V. Futorny,
+\emph{Classification of simple \(W_n\)-modules with finite-dimensional
+weight spaces},
+\href{https://arxiv.org/abs/1304.5458v1}{arXiv:1304.5458v1} (2013).
+
+\bibitem[BL]{BL}
+D. J. Britten and F. W. Lemire, \emph{On level 0 affine Lie modules},
+Canad. Math. Bull. \textbf{37} (1994),
+\href{https://doi.org/10.4153/CMB-1994-047-9}{310--314}.
+
+\bibitem[BLL]{BLL}
+D. Britten, M. Lau and F. Lemire, \emph{Weight modules for current algebras},
+J. Algebra \textbf{440} (2015),
+\href{https://doi.org/10.1016/j.jalgebra.2015.05.025}{245--263}.
+Numbering as in \href{https://arxiv.org/abs/1411.3788v1}{arXiv:1411.3788v1}.
+
+\bibitem[Bun18]{Bun}
+T. Bunke, \emph{On the support for weight modules of affine
+Kac--Moody-algebras}, preprint, \href{https://arxiv.org/abs/1711.04843v2}{arXiv:1711.04843v2} (2018).
+
+\bibitem[BZ]{BZ}
+Y. Billig and K. Zhao, \emph{Weight modules over exp-polynomial Lie algebras},
+\href{https://arxiv.org/abs/math/0305293v1}{arXiv:math/0305293v1} (2003).
+
+\bibitem[CFS]{CFS}
+V. Chari, G. Fourier and P. Senesi,
+\emph{Weyl modules for the twisted loop algebras},
+\href{https://arxiv.org/abs/0704.3819v2}{arXiv:0704.3819v2}.
+
+\bibitem[CGT]{CGT}
+F. Chen, Y. Gao and S. Tan, \emph{Realizations of \(A_1^{(1)}\)-modules
+in category \(\widetilde{\mathcal O}\)}, Represent. Theory
+\textbf{27} (2023), \href{https://doi.org/10.1090/ert/632}{149--176}.
+
+\bibitem[CLT]{CLT}
+F. Chen, Z. Li and S. Tan, \emph{Mirabolically induced modules
+for loop and affine \(\slie_m\)}, Algebr. Represent. Theory
+\textbf{28} (2025), \href{https://doi.org/10.1007/s10468-025-10358-1}{1225--1250}.
+
+\bibitem[Cha]{Cha}
+V. Chari, \emph{Integrable representations of affine Lie-algebras},
+Invent. Math. \textbf{85} (1986),
+\href{https://doi.org/10.1007/BF01389093}{317--335}.
+
+\bibitem[CHZ]{CHZ}
+F. Chen, X. Huang and R. Zhou,
+\emph{Parabolic induction for Takiff algebras and character formulas in
+Chari's category \(\widetilde{\mathcal O}\)},
+\href{https://arxiv.org/abs/2610.02787v1}{arXiv:2610.02787v1} (2026).
+
+\bibitem[CP86]{CPloop}
+V. Chari and A. Pressley, \emph{New unitary representations of loop groups},
+Math. Ann. \textbf{275} (1986),
+\href{https://doi.org/10.1007/BF01458586}{87--104}.
+
+\bibitem[CP88]{CPtw}
+V. Chari and A. Pressley, \emph{Integrable representations of twisted
+affine Lie algebras}, J. Algebra \textbf{113} (1988),
+\href{https://doi.org/10.1016/0021-8693(88)90171-8}{438--464}.
+
+\bibitem[DFG]{DFG}
+I. Dimitrov, V. Futorny and D. Grantcharov,
+\emph{Parabolic sets of roots}, in \emph{Groups, Rings and Group Rings},
+Contemp. Math. \textbf{499} (2009),
+\href{https://doi.org/10.1090/conm/499/09791}{61--73}.
+Numbering as in \href{https://arxiv.org/abs/0904.0041v2}{arXiv:0904.0041v2}.
+
+\bibitem[DG]{DG}
+I. Dimitrov and D. Grantcharov,
+\emph{Classification of simple weight modules over affine Lie algebras}, preprint,
+\href{https://arxiv.org/abs/0910.0688v1}{arXiv:0910.0688v1} (2009).
+
+\bibitem[DK]{DK}
+G. Dhillon and A. Khare, \emph{The weights of simple modules in
+Category \(\mathcal O\) for Kac--Moody algebras},
+J. Algebra \textbf{603} (2022),
+\href{https://doi.org/10.1016/j.jalgebra.2022.03.030}{164--200}.
+Numbering as in \href{https://arxiv.org/abs/1606.09640v5}{arXiv:1606.09640v5}.
+
+\bibitem[DKF]{DKF}
+G. Dhillon and A. Khare, \emph{Faces of highest weight modules and
+the universal Weyl polyhedron}, Adv. Math. \textbf{319} (2017),
+\href{https://doi.org/10.1016/j.aim.2017.08.005}{111--152}.
+Numbering as in \href{https://arxiv.org/abs/1611.00114v3}{arXiv:1611.00114v3}.
+
+\bibitem[DMP]{DMP}
+I. Dimitrov, O. Mathieu and I. Penkov,
+\emph{On the structure of weight modules},
+Trans. Amer. Math. Soc. \textbf{352} (2000),
+\href{https://doi.org/10.1090/S0002-9947-00-02390-4}{2857--2869}.
+
+\bibitem[DP]{DP}
+I. Dimitrov and I. Penkov, \emph{Weight modules of direct limit Lie algebras},
+Int. Math. Res. Not. (1999), no.~5,
+\href{https://doi.org/10.1155/S1073792899000124}{223--249}.
+
+\bibitem[EK]{EK}
+A. Elduque and M. Kochetov,
+\emph{Graded simple modules and loop modules},
+\href{https://arxiv.org/abs/1601.03008v2}{arXiv:1601.03008v2} (2016).
+
+\bibitem[ER]{ER}
+S. Eswara Rao, \emph{Classification of irreducible integrable modules
+for toroidal Lie-algebras with finite dimensional weight spaces},
+\href{https://arxiv.org/abs/math/0209060v1}{arXiv:math/0209060v1} (2002).
+
+\bibitem[ERF]{ERF}
+S. Eswara Rao and V. Futorny,
+\emph{Representations of loop Kac--Moody Lie algebras},
+\href{https://arxiv.org/abs/1006.5663v2}{arXiv:1006.5663v2} (2012).
+
+\bibitem[ESI]{ESI}
+V. Futorny, \emph{Irreducible level zero \(A_n^{(1)}\)-modules with
+finite-dimensional weight spaces},
+\href{https://www.esi.ac.at/preprints/esi325.pdf}{ESI Preprint 325} (1996).
+
+\bibitem[F92]{F92}
+V. M. Futorny, \emph{Irreducible graded \(A_1^{(1)}\)-modules},
+Funct. Anal. Appl. \textbf{26} (1992),
+\href{https://doi.org/10.1007/BF01075052}{289--291}.
+
+\bibitem[Fer]{Fer}
+S. L. Fernando, \emph{Lie algebra modules with finite dimensional
+weight spaces, I}, Trans. Amer. Math. Soc. \textbf{322} (1990),
+\href{https://doi.org/10.1090/S0002-9947-1990-1013330-8}{757--781}.
+
+\bibitem[FGXZ]{FGXZ}
+V. Futorny, X. Guo, Y. Xue and K. Zhao,
+\emph{Smooth representations of affine Kac--Moody algebras},
+\href{https://arxiv.org/abs/2404.03855v2}{arXiv:2404.03855v2} (2024).
+
+\bibitem[FM]{FM}
+E. Feigin and I. Makedonskyi,
+\emph{Generalized Weyl modules for twisted current algebras},
+\href{https://arxiv.org/abs/1606.05219v2}{arXiv:1606.05219v2} (2016).
+
+\bibitem[Fut]{Fut}
+V. M. Futorny, \emph{Irreducible non-dense \(A_1^{(1)}\)-modules},
+Pacific J. Math. \textbf{172} (1996),
+\href{https://doi.org/10.2140/pjm.1996.172.83}{83--99}.
+
+\bibitem[Fut94]{Fut94}
+V. M. Futorny, \emph{Imaginary Verma modules for affine Lie algebras},
+Canad. Math. Bull. \textbf{37} (1994),
+\href{https://doi.org/10.4153/CMB-1994-031-9}{213--218}.
+
+\bibitem[GHN]{GHN} D. Grantcharov, J. T. Hartwig and K. Nguyen,
+\emph{Simple weight modules of \(\slie_3\)},
+\href{https://arxiv.org/abs/2612.00426v2}{arXiv:2612.00426v2}.
+
+\bibitem[Gra]{Gra}
+D. Grantcharov, \emph{Twisted localization of weight modules},
+Dev. Math. \textbf{38} (2014),
+\href{https://doi.org/10.1007/978-3-319-09804-3_9}{185--206}.
+
+\bibitem[Iso]{Iso}
+\emph{From support to isomorphism for simple affine weight modules},
+working manuscript, 17 December 2026, revision 4, 14 pp.
+
+\bibitem[Kac]{Kac}
+V. G. Kac, \emph{Infinite-Dimensional Lie Algebras}, 3rd ed.,
+Cambridge University Press, 1990.
+\href{https://doi.org/10.1017/CBO9780511626234}{doi:10.1017/CBO9780511626234}.
+
+\bibitem[Mat]{Mat}
+O. Mathieu, \emph{Classification of irreducible weight modules},
+Ann. Inst. Fourier (Grenoble) \textbf{50} (2000),
+\href{https://doi.org/10.5802/aif.1765}{537--592}.
+
+\bibitem[PH]{PH}
+I. Penkov and C. Hoyt, \emph{Classical Lie Algebras at Infinity},
+Springer, 2022.
+\href{https://doi.org/10.1007/978-3-030-89660-7}{doi:10.1007/978-3-030-89660-7}.
+
+\bibitem[PS]{PS}
+I. Penkov and V. Serganova, \emph{On bounded generalized Harish-Chandra
+modules}, Ann. Inst. Fourier (Grenoble) \textbf{62} (2012),
+\href{https://doi.org/10.5802/aif.2685}{477--496}.
+
+\bibitem[Rao]{Rao}
+S. Eswara Rao, \emph{Classification of loop modules with finite dimensional
+weight spaces}, Math. Ann. \textbf{305} (1996),
+\href{https://doi.org/10.1007/BF01444242}{651--663}.
+
+\bibitem[RF]{RF}
+S. Eswara Rao and V. Futorny, \emph{Integrable modules for affine Lie
+superalgebras}, Trans. Amer. Math. Soc. \textbf{361} (2009),
+\href{https://doi.org/10.1090/S0002-9947-09-04749-7}{5435--5455}.
+See \S9, p.~5454, for the four conjectures, also on p.~20 of
+\href{https://arxiv.org/abs/math/0311207v2}{arXiv:math/0311207v2}.
+
+\bibitem[S]{S}
+\emph{Supports of simple weight modules over affine Kac--Moody algebras},
+working manuscript, 17 December 2026, revision 7, 57 pp.
+
+\bibitem[Spi]{Spi}
+S. A. Spirin, \emph{Modules in the categories \(E_\lambda\)
+over the Lie algebras \(A_n^{(1)}\)}, Russian Math. Surveys
+\textbf{54} (1999),
+\href{https://doi.org/10.1070/RM1999v054n03ABEH000170}{654--655}.
+
+\bibitem[Wil]{Wil}
+B. J. Wilson, \emph{A character formula for the category
+\(\widetilde{\mathcal O}\)}, Int. Math. Res. Not. (2008),
+\href{https://doi.org/10.1093/imrn/rnn092}{rnn092}.
+Numbering as in \href{https://arxiv.org/abs/0711.0727v3}{arXiv:0711.0727v3}.
+\end{thebibliography}
+\end{document}

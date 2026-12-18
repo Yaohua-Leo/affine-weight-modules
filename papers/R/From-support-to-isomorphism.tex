@@ -1,0 +1,1254 @@
+% !TeX program = xelatex
+% Independent source. No external images or bibliography files.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={From support to isomorphism for simple affine weight modules},
+  pdfsubject={Trace invariants, parabolic parameters and the complexity of isomorphism}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\z}{\mathfrak z}
+\newcommand{\Levi}{\mathfrak l}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\Wt}{S_{\rm fin}}
+\newcommand{\Weyl}{\mathcal W_\infty}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\bp}{\overline p}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ad}{ad}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[From support to isomorphism]{From support to isomorphism\\for simple affine weight modules}
+\date{17 December 2026}
+\subjclass[2020]{17B67, 17B10, 03E15}
+\begin{document}
+\begin{abstract}
+We compare two classification problems for simple weight modules over
+complex affine Kac--Moody algebras with the degree derivation.
+A single nonzero finite-dimensional weight space supplies a complete
+trace invariant. We characterize its range and recover every weight
+multiplicity by a rank formula. At the opposite extreme, on any fixed
+full root-lattice coset of nonzero level, isomorphism with all
+multiplicities countably infinite contains eventual equality of
+sequences of real numbers under Borel reduction. This holds both
+for simple and for reducible restrictions to the derived algebra.
+The constructions use oscillator modules and successive real-root
+localizations. A separate application of the companion support
+theorems gives Levi and evaluation parameters, with their precise
+equivalence, in the presence of one finite multiplicity.
+\end{abstract}
+\maketitle
+
+\section{What the support forgets}\label{sec:intro}
+Let \(\g\) be an indecomposable ordinary affine Kac--Moody algebra
+over \(\C\), twisted or untwisted, with Cartan
+\(\h=\h_0\oplus\C c\oplus\C d\). We use the loop grading,
+\(\delta(d)=1\), and the normalization of \cite[\S2]{S}.
+Write \(\g'=[\g,\g]\), so \(\g=\g'\rtimes\C d\).
+For a nonzero simple weight module \(V\), let
+\[
+ S=\Supp V,\qquad
+ \Wt=\{\nu\in S:0<\dim V_\nu<\infty\},\qquad
+ \Lambda=\lambda+Q,\quad \lambda\in S.
+\]
+Here \(Q=Q_0\oplus\Z\delta\) is the root lattice, \(Q_0\) the
+horizontal root lattice, and \(k=\lambda(c)\) the level. We compare
+modules for the fixed algebra, with its Cartan and derivation fixed.
+Every simple module is cyclic over a countable-dimensional algebra.
+Thus every infinite multiplicity equals \(\aleph_0\).
+
+The support list in \cite[Theorem~18.1]{S} concerns the possible
+pairs \((S,\Wt)\). Even specifying the entire function
+\(\nu\mapsto\dim V_\nu\) leaves a further question. What kind of
+invariant distinguishes the modules with that function?
+
+\begin{thm}\label{t:boundary}
+\leavevmode
+\begin{enumerate}
+\item On the class \(\Wt\ne\varnothing\), isomorphism admits a
+complete Borel invariant with values in a countable sequence of
+complex numbers. Theorem~\ref{t:trace} describes its range and
+reconstruction.
+\item Fix \(k\ne0\) and any \(\Lambda\) of level \(k\).
+On the class \(S=\Lambda,\ \Wt=\varnothing\), no Borel map into
+a standard Borel space with a Borel action of a Polish group can turn isomorphism
+exactly into membership in the same orbit. This holds even after
+fixing either of the two restriction types in
+Theorem~\ref{t:hard}.
+\end{enumerate}
+\end{thm}
+
+We use the usual Borel coding by matrices on a fixed finite or
+countable algebraic basis. We specify the coding in
+Section~\ref{sec:trace}. A standard Borel space has the measurable
+structure of a Borel subset of a complete separable metric space.
+A Polish group is a topological group
+whose topology is separable and completely metrizable. Part (2)
+rules out, in particular, Borel complete invariants consisting
+of scalar sequences compared by equality, or countable structures
+in a fixed countable language compared by isomorphism. It permits
+parameters with more complicated equivalence relations.
+
+Sections~\ref{sec:trace}--\ref{sec:hard} prove both parts directly.
+They use no assertion of the companion support classification.
+Sections~\ref{sec:reduce}--\ref{sec:param} use that classification
+to describe the simple modules in part (1) in representation-theoretic
+terms. The final section identifies the remaining problems.
+
+\section{Traces at one weight}\label{sec:trace}
+Let \(U=U(\g)=\bigoplus_{\beta\in Q}U_\beta\) be the root grading,
+and put \(A=U_0\). Thus \(A\) centralizes \(\h\), and
+\[
+ A_\nu=A/\bigl(h-\nu(h):h\in\h\bigr).
+\]
+Fix countable homogeneous PBW bases in all degrees.
+Lemma~\ref{l:corner} and Theorem~\ref{t:trace} work for any
+countable-dimensional root-graded Lie algebra with finite-dimensional
+splitting Cartan. The later choice of a least weight uses
+discreteness of the affine root lattice.
+
+\begin{lem}\label{l:corner}
+Simple weight modules containing \(\nu\) correspond bijectively
+to simple \(A_\nu\)-modules \(E\), via \(V\mapsto V_\nu\).
+The inverse takes the unique simple quotient of \(U\otimes_A E\).
+\end{lem}
+\begin{proof}
+For \(0\ne v\in V_\nu\), the degree-zero part of \(Uv=V\)
+gives \(Av=V_\nu\). Conversely the induced module splits as
+\(\bigoplus_\beta U_\beta\otimes_A E\) with weights
+\(\nu+\beta\). Its \(\nu\)-space is exactly \(E\).
+Every submodule splits into weight spaces, by interpolation on
+the finitely many components of each vector. Every proper
+submodule has zero intersection with the generating simple
+space \(E\). Their sum is still proper, proving the assertion.
+\end{proof}
+
+This is the usual weight-space correspondence. Compare
+\cite[Lemmas~2.2--2.3]{Mat} for the correspondence and traces,
+and \cite[Proposition~2.1]{GHN} for the fixed-central-character
+version for \(\slie_3\). We record what can be done with just
+one finite space.
+
+\begin{thm}[Trace and all multiplicities]\label{t:trace}
+Fix \(\nu\) and \(l\in\N=\{1,2,\ldots\}\). For
+\(\dim V_\nu=l\), the functional
+\[
+                \theta(a)=\tr(a|_{V_\nu})\qquad(a\in A)
+\]
+determines \(V\) up to isomorphism. Its possible values are
+exactly the linear functionals on \(A\) satisfying
+\begin{align}
+ \theta(1)&=l,\qquad \theta(ab)=\theta(ba),\qquad
+ \theta((h-\nu(h))a)=0,                                      \label{eq:trace}\\
+ A/I_\theta&\simeq M_l(\C),\qquad
+ I_\theta=\{a\in A:\theta(ba)=0\text{ for all }b\in A\}.       \label{eq:matrix}
+\end{align}
+The variables in \eqref{eq:trace} range over \(a,b\in A\),
+\(h\in\h\). Moreover, for every \(\beta\in Q\),
+\begin{equation}\label{eq:ranks}
+   \rank\bigl(\theta(yx)\bigr)_{y\in\mathcal B_{-\beta},\,
+                                 x\in\mathcal B_\beta}
+        = l\,\dim V_{\nu+\beta},
+\end{equation}
+where \(\mathcal B_\gamma\) is the chosen basis of \(U_\gamma\).
+Rank is the dimension of the span of the columns, with finite
+linear combinations.
+\end{thm}
+\begin{proof}
+By Burnside's theorem the image of \(A\) on \(E=V_\nu\) is
+\(\End E\). Nondegeneracy of the matrix trace pairing gives
+\(I_\theta=\ker(A\to\End E)\). Conversely the trace identity
+makes \(I_\theta\) a two-sided ideal, and \eqref{eq:trace}
+puts the Cartan relations in it. On a full matrix algebra a
+trace functional with value \(l\) at the identity is the ordinary
+trace, as seen on matrix units. Its unique simple module gives
+\(E\) and hence \(V\) by Lemma~\ref{l:corner}.
+
+Put \(F=V_{\nu+\beta}\). The image of \(U_\beta\) in
+\(\Hom(E,F)\) is all of it. Fix \(0\ne v\in E\).
+For any \(w\in F\) we have \(xv=w\) for some \(x\in U_\beta\),
+by cyclicity. Precompose \(x\) by any map \(v\otimes\varphi\)
+in \(\End E\). This gives \(w\otimes\varphi\), and such maps
+span since \(E\) is finite dimensional. For a nonzero map
+\(X:E\to F\) in the image choose \(v'\) with \(Xv'\ne0\).
+Some \(y\in U_{-\beta}\) has \(yXv'\ne0\), again by cyclicity.
+Left multiplication of \(y\) by an element of \(A\) can then
+make \(\tr(yX)\ne0\). Thus the columns in \eqref{eq:ranks}
+represent \(\Hom(E,F)\) faithfully. This also treats \(F=0\).
+\end{proof}
+
+\subsection*{Canonical choices and measurability}
+Fix real coordinates on \(\h^*\) and order points by squared
+Euclidean norm, breaking ties lexicographically. Any nonempty
+subset of a root-lattice coset has a least element since
+bounded subsets of the coset are finite. Take the least
+\(\nu\in\Wt\). The complete invariant is
+\((\nu,l,(\theta(a))_{a\in\mathcal B_0})\). Its range is given by
+\eqref{eq:trace}--\eqref{eq:matrix} and the requirement that
+no earlier point have finite nonzero multiplicity in
+\eqref{eq:ranks}. A prescribed pair \((S,\Wt)\) can be imposed
+by distinguishing zero, positive finite and infinite ranks.
+
+These conditions use countably many scalar tests. For example,
+require the pairing at \(\beta=0\) to have rank \(l^2\).
+Choose its first nonsingular minor of size \(l^2\) in a fixed
+enumeration. Pair products of the selected column elements
+with the selected rows to compute the multiplication table
+of \(A/I_\theta\). A finite-dimensional unital complex algebra
+of dimension \(l^2\) is a full matrix algebra precisely when its
+left and right multiplications together span, by their products,
+the full endomorphism space. This follows from Burnside applied
+to the regular bimodule and the structure theorem for finite-dimensional
+simple algebras.
+
+For each finite dimension and for countably infinite dimension,
+use column-finite complex matrices for a fixed countable basis
+of \(\g\), with the Cartan diagonal. The Borel sets are those
+generated by the matrix entries. A countable union over the
+dimensions suffices. Simplicity in these codes is Borel.
+Indeed a simple module has scalar commutant by the countable
+Schur lemma. For a nonscalar endomorphism \(B\), all \(B-z\)
+would be invertible and the vectors \((B-z)^{-1}v\), \(z\in\C\),
+would be independent for any \(v\ne0\), by clearing denominators
+in a finite relation. For linearly independent \(v_1,\ldots,v_m\)
+the image of \(u\mapsto(uv_1,\ldots,uv_m)\) is thus the entire
+\(V^m\). A proper submodule of this finite semisimple sum
+would be annihilated by a nonzero module map to \(V\),
+contradicting independence. This is the density argument used below.
+Conversely it suffices to have this surjectivity for finite
+initial segments of the basis, since then each nonzero vector
+generates the whole module. Testing each elementary target
+tuple for membership in a finite span of PBW images is a
+countable rank test. The finite occurrence of a weight, its
+selection by the order above, and every indicated matrix trace
+are Borel operations. This proves Theorem~\ref{t:boundary}(1).
+
+\begin{rem}[Testing isomorphism without a finite weight]\label{r:test}
+Even on the full class of simple modules the comparison of two
+given matrix tables is Borel. Fix the first basis vector \(v\)
+of the first module and compute a countable spanning set of
+\(\operatorname{Ann}_U v\) by elimination on finite PBW spans.
+The second module is isomorphic to the first exactly when these
+operators have a common nonzero kernel vector in it. Indeed such
+a vector defines a nonzero homomorphism out of \(Uv\).
+For some \(1\le n\le\dim W\), with \(W\) the second module
+and \(n\) finite, all \(n\)-row minors of the stacked operators
+restricted to its first \(n\) coordinates must vanish.
+This condition is also sufficient.
+This pairwise test does not assign a common numerical name to
+each isomorphism class.
+\end{rem}
+
+\section{A family of simple oscillator modules}\label{sec:osc}
+Here and through Section~\ref{sec:hard} let \(k\ne0\).
+Write \(\Pi=\{\alpha_1,\ldots,\alpha_l\}\) for the simple roots
+of the horizontal algebra. Every nonzero integral multiple of
+\(\delta\) is a root, and opposite imaginary spaces pair
+nondegenerately. At level \(k\) choose bases of their actions
+in Weyl pairs
+\[
+  [D_j,X_j]=1,\qquad \deg D_j=b_j,\qquad \deg X_j=-b_j .
+\]
+Distinct pairs commute and the sign of \(b_j\) can be chosen
+in each pair. For each \(n>0\) there is at least one pair of
+absolute degree \(n\) and only finitely many. These facts
+follow from the loop bracket, including in the twisted cases
+\cite[Chapters~7--8]{Kac}. The horizontal Cartan acts on the
+top below by a prescribed weight \(p\) and the derivation has
+spectrum in \(\tau+\Z\).
+
+Let \(\Weyl\) be the complex Weyl algebra on countably many
+pairs of generators, with only finite words and sums. We allow
+arbitrary simple \(\Weyl\)-modules, with no diagonal condition on
+the number operators. Compare \cite[Theorem~5]{Weyl} for the
+subclass of weight modules for those operators. For mixed
+signs see \cite[\S3]{BBFK}. We adapt the shifted polynomial
+actions of \cite[Proposition~16.3]{S}, reserving infinitely
+many pairs for an unrestricted module.
+
+\begin{prop}\label{p:osc}
+Fix an integer \(s\ge1\). To every simple \(\Weyl\)-module \(N\) one can
+assign a simple module \(T_s(N)\) of the imaginary Levi
+\(\h\oplus\bigoplus_{n\ne0}\g_{n\delta}\) such that
+\begin{enumerate}
+\item the support consists of all degrees \(\tau+\Z\) at
+finite part \(p\), with multiplicity \(\aleph_0\) at each weight,
+\item \(T_s(N)\simeq T_s(N')\) if and only if \(N\simeq N'\),
+\item the degrees of its homogeneous automorphisms commuting
+with all currents form exactly \(s\Z\).
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Reserve one pair at each absolute degree \(3sn\), \(n\ge1\),
+to act on \(N\). At each of the two absolute degrees
+\(s(3n+1)\), \(s(3n+2)\), \(n\ge1\), mark one further pair,
+with \(b_j=s(3n+1)\) and \(b_j=-s(3n+2)\), respectively.
+On the polynomial ring \(F\) in the nonreserved variables set
+\[
+   D_j=\partial_j+\epsilon_j,\qquad X_j=x_j,\qquad
+   \epsilon_j=\mathbf 1_{\{j\ {\rm marked}\}} .
+\]
+First ignore degrees. This makes \(W=N\otimes F\) simple over
+the oscillators. In any nonzero finite polynomial with coefficients
+in \(N\), differentiating in a multi-index of maximal total degree
+isolates a nonzero constant. The reserved algebra and multiplication
+then generate \(W\).
+
+Give \(N\) degree zero modulo \(s\) and each \(x_j\) degree
+\(-b_j\bmod s\). With \(W_{\bar m}\) denoting this residue space,
+put
+\[
+     T_s(N)=\bigoplus_{m\in\Z}W_{\bar m} z^m,\qquad
+     d=\tau+z\,d/dz .
+\]
+An oscillator of degree \(a\) acts by the indicated operator
+times \(z^a\). The constant part of a marked derivative and
+both operators of a reserved pair have degree zero modulo \(s\).
+Powers of a variable of absolute degree one give all residues,
+and a marked variable gives infinitely many monomials at each
+residue. Countability follows from cyclicity of \(N\).
+
+If a submodule contains \(wz^m\), choose a marked pair of
+indices corresponding to a common large \(n\) so that both
+variables are absent from \(w\). The two derivatives plus one
+act on this coefficient as the identity. Their degrees generate
+\(s\Z\) as a monoid, since \(3n+1\) and \(3n+2\) are consecutive
+and the signs are opposite. Thus the submodule contains every
+\(wz^{m+js}\). It is graded by \(d\) and is determined by its
+image at \(z=1\), because the residues form a direct sum.
+Simplicity of \(W\) proves simplicity of the graded module.
+
+For an isomorphism write its coefficient maps as \(F_m\).
+For fixed \(w,m\) take both marked variables absent from
+\(w\) and \(F_m(w)\). The same two shifts imply
+\(F_{m+js}(w)=F_m(w)\) for all \(j\). Thus the maps give one
+ungraded isomorphism of coefficient modules. In these modules
+the common kernel of \(D_j-\epsilon_j\) over all nonreserved
+indices is \(N\otimes1\). This recovers \(N\). Conversely a
+map of the inputs extends by the identity on all other factors.
+
+Multiplication by \(z^s\) is a commuting shift. Any homogeneous
+commuting bijection sends \(N\otimes1\) at exponent zero into
+the joint kernel of the unmarked, nonreserved derivatives.
+The remaining variables have degree zero modulo \(s\).
+The new exponent must therefore be a multiple of \(s\).
+\end{proof}
+
+\subsection*{Eventual equality}
+For a sequence \(a=(a_j)_{j\ge1}\in\C^\N\) take the restricted
+tensor product of the polynomial modules \(\C[x_j]\) with
+reference vectors \(v_j(a)=1+a_jx_j\). Equivalently, the
+inclusion of the first \(n\) factors into the first \(n+1\)
+multiplies by \(v_{n+1}(a)\). Denote the direct limit by \(N_a\).
+
+\begin{lem}\label{l:tail}
+Each \(N_a\) is simple over \(\Weyl\), and
+\[
+                       N_a\simeq N_b
+          \quad\Longleftrightarrow\quad
+                  a_j=b_j\quad\text{for all large }j .
+\]
+\end{lem}
+\begin{proof}
+Any nonzero vector and any prescribed target lie in a common
+finite prefix, which is simple for the corresponding finite
+Weyl algebra. Coincidence of the tails identifies the direct
+limits. Conversely an isomorphism sends the reference tensor
+to a nonzero vector differing from the target reference tensor
+in only a finite prefix of factors. The operator
+\((1+a_jx_j)\partial_j-a_j\) kills the source reference tensor.
+Outside the prefix it sends the target reference factor to
+the constant \(b_j-a_j\), so these constants must vanish.
+\end{proof}
+
+There is also a family \(T_0(a)\) with no nonzero commuting
+shift. For each \(j\ge1\) choose one polynomial variable \(x_j\)
+of degree \(2j-1\) and one \(y_j\) of degree \(-2j\), with the
+corresponding derivatives. In their two-variable factor take
+the homogeneous reference vector
+\[
+     1+a_j u_j,\qquad u_j=x_j^{2j}y_j^{2j-1}.
+\]
+Use reference vector one on all extra polynomial factors.
+Let \(d\) act by \(\tau\) plus total degree, well defined on
+the direct limit. Degrees \(1,-2\) give every integer, with
+infinitely many independent monomials at each degree. This
+module is already simple over the oscillators by the finite
+prefix argument, and its commutant is scalar by the countable
+Schur lemma. The operator
+\((1+a_ju_j)\partial_{x_j}-a_j\partial_{x_j}(u_j)\)
+gives the same tail criterion as in Lemma~\ref{l:tail}.
+The last term denotes multiplication by the indicated polynomial.
+The isomorphism for a common tail preserves the grading.
+
+\section{Transport to an arbitrary dense coset}\label{sec:hard}
+For \(H\subseteq\Pi\) set
+\[
+       S(\lambda,H)=\lambda+\Z H-\NN(\Pi\setminus H)+\Z\delta ,
+\]
+where \(\NN B\) denotes the additive monoid generated by \(B\).
+Write \(D(V)\) for the subgroup of integers \(m\) such that
+there exists a bijective \(\g'\)-endomorphism of \(V\) of
+weight \(m\delta\). Fixing \(D(V)\) is an additional restriction
+on the module.
+
+\begin{thm}\label{t:hard}
+Let \(\lambda(c)\ne0\). Fix \(H\subseteq\Pi\) and \(s\in\NN\).
+Among simple modules with
+\[
+       \Supp V=S(\lambda,H),\qquad
+       \dim V_\nu=\aleph_0\quad(\nu\in S(\lambda,H)),\qquad
+       D(V)=s\Z,
+\]
+there is a Borel family \(V_a\), \(a\in\C^\N\), with
+\[
+             V_a\simeq V_b
+                \quad\Longleftrightarrow\quad
+            a_j=b_j\text{ for all sufficiently large }j.
+\]
+For \(s=0\) the restriction to \(\g'\) is simple. For \(s>0\)
+it is reducible, and for each such \(s\) the construction also
+preserves and reflects isomorphism of \emph{arbitrary} simple
+\(\Weyl\)-modules. In particular \(H=\Pi\) gives any prescribed
+full coset at nonzero level, including in type \(A_1^{(1)}\).
+\end{thm}
+
+\subsection*{The initial module}
+Choose an initial weight \(\eta\) with level \(k=\lambda(c)\)
+and degree \(\tau=\lambda(d)\). We specify its finite part
+below. Use \(T=T_s(N)\) or \(T=T_0(a)\) with horizontal
+weight \(\eta|_{\h_0}\). Induce from the parabolic whose
+positive radical consists of the currents with positive
+finite gradient, acting by zero. Its Levi is precisely the
+imaginary Levi. Denote the simple quotient by \(M\).
+PBW gives the unique simple quotient and recovers \(T\)
+as the top, by the argument of Lemma~\ref{l:corner} applied to
+the finite height grading. More explicitly, the induced module
+has top \(T\), every proper submodule has zero projection there
+by the weight decomposition, and their sum is proper.
+For the irreducibility theorem for induction in this setting
+see \cite[Theorem~3.3]{GKM}. We only need the quotient argument.
+
+We claim
+\begin{equation}\label{eq:initial}
+         \Supp M=\eta-\NN\Pi+\Z\delta,\qquad
+         \dim M_\nu=\aleph_0\quad(\nu\in\Supp M).
+\end{equation}
+Recall that a real root operator on a simple module is injective
+or locally nilpotent. Its locally nilpotent vectors form a
+submodule by ad-local nilpotence. At the top all positive
+simple modes vanish. If all opposite modes of a given simple
+gradient were locally nilpotent, the coroot labels on a fixed
+top vector would be nonnegative integers in every allowed
+mode by the \(\slie_2\)-strings. These labels form a two-sided
+arithmetic progression with nonzero increment, since
+\[
+             \eta(h_{\alpha+m\delta})
+          =\frac{2((\eta,\alpha)+mk)}{(\alpha,\alpha)} .
+\]
+This is impossible. One injective lowering per finite simple
+root suffices to reach every claimed weight from an infinite
+top space, by adjusting the starting degree. PBW gives the
+upper bound.
+
+An isomorphism of the tops induces one of the quotients, and
+the top is recovered by its finite part. Every commuting
+homogeneous shift of \(T\) extends on the PBW tensor factor
+of induction and descends by uniqueness of the maximal proper
+submodule. Conversely any such shift on \(M\) preserves \(T\).
+When \(T=T_0(a)\), any nonzero \(\g'\)-submodule of \(M\)
+meets \(T\). Indeed take a nonzero vector with a single finite
+part, by Cartan interpolation. Choose one nonzero degree
+component. A homogeneous word of positive currents takes that
+component nontrivially to \(T\), by simplicity and PBW.
+The same word takes the whole vector to \(T\), since all its
+terms have the same finite part and different degrees cannot
+cancel. The empty word is allowed. Simplicity of \(T_0(a)\)
+without \(d\) gives the assertion on restriction.
+
+\subsection*{One localization step}
+For a horizontal simple triple \(e_i,h_i,f_i\), let
+\(U_{f_i}\) be the Ore localization at the powers of \(f_i\).
+Use the pullback by
+\begin{equation}\label{eq:theta}
+ \Theta_x(u)=\sum_{j\ge0}\binom{x}{j}(\ad f_i)^j(u) f_i^{-j}
+\end{equation}
+on \(U_{f_i}\otimes_U M\). Write the result as \(D_i^x M\).
+This is generalized conjugation as in \cite[\S1.6]{DG}.
+For affine rank-one precedents see \cite[\S3.4 and \S6]{FGM}.
+In our convention a vector written \(f_i^m w\) in a highest
+string has effective Laurent exponent \(m-x\) after twisting.
+The Ore property follows by commuting a sufficiently large
+power past a fixed element using ad-local nilpotence, on
+either side. The sums are finite on each element. Multiplicativity
+and \(\Theta_x\Theta_y=\Theta_{x+y}\) follow by polynomial
+continuation from integral powers. In particular
+\(\Theta_x(h)=h+x\alpha_i(h)\) for Cartan elements \(h\).
+No derived twisting functor or quotient bimodule is involved.
+
+\begin{lem}\label{l:twist}
+Suppose \(M\) is simple, \(e_i\) acts locally nilpotently and
+all \(h_i\)-labels are in \(a+\Z\), with \(a\notin\Z\).
+If \(x,a+x\notin\Z\), then \(D_i^xM\) is simple, its support is
+\[
+               \Supp M+x\alpha_i+\Z\alpha_i ,
+\]
+and \(M\) is recovered by inverse twisting and taking the
+\(e_i\)-locally nilpotent part. The step preserves \(D(M)\)
+and preserves simplicity on restriction to \(\g'\) when that
+restriction is simple.
+\end{lem}
+\begin{proof}
+Omit \(i\). The operator \(f\) is injective, since otherwise
+both signs would be locally nilpotent and force integral labels.
+There is a direct sum of strings \(f^m w\), \(m\ge0\), indexed
+by a weight basis of \(\ker e\). Indeed, if \(e^{j+1}v=0\)
+then \(v\) can be corrected by a multiple of \(f^je^jv\)
+to reduce the exponent. The coefficient of \(e^jf^j\) on
+the highest vector \(e^jv\) is nonzero by nonintegrality.
+The largest exponent in a finite dependence likewise proves
+independence. Localization extends these strings to \(m\in\Z\).
+On the string with top label \(b\in a+\Z\), the twisted action is
+\[
+          e\cdot f^m w=(m-x)(b-m+x+1) f^{m-1}w .
+\]
+This follows from \eqref{eq:theta} and holds also for negative
+\(m\). Both factors are nonzero. Thus \(fe\) is diagonal with
+nonzero eigenvalues. Every submodule is stable under \((fe)^{-1}\)
+by polynomial interpolation on the finite list of eigenvalues
+occurring in each vector. It is therefore stable under
+\(f^{-1}=e(fe)^{-1}\).
+
+The localized module is simple over \(U_f\) since multiplication
+by a power of \(f\) takes every nonzero vector into \(M\)
+nontrivially. Twisting by an automorphism preserves this
+simplicity, proving simplicity over \(U\). The same proof works
+over \(U(\g')\) if the original restriction is simple.
+The shift of the support follows from the strings. After
+inverse twisting, precisely their nonnegative exponents
+are \(e\)-locally nilpotent. Every intertwiner commutes with
+the bijection \(f\) and its inverse. In particular a commuting
+shift can be extended through the localization and recovered
+by the inverse process, since \(f\) has degree zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:hard}]
+Order \(H\) as \(\alpha_1,\ldots,\alpha_h\), relabelling
+temporarily. Choose \(x_i\) in reverse order. Put
+\[
+ b_i'=\lambda(h_i)-\sum_{j>i}x_j\alpha_j(h_i),\qquad
+ x_i,\ b_i'-2x_i,\ b_i'-x_i\notin\Z .
+\]
+Only countably many values are excluded at each step. Use
+\(\eta=\lambda-\sum_{i=1}^h x_i\alpha_i\) in \eqref{eq:initial}
+and perform the localizations in forward order.
+Before the \(i\)-th step the labels at \(h_i\) belong to
+\(b_i'-2x_i+\Z\). Each unused \(e_i\) is still locally
+nilpotent, since \([e_i,f_j]=0\) for \(i\ne j\).
+Initially \(e_i\) kills the top. Lemma~\ref{l:twist} applies
+successively, without any commutativity assumption on distinct
+lowerings. The final support is \(S(\lambda,H)\). Every weight
+space contains the image of an infinite initial weight space
+transported by the successive invertible shifts along the
+localized roots. Reversing the steps recovers \(M\), then \(T\).
+This proves the isomorphism statements and preserves the group
+of degrees. When \(s>0\) the degree-\(s\) shift \(P\) gives a
+proper nonzero \(\g'\)-submodule \((P-1)V\). Indeed \(V\) is
+free over \(\C[P,P^{-1}]\) on bases in representative degrees.
+
+It remains to check Borel dependence for the two sequence
+families. In Lemma~\ref{l:tail} take the basis
+\(1+a_jx_j,x_j,x_j^2,\ldots\) in factor \(j\). For the
+two-variable reference use \(1+a_j u_j\) and all nonconstant
+monomials. The restricted tensor bases are indexed by finitely
+supported choices, independently of \(a\), and each matrix
+entry is polynomial in finitely many \(a_j\).
+Induction on a PBW basis preserves Borel dependence.
+
+For passage to the simple quotient use the kernel of the map
+\[
+              w\longmapsto \bigl(\operatorname{pr}_T(vw)\bigr)_v
+\]
+over a countable PBW basis \(v\) of \(U\). This is exactly the
+maximal proper submodule by the top argument. Independence
+of finitely many image columns is detected by nonvanishing
+of some finite minor. Take the first successive independent
+columns in a fixed enumeration and solve coordinates using
+the first witnessing minor. These are countable Borel tests.
+The selected columns come from homogeneous vectors.
+For \(f^{-n}v\) in a localization, test a finite relation by
+clearing denominators on the left by a common power of \(f\).
+The action matrices use the same test. For
+\((\ad f)^{J+1}u=0\), \(u\in U\), and \(R\ge n+J\), we have
+\[
+  f^R\Theta_x(u)f^{-n}=\Theta_{R+x}(u)f^{R-n}
+    =\sum_{j=0}^J\binom{R+x}{j}(\ad f)^j(u)f^{R-n-j}\in U .
+\]
+The stratum with specified \(D(V)\) is also Borel. Membership
+of \(m\) in \(D(V)\) is the isomorphism test of
+Remark~\ref{r:test} between \(V\) and the module with \(d\)
+replaced by \(d+m\). The same construction for \(s>0\) works with the
+entries of an arbitrary simple \(\Weyl\)-module as input,
+in column-finite matrix coding. This proves the theorem.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{t:boundary}]
+Take \(H=\Pi\). The relation \(E_1\) on \((2^\N)^\N\)
+is equality of all but finitely many entries, each entry
+itself an infinite binary sequence. Embed each entry in
+the Cantor subset of \(\R\) by ternary digits \(0,2\).
+Theorem~\ref{t:hard} gives a Borel reduction of \(E_1\)
+to isomorphism in the indicated class. Kechris and Louveau
+\cite[Theorem~4.2, p.~239]{KL} prove that \(E_1\) does not
+reduce to the orbit equivalence relation of a Borel action
+of any Polish group. Composition gives the desired obstruction.
+Countable structures in a fixed countable language are covered
+by the action of the Polish group of permutations of \(\N\).
+\end{proof}
+
+The obstruction concerns uniform Borel parametrization. It does
+not say that isomorphism of two matrix tables is non-Borel,
+that the category is wild in the representation-theoretic
+sense, or that a set-theoretic quotient cannot be given.
+
+\section{Fixing the parabolic data from the support}\label{sec:reduce}
+
+From this point we use the support theorems in the companion
+manuscript \cite{S}. The conclusions of the first four sections
+are independent of this input. We make the remaining choices
+explicit because different presentations of a support need not
+be unique.
+
+Fix a support \(S\) from \cite[Theorems~10.1 and~12.1]{S}.
+Write \(X\) for its projection modulo \(\Z\delta\).
+If \(X\) is full choose \(p\in X\) and put \(H=\Pi\),
+\(D=O=\varnothing\), \(T=V\), \(Y=S\). Otherwise
+fix \emph{one} admissible presentation of \(S\) from the list.
+Use the notation
+\[
+        \Pi=H\sqcup D\sqcup O,\qquad H\perp D,\qquad
+        F=p+\Z H,\qquad Y=\{\nu\in S:\pi\nu\in F\},
+\]
+where \(p_i=p(h_i)\) is nonnegative integral on \(D\).
+The projection is
+\begin{equation}\label{eq:shape}
+  X=(p+Q_0)\cap\bigcap_{w\in W_D}
+           w\bigl(p+\mathbb R H-\mathbb R_{\ge0}(\Pi\setminus H)\bigr).
+\end{equation}
+Here \(W_D\) is the finite Weyl group on \(D\). The top
+\(T=\bigoplus_{\nu\in Y}V_\nu\) is simple for the neutral
+Levi \(L(H)\) consisting of the Cartan, the imaginary spaces,
+and real roots with finite part in \(\Z H\). Use the neutral
+functional zero on \(H\) and one on the other simple roots.
+All choices of presentation and coordinates are made once per
+support, before any module parameters are chosen. For instance
+order the finitely many horizontal bases and partitions and
+choose the least permissible \(p\) by the order of
+Section~\ref{sec:trace}. For affine bases one can first use
+a fixed enumeration.
+
+\begin{prop}\label{p:fixed}
+For this fixed presentation, two modules with support \(S\)
+are isomorphic if and only if their \(T\)'s are isomorphic.
+Every simple real lift at \(D\) gives an integrable pair,
+and every negative simple lift at \(O\) is injective.
+If \(\Wt\ne\varnothing\) then all weight spaces of \(T\)
+are finite dimensional.
+\end{prop}
+\begin{proof}
+The isomorphism claim is the uniqueness and recovery of
+the top in \cite[Proposition~5.1]{S}. For \(i\in D\),
+\eqref{eq:shape} bounds the string from \(p\) in both
+directions, using the identity and \(s_i\). Neither sign
+can act injectively. For \(i\in O\), \(p-n\alpha_i\in X\)
+for all \(n\ge0\), since each \(W_D\)-translate of
+\(\alpha_i\) is positive and \(p\) is \(D\)-dominant.
+An integrable lift \(\gamma=\alpha_i+j\delta\) would
+reflect a weight over \(p-n\alpha_i\) to one over
+\(p+(n-\xi(h_\gamma))\alpha_i\) for \(\pi\xi=p\) at this
+level. This violates the identity bound for large \(n\).
+The positive lifts kill the top, proving the claim.
+
+In the fibre calculation of \cite[(12.3)]{S}, one starts
+from a top weight, takes exterior lowerings, then positive-label
+integrable steps and a Weyl isomorphism. The preceding argument
+justifies these steps for the chosen presentation, independently
+of how it was found. Each is injective on the source weight space.
+Hence one finite multiplicity gives a finite top multiplicity.
+Apply \cite[Proposition~14.2]{S} to \(T\), which has full
+projection in \(L(H)\). This last argument also covers \(T=V\).
+\end{proof}
+
+\subsection*{The nonperiodic cases}
+A singleton top has no choices beyond its weight. If the
+fibres of \(Y\) are rays and \(H=\varnothing\), use the
+endpoint as in \cite[Lemma~8.1]{S}. For rays with
+\(H\ne\varnothing\), fix one set of data in
+\cite[Theorem~10.1(3)]{S} for \(Y\). Those data give an oriented form
+on \(L(H)\), nonzero on \(\delta\), and a finite-dimensional
+reductive Levi with base \(U=\bigcup_j U_j\). Its maximizing
+support is \(\xi+\Z U\), by the identity bound and the free
+translations. Thus the parameter is exactly a simple module
+of that Levi with this full coset. Its centre acts by the
+specified scalars. For \(U=\varnothing\) the parameter is
+the single Cartan weight.
+
+Indeed the maximal space is intrinsic for the chosen form,
+and the construction in \cite[Theorem~10.1]{S} works for
+any such full-coset module. The resulting simple \(L(H)\)-module
+has support \(Y\). If an outer induction is required, the
+bounded-fibre calculation of \cite[Lemma~12.2]{S} makes its
+simple quotient have support \(S\). At \(k=0\) this uses the
+zero labels on \(D\) and the nonzero labels on the exterior
+nodes orthogonal to \(H\), as required in that list.
+For \(H=\varnothing\) a ray is at nonzero level, and its
+imaginary Levi module is the unique highest or lowest quotient
+with that endpoint.
+
+For \(\Wt\ne\varnothing\) keep only finite weight spaces on
+the reductive Levi. These parameters are covered by the
+finite-dimensional Lie algebra classification of Fernando and
+Mathieu \cite{Fer,Mat}. Equivalently one can use
+Theorem~\ref{t:trace} on the finite Levi, imposing the
+full-coset condition by the rank formula. Conversely finite
+weight spaces on the reductive Levi give finite top spaces
+by PBW at fixed drop in the oriented form. The top survives
+in the final quotient. This handles all nonperiodic cases
+with a finite multiplicity.
+
+\section{The test for a prescribed periodic top}\label{sec:node}
+
+By Proposition~\ref{p:fixed} and \cite[Proposition~14.2]{S},
+the remaining case with \(\Wt\ne\varnothing\) has \(k=0\) and
+\begin{equation}\label{eq:per}
+        Y=\{(q,0,d_0+nt):q\in p+\Z H,\ n\in\Z\},\qquad t>0 ,
+\end{equation}
+where the three coordinates are finite part, level and degree.
+Here \(t\) is an integer and \(d_0\) is taken modulo \(t\Z\).
+If \(H=\Pi\) and \(S\) is full, take \(t=1\).
+For \(H\ne\varnothing\) the only other possibility is
+\(t=r>1\) with all \(H\)-nodes fixed, where \(r\) is the
+order of the diagram automorphism of the parent algebra.
+
+Let \(P\) be the degree-\(t\) shift on a simple top with
+finite multiplicities, commuting with the currents, from
+\cite[Proposition~15.2]{S}. In the next section it will also
+be the natural shift on the constructed tops. We need to test
+whether induction with this particular top has the prescribed
+projection. The existence tests for supports by themselves
+do not answer this question about a particular module.
+
+\subsection*{Mode conventions}
+For \(i\in\Pi\) let \(O_i\) be its orbit of simple parent
+nodes, numbered by powers of the diagram automorphism, and
+write \(m_i=r/|O_i|\). Put \(b_i=2\) for the adjacent pair
+at the short end of \(A_{2l}^{(2)}\) and \(b_i=1\) otherwise.
+For \(n\in m_i\Z\) define
+\[
+     H_i[n]=b_i\sum_{a=0}^{|O_i|-1}\omega^{-an}\widetilde h_{i,a},
+       \qquad \omega=\exp(2\pi\mathrm{i}/r),
+\]
+using the parent simple coroots. Thus \(H_i[0]=h_i\).
+Let \(Z_i[n]\) be the projection of \(H_i[n]\) onto the Cartan
+complement orthogonal to the parent nodes over \(H\).
+The complementary currents act on \(T\) by
+\[
+       Z_i[n](n)=\chi_i(n)P^{n/t}\quad(t\mid n).
+\]
+In all other degrees the action is zero, and we extend
+\(\chi_i\) by zero outside \(m_i\Z\cap t\Z\).
+This follows from Schur's lemma after undoing the degree shift.
+For \(i\perp H\) the projection leaves \(H_i[n]\) unchanged.
+
+\begin{thm}[A node test]\label{t:node}
+Induce from \(T\) for the neutral sign on \(\Pi\setminus H\)
+and take the simple quotient. For \(i\notin H,\ i\perp H\),
+the simple real lifts of \(i\) are integrable precisely when
+there exist \(b\in\NN\) and \(a_1,\ldots,a_b\in\C^\times\)
+such that
+\begin{equation}\label{eq:power}
+             \chi_i(m_i n)=b_i\sum_{j=1}^b a_j^n
+                        \qquad(n\in\Z).
+\end{equation}
+The multiset may be empty or have repetitions. In particular
+\(p_i=b_i b\). Every other node outside \(H\) has all its
+negative lifts injective. Thus the quotient has support \(S\)
+precisely when the nodes passing the test are exactly \(D\).
+\end{thm}
+
+For an untwisted loop, Chari \cite[Theorem~4.2]{Cha} gives a
+power-sum criterion for a graded highest space with one-dimensional
+occupied degrees. See \cite[Lemma~4.4]{Cha} for a rank-one return
+calculation and \cite[Theorem~2.3]{CP} for the criterion.
+We give the transfer to an arbitrary
+top as in \eqref{eq:per}, including the adjacent orbit.
+
+\begin{proof}
+If \(i\) touches \(H\), varying the top weight along \(\Z H\)
+rules out integrability at every lift. Otherwise suppose first
+that one negative lift fails to be injective. The opposite
+positive lift kills \(T\), so the pair is integrable.
+Its reflection sends any negative lift of this gradient
+to a positive one. Thus all such pairs are integrable.
+
+\emph{Reduction to one orbit.}
+Take \(i\perp H\). Let \(B_i\) be the centreless loop algebra
+on its parent orbit, without \(d\). The parent algebra
+\(\mathfrak b_i\) here is a sum of \(|O_i|\) copies of
+\(\slie_2\) for an orthogonal orbit, and \(\slie_3\) for
+the adjacent pair. The horizontal positive sign on \(B_i\)
+uses gradients \(\alpha_i\) and, if present, \(2\alpha_i\).
+Give its commuting Cartan modes the scalar character
+\(\chi_i(n)\) on \(H_i[n](n)\). The module induced from this
+highest line has a unique simple quotient \(L_i\) with
+highest vector \(v_0\), by the grading by horizontal height.
+
+For \(0\ne v\) in a weight space of \(T\), any negative simple
+lift \(f_i(u)\) and \(j\ge1\), one has
+\begin{equation}\label{eq:return}
+   f_i(u)^jv=0\ \text{in the affine quotient}\quad
+    \Longleftrightarrow\quad f_i(u)^jv_0=0\ \text{in }L_i .
+\end{equation}
+Indeed a nonzero vector on either side can be returned to the
+top by a positive word by simplicity and PBW. In the affine
+case every letter of such a word uses only the orbit of \(i\).
+The coefficients outside \(H\) add without cancellation, and
+a positive parent root cannot connect \(i\) with its orthogonal
+set \(H\) using only those nodes. Thus we need only positive
+words in \(B_i\) of total gradient \(j\alpha_i\).
+In the product with the lowering word the terms surviving on
+the top are Cartan products. At total loop degree \(n\) their
+sum acts by the same scalar as on \(v_0\), times \(P^{n/t}\)
+if \(t\mid n\). Otherwise both actions vanish. This proves
+\eqref{eq:return}, including words using the doubled gradient.
+
+\emph{An integrable node gives a finite-dimensional quotient.}
+Write \(m=p_i\). Integrability implies \(m\in\NN\), and
+all \(f_i(u)^{m+1}\) kill the highest line of \(L_i\)
+by \eqref{eq:return}. The horizontal simple triple acts
+integrably there by ad-local nilpotence and cyclicity.
+Consequently all \(h_i\)-labels of \(L_i\) lie between
+\(-m\) and \(m\), by reflection symmetry and the highest bound.
+
+The first layer of \(L_i\) is finite dimensional. To see this
+fix \(u\in m_i\Z\) and \(a=\pm r\), and put
+\(F_j=f_i(u+ja),\,E=e_i(a-u)\). Use the Fourier normalization
+of \cite[(15.1)]{S}. Then
+\[
+     [E,F_j]=h_i((j+1)a),\qquad
+     [h_i(la),F_j]=-2F_{j+l},\qquad [F_j,F_{j'}]=0 .
+\]
+The last identity holds even for the adjacent pair, since the
+parent vector is the same in one mode residue.
+Commute \(E^m\) through \(F_0^{m+1}\) on \(v_0\) as in
+\cite[Lemma~15.4]{S}. Each merger of two lowerings contributes
+\(-2\). The term merging at every step has coefficient
+\((-1)^m(m+1)!\,m!\) at \(F_mv_0\). Terms retaining a Cartan
+factor on the right end at \(F_jv_0\) with \(j<m\), since
+that factor retains a positive index in units of \(a\).
+All Cartan factors act on the highest line by scalars. Using
+both signs gives a spanning set of at most \(m\) consecutive
+modes per residue modulo \(r\). For \(m=0\) the layer vanishes.
+
+Pairing with all positive simple modes shows that
+\((\chi_i(m_i(a+b)))_{a,b\in\Z}\) has finite rank.
+Thus the translates of this sequence span a finite-dimensional
+space. The shift by \(r/m_i\) is invertible on it, so there
+is a nonconstant polynomial \(Q\) with \(Q(0)\ne0\) killing
+the sequence under that shift. With \(z\) denoting multiplication
+of loop modes by the step \(r\), the ideal \(Q(z)B_i\)
+annihilates the highest vector. This holds for the positive
+and Cartan parts by construction. For its negative part,
+induct on the positive height of the lowering. Commuting any
+positive generator past that lowering gives an element of the
+ideal of smaller lowering height or in its Cartan or positive
+part. Thus the image would be highest below the highest line,
+which simplicity excludes. The ideal therefore kills \(L_i\).
+The quotient algebra is finite dimensional. PBW and the bounded
+horizontal height now imply that \(L_i\) is finite dimensional.
+
+\emph{Evaluation.}
+Let \(Q_{\rm red}\) be the product of the distinct linear factors
+of \(Q\). The ideal \(Q_{\rm red}B_i/QB_i\) is nilpotent and
+is equal to its bracket with the quotient algebra because \(B_i\)
+is perfect. Here perfection follows by decomposing the perfect
+parent into eigencomponents and distributing the modes in
+each bracket. The ideal acts trivially on the finite-dimensional
+simple module. Indeed the commutator of a Lie algebra with
+its solvable radical kills any finite-dimensional simple module
+over \(\C\). For each root \(c'\) of \(Q\) choose \(u_{c'}\)
+with \(u_{c'}^r=c'\). Evaluation at these points identifies
+\(B_i/Q_{\rm red}B_i\) with the direct sum of one parent algebra
+per point, by interpolation in \(z\). Its simple module has
+nonnegative integral highest labels \(\lambda_{c',a}\) on
+the parent nodes. Evaluating \(H_i[m_i n]\) gives
+\[
+       b_i\sum_{c',a}\lambda_{c',a}
+               (u_{c'}^{m_i}\omega^{-a m_i})^n .
+\]
+This is \eqref{eq:power}. Conversely group its points by the
+common value of \(a_j^{r/m_i}\). The \(r/m_i\) possible roots
+within a group correspond exactly to the orbit indices \(a\).
+Their multiplicities define those parent labels. The resulting
+simple evaluation tensor has the required highest character,
+so it equals \(L_i\). Its simple lowering powers vanish on
+the highest line, and \eqref{eq:return} gives integrability
+in the affine quotient.
+
+Finally, the projection bounds, integrable descents and degree
+calculation of \cite[Theorem~12.1]{S} use exactly these moves
+and \(Y\), proving sufficiency for the prescribed \(S\).
+Necessity is Proposition~\ref{p:fixed}.
+\end{proof}
+
+\begin{cor}[The first layer with a real Levi]\label{c:first}
+If \(i\perp H\), \(i\notin H\), put \(\ell_i=\operatorname{lcm}(m_i,t)\).
+Let \(b_0\) be the common finite multiplicity on the top.
+At finite part \(p+z-\alpha_i\), \(z\in\Z H\), the dimension
+at degree \(d_0+n\) is zero for \(n\notin t\Z+m_i\Z\).
+Otherwise it is
+\[
+           b_0\,\rank\bigl(\chi_i(\ell_i(a+b))\bigr)_{a,b\in\Z}.
+\]
+If \eqref{eq:power} holds, its multiset is invariant under
+the roots of unity of order \(t/\gcd(t,m_i)\), and the rank
+is the number of distinct orbits in that multiset.
+\end{cor}
+\begin{proof}
+The return-to-top pairing in \eqref{eq:return} for one step
+has only the simple lifts as possible letters. Choose a
+lowering mode \(u\in m_i\Z\) with \(n-u\in t\Z\).
+The column modes are \(u+\ell_i b\) and the row modes
+\(-u+\ell_i a\). After transport by \(P\) the matrix is exactly
+the indicated scalar matrix tensored with the identity on the
+top space. PBW gives spanning by the columns and simplicity
+gives separation by the rows. This extends \cite[Corollary~15.7]{S}.
+For the last assertion put \(d'=t/\gcd(t,m_i)\).
+The sum in \eqref{eq:power} vanishes off \(d'\Z\), so multiplying
+every point by a primitive \(d'\)-th root leaves every power
+sum unchanged. Vandermonde independence gives invariance with
+multiplicities. Taking \(d'\)-th powers then identifies exactly
+the members of each orbit. The remaining coefficients are
+positive integers times \(b_i\), and a second Vandermonde
+argument gives the stated rank.
+\end{proof}
+
+\begin{rem}[Testing a node without finite multiplicities]\label{r:allnode}
+The test in Theorem~\ref{t:node} also has a local form when
+the top has infinite multiplicities and no specified shift.
+Assume \(k=0\) and \(i\perp H\), \(i\notin H\). Each nonzero
+action of \(H_i[n](n)\) on \(T\) is invertible, since it
+commutes with the Levi currents and its kernel and image are
+\(d\)-stable. If the active degrees generate \(u\Z\) with
+\(u>0\), take a product of these actions and their inverses
+of degree \(u\) in place of \(P\), and use \(u\) in place
+of \(t\) to define this node's scalar sequence. If the group
+is zero, keep just the scalar at degree zero. In both cases
+the homogeneous return words in \eqref{eq:return} have the
+same scalar test. A product outside the degree group vanishes
+in both modules. The rest of the proof is unchanged. This
+test needs no global shift of the whole support period.
+\end{rem}
+
+\section{Parameters when one multiplicity is finite}\label{sec:param}
+We complete the periodic case of \eqref{eq:per}.
+Let \(H_j\) be the connected components of \(H\) and
+\(e_j=\gcd_{i\in H_j}m_i\). At level zero the Levi currents
+split into commuting component loops and the complementary
+Cartan currents, with just one derivation. We use
+\cite[\S8 and Theorem~18.1]{S} for this description and the
+following necessary conditions. In units of \(e_j\delta\)
+every component must be untwisted, and \(t\mid e_j\).
+The condition concerns the intrinsic loop of the component.
+An orbit of distinct parent components can give such an
+untwisted loop even in a twisted ambient algebra.
+
+\begin{thm}[Periodic parameters]\label{t:parameters}
+Fix the presentation of Section~\ref{sec:reduce} and \(Y\)
+as in \eqref{eq:per}. Under the preceding necessary conditions
+the isomorphism classes with this support and
+\(\Wt\ne\varnothing\) are given by the following data.
+\begin{enumerate}
+\item For each component choose a simple module \(W_j\) of its
+centreless loop algebra of the form
+\[
+  W_j=N_j(a_{j,0})\otimes E_{j,1}(a_{j,1})\otimes\cdots
+                       \otimes E_{j,q_j}(a_{j,q_j}).
+\]
+Here \(N_j\) is a simple full-coset horizontal module with
+finite multiplicities. The \(E_{j,l}\) are nontrivial
+finite-dimensional simple modules. The nonzero evaluation
+points are distinct within each component and refer to its
+own loop variable. The sum of the finite weight cosets
+restricts to the prescribed coset of \(p\) on that component.
+\item Choose scalar sequences \(\chi_i(n)\), \(i\notin H\),
+supported on \(m_i\Z\cap t\Z\), with
+\(\chi_i(0)=p(Z_i[0])\). Require
+\begin{equation}\label{eq:degrees}
+    \sum_j e_j\Z+\NN\{n:\chi_i(n)\ne0\text{ for some }i\}
+                        =t\Z .
+\end{equation}
+Here \(\NN\) means the generated additive monoid. Apply
+Theorem~\ref{t:node} to select exactly \(D\) when \(H\ne\Pi\).
+\end{enumerate}
+Empty products mean \(\C\), and empty sums of subgroups
+mean \(\{0\}\). Besides isomorphism of the factors and permutation
+of the finite evaluation factors within each component,
+the sole equivalence is one simultaneous rescaling
+\begin{equation}\label{eq:scale}
+ a_{j,l}\longmapsto c^{-e_j/t}a_{j,l},\qquad
+ \chi_i(n)\longmapsto c^{-n/t}\chi_i(n)\quad(t\mid n),
+                       \qquad c\in\C^\times .
+\end{equation}
+For prescribed nonempty \(\Wt\) retain precisely the tuples
+giving that set by \cite[Theorem~15.3]{S} for proper projection.
+For full support require \(\Wt=S\).
+\end{thm}
+
+\begin{proof}
+\emph{Compression.}
+Let \(W\) be the entire \(d_0\)-degree space of \(T\).
+Give it the current action \(x(n)\mapsto P^{-n/t}x(n)\)
+for \(t\mid n\), and zero in the other degrees.
+This is a representation since those other currents already
+act by zero, and \(P\) commutes with every current.
+Any proper nonzero submodule would give one in \(T\) by
+taking its translates under all powers of \(P\). Hence \(W\)
+is simple, and \(T\) is recovered on copies \(Wz^{jt}\)
+by shifting by the actual degree of each operator and assigning
+derivation eigenvalue \(d_0+jt\). Every horizontal weight
+of \(W\) has the same finite multiplicity by
+\cite[Proposition~14.2]{S}. Every real current in \(L(H)\)
+acts bijectively by \cite[Lemma~7.1]{S} applied in both
+directions, also after compression.
+
+\emph{Separation of components.}
+The complementary Cartan acts by scalars on \(W\).
+For a fixed component choose a nonempty slice at fixed
+Cartan weights of all other components. On this slice
+the weight multiplicities for the chosen component are
+finite and uniformly bounded, since restriction to its
+Cartan is injective on a translate of \(\Z H_j\).
+Every nonzero submodule of this slice for the component
+has full support there and a common positive finite
+multiplicity. Indeed both signs of each real current act
+injectively and the corresponding finite spaces must have
+equal dimensions. Take a submodule of smallest such
+multiplicity. It is a simple component module \(W_j\).
+
+The translates of \(W_j\) by the other commuting components
+span \(W\) by simplicity. Each nonzero translate is an
+isomorphic copy as a module for the first component.
+This is an isotypic sum of simples, so evaluation gives
+\[
+   W_j\otimes\Hom_{\mathcal L_j}(W_j,W)\ \simeq\ W ,
+\]
+where \(\mathcal L_j\) is that component loop.
+Here \(\End_{\mathcal L_j}W_j=\C\), and a map from the cyclic
+module \(W_j\) into a direct sum has only finitely many nonzero
+components. The multiplicity space is simple for the remaining
+components. It is a weight module with uniformly bounded
+multiplicities, as seen by fixing one nonzero weight vector
+in \(W_j\). Iterate. This argument uses finite multiplicities
+before factoring a module for commuting components.
+
+The current theorem \cite[Theorem~4.6]{BLL} now gives the
+evaluation data, with at most one infinite factor for each
+component. Full support forces one. The root actions on that
+factor are injective because the finite factors contribute
+commuting nilpotent operators. This proves the stated form.
+The nonzero complementary actions are exactly the active
+scalar modes, and the only other degrees are component
+multiples of \(e_j\). Cyclicity therefore gives
+\eqref{eq:degrees}. For \(H=\varnothing\) using only the
+greatest common divisor would wrongly allow strictly
+positive shifts with no return.
+
+\emph{Constructing the graded module.}
+Conversely put \(W=\bigotimes_j W_j\), use the chosen scalar
+actions, and form \(T=\bigoplus_{n\in\Z}Wz^{nt}\) as above.
+For each \(j\), the full affinization of \(W_j\) in component
+units is simple by \cite[Theorem~17.3]{S}.
+It follows that given linearly independent \(w_1,\ldots,w_l\)
+in \(W_j\), arbitrary \(w'_1,\ldots,w'_l\) in \(W_j\)
+and any \(m\in\Z\), one homogeneous element of the component
+enveloping algebra of degree \(me_j\) takes all \(w_i\) to
+the corresponding \(w'_i\), with the indicated shift.
+Indeed apply the Jacobson density theorem on the simple
+affinization to the inputs in degree zero and targets in
+degree \(m\) in component units. The commutant is scalar by
+the countable Schur lemma. Keep only the homogeneous part
+of the required degree and commute the derivation to the
+right, where it acts by its initial scalar. The remaining
+current word acts identically on coefficients in every degree.
+
+In a nonzero graded submodule take a nonzero homogeneous
+vector and expand its coefficient in the first tensor factor
+with independent entries. The preceding operation isolates
+one nonzero term and prescribes its first factor arbitrarily.
+Continue through the finite list of components. We obtain
+the full coefficient space at each degree shifted by
+\(\sum_j e_j\Z\). The nonzero scalar modes and
+\eqref{eq:degrees} then give every degree. For the empty
+product only the scalar modes are needed. This proves
+simplicity. For a proper projection induce once more and
+take the simple quotient. Theorem~\ref{t:node} proves the
+support condition. The top survives with finite multiplicities.
+
+\emph{Uniqueness.}
+Two commuting degree-\(t\) shifts differ by a nonzero scalar
+by Schur's lemma for the module including \(d\).
+Changing \(P\) to \(cP\) multiplies the compressed degree-\(n\)
+operator by \(c^{-n/t}\). This gives \eqref{eq:scale}.
+An isomorphism of tops transports one shift to such a multiple
+of the other. Component isomorphism follows from the isotypic
+description above and uniqueness of the evaluation data in
+\cite[Theorem~4.6(3)]{BLL}. Conversely rescale the shift in
+one top, identify the compressed modules and transport the
+identification to all grades. Proposition~\ref{p:fixed}
+finishes the proof.
+\end{proof}
+
+\section{What remains to classify}\label{sec:last}
+
+\begin{cor}[The two nonzero-level problems]\label{c:level}
+Assume the support results of \cite{S} and fix \(k\ne0\).
+For a realizable support \(S\) the following alternatives
+exhaust the possibilities.
+\begin{enumerate}
+\item If \(S\) has any positive degree period, then \(S\)
+has unit period. All its multiplicities are infinite, and
+Theorem~\ref{t:hard} applies to that very support.
+\item Otherwise, after fixing its presentation, the isomorphism
+classes over \(S\) correspond to the simple full-coset weight
+modules for the finite-dimensional reductive Levi of
+Section~\ref{sec:reduce}, with the indicated coset and central
+scalars. Here infinite multiplicities are allowed.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+For full projection a periodic support is full by
+\cite[Theorem~1.2]{S}. For proper projection the set \(D\)
+is empty at this level. The top has full fibres or rays of
+unit step by \cite[Lemma~8.1 and Theorem~10.1]{S}.
+A period excludes rays. Thus in the periodic case the support
+is \(S(\lambda,H)\) for a lift \(\lambda\) of \(p\), by
+\cite[(12.3)]{S}. A finite multiplicity would contradict
+Proposition~\ref{p:fixed} and \cite[Proposition~14.2]{S}.
+In the remaining case the ray construction and uniqueness
+in Section~\ref{sec:reduce} apply without a dimension bound.
+\end{proof}
+
+There are two distinct ways to use the preceding results.
+Theorem~\ref{t:trace} gives a complete countable invariant
+with an explicit range whenever \(\Wt\ne\varnothing\).
+For the same class, Sections~\ref{sec:reduce}--\ref{sec:param}
+give a construction from the companion support list and
+the finite-multiplicity representation theory of finite
+Lie algebras. The scalar sequences on a periodic top can be
+arbitrary subject to the tests. There is no assertion of a
+finite-dimensional parameter variety.
+
+In the class \(\Wt=\varnothing\), some supports are still
+controlled by the nonperiodic reduction. For example, when
+the terminal finite Lie algebra has type \(A_2\), an input is
+the recent finite-type classification of Grantcharov, Hartwig
+and Nguyen \cite[Theorem~1.4]{GHN}. In general the full-coset
+simple modules of a finite Levi with unrestricted multiplicities
+are themselves a substantial input. Every simple weight module
+for the horizontal algebra occurs as the maximal degree space
+in a simple affine quotient, by induction with all positive
+modes acting trivially. Thus any general affine classification
+would recover the finite-type problem as well.
+
+Eswara Rao and Futorny \cite[\S9, p.~5454]{RF} single out
+the Heisenberg and dense affine problems. In the present
+reduction these include simple graded Heisenberg modules
+of nonzero level and the full-projection
+periodic modules on affine Levis, including the original
+algebra itself. With infinite weight spaces we cannot infer
+that a support period gives a commuting shift, or factor every
+module over components sharing a derivation. Even the two
+restriction types of Theorem~\ref{t:hard} can have identical
+weight functions. Its Borel obstruction applies at every
+nonzero level. We make no corresponding assertion for the
+all-infinite dense sector at level zero.
+
+\begin{thebibliography}{BBFK}
+\raggedright
+\bibitem[BBFK]{BBFK} V. Bekkert, G. Benkart, V. Futorny and I. Kashuba,
+\emph{New irreducible modules for Heisenberg and affine Lie algebras},
+\href{https://arxiv.org/abs/1107.0893v2}{arXiv:1107.0893v2}.
+\bibitem[BLL]{BLL} D. Britten, M. Lau and F. Lemire,
+\emph{Weight modules for current algebras}, J. Algebra
+\textbf{440} (2015), 245--263. Numbering as in
+\href{https://arxiv.org/abs/1411.3788v1}{arXiv:1411.3788v1}.
+\bibitem[Cha]{Cha} V. Chari, \emph{Integrable representations of affine
+Lie-algebras}, Invent. Math. \textbf{85} (1986),
+\href{https://doi.org/10.1007/BF01389093}{317--335}.
+\bibitem[CP]{CP} V. Chari and A. Pressley,
+\emph{New unitary representations of loop groups}, Math. Ann.
+\textbf{275} (1986), \href{https://doi.org/10.1007/BF01458586}{87--104}.
+\bibitem[DG]{DG} I. Dimitrov and D. Grantcharov,
+\emph{Classification of simple weight modules over affine Lie algebras},
+\href{https://arxiv.org/abs/0910.0688v1}{arXiv:0910.0688v1}.
+\bibitem[Fer]{Fer} S. L. Fernando,
+\emph{Lie algebra modules with finite dimensional weight spaces, I},
+Trans. Amer. Math. Soc. \textbf{322} (1990),
+\href{https://doi.org/10.1090/S0002-9947-1990-1013330-8}{757--781}.
+\bibitem[FGM]{FGM} V. Futorny, D. Grantcharov and R. A. Martins,
+\emph{Localization of free field realizations of affine Lie algebras},
+Lett. Math. Phys. \textbf{105} (2015),
+\href{https://doi.org/10.1007/s11005-015-0752-3}{483--502}.
+\bibitem[FGMZ]{Weyl} V. Futorny, D. Grantcharov and V. Mazorchuk,
+\emph{Weight modules over infinite dimensional Weyl algebras},
+\href{https://arxiv.org/abs/1207.5780v2}{arXiv:1207.5780v2}.
+\bibitem[GHN]{GHN} D. Grantcharov, J. T. Hartwig and K. Nguyen,
+\emph{Simple weight modules of \(\slie_3\)},
+\href{https://arxiv.org/abs/2612.00426v2}{arXiv:2612.00426v2}.
+\bibitem[GKM]{GKM} M. Guerrini, I. Kashuba, O. Morales, A. de Oliveira
+and F. J. Santos, \emph{Generalized imaginary Verma and Wakimoto modules},
+\href{https://arxiv.org/abs/2201.07617v1}{arXiv:2201.07617v1}.
+\bibitem[Kac]{Kac} V. G. Kac, \emph{Infinite-Dimensional Lie Algebras},
+3rd ed., Cambridge University Press, 1990.
+\bibitem[KL]{KL} A. S. Kechris and A. Louveau,
+\emph{The classification of hypersmooth Borel equivalence relations},
+J. Amer. Math. Soc. \textbf{10} (1997),
+\href{https://doi.org/10.1090/S0894-0347-97-00221-X}{215--242}.
+\bibitem[Mat]{Mat} O. Mathieu, \emph{Classification of irreducible weight modules},
+Ann. Inst. Fourier \textbf{50} (2000),
+\href{https://doi.org/10.5802/aif.1765}{537--592}.
+\bibitem[RF]{RF} S. Eswara Rao and V. Futorny,
+\emph{Integrable modules for affine Lie superalgebras},
+Trans. Amer. Math. Soc. \textbf{361} (2009),
+\href{https://doi.org/10.1090/S0002-9947-09-04749-7}{5435--5455}.
+\bibitem[S]{S} \emph{Supports of simple weight modules over affine
+Kac--Moody algebras}, companion manuscript, 17 December 2026,
+57 pp., revision 7, PDF SHA-256 prefix \texttt{0052664d6acc39b9}.
+\end{thebibliography}
+\end{document}

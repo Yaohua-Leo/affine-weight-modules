@@ -1,0 +1,92 @@
+\chapter{后记：证明的全景}\label{ch:afterword}
+
+写到这里，主定理的每个部件都已展开。本附录用几页把整条证明再走一遍，
+指出哪里用了什么，方便读者在忘记细节时快速定位。
+
+\section{一页纸的证明}
+
+设 \(V\) 是单权模。
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \textbf{单陪集}：取 \(0\ne v\in V_{\lambda_0}\)，由
+      \(V=U(\g)v\) 与 \(Q\)-分次得
+      \(\Supp V\subseteq\lambda_0+Q\)。
+\item \textbf{实根二分}：对每个实根 \(\gamma\)，根算子
+      \(x_\gamma\) 要么单射，要么局部幂零；局部幂零轨迹是子模，
+      单性使它“全有或全无”。
+\item \textbf{颜色律}：两个局部幂零根的和（若仍是实根）局部幂零。
+      证明用 \(A_2\) 构型的 Heisenberg 括号与两步交换子。
+\item \textbf{第三顶点}：\(N\ge3\) 时，一个单射根就生成整个根格
+      \(\Z I=Q\)。
+\item \textbf{入口三分}：\(I=\varnothing\)，或 \(C=E\)（此时支撑
+      满），或 \(C\subsetneq E\)（此时负向极非零尖）。
+\item \textbf{三条分支}：
+      \begin{itemize}
+      \item 全实根：仿射 Weyl 几何按 level 分正、负、零三套；
+      \item 非中性极：conductor + 截断 + 同步化；
+      \item 中性极：对偶塔 + 洞传播 + 森林。
+      \end{itemize}
+\item \textbf{PBW 出口}：原始向量 \(\Rightarrow\) 格截面
+      \(\Rightarrow\) 真闭半空间。
+\item \textbf{互斥}：满陪集不能落在真半空间。
+\end{enumerate}
+
+\section{哪里用了什么}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.30\textwidth}p{0.60\textwidth}@{}}
+\toprule
+结论 & 关键输入 \\
+\midrule
+单陪集 & \(U(\g)\) 的 \(Q\)-分次、单性 \\
+实根二分 & \(\ad x_\gamma\) 三次零、局部幂零轨迹是子模 \\
+颜色律 & \(A_2\) 括号、两步交换子 \\
+第三顶点 & \(N\ge3\)、颜色律的逆否形式 \\
+入口三分 & 第三顶点、真锥分离、有限精确幺半群 \\
+全实根 & 实根串、仿射 Weyl 群、内切球 \\
+非中性 & conductor、正虚根局部幂零、有限商、同步化 \\
+中性 & 指数共轭、对偶塔、投影首次缺失、森林 \\
+PBW 出口 & 主符号 PBW 分解、单性 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{读者接下来可以做什么}
+
+\begin{enumerate}[leftmargin=2em]
+\item 若关心分类：读 Bunke 的原始向量纲领，并尝试把第 \ref{ch:open}
+      章的开放问题具体化。
+\item 若关心形式化：从第 \ref{ch:appE} 章的路线图出发，先做
+      \(N=3\)、\(I(V)=\varnothing\) 的特化。
+\item 若关心教学：第 \ref{ch:sets}--\ref{ch:sl2} 章可以作为
+      “仿射表示论预备”的讲义；第 \ref{ch:intro}--\ref{ch:pbw} 章
+      可以作为专题课。
+\end{enumerate}
+
+\section{进一步阅读}
+
+若想继续深入，建议按以下顺序阅读原始文献：
+
+\begin{itemize}[leftmargin=1.8em]
+\item Kac 的《Infinite-Dimensional Lie Algebras》前几章：仿射根数据、
+      可积模与 Weyl 群的标准参考。
+\item Mathieu 的《Classification of irreducible weight modules》：
+      有限维半单情形的支撑二分与 cuspidal 理论。
+\item Dimitrov--Grantcharov 的仿射分类论文：有限重数情形。
+\item Bunke 的原始向量纲领：本文主定理的直接背景。
+\end{itemize}
+
+本书的证明顺序与论文略有不同：论文按节次推进，本书按“认知依赖”
+把前置基础集中到第一部分。若对照阅读，请使用第 \ref{ch:guide} 章的
+定理清单。
+
+\section*{习题}
+
+\begin{exercise}\label{exe:after-1}
+  不看正文，写出主定理证明的八个步骤，并标出每步用到的章节。
+\end{exercise}
+
+\begin{exercise}\label{exe:after-2}
+  若去掉“锚点必须是实际支撑权”这一要求，主定理的哪一步会失效？
+\end{exercise}

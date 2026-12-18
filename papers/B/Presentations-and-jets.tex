@@ -1,0 +1,746 @@
+% !TeX program = xelatex
+% Independent source. No external images or bibliography files.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Essential countability for finitely presented modules and affine jets},
+  pdfsubject={Borel classification of modules over complex algebras}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\tr}{tr}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Finite presentations and affine jets]{Essential countability for finitely presented\\
+modules and affine jets}
+\date{18 December 2026}
+\subjclass[2020]{03E15, 16D80, 17B10, 17B67}
+\begin{document}
+\begin{abstract}
+Let \(A\) be a unital associative complex algebra of at most
+countable dimension.
+Isomorphism of its finitely presented modules is Borel reducible
+to a countable Borel equivalence relation. This includes all simple
+modules over a finite-dimensional Lie algebra, without restrictions
+on weight multiplicities. For simple weight modules over ordinary
+affine Lie algebras at level zero we obtain the same bound when
+there is a positive commuting shift and the compressed loop
+action factors through finitely many jets. The
+points, their number and their orders may all vary. The proof uses
+an explicit section of a relation given by countably many
+constructible sets. A quadratic Casimir identity detects the jet
+condition and gives the finite generation needed to lift presentations.
+Assuming the finite-dimensional bound of a companion paper, we
+reduce isomorphism in the jet case to eventual equality of binary
+sequences by eliminating the common scale of the evaluation points.
+Within this finite-jet class a separate lower bound gives Borel
+bireducibility with eventual equality on every full level-zero
+coset with all multiplicities infinite, for every ordinary affine
+type and every prescribed least positive shift degree.
+\end{abstract}
+\maketitle
+
+\section{The two bounds}\label{sec:bounds}
+All modules are algebraic over \(\C\), and associative algebras and
+their modules are unital. For equivalence relations on
+standard Borel spaces, \(E\le_B F\) means that a Borel map \(f\)
+satisfies \(x\,E\,y\) if and only if \(f(x)\,F\,f(y)\).
+An equivalence relation is \emph{smooth} if it reduces to equality
+on a standard Borel space, and \emph{essentially countable} if it
+reduces to a Borel equivalence relation with countable classes.
+We code linear actions by column-finite matrices on a finite or
+countable basis, as detailed in Section~\ref{sec:matrix}.
+
+\begin{thm}\label{t:fp}
+Let \(A\) be a fixed countable-dimensional unital associative complex
+algebra. The finitely presented left modules form a Borel class,
+and isomorphism on this class is essentially countable. For a
+\(\Z\)-graded algebra the same conclusion holds for isomorphism
+up to a common rotation \(a_n\mapsto z^na_n\), \(z\in\C^\times\),
+on the homogeneous components of \(A\).
+\end{thm}
+
+The number of generators and relations is arbitrary and finite.
+In particular, the theorem applies to all finitely generated
+modules over \(U(\mathfrak l)\) for a finite-dimensional complex Lie
+algebra \(\mathfrak l\). This gives an upper bound for the
+unrestricted simple weight module problem on every finite-dimensional
+reductive Levi. The modules themselves can be infinite-dimensional.
+
+For the second application, let \(\g\) be an indecomposable ordinary
+affine Kac--Moody algebra with its degree derivation \(d\). At level
+zero use the centreless loop algebra \(L=\bigoplus_n L_n\) with
+\([d,x_n]=nx_n\) for \(x_n\in L_n\).
+In twisted types this is Kac's \(d'\) \cite[Chapter~8]{Kac}.
+For \(s\in\Z\), a \emph{shift of degree \(s\)} on \(V\) is an invertible linear
+operator \(P\) commuting with \(L\) and satisfying \([d,P]=sP\).
+For \(s>0\) the compression is the \(L\)-module \(V/(P-1)V\)
+with its degree grading modulo \(s\). Denote the loop coefficient
+ring by \(R=\C[u,u^{-1}]\), with \(u=t^r\) for the order \(r\)
+of the diagram automorphism. We say the compression has
+\emph{finite jets} if \(p(u)L\) annihilates it for some
+\(0\ne p\in R\). This is a condition on the compressed action.
+
+\begin{thm}\label{t:jets}
+Consider the simple level-zero affine weight modules admitting
+a positive shift for which the compressed action of \(L\) has
+finite-dimensional image. This class is Borel and its isomorphism
+relation is essentially countable. Finite-dimensional image is
+equivalent to finite jets, and the condition is independent of
+the chosen positive shift, including its degree.
+\end{thm}
+
+We impose no uniform bound on the degree of the shift, on the
+number of points or on the jet orders. No finite multiplicity is
+required. In particular the conclusion remains valid on a fixed
+full root-lattice coset with every weight space countably infinite.
+The conclusion concerns modules for the fixed affine algebra, with
+\(d\) retained.
+
+Write \(E_0\) and \(E_1\) for eventual equality of sequences of
+bits and of real numbers, respectively. By Kechris and Louveau
+\cite[Proposition~1.4]{KL}, \(E_1\) does not reduce to any
+countable Borel equivalence relation. Their definition of \(E_1\)
+uses sequences of elements of Cantor space, which gives the same
+relation up to Borel isomorphism. Thus the two theorems exclude an
+\(E_1\) lower bound on the indicated classes.
+Section~\ref{sec:scale} sharpens the conclusion for finite jets
+using the finite-dimensional assertion of \cite[Theorem~1.1]{W}.
+Together with \cite[Theorem~6.1]{Z} this identifies the exact
+Borel degree \(E_0\) on each of the full-coset classes with
+infinite multiplicities and a fixed least positive shift degree
+in Theorem~\ref{t:jets}.
+Section~\ref{sec:example} explains why essential countability
+need not imply smoothness.
+
+\section{A countable section from rational coordinates}\label{sec:section}
+Constructible means a finite Boolean combination of complex
+polynomial zero sets. We use Chevalley's theorem
+\cite[Tag 00FE]{Stacks} for projections of such sets, in its
+usual closed-point form over \(\C\). This form follows by applying
+the Nullstellensatz to the locally closed pieces of each fibre.
+In particular a constructible subset of \(\C\) is finite or cofinite.
+
+\begin{prop}\label{p:section}
+Let \(X=\bigsqcup_{n\ge1}\C^{m_n}\), where each \(m_n\) is finite.
+Suppose that on each pair of pieces the graph of an equivalence
+relation \(E\) is a countable union of constructible sets. There
+is a Borel subset \(T\subset X\) meeting every equivalence class
+in a nonempty countable set. In particular \(E\) is essentially
+countable.
+\end{prop}
+\begin{proof}
+The graph is Borel in the usual complex topology. Given \(x\),
+take the first piece meeting \([x]_E\). In this piece, maximize
+the number \(k\) of coordinates that can be fixed to prescribed
+rational values while still meeting \([x]_E\). Among prescriptions
+of length \(k\), take the first in a fixed enumeration of index
+sets and tuples of rational numbers. Denote the resulting coordinate
+plane, with its piece index, by \(H(x)\). All choices are constant
+on classes. They are Borel since meeting a specified plane is tested
+by projection of countably many constructible sets. The empty
+prescription is allowed.
+
+The intersection \([x]_E\cap H(x)\) is a countable union of
+constructible sets, each of which is finite. Otherwise some free
+coordinate of an infinite one would have infinite, hence cofinite,
+projection. We could fix one more coordinate to a rational number.
+Thus \(T=\{x:x\in H(x)\}\) has the stated property. The Borel
+relation \(x\,E\,y,\ y\in T\) has countable nonempty sections.
+The Luzin--Novikov theorem \cite[Theorem~14.6]{Tse} gives a Borel
+choice of such a \(y\), by taking the first defined graph in the
+decomposition. This is a reduction to \(E|_T\).
+\end{proof}
+
+The same rational-coordinate choice occurs in the argument for
+simple modules in \cite{W}. Here no bound on the number of points
+in any of the finite intersections is needed.
+
+\section{Finite presentations}\label{sec:matrix}
+Choose a basis of \(A\) containing \(1\), homogeneous when needed.
+Let \(A_m\) be the span of its first \(m\) members, taking all of
+\(A\) once a finite basis is exhausted. Use row vectors for the free
+left modules. A matrix \(P\) of size \(b\times a\) with entries in
+\(A_m\) presents
+\[
+ M_P=A^a/A^bP .
+\]
+Taking all finite \(a,b,m\) gives the pieces of a space as in
+Proposition~\ref{p:section}. Zero generators or relations are allowed.
+
+\begin{lem}\label{l:present}
+Isomorphism on these presentations, also up to a common rotation
+in the graded case, satisfies Proposition~\ref{p:section}.
+\end{lem}
+\begin{proof}
+For presentations \(P,Q\) with \(a,c\) generators respectively,
+the criterion is the existence of matrices \(U,V\) of sizes
+\(a\times c,c\times a\) and matrices of coefficients \(F,G,H,J\)
+such that
+\begin{equation}\label{eq:maps}
+ PU=FQ,\qquad QV=GP,\qquad
+ UV-I_a=HP,\qquad VU-I_c=JQ .
+\end{equation}
+These are precisely the conditions that right multiplication by
+\(U,V\) descend to mutually inverse maps. Conversely one lifts the
+images of the free generators and writes each required row in the
+span of the target relations.
+
+Bound all entries of the unknown matrices by a common finite basis
+segment. Products of the finitely many basis elements involved
+have finite support, so \eqref{eq:maps} is a finite polynomial
+system for each such bound. Its projection is constructible.
+Taking the union over the bounds proves the assertion. To allow
+rotation, replace \(Q\) by its entrywise image under
+\(\phi_z(a_n)=z^n a_n\) and include variables \(z,z'\) with
+\(zz'=1\). Positive and negative degrees are both covered.
+Applying \(\phi_z\) to relations presents the corresponding
+twist by \(\phi_z^{-1}\), which ranges over the same group.
+\end{proof}
+
+\subsection{From actions to presentations and back}
+For each dimension \(d\in\{0,1,\ldots,\aleph_0\}\) fix the vector
+space \(V_d\) of finitely supported coordinate columns. It is a
+standard Borel space as a countable union of finite coordinate
+spaces. Matrices of the action give one such column for each pair
+of an algebra basis element and a vector basis element. The unit
+and multiplication identities are countably many Borel tests.
+We take the disjoint union over \(d\). The following operations
+are Borel throughout.
+
+For any finite list of columns the rank and a basis of its kernel
+are found by Gaussian elimination on a finite initial segment
+containing the supports. Membership in the span of a countable
+list is the union of the corresponding tests over initial segments.
+A vector in that span can be expressed in the first successful
+segment using the first independent columns there.
+
+\begin{proof}[Proof of Theorem~\ref{t:fp}]
+Test whether the first \(a\) basis vectors generate, by membership
+of every basis vector in the span of all their translates by the
+algebra basis. Some initial segment works exactly when the module
+is finitely generated, since every finite generating set has finite
+total support. Use the first successful segment.
+
+For the resulting epimorphism \(A^a\to V_d\) with kernel \(K\),
+compute a basis \(R_m\) of \(K\cap A_m^a\) by finite elimination.
+The kernel is finitely generated exactly when for some \(m\)
+every row of every \(R_j\) belongs to the left span of \(R_m\).
+These are countably many span tests using all basis multiples
+of the rows. Finite generation of \(K\) does not depend on the
+chosen finite generating family. Indeed the pullback of two
+finite free epimorphisms onto \(V_d\) splits over each free source.
+It is the sum of the first kernel and the second free module,
+and also the sum of the second kernel and the first free module.
+A direct summand of a finitely generated module is finitely
+generated. Thus the first successful \(R_m\) gives a Borel
+presentation on the finitely presented locus. Lemma~\ref{l:present}
+now proves the theorem.
+
+Conversely the relation span of a presentation is enumerated by
+all basis multiples of its rows. The rank of any finite list modulo
+this span is the eventual minimum of the ranks modulo its finite
+initial spans. Indeed the intersection of the span with the finite
+space of the list is exhausted at a finite stage. Choosing successive
+independent free basis images and solving for the coordinates of
+their translates gives Borel action matrices for the quotient.
+\end{proof}
+
+\subsection{Simple and weight modules}
+\begin{lem}\label{l:matrix}
+The nonzero simple locus is Borel. For Lie algebras with a fixed
+finite-dimensional abelian subalgebra \(\h\), the weight locus
+for \(\h\) is Borel. Eigenspace bases and dimensions for a
+specified weight can be found Borelly.
+\end{lem}
+\begin{proof}
+On a simple module the commutant is scalar. Indeed evaluation at
+a nonzero cyclic vector embeds this division algebra linearly into
+the module. A transcendental element would have uncountably many
+linearly independent inverses of its distinct scalar translates,
+by clearing denominators. Every algebraic element is scalar since
+\(\C\) is algebraically closed.
+
+For a simple \(V\) and independent \(v_1,\ldots,v_b\), the map
+\(a\mapsto(av_1,\ldots,av_b)\) from \(A\) to \(V^b\) is onto.
+Otherwise a nonzero map from the semisimple sum \(V^b\) to \(V\)
+would kill the image, contradicting independence by the commutant
+assertion. Conversely surjectivity on every initial basis segment
+implies simplicity since any nonzero finite combination can be
+sent to any target. Test surjectivity on the basis of each finite
+sum by countable span tests.
+
+For each operator in a fixed basis of \(\h\), require every vector
+basis element to have a finite-dimensional cyclic span under that
+operator with square-free minimal polynomial. One tests the first
+linear dependence among successive powers and the polynomial
+discriminant. These conditions give the direct sum of eigenspaces
+for each operator. Since the operators commute, successive
+decomposition gives simultaneous weight vectors. Their spaces
+are common kernels. Take their intersections with the initial
+finite coordinate spaces, compute bases there and extend
+successively. These tests also compute dimensions, including
+\(\aleph_0\).
+\end{proof}
+
+For a prescribed countable support, require the indicated nonzero
+spaces to span the whole module and test each required dimension.
+For Lie algebras the action of every PBW monomial is Borel in the
+Lie generators, so the enveloping-algebra coding agrees with the
+Lie action coding.
+
+\begin{cor}\label{c:noeth}
+For a left Noetherian countable-dimensional complex algebra the
+isomorphism relation of finitely generated modules is essentially
+countable. This holds for all simple modules over finite-dimensional
+complex Lie algebras, in particular for simple weight modules over
+their reductive Levis. For \(U(\g)\) of affine type it holds on the
+finitely presented locus at every level.
+\end{cor}
+\begin{proof}
+Finite free modules over a left Noetherian algebra are Noetherian,
+and simple modules are cyclic. The PBW filtration of the enveloping
+algebra of a finite-dimensional Lie algebra has a polynomial
+associated graded algebra on finitely many variables. Lifting
+generators of graded ideals proves the ascending chain condition.
+The affine assertion uses Theorem~\ref{t:fp} directly.
+\end{proof}
+
+\section{Compression by a commuting shift}\label{sec:compression}
+We use the loop construction for graded modules of Elduque and
+Kochetov \cite[Definition~3.1 and Propositions~3.4, 3.9]{EK}.
+The grading group here is \(\Z\) and its quotient is
+\(\Z/s\Z\). The change of shift is a character twist as in
+\cite[Definition~4.10 and Proposition~4.11]{EK}. We spell out
+the construction because the isomorphisms must retain the
+derivation and the choices must be Borel.
+
+In a simple level-zero weight module all \(d\)-eigenvalues
+belong to one coset \(\tau+\Z\), by cyclicity of a weight vector.
+Take \(0\le\operatorname{Re}\tau<1\). Fix \(s>0\) and put
+\[
+ \zeta=\exp(2\pi i/s),\qquad
+ B_s=U(L)\rtimes\langle K\rangle,\qquad
+ K^s=1,\qquad Kx_nK^{-1}=\zeta^n x_n .
+\]
+Give \(K\) degree zero. Write \(V_j\) for the eigenspace of
+\(d\) of eigenvalue \(\tau+j\), and put \(N=\bigoplus_{j=0}^{s-1}V_j\).
+On its \(j\)-th summand define
+\begin{equation}\label{eq:comp}
+ K=\zeta^j,\qquad x_n\cdot w=P^{-q}x_nw,\quad
+ j+n=j'+qs,\qquad 0\le j'<s .
+\end{equation}
+The natural map \(N\to V/(P-1)V\) is bijective. Its inverse
+on a vector in \(V_{j+qs}\) is induced by \(P^{-q}\).
+Thus \eqref{eq:comp} is the quotient action together with its
+residue grading. No \(d\)-action on this quotient is asserted.
+
+\begin{prop}\label{p:comp}
+The compression is simple over \(B_s\). At fixed \(\tau,s\)
+the original affine modules are isomorphic exactly when their
+compressions are isomorphic as \(B_s\)-modules up to one rotation
+of all degrees.
+\end{prop}
+\begin{proof}
+A \(B_s\)-submodule of \(N\) splits into \(K\)-eigenspaces.
+Repeating its parts by the powers of \(P\) yields a graded
+\(L\)-submodule of \(V\), hence an affine submodule.
+This proves simplicity. Conversely \(V\) is recovered by putting
+the \(\zeta^m\)-eigenspace of \(N\) in degree \(\tau+m\) for each
+\(m\in\Z\) and sending it to degree \(\tau+m+n\) by the
+compressed action of \(x_n\). The identification on copy
+\(m=j+qs\) is \(P^q\).
+
+Any two shifts of degree \(s\) differ by a scalar, since their
+ratio commutes with the full affine action. Replacing \(P\) by
+\(cP\) multiplies the right side of \eqref{eq:comp} by \(c^{-q}\).
+Choose \(z^s=c^{-1}\). Rotating \(x_n\) by \(z^n\) and conjugating
+by the scalar \(z^{-j}\) on summand \(j\) gives precisely
+\(z^{j+n-j'}=c^{-q}\). An affine isomorphism transports a shift
+to one of the same degree. In the other direction, rotation is
+implemented on the repeated module by \(z^m\) on copy \(m\).
+These verifications give the equivalence.
+\end{proof}
+
+\begin{lem}\label{l:borelshift}
+For each \(s>0\) the existence of a shift of degree \(s\) is a
+Borel condition, and such a shift and its compression can be
+chosen Borelly.
+\end{lem}
+\begin{proof}
+The finite cyclic \(d\)-space of the first basis vector supplies
+an eigenvalue by selecting a root of its minimal polynomial.
+This is a Borel choice by finite fibres and
+\cite[Theorem~14.6]{Tse}. Subtract the floor of the real part
+to find \(\tau\). The spaces \(V_j\) are available by
+Lemma~\ref{l:matrix}.
+
+A shift is an isomorphism from \(V\) to the module obtained by
+replacing \(d\) by \(d-s\). Both are simple. For the first
+basis vector \(v\) of the source, enumerate a spanning list of
+its annihilator from the kernels in successive finite spaces of
+the enveloping algebra. A nonzero possible image of \(v\) is
+precisely a nonzero vector killed by this list in the target.
+On each finite coordinate space the common kernel is eventually
+equal to a finite intersection of kernels. Its dimension is the
+minimum over the finite intersections, so the first stage attaining
+that minimum is selected Borelly. Use the first nonzero basis
+vector of the kernel in the first space with positive dimension.
+The resulting nonzero homomorphism is an isomorphism by simplicity.
+Expressing all basis elements in the cyclic span of \(v\) computes
+the columns of the shift. Finite span tests give its inverse
+columns as well. Formula~\eqref{eq:comp} now gives Borel matrices.
+\end{proof}
+
+\begin{cor}\label{c:comp}
+Isomorphism is essentially countable on the Borel class of simple
+level-zero weight modules for which some positive shift has a
+finitely presented compression over its \(B_s\).
+\end{cor}
+\begin{proof}
+Choose the least such \(s\), which is invariant by
+Proposition~\ref{p:comp} since twisting preserves finite
+presentation. Apply Theorem~\ref{t:fp} with rotation to the chosen
+compression. Retain \(s,\tau\) as equality coordinates. A countable
+disjoint union and a product with equality both preserve
+countability of the target classes.
+\end{proof}
+
+\section{Finite jets}\label{sec:jetproof}
+Use the usual affine realization \cite[Theorems~7.4 and 8.3]{Kac}.
+If \(\s\) is the finite-dimensional simple parent and \(\s_a\)
+the eigenspace of eigenvalue \(\exp(2\pi i a/r)\), then
+\[
+ L=\bigoplus_{a=0}^{r-1}\s_a t^a R,\qquad R=\C[u,u^{-1}],
+ \qquad u=t^r .
+\]
+After multiplying \(p\) by a Laurent unit we may suppose it is a
+polynomial with nonzero constant term. By the Chinese remainder
+theorem, \(L/pL\) splits into the factors for
+\((u-b)^m\) at its distinct nonzero roots \(b\). Each factor
+describes jets through order \(m-1\). Indeed one can choose
+an \(r\)-th root of \(u\) in \(R/(u-b)^m\) by the truncated
+binomial expansion about \(b\). Substituting it for \(t\)
+identifies that factor with \(\s\otimes R/(u-b)^m\), since
+the chosen root is a unit and the eigenspaces span \(\s\).
+
+\begin{lem}\label{l:casimir}
+Every Lie ideal of \(L\) is an \(R\)-submodule. Consequently a
+representation of \(L\) has finite-dimensional image precisely
+when it is annihilated by \(pL\) for some nonzero \(p\in R\).
+\end{lem}
+\begin{proof}
+Take a homogeneous basis \(e_i\) of \(\s\), with \(e_i\in\s_{a_i}\),
+and Killing-dual basis \(e^i\in\s_{-a_i}\). Write
+\(x_i=e_i t^{a_i}\), \(y_i=e^i t^{-a_i}\). The adjoint Casimir
+for the Killing form acts as the identity. Indeed it commutes
+with the simple adjoint action by invariance of the dual tensor,
+and its trace is \(\sum_i (e_i,e^i)=\dim\s\).
+Therefore for \(v\in L,\ h\in R\) we have
+\begin{equation}\label{eq:cas}
+ \sum_i [h x_i,[y_i,v]]=h v .
+\end{equation}
+An ideal containing \(v\) contains the left side.
+If the image of a representation is finite-dimensional, its Lie
+kernel has finite codimension. Multiplication by \(u\) on the
+quotient satisfies a nonzero polynomial, proving one implication.
+The converse follows because \(L\) is finite free over \(R\).
+\end{proof}
+
+\begin{lem}\label{l:lift}
+Every finitely generated \(B_s\)-module annihilated by some
+nonzero \(pL\) is finitely presented over \(B_s\).
+\end{lem}
+\begin{proof}
+We need a finitely generated kernel on passing to a Noetherian
+quotient. With \(p\) normalized as above, put
+\[
+ p_*(u)=\prod_{i=0}^{s-1}p(\zeta^{ri}u),\qquad
+ q(u)=u^{-s}(1+u^{2s})p_*(u).
+\]
+Then \(qL\subset pL\) and \(K\) normalizes \(qL\).
+The highest and lowest exponents of \(q\) have opposite signs.
+The equation
+\[
+ (1+u^{2s})p_*(u)-q\,u^s=0
+\]
+has nonzero constant and leading coefficients in \(\C\), so \(u\)
+is integral over \(\C[q]\) and \(u^{-1}\in\C[q][u]\). Thus \(L\)
+is a finite \(\C[q]\)-module. Choose generators \(v_j\).
+
+As a Lie algebra \(qL\) is generated by the finite list
+\[
+ qx_i,\quad qy_i,\quad qv_j,\quad q^2v_j .
+\]
+Indeed \eqref{eq:cas} gives
+\(\sum_i[qx_i,[qy_i,q^m v_j]]=q^{m+2}v_j\)
+for every \(m\ge1\). The \(\C[q]\)-spanning property now
+proves the assertion.
+
+The left ideal \(J=B_s(qL)\) is generated on the left by the
+same list, since every Lie word is a sum of associative words
+ending in a generator. It is two-sided because \(qL\) is a
+Lie ideal stable under \(K\). We have
+\[
+ B_s/J=U(L/qL)\rtimes\langle K\rangle .
+\]
+This algebra is left Noetherian by PBW and its finite generation
+as a left module over \(U(L/qL)\). For a finite free cover
+\(B_s^a\to N\), the kernel contains \(J^a\). Its image modulo
+\(J^a\) is finitely generated over \(B_s/J\). Lifting generators
+and adjoining generators for \(J^a\) gives finite presentation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:jets}]
+By Lemmas~\ref{l:casimir} and \ref{l:lift}, every compression
+in the theorem is finitely presented over \(B_s\), since it is
+simple over that algebra. For fixed \(s\) the finite-image test
+is Borel. Form the matrix with columns indexed by a basis of \(L\)
+and rows indexed by pairs of coefficient basis indices, listing
+the entries of the action operators. Finite rank is the union
+over bounds \(b\) of the conditions that all minors of size
+\(b+1\) vanish. A finite independent list of columns is already
+independent on finitely many rows. Lemma~\ref{l:borelshift}
+and Corollary~\ref{c:comp} prove the Borel and reduction assertions
+once shift independence is established.
+
+The degrees of all invertible commuting shifts form a subgroup
+of \(\Z\), by composition and inversion. If it is nonzero, take
+a shift \(P\) of least positive degree. Every positive shift is
+\(cP^m\) with \(c\in\C^\times,\ m\ge1\), by scalarity of the
+commutant. The Chinese remainder theorem for the operator \(P\)
+gives an isomorphism of \(L\)-modules
+\[
+ V/(cP^m-1)V\simeq
+ \bigoplus_{a^m=c^{-1}}V/(P-a)V .
+\]
+Each summand is a compression by \(a^{-1}P\), hence differs from
+the least-degree compression by a rotation up to isomorphism.
+Rotation preserves the dimension of the image of \(L\), and
+a finite direct sum has finite-dimensional image exactly when
+all its summands do. This proves the asserted independence.
+\end{proof}
+
+\section{Removing the common scale}\label{sec:scale}
+The results up to this point do not depend on a classification of
+simple modules for finite-dimensional Lie algebras. We distinguish
+one additional input, the finite-dimensional assertion of
+\cite[Theorem~1.1]{W}. In the form used below it says that for a
+Borel family of finite-dimensional complex Lie algebras
+\(\mathfrak a\) with actions of finite groups \(G\), isomorphism
+of simple \(U(\mathfrak a)\rtimes G\)-modules reduces to \(E_0\),
+with the parameter of the family retained as an equality coordinate.
+This requires Borel structure constants, group tables and action
+matrices. The finite-dimensional assertion alone already gives
+the \(E_0\) upper bound for the simple Levi modules in
+Corollary~\ref{c:noeth}. In the jet problem, the rotation in
+Proposition~\ref{p:comp} must still be removed.
+
+\begin{lem}\label{l:permutation}
+Finite lists of binary sequences, compared up to permutation of
+the list and eventual equality in each entry, reduce to \(E_0\).
+\end{lem}
+\begin{proof}
+For lists of length \(k\), read the columns as a word
+\(a_0a_1\cdots\) over the finite alphabet \(\{0,1\}^k\) on which
+the symmetric group acts by permuting coordinates. The relation
+asks that one permutation carry one word to the other from some
+position onwards.
+
+Let \(m(n)\) be the least \(m\ge n+1\) such that every letter
+appearing from position \(n+1\) onwards occurs between \(n+1\)
+and \(m\) inclusive. It exists and is Borel by the finiteness
+of the alphabet. Record at \(n\) the integer coding \(k\) and
+the permutation orbit of the finite word \(a_n\cdots a_{m(n)}\).
+Equivalent lists have eventually equal records.
+
+Conversely suppose two records agree at every \(n\ge n_0\).
+Choose a matching permutation \(\pi_n\) on each indicated block.
+The endpoints \(m(n)\) are nondecreasing. The blocks for \(n\)
+and \(n+1\) therefore overlap on a word containing every letter
+that can occur from \(n+1\) onwards. Thus \(\pi_n,\pi_{n+1}\)
+have the same action on all those letters. It follows by induction
+that \(\pi_{n_0}\) matches the entire tail. Finally a sequence
+of integers \(r_n\) is encoded in binary by the indicator of
+\(\{(n,r_n):n\in\N\}\) in a fixed enumeration of \(\N^2\).
+Finite disagreement of the two binary codes is equivalent to
+eventual equality of the integer records.
+\end{proof}
+
+\begin{cor}\label{c:sharp}
+Assume the finite-dimensional assertion of
+\cite[Theorem~1.1]{W}. Then isomorphism in Theorem~\ref{t:jets}
+reduces to \(E_0\). Combining this with \cite[Theorem~6.1]{Z},
+fix any ordinary affine type, a full level-zero coset and an
+integer \(p\ge1\). Within the finite-jet class, isomorphism of
+modules with exactly that support, every multiplicity \(\aleph_0\)
+and least positive shift degree \(p\) is Borel bireducible with
+\(E_0\). The lower bound already holds with a fixed square-free
+polynomial annihilating the compressed action.
+\end{cor}
+\begin{proof}
+Use the least positive shift degree \(s\) and the Borel
+compression \(N\) from Section~\ref{sec:compression}. Write
+\(\rho\) for the restricted representation of \(L\). By
+Lemma~\ref{l:casimir} multiplication by \(u\) descends to an
+invertible operator \(U\) on the finite-dimensional vector space
+\(F=L/\ker\rho\). This space is nonzero. Otherwise reconstruction
+gives the zero \(L\)-action on \(V\), and a simple weight module
+for \(\C d\) has dimension one and admits no positive shift.
+
+Let \(p_\rho\) be the characteristic polynomial of \(U\).
+It is Borel in the input. Choose the first independent columns
+of the matrix in the proof of Theorem~\ref{t:jets} as a basis of
+the image, testing independence by finite minors. For a chosen
+column \(\rho(x)\), the coordinates of \(\rho(ux)\) in this basis
+are obtained from a nonsingular finite minor. This gives the
+matrix of \(U\). By Cayley--Hamilton, \(p_\rho(u)L\) kills \(N\).
+
+For \(z\in\C^\times\) denote the rotated representation by
+\(\rho_z=\rho\circ\phi_z\), keeping \(K\) fixed. Under the
+identification of its image with that of \(\rho\), multiplication
+by \(u\) becomes \(z^r U\), since
+\(\phi_z(ux)=z^r u\phi_z(x)\). Thus the roots of \(p_{\rho_z}\)
+are \(z^r\) times the roots of \(p_\rho\), with multiplicities.
+In particular \(p_\rho(u)L\) is \(K\)-stable, since rotation by
+\(\zeta\) is implemented by \(K\) and hence preserves the monic
+characteristic polynomial.
+
+Take the finite nonempty set
+\[
+ C_\rho=\{z\in\C^\times:p_\rho(z^{-r})=0\}.
+\]
+Its members can be listed Borelly, for example by ordering the
+distinct roots by their real and imaginary parts. This is a
+finite-section Borel construction by \cite[Theorem~14.6]{Tse}.
+Each \(z\in C_\rho\) puts one root at \(1\). For the rotated
+module with \(p=p_{\rho_z}\), retain the parameter \((s,\tau,p)\)
+and view it as a simple module over
+\[
+ U(L/pL)\rtimes\langle K\rangle .
+\]
+All these quotients form a Borel family. For each degree of the
+monic polynomial with nonzero constant term, take a basis
+\(e_i t^{a_i}u^j\), \(0\le j<\deg p\), and reduce coefficients
+modulo \(p\). This gives Borel structure constants. The action of
+\(K\) multiplies the displayed basis vector by
+\(\zeta^{a_i+rj}\). Stability is equivalently the condition that
+\(p(\zeta^r u)\) is a nonzero scalar multiple of \(p(u)\), a
+Borel parameter condition. The action matrices of the quotient
+are read directly from \(\rho_z\).
+
+Apply the assumed reduction to each of the finitely many
+normalized modules, keeping repetitions of the resulting codes.
+An isomorphism of \(B_s\)-modules preserves \(p_\rho\), and
+\(C_{\rho_w}=w^{-1}C_\rho\) for every common rotation \(w\).
+Hence a change of representative only permutes this list up to
+entrywise \(E_0\). Conversely any one matching pair gives equal
+retained parameters and an isomorphism of the corresponding
+rotations. By Proposition~\ref{p:comp} the original modules are
+isomorphic. Lemma~\ref{l:permutation} proves the upper bound.
+
+For the reverse reduction fix the stated data. In the notation
+of this paper, the degree-\(p\) compression in
+\cite[Theorem~6.1]{Z} is annihilated by
+\[
+ \prod_{i=1}^4(t^l-a_i^l)L
+ =\prod_{i=1}^4(u^{l/r}-a_i^l)L,\qquad
+ l=\operatorname{lcm}(p,r),\qquad (a_1,a_2,a_3,a_4)=(2,3,5,7).
+\]
+This polynomial in \(u\) has distinct nonzero roots. In
+particular that family lies inside the finite-jet class, even
+though another choice of shift can rotate its points. Its
+parameter relation contains \(E_0\) by the explicit reduction in
+\cite[\S5]{Z}. The prescribed least degree is a Borel condition
+by Lemma~\ref{l:borelshift}, and the support and multiplicity
+conditions are Borel by Lemma~\ref{l:matrix}.
+\end{proof}
+
+\section{Essential countability and smoothness}\label{sec:example}
+Here is a small example illustrating the distinction in
+Theorem~\ref{t:fp}. Take the five-dimensional solvable Lie algebra
+with abelian ideal spanned by \(e_\pm,f_\pm\) and complementary
+element \(h\), with
+\[
+ [h,e_\pm]=\pm e_\pm,\qquad
+ [h,f_\pm]=\pm\sqrt2\,f_\pm .
+\]
+Then \(\C h\) is a Cartan subalgebra, as its normalizer equals
+itself. On a basis \(v_{m,n}\), \(m,n\in\Z\), let \(e_\pm,f_\pm\)
+shift the first and second indices by \(\pm1\) respectively,
+and put
+\[
+ h v_{m,n}=(\lambda+m+\sqrt2\,n)v_{m,n}\qquad(\lambda\in\R).
+\]
+These are simple weight modules by interpolation in \(h\) and
+the invertible shifts. They are isomorphic precisely for parameter
+differences in the countable dense group \(\Gamma=\Z+\sqrt2\,\Z\),
+by the spectrum and translation of indices.
+
+The resulting relation on \(\R\) is nonsmooth, as in
+\cite[Corollary~21.19]{Tse}. To see this, every invariant
+Borel set is meagre or comeagre. Indeed a nonmeagre Borel set
+is comeagre in some nonempty open interval by the Baire property,
+and the countably many \(\Gamma\)-translates of the interval cover
+\(\R\). A countable family of invariant Borel sets would thus be
+constant on a common comeagre set, which cannot be a single
+countable class. This excludes smoothness, since standard Borel
+spaces have countable separating families and the matrices depend
+Borelly on \(\lambda\).
+
+This example uses a solvable algebra and varying support.
+It gives no lower bound for simple weight modules over a reductive
+Levi with fixed Cartan. Likewise, a period of a support set does
+not supply a commuting shift in the proof of Theorem~\ref{t:jets}.
+The theorem leaves open modules without such shifts and modules
+whose compressed action has infinite-dimensional image. In
+particular an \(E_1\) construction cannot be obtained merely by
+allowing arbitrarily many finite jets of arbitrarily high finite
+order.
+
+\Needspace{17\baselineskip}
+\begin{thebibliography}{Stacks}
+\raggedright
+\bibitem[EK]{EK} A. Elduque and M. Kochetov,
+\emph{Graded simple modules and loop modules},
+\href{https://arxiv.org/abs/1601.03008v2}{arXiv:1601.03008v2}.
+\bibitem[Kac]{Kac} V. G. Kac, \emph{Infinite-Dimensional Lie Algebras},
+3rd ed., Cambridge University Press, 1990.
+\bibitem[KL]{KL} A. S. Kechris and A. Louveau,
+\emph{The classification of hypersmooth Borel equivalence relations},
+J. Amer. Math. Soc. \textbf{10} (1997),
+\href{https://doi.org/10.1090/S0894-0347-97-00221-X}{215--242}.
+\bibitem[Stacks]{Stacks} The Stacks Project Authors,
+\emph{The Stacks Project}, Chevalley's theorem,
+\href{https://stacks.math.columbia.edu/tag/00FE}{Tag 00FE}.
+\bibitem[Tse]{Tse} A. Tserunyan,
+\emph{Introduction to descriptive set theory},
+\href{https://www.math.mcgill.ca/atserunyan/Teaching_notes/dst_lectures.pdf}{lecture notes},
+25 October 2026, pp.~54, 79--80.
+\bibitem[W]{W} \emph{Isomorphism of simple modules over the countable
+Weyl algebra}, companion manuscript, 18 December 2026.
+\bibitem[Z]{Z} \emph{Nonsmooth isomorphism at level zero with prescribed
+commuting shifts}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,471 @@
+% !TeX program = xelatex
+% An independent source file for a synthesis of the companion results.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=29mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Isomorphism on a nonperiodic affine support},
+pdfsubject={The intrinsic finite root system of periods and the terminal Levi}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\Sf}{S_{\mathrm{fin}}}
+\newcommand{\slie}{\mathfrak{sl}}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Per}{Per}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\spanR}{span_{\mathbb R}}
+\DeclareMathOperator{\Specp}{Spec_{\mathrm p}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.7em}
+\widowpenalty=5000
+\clubpenalty=5000
+\title[Isomorphism on nonperiodic supports]{Isomorphism on a nonperiodic affine support}
+\date{18 December 2026}
+\subjclass[2020]{17B67,17B10,03E15}
+\keywords{Affine weight module, support, period group, finite Levi, Borel complexity}
+\begin{document}
+\begin{abstract}
+We determine the Borel complexity of isomorphism on each fixed
+support of a simple affine weight module having no positive
+null-root period. The group of all translations of the support
+is the root lattice of a finite Levi. The roots in that group
+determine whether the support admits a unique simple module,
+a smooth continuum of classes, or an isomorphism relation of
+the same Borel degree as eventual equality of binary sequences.
+We also separate the class with at least one finite multiplicity from
+the class with all multiplicities infinite. The proof combines
+the support and finite-type results of the companion papers.
+\end{abstract}
+\maketitle
+
+\section{What the periods determine}
+Let \(\g\) be an ordinary indecomposable affine Kac--Moody
+algebra over \(\C\), including the twisted types. We fix the
+Cartan \(\h\), centre, and loop degree derivation \(d\),
+with \(\delta(d)=1\) for the primitive positive null root
+\(\delta\). All modules are algebraic, and isomorphisms include
+the action of \(d\). We write \(\Delta\) for the roots and
+\(Q=\Z\Delta\). For a nonzero simple weight module \(V\) write
+\[
+ S=\Supp V,\qquad \Sf=\{\nu\in S:\dim V_\nu<\infty\},\qquad
+ \Per(S)=\{\beta\in Q:S+\beta=S\}.
+\]
+The support is a subset of a single root-lattice coset.
+We call it nonperiodic in this paper if
+\(\Per(S)\cap\Z\delta=0\). Thus other lattice periods are
+allowed. Define
+\[
+                       \Phi(S)=\Delta\cap\Per(S).
+\]
+This set is obtained from the support alone. In particular it
+does not involve any test of local nilpotence on the module.
+
+We write \(E\sim_B F\) when there are Borel maps in both
+directions preserving and reflecting equivalence. The codes for
+representations use the entries of column-finite matrices on a
+finite or countably infinite weight basis. A relation is smooth
+if a complete Borel invariant can be compared by equality on a
+standard Borel space. Use the following notation for Borel degrees:
+\(\mathbf 0\) for the empty class, \(\mathbf 1\) for a single
+isomorphism class, \(=_{\NN}\) and \(=_{\R}\) for equality on
+a countably infinite set and on the reals, and \(E_0\) for
+eventual equality on binary sequences.
+
+\begin{thm}\label{t:table}
+Fix a realizable nonperiodic support \(S\).
+Use the support reductions of \cite[\S\S6--8]{One} and the
+finite-type comparison in \cite[Theorem~7.2]{A}.
+Then \(\Phi(S)\) is a finite reduced root system and
+\(\Per(S)=\Z\Phi(S)\). The following table gives the exact
+Borel degree of isomorphism.
+\[
+\begin{array}{@{}lcc@{}}
+\toprule
+\text{Type of }\Phi(S)&\text{All modules on }S&\Sf=\varnothing\\
+\midrule
+\varnothing                         &\mathbf 1&\mathbf 0\\
+A_1^m,\quad m\ge1                   &=_{\R}&\mathbf 0\\
+A_1^m\sqcup A_2,\quad m\ge0          &=_{\R}&=_{\R}\\
+\text{All other types}              &E_0&E_0\\
+\bottomrule
+\end{array}
+\]
+In the last row the lower bound on the all-infinite class
+can be realized with one fixed primitive annihilator.
+\end{thm}
+
+For the exact counts in the finite-multiplicity branch take
+a terminal weight \(\xi\) as in Proposition~\ref{p:terminal}
+below. For the test call type \(C_l\) admissible if
+\[
+          \xi(h_{2\varepsilon_i})\notin\tfrac12+\Z
+                           \qquad(1\le i\le l).
+\]
+These are the actual coroots of the finite subsystem, including
+the central terms of their affine lifts. Count \(C_1\) as \(A_1\)
+and \(B_2\) as \(C_2\).
+
+\begin{thm}\label{t:finite}
+For the same \(S\), the class with \(\Sf\ne\varnothing\)
+has degree
+\[
+ \begin{cases}
+  \mathbf 0,&\text{a component is neither \(A\) nor \(C\),
+                    or a \(C\)-test fails},\\
+  \mathbf 1,&\Phi(S)=\varnothing,\\
+  =_{\NN},&\text{all components are admissible \(C_l\),
+                   \(l\ge2\), and there is at least one},\\
+  =_{\R},&\text{otherwise}.
+ \end{cases}
+\]
+Within this branch the set \(\Sf\) itself is uniquely determined
+by \(S\). Thus the table is unchanged if that nonempty finite
+locus is prescribed. Any different nonempty locus gives the
+empty class.
+\end{thm}
+
+The theorems concern a support already known to occur. In
+particular no parameters are assigned to a nonexistent support.
+The last row of Theorem~\ref{t:table} is a comparison of
+isomorphism relations. It does not give a list of all the
+simple modules of the finite Levi.
+
+\section{The finite Levi is intrinsic}
+Let \(\pi\) denote projection modulo \(\Z\delta\). We give the
+specific input used from the support theory. For a horizontal
+simple system \(\Pi\), choose the presentation of
+\cite[Theorem~8.1]{One}, with
+\[
+            \Pi=H\sqcup D\sqcup O,\qquad H\perp D,\qquad
+            F=p+\Z H,\qquad Y=S\cap\pi^{-1}(F).
+\]
+When the projection is full take \(H=\Pi\), \(Y=S\).
+The neutral Levi \(L(H)\) contains the Cartan, all imaginary
+spaces and the real spaces with gradient in \(\Z H\).
+The space over \(Y\) is a simple \(L(H)\)-module. For a
+horizontal point \(q\) in the projection, let its
+\(D\)-dominant translate be
+\[
+     q^+=p+z-\sum_{i\notin H} n_i\alpha_i,\qquad
+                  z\in\Z H,\qquad n_i\ge0.
+\]
+Write \(S(q)\) and \(Y(p+z)\) for the corresponding sets of
+degree labels. The support formula is
+\begin{equation}\label{eq:outer}
+ S(q)=Y(p+z)+g_q\Z,\qquad
+ g_q=\gcd\{m_i:n_i>0\},
+\end{equation}
+where \(m_i\) is the positive spacing of allowed modes for the
+simple gradient \(\alpha_i\). The empty greatest common divisor
+is zero. For full projection this formula is the identity.
+The horizontal projection is stable under \(\Z H\), by
+\cite[(8.1)]{One}, and \eqref{eq:outer} is \cite[(8.2)]{One}.
+The presentation is chosen once per support.
+
+\begin{prop}\label{p:terminal}
+For nonperiodic \(S\) one can choose two linear forms on
+\(\R Q\) with rational values on the root lattice so that
+successive maximization gives a final set
+\(\xi+\Z U\) with \(U\) a simple system for a finite-dimensional
+reductive Levi with full Cartan. Precisely the roots of this
+Levi lie in \(\Phi(S)\), and \(\Per(S)=\Z U\).
+Restriction to that maximizing set and induction by unique
+simple quotients in reverse order give a bijection with simple
+modules of the Levi on this full coset. No finiteness condition
+on weight spaces is imposed.
+\end{prop}
+\begin{proof}
+Maximize first the horizontal form zero on \(H\) and one on
+the remaining simple roots, giving \(Y\). A linear form on
+a root-lattice coset is understood relative to any origin in it.
+A null period of \(Y\) is one of \(S\) by \eqref{eq:outer}.
+For \(H\ne\varnothing\), Theorem~7.1 of \cite{One} therefore
+leaves only its ray case. In its notation take
+\(U=\bigcup_j U_j\), a subset of the actual affine simple systems
+of the real components, with the indicated common degree
+orientation. The second form, of value one on the oriented
+null root, is zero on \(U_j\) and constant positive on the
+remaining simple roots in each component. These constants are
+rational, since the component null root is an integral multiple
+of the ambient one with positive integral marks. Extend rationally
+to the remaining directions. The theorem gives the final
+maximizing set \(\xi+\Z U\).
+
+For \(H=\varnothing\), the imaginary top is either a singleton
+at level zero or a ray at nonzero level by
+\cite[Lemma~6.1]{One}. In either case take \(U=\varnothing\)
+and the endpoint weight \(\xi\), maximizing an oriented degree.
+For a ray the endpoint line determines its simple imaginary
+module: the remaining modes generate the simple Fock module
+there, since the opposite modes give differentiations. In the
+singleton case the nonzero modes vanish.
+
+Any period of \(S\) has value zero under the first form, since
+it can be iterated in both directions. Hence it preserves \(Y\)
+and similarly has value zero under the second form. It preserves
+\(\xi+\Z U\) and belongs to \(\Z U\).
+Conversely the ray formula \cite[(7.2)]{One} is an intersection
+of translates of cones with the free lattice summands \(\Z U_j\).
+The reflection groups used there fix their sum pointwise,
+so \(\Z U\) preserves \(Y\). For \(\beta\in\Z U\),
+\(\pi\beta\in\Z H\). Since \(D\perp H\), adding
+\(\pi\beta\) preserves all \(n_i\) in the dominant representative
+and translates \(z\) by \(\pi\beta\). Formula \eqref{eq:outer}
+therefore gives \(S+\beta=S\), including the twisted spacings.
+This proves the period equality. A root in this lattice has
+both form values zero, so lies in the finite Levi. All roots
+of that Levi belong to \(\Z U\). This proves the intrinsic
+description.
+
+The successive tops are simple and recoverable by
+\cite[Proposition~2.2]{One}. Conversely every simple finite
+Levi input on that coset gives the indicated \(Y\) by the
+converse in \cite[Theorem~7.1]{One} or the endpoint construction.
+For a proper projection, the outer conditions depend only on
+\(p,H,D\) and the level by \cite[Lemma~8.2 and (8.4)]{One}.
+They are satisfied since the support is realizable.
+Theorem~8.1 there now gives exactly \(S\).
+The proof uses the representation-independent parts of
+these results, as in \cite[\S5]{Iso}.
+\end{proof}
+
+\begin{cor}\label{c:shift}
+Every simple weight module on \(S\) stays simple on restriction
+to the derived algebra. At level zero, if the currents act
+nontrivially, the annihilator in \(U(\g)\) is the ideal generated
+by the central element.
+\end{cor}
+\begin{proof}
+An invertible degree shift commuting with the derived algebra
+would translate \(S\) by an integral multiple of \(\delta\).
+Thus the shift group is zero. Apply \cite[Lemma~2.1]{B}
+and \cite[Corollary~5.3]{Pr}, respectively.
+\end{proof}
+
+\section{Comparing the isomorphism problems}
+We use the coding and finite rank tests of
+\cite[Lemma~2.1 and \S4]{B}. All types of Levi in the following
+argument include the ambient Cartan. In particular its central
+complement acts by the prescribed scalars.
+
+\begin{lem}\label{l:borel}
+The bijection of Proposition~\ref{p:terminal} is implemented by
+Borel reductions in both directions. It identifies the
+condition \(\Sf\ne\varnothing\) with finite weight multiplicities
+throughout the terminal module. A fixed annihilator for the
+terminal modules gives a fixed annihilator for their simple
+quotients of induction.
+\end{lem}
+\begin{proof}
+Restriction to a maximizing set retains a sublist of the basis
+of a diagonal weight table. In the opposite direction, form
+the induced module from a top \(T\) and use homogeneous PBW
+monomials on its basis. For each such vector \(w\) take the column
+\[
+                \bigl(\operatorname{pr}_T(u w)\bigr)_{u},
+\]
+where \(u\) runs through a PBW basis of the enveloping algebra
+at this step. The kernel of the resulting linear map consists
+of the vectors generating submodules disjoint from \(T\).
+Indeed projection to the top preserves submodules, by the
+weight decomposition. This kernel is the unique maximal proper
+submodule by \cite[Proposition~2.2]{One}. The columns have
+countably many coordinates. Linear independence of a finite
+list is witnessed by a finite minor. Taking the first successive
+independent columns and solving for the images of generators
+by the same tests produces a Borel weight table for the simple
+quotient. This also works for an imaginary step.
+
+By \cite[Theorem~8.1 and Proposition~7.3]{One}, one finite
+multiplicity forces finiteness on the whole neutral top and
+hence on the terminal set. Conversely the terminal set survives
+both inductions with its multiplicities unchanged. Thus the
+two restrictions of the reductions to the all-infinite classes
+are also well defined.
+
+Finally, for the PBW projection \(\pi_0\) onto the Levi
+enveloping algebra and \(I=\Ann T\), the annihilator after
+one step in the larger enveloping algebra \(A\) is
+\[
+       \{a\in A:\pi_0(cab)\in I\ \text{for all } b,c\in A\}.
+\]
+This is the projection argument in the proof of
+\cite[Proposition~5.1]{Sp}. The top generates, and every nonzero
+image can be taken back to the top with nonzero projection by
+simplicity. These two facts suffice also for an infinite-dimensional
+radical. Apply the formula twice.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:table}]
+Use Proposition~\ref{p:terminal} and Lemma~\ref{l:borel}.
+For no roots, only the weight line at \(\xi\) occurs on the
+terminal set. For \(A_1^m\) use \cite[Lemma~7.1]{A} repeatedly.
+Each simple factor then has weight spaces of dimension one.
+For example, in one factor label the weights by \(a+2j\),
+\(j\in\Z\), and use
+\[
+           e v_j=v_{j+1},\qquad
+           f v_j=(b-j(a+j-1))v_{j-1}.
+\]
+All \(b\) outside the countable forbidden set give simple modules
+on that support. They are distinguished by \(ef\) at \(a\).
+For the upper bound in both smooth rows use
+\cite[Theorem~7.2]{A}. If there is one \(A_2\), the residual
+family of \cite[Corollary~8.1]{First} gives the reverse reduction
+on that factor at every full coset, even at a fixed central
+character, with all multiplicities infinite. Tensor with fixed
+rank-one factors. These products are simple and recover their
+factors by \cite[Lemma~7.1]{A}. Tensoring the tables is Borel.
+For all remaining types \cite[Theorem~7.2]{A} gives both the
+upper bound and a reduction from \(E_0\) at the required coset
+with all multiplicities infinite and one common primitive ideal.
+The last assertion follows by the annihilator formula above.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:finite}]
+The existence criterion is \cite[Lemma~8.3]{One} applied to
+the terminal coset. That lemma and the discussion following it
+give external tensor products for the finite-multiplicity inputs.
+Every factor is cuspidal, since all its root operators are
+bijective. The empty root system again gives a line.
+
+For \(C_l\), \(l\ge2\), use Mathieu's classification
+\cite[Propositions~4.8 and~5.4, pp.~554, 556, and
+Theorem~12.2, pp.~585--586]{Mat}.
+On an admissible coset each irreducible semisimple coherent
+family has a simple cuspidal component, and all simple cuspidal
+modules there occur this way. These families are indexed by odd
+pairs of finite-dimensional simple \(\operatorname{Spin}(2l)\)-modules.
+There are countably many such pairs, and the degree is the
+dimension of one member divided by \(2^{l-1}\). These degrees
+are unbounded. Indeed take the dominant weights
+\[
+       (n+\tfrac12,\tfrac12,\ldots,\tfrac12),\qquad n\in\NN,
+\]
+and their mates under change of the last sign. The weights are
+half integral, so the central kernel of the spin covering acts
+by the nontrivial character. The string for
+\(\varepsilon_1-\varepsilon_2\) has length \(n+1\).
+This includes \(l=2\). Taking products proves the countably
+infinite assertion. The classes are Borel by \cite[Lemma~2.1]{B},
+so a list of representatives gives reductions both ways.
+
+For an \(A_l\) component use the formal monomials from
+\cite[Lemma~8.3]{One}. Choose exponents \(a_i\) giving the
+prescribed differences, then add a common scalar \(u\).
+Avoid the countable set making some exponent integral.
+On the designated weight the operator \(E_{ji}E_{ij}\),
+for fixed distinct \(i,j\), acts by
+\[
+                    (a_j+u)(a_i+u+1).
+\]
+Restrict \(u\) to a real interval where this quadratic is
+injective, omitting the forbidden set. With other factors fixed
+this gives a Borel family of continuum many inequivalent inputs.
+The upper bound is smooth by the trace invariant of
+\cite[Theorem~13.2]{One}, computed on any fixed finite weight
+of the terminal set.
+
+Finally \cite[Propositions~12.1--12.2]{One} give the finite
+locus for the chosen presentation. For ray fibres it is \(Y\),
+including \(Y=S\) in the full projection case. For a singleton
+neutral top it consists of the occupied weights of exterior
+height at most one, where the height is the sum of the
+coefficients \(n_i\) for \(i\in O\). In each case it is
+independent of the module on the prescribed terminal coset.
+\end{proof}
+
+\section{Varying the support}
+Write \(\g_0\) for the semisimple horizontal algebra, with root
+lattice \(Q_0\). Here the level is still fixed, but a translate
+of the support in the \(d\)-coordinate is allowed.
+
+\begin{cor}\label{c:uniform}
+On the union of all nonperiodic supports the degree is
+\(=_{\R}\) for horizontal type \(A_1\) or \(A_2\), and \(E_0\)
+otherwise. On the all-infinite part replace \(=_{\R}\) for
+\(A_1\) by \(\mathbf 0\). The part with at least one finite
+multiplicity always has degree \(=_{\R}\).
+\end{cor}
+\begin{proof}
+Choose the origin of the occupied coset by reducing real parts
+modulo one in simple-root coordinates, completing the simple
+roots to a basis. Record this origin and the characteristic
+function of the support in \(Q\). These are Borel data, and so
+are the period tests, since \(Q\) is countable. The root system
+\(\Phi(S)\) is one of countably many finite subsets.
+
+Enumerate pairs of rational forms on \(Q\). Choose the first
+pair whose common zero roots are \(\Phi(S)\) and for which the
+lexicographic maximum on \(S\) is attained on exactly one
+coset of \(\Z\Phi(S)\). Existence follows from
+Proposition~\ref{p:terminal}, and the conditions use countable
+tests on the recorded support. The first form exposes a top,
+and the second one exposes a top in that top. For this choice
+the simple module is still recovered by the two simple quotients,
+by \cite[Proposition~2.2]{One}. For the upper bound only
+recovery is needed. Apply the finite-type classifier of
+\cite[Theorem~7.2]{A} to the resulting table and retain the
+support. Countably many types and an equality parameter can be
+incorporated in \(E_0\), for example by repeating each bit of
+that parameter infinitely often on a separate subsequence.
+
+In horizontal rank one the terminal rank is at most one,
+including type \(A_2^{(2)}\). For horizontal type \(A_2\)
+the real roots have equal length, so a terminal system of
+rank at most two can only have types in the smooth rows.
+The rank bound follows since the null direction is absent from
+the span of the terminal roots, by the second form in
+Proposition~\ref{p:terminal}. Thus the upper bounds sharpen as
+claimed. For the finite part use \cite[Theorem~13.2]{One} on
+the first occupied finite weight in the canonical enumeration.
+Ordinary simple highest weight modules with fixed level and
+varying real degree of the highest line in \([0,1)\) give the
+reverse reduction. Their tables are Borel by the column argument.
+
+For the remaining lower bounds take the standard affine
+parabolic with the horizontal simple roots as \(U\), leaving
+only the affine node outside. It is adjacent to \(U\), so the
+conditions of \cite[Theorem~7.1]{One} for the ray case hold
+with no integrable nodes. The support is
+\(\nu+Q_0-\NN\delta\), since the affine simple root has degree
+one and \(Q_0\) is free on the top. Its terminal type is that
+of \(\g_0\). The all-infinite column of Theorem~\ref{t:table}
+now supplies the indicated reductions.
+\end{proof}
+
+\begin{thebibliography}{First}
+\bibitem[A]{A} \emph{Simple weight modules of type \(A\) at every
+central character}, manuscript, 18 Dec.\ 2026.
+\bibitem[B]{B} \emph{The Borel complexity of isomorphism for simple
+affine weight modules}, manuscript, 18 Dec.\ 2026.
+\bibitem[First]{First} \emph{Smooth isomorphism for the first Weyl
+algebra and simple weight modules of \(\slie_3\)}, manuscript, 18 Dec.\ 2026.
+\bibitem[Iso]{Iso} \emph{From support to isomorphism for simple
+affine weight modules}, manuscript, 17 Dec.\ 2026.
+\bibitem[Mat]{Mat} O. Mathieu, \emph{Classification of irreducible
+weight modules}, Ann. Inst. Fourier (Grenoble) \textbf{50} (2000),
+\href{https://doi.org/10.5802/aif.1765}{537--592}.
+\bibitem[One]{One} \emph{Simple affine weight modules with one
+finite weight space}, manuscript, 18 Dec.\ 2026.
+\bibitem[Pr]{Pr} \emph{Nonfaithful simple modules for loop algebras
+and their degree extensions}, manuscript, 18 Dec.\ 2026.
+\bibitem[Sp]{Sp} \emph{Nonsmooth families of simple symplectic
+weight modules}, manuscript, 18 Dec.\ 2026.
+\end{thebibliography}
+\end{document}

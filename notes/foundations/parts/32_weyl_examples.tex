@@ -1,0 +1,86 @@
+\chapter{仿射 Weyl 群的具体计算}\label{ch:weyl-examples}
+
+本附录用低秩例子演示仿射 Weyl 群、alcove 与次数公式的运算。所有
+公式来自第 \ref{ch:allreal} 章与第 \ref{ch:appA} 章。
+
+\section{\texorpdfstring{\(N=2\)}{N=2}：一维 Cartan}
+
+\(N=2\) 时 \(\h_0=\{\mathrm{diag}(h,-h)\}\)，\(\eps_1-\eps_2\) 是
+唯一的正根。令 \(\alpha=\eps_1-\eps_2\)，\(\delta\) 是 null root。
+实根为 \(\pm\alpha+m\delta\)。
+
+\begin{example}\label{ex:weyl-N2}
+  反射 \(s_{\alpha+m\delta}\) 在 \(\lambda=\bar\lambda+r\delta\)
+  上的作用：
+  \[
+    s_{\alpha+m\delta}(\lambda)
+    =\bar\lambda-\bigl((\bar\lambda,\alpha)+mk\bigr)\alpha
+    +\Bigl(r-m\bigl((\bar\lambda,\alpha)+mk\bigr)\Bigr)\delta.
+  \]
+  取 \(k=1\)、\(\bar\lambda=\tfrac12\alpha\)、\(r=0\)：
+  \((\bar\lambda,\alpha)=1\)，故
+  \[
+    s_{\alpha+m\delta}(\lambda)
+    =\tfrac12\alpha-(1+m)\alpha-(1+m)\delta
+    =-\bigl(\tfrac12+m\bigr)\alpha-(1+m)\delta.
+  \]
+  这演示了“反射同时改变有限部分与次数”。
+\end{example}
+
+\section{\texorpdfstring{\(N=3\)：\(A_2\) 的 alcove}{N=3: A2 alcove}}
+
+\(N=3\) 时 \(\h_0\) 二维，单根
+\(\alpha_1=\eps_1-\eps_2\)、\(\alpha_2=\eps_2-\eps_3\)。
+基本 alcove 为
+\[
+  \mathcal C_0=\{\lambda:0<\lambda(\alpha_1^{\vee})<1,\
+  0<\lambda(\alpha_2^{\vee})<1\}.
+\]
+它是三角形，三个顶点是 \(0,\frac13(\alpha_1+\alpha_2),
+\frac13(2\alpha_1+\alpha_2)\)（在 \(\h_0^{*}\) 中）。
+
+\begin{example}\label{ex:alcove-reflections}
+  反射 \(s_{\alpha_1}\) 把 \(\lambda\) 变为
+  \(\lambda-\lambda(\alpha_1^{\vee})\alpha_1\)。在 alcove 内，
+  \(\lambda(\alpha_1^{\vee})\in(0,1)\)，故 \(s_{\alpha_1}\lambda\)
+  落在相邻 alcove。三次反射的复合给出平移
+  \(t_{\alpha_1}=s_{\alpha_1}s_{\alpha_1+\delta}\)。
+\end{example}
+
+\section{次数公式的验证}
+
+对 \(t_\beta=s_\alpha s_{\alpha+\delta}\)，
+\[
+  t_\alpha(\bar\lambda+r\delta)
+  =\bar\lambda+k\alpha+
+  \bigl(r-(\bar\lambda,\alpha)-k\bigr)\delta.
+\]
+取 \(k=1\)、\(\bar\lambda=0\)、\(r=0\)：
+\(t_\alpha(0)=\alpha-\delta\)。这说明平移把有限部分移动
+\(\alpha\)，同时把次数降低 \(1\)。
+
+\begin{example}\label{ex:degree-integrality}
+  设 \(\bar\lambda\) 是实际支撑权的有限部分，则
+  \((\bar\lambda,\alpha)\in\Z\)，\(\|\beta\|^2\) 为偶数，
+  \(k\in\Z\)，故次数
+  \(r-(u\bar\lambda,\beta)-\frac{k}{2}\|\beta\|^2\) 是整数。
+  这个整性是第 \ref{ch:allreal} 章“代表有限”的关键。
+\end{example}
+
+\section*{习题}
+
+\begin{exercise}\label{exe:weyl-1}
+  验证例 \ref{ex:weyl-N2} 的计算。
+\end{exercise}
+
+\begin{exercise}\label{exe:weyl-2}
+  画出 \(A_2\) 的 alcove，并标出三个顶点。
+\end{exercise}
+
+\begin{exercise}\label{exe:weyl-3}
+  验证 \(t_\alpha(0)=\alpha-\delta\)。
+\end{exercise}
+
+\begin{exercise}\label{exe:weyl-4}
+  证明次数公式的整性：\(\|\beta\|^2\) 为偶数。
+\end{exercise}

@@ -1,0 +1,304 @@
+\chapter{集合、映射与代数结构}\label{ch:sets}
+
+本章把后面反复使用的代数语言固定下来。读者若已熟悉群、环、模，
+可以快速浏览定义，重点看 \S\ref{sec:algebra} 中“代数”与“张量代数”
+的定义——它们是包络代数 \(U(\g)\) 的源头。
+
+\section{集合与映射}
+
+\begin{definition}[映射]\label{def:map}
+  设 \(X,Y\) 是集合。一个\emph{映射} \(f\colon X\to Y\) 是对每个
+  \(x\in X\) 指定唯一的 \(f(x)\in Y\)。称 \(X\) 为定义域，\(Y\) 为
+  陪域。两个映射相等当且仅当定义域、陪域相同且逐点取值相同。
+\end{definition}
+
+\begin{definition}[单射、满射、双射]\label{def:injective}
+  设 \(f\colon X\to Y\)。
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item \(f\) 是\emph{单射}，若 \(f(x)=f(x')\) 蕴含 \(x=x'\)；
+  \item \(f\) 是\emph{满射}，若对每个 \(y\in Y\) 存在 \(x\in X\)
+        使 \(f(x)=y\)；
+  \item \(f\) 是\emph{双射}，若它既单又满。
+  \end{enumerate}
+\end{definition}
+
+\begin{proposition}\label{prop:bijection-inverse}
+  映射 \(f\colon X\to Y\) 是双射当且仅当存在映射 \(g\colon Y\to X\)
+  使 \(g\circ f=\id_X\) 且 \(f\circ g=\id_Y\)。这样的 \(g\) 唯一，
+  称为 \(f\) 的逆，记作 \(f^{-1}\)。
+\end{proposition}
+
+\begin{proof}
+  若 \(f\) 双射，对每个 \(y\in Y\) 由满射取 \(x\) 使 \(f(x)=y\)，
+  由单射 \(x\) 唯一；令 \(g(y)=x\)。则按定义 \(f(g(y))=y\)，
+  且 \(g(f(x))=x\)。唯一性：若 \(g'\) 也满足，则
+  \(g'=g'\circ\id_Y=g'\circ f\circ g=\id_X\circ g=g\)。
+  反之，若这样的 \(g\) 存在，则 \(f(x)=f(x')\Rightarrow
+  x=g(f(x))=g(f(x'))=x'\)，故单；对 \(y\in Y\)，\(y=f(g(y))\)，故满。
+\end{proof}
+
+\begin{definition}[等价关系与商集]\label{def:equivalence}
+  集合 \(X\) 上的\emph{等价关系} \(\sim\) 是满足自反、对称、传递的
+  二元关系。对 \(x\in X\)，其等价类为
+  \([x]=\{x'\in X:x'\sim x\}\)。全体等价类组成的集合称为\emph{商集}，
+  记 \(X/\!\sim\)。自然映射 \(\pi\colon X\to X/\!\sim\)，\(\pi(x)=[x]\)，
+  是满射。
+\end{definition}
+
+\begin{proposition}[商集的泛性质]\label{prop:quotient-universal}
+  设 \(\sim\) 是 \(X\) 上的等价关系，\(\pi\colon X\to X/\!\sim\) 是
+  自然映射。若 \(f\colon X\to Y\) 满足 \(x\sim x'\Rightarrow f(x)=f(x')\)，
+  则存在唯一映射 \(\bar f\colon X/\!\sim\to Y\) 使
+  \(\bar f\circ\pi=f\)。
+\end{proposition}
+
+\begin{proof}
+  定义 \(\bar f([x])=f(x)\)。若 \([x]=[x']\)，则 \(x\sim x'\)，故
+  \(f(x)=f(x')\)，所以 \(\bar f\) 良定义。按定义 \(\bar f(\pi(x))=f(x)\)。
+  唯一性：任何满足条件的 \(\bar f\) 必须取 \(\bar f([x])=f(x)\)。
+\end{proof}
+
+\section{群}
+
+\begin{definition}[群]\label{def:group}
+  一个\emph{群}是集合 \(G\) 连同映射
+  \[
+    G\times G\longrightarrow G,\qquad (g,h)\longmapsto gh,
+  \]
+  以及元素 \(e\in G\)，满足：
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item 结合律：\((gh)k=g(hk)\)；
+  \item 单位元：\(eg=ge=g\)；
+  \item 逆元：对每个 \(g\) 存在 \(g^{-1}\) 使 \(gg^{-1}=g^{-1}g=e\)。
+  \end{enumerate}
+  若 \(gh=hg\) 对一切 \(g,h\) 成立，称 \(G\) 为\emph{交换群}。
+\end{definition}
+
+\begin{proposition}\label{prop:group-basic}
+  单位元与逆元唯一。并且 \((gh)^{-1}=h^{-1}g^{-1}\)，
+  \((g^{-1})^{-1}=g\)。
+\end{proposition}
+
+\begin{proof}
+  若 \(e,e'\) 都是单位元，则 \(e=ee'=e'\)。若 \(g'\) 也是 \(g\) 的逆，
+  则 \(g'=g'e=g'(gg^{-1})=(g'g)g^{-1}=eg^{-1}=g^{-1}\)。
+  最后两式直接由定义验证。
+\end{proof}
+
+\begin{definition}[子群、正规子群、商群]\label{def:subgroup}
+  设 \(G\) 是群，\(H\subseteq G\)。
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item \(H\) 是\emph{子群}，若 \(e\in H\)，且 \(h,h'\in H\Rightarrow
+        hh'\in H\)、\(h^{-1}\in H\)。
+  \item 子群 \(H\) 是\emph{正规}的，若 \(gHg^{-1}=H\) 对一切 \(g\in G\)。
+  \item 若 \(H\) 正规，商集 \(G/H\) 以
+        \((gH)(g'H)=gg'H\) 成群，称为\emph{商群}。
+  \end{enumerate}
+\end{definition}
+
+\begin{proposition}\label{prop:quotient-group}
+  若 \(H\trianglelefteq G\)，则 \(G/H\) 的乘法良定义，且自然映射
+  \(\pi\colon G\to G/H\) 是群同态，核为 \(H\)。
+\end{proposition}
+
+\begin{proof}
+  若 \(gH=g_1H\)、\(g'H=g_1'H\)，写 \(g_1=gh\)、\(g_1'=g'h'\)，
+  \(h,h'\in H\)。则
+  \[
+    g_1g_1'=ghg'h'=g(g'g'^{-1}hg')h'.
+  \]
+  由正规性 \(g'^{-1}hg'\in H\)，故 \(g_1g_1'\in gg'H\)，乘法良定义。
+  结合律、单位元、逆元逐项验证；核为满足 \(gH=H\) 的 \(g\)，即 \(H\)。
+\end{proof}
+
+\begin{definition}[同态与同构]\label{def:homomorphism}
+  群同态 \(f\colon G\to G'\) 是满足 \(f(gh)=f(g)f(h)\) 的映射。
+  同态的\emph{核}为 \(\ker f=\{g:f(g)=e'\}\)，\emph{像}为
+  \(\operatorname{im}f\)。双射同态称为同构。
+\end{definition}
+
+\begin{theorem}[群同构定理]\label{thm:group-iso}
+  设 \(f\colon G\to G'\) 是群同态。则 \(\ker f\trianglelefteq G\)，
+  \(\operatorname{im}f\le G'\)，且 \(f\) 诱导同构
+  \[
+    G/\ker f\;\cong\;\operatorname{im}f,\qquad g\ker f\longmapsto f(g).
+  \]
+\end{theorem}
+
+\begin{proof}
+  核是子群：\(f(e)=e'\)，\(f(gh)=f(g)f(h)=e'\)，\(f(g^{-1})=f(g)^{-1}=e'\)。
+  正规性：\(f(ghg^{-1})=f(g)e'f(g)^{-1}=e'\)。像是子群：\(f(g)f(h)=f(gh)\)，
+  \(f(g)^{-1}=f(g^{-1})\)。映射 \(\bar f(g\ker f)=f(g)\) 良定义：
+  若 \(g_1=gh\)，\(h\in\ker f\)，则 \(f(g_1)=f(g)\)。它是同态、满射到像；
+  核为 \(\{g:f(g)=e'\}=\ker f\)，故单。
+\end{proof}
+
+\begin{definition}[置换群]\label{def:symmetric-group}
+  集合 \([N]=\{1,\dots,N\}\) 的全体双射在复合下组成群，称为
+  \emph{对称群}，记 \(S_N\)。其元素称为\emph{置换}。对换 \((ij)\)
+  是交换 \(i,j\)、固定其余元素的置换。
+\end{definition}
+
+\begin{proposition}\label{prop:SN-generated}
+  \(S_N\) 由全体对换生成；事实上由相邻对换
+  \((1\,2),(2\,3),\dots,(N-1\,N)\) 生成。
+\end{proposition}
+
+\begin{proof}
+  任一置换可写成循环分解，而循环
+  \((i_1\,i_2\,\dots\,i_r)=(i_1\,i_r)\cdots(i_1\,i_2)\)，故由对换生成。
+  相邻对换生成任意对换：\((ij)=(i\,i+1)\cdots(j-1\,j)\cdots(i\,i+1)\)
+  （按冒泡顺序），故生成整个 \(S_N\)。
+\end{proof}
+
+\section{环与域}
+
+\begin{definition}[环]\label{def:ring}
+  一个\emph{环}是交换群 \((R,+)\) 连同结合乘法 \(R\times R\to R\)，
+  满足分配律
+  \[
+    r(s+t)=rs+rt,\qquad (r+s)t=rt+st,
+  \]
+  并存在乘法单位元 \(1\)。若乘法交换，称 \(R\) 为交换环。
+\end{definition}
+
+\begin{definition}[理想与商环]\label{def:ideal}
+  环 \(R\) 的子集 \(I\) 称为\emph{左理想}，若它是加法子群且
+  \(rI\subseteq I\)；\emph{右理想}类似；双边理想（简称理想）同时是
+  左、右理想。若 \(I\) 是理想，商群 \(R/I\) 以
+  \((r+I)(s+I)=rs+I\) 成为环，称为\emph{商环}。
+\end{definition}
+
+\begin{proposition}\label{prop:quotient-ring}
+  商环的乘法良定义；自然映射 \(\pi\colon R\to R/I\) 是环同态，核为 \(I\)。
+\end{proposition}
+
+\begin{proof}
+  与群的情形类似：若 \(r_1=r+a\)、\(s_1=s+b\)（\(a,b\in I\)），则
+  \(r_1s_1=rs+rb+as+ab\in rs+I\)，因为 \(rb,as,ab\in I\)。
+  其余公理逐项验证。
+\end{proof}
+
+\begin{definition}[域]\label{def:field}
+  交换环 \(k\) 称为\emph{域}，若 \(1\ne0\) 且每个非零元可逆。
+  域的特征是使 \(n\cdot1=0\) 的最小正整数 \(n\)；若不存在，称特征为 \(0\)。
+\end{definition}
+
+\begin{example}\label{ex:fields}
+  \(\Q,\R,\C\) 是特征 \(0\) 的域；\(\F_p=\Z/p\Z\) 是特征 \(p\) 的域。
+  本书主要在 \(\C\) 上工作。
+\end{example}
+
+\section{模}
+
+\begin{definition}[模]\label{def:module}
+  设 \(R\) 是环。一个\emph{左 \(R\)-模}是交换群 \(M\) 连同映射
+  \(R\times M\to M\)，\((r,m)\mapsto rm\)，满足
+  \[
+    r(m+n)=rm+rn,\quad (r+s)m=rm+sm,\quad (rs)m=r(sm),\quad 1m=m.
+  \]
+  右模类似，乘法写在右边。若 \(R\) 是域，左 \(R\)-模就是向量空间。
+\end{definition}
+
+\begin{definition}[子模、商模、直和]\label{def:submodule}
+  子群 \(N\subseteq M\) 称为\emph{子模}，若 \(rN\subseteq N\) 对一切
+  \(r\in R\)。此时商群 \(M/N\) 以 \(r(m+N)=rm+N\) 成为模。
+  一族子模 \(\{M_i\}\) 的\emph{直和} \(\bigoplus_i M_i\) 是形如
+  \((m_i)\) 且只有有限多个 \(m_i\ne0\) 的族，逐分量运算。
+\end{definition}
+
+\begin{definition}[自由模]\label{def:free-module}
+  若存在子集 \(B\subseteq M\) 使每个 \(m\in M\) 唯一地写成
+  \(m=\sum_{b\in B}r_b b\)（有限和），称 \(M\) 为\emph{自由 \(R\)-模}，
+  \(B\) 为基。
+\end{definition}
+
+\begin{proposition}[自由模的泛性质]\label{prop:free-universal}
+  设 \(M\) 是以 \(B\) 为基的自由左 \(R\)-模，\(N\) 是左 \(R\)-模，
+  \(\varphi\colon B\to N\) 是任意映射。则存在唯一 \(R\)-模同态
+  \(\Phi\colon M\to N\) 使 \(\Phi|_B=\varphi\)。
+\end{proposition}
+
+\begin{proof}
+  对 \(m=\sum r_b b\) 定义 \(\Phi(m)=\sum r_b\varphi(b)\)。唯一性与
+  线性性由定义直接验证。
+\end{proof}
+
+\section{代数与张量代数}\label{sec:algebra}
+
+\begin{definition}[结合代数]\label{def:associative-algebra}
+  设 \(k\) 是域。一个\emph{结合 \(k\)-代数}是 \(k\)-向量空间 \(A\)
+  连同双线性乘法 \(A\times A\to A\) 与单位元 \(1\)，满足结合律。
+  若乘法交换，称交换代数。
+\end{definition}
+
+\begin{example}\label{ex:algebras}
+  多项式环 \(k[x_1,\dots,x_n]\)、矩阵代数 \(M_n(k)\)、群代数
+  \(k[G]\) 都是结合代数。
+\end{example}
+
+\begin{definition}[张量代数]\label{def:tensor-algebra}
+  设 \(V\) 是 \(k\)-向量空间。令
+  \[
+    T^0V=k,\qquad T^nV=V^{\otimes n}\ (n\ge1),
+    \qquad T(V)=\bigoplus_{n\ge0}T^nV.
+  \]
+  以张量积为乘法，\(T(V)\) 成为结合代数，称为 \(V\) 的\emph{张量代数}。
+\end{definition}
+
+\begin{proposition}[张量代数的泛性质]\label{prop:tensor-algebra-universal}
+  设 \(A\) 是结合 \(k\)-代数，\(\varphi\colon V\to A\) 是线性映射。
+  则存在唯一代数同态 \(\Phi\colon T(V)\to A\) 使
+  \(\Phi|_{V}=\varphi\)。
+\end{proposition}
+
+\begin{proof}
+  在 \(T^nV=V^{\otimes n}\) 上定义
+  \(\Phi(v_1\otimes\cdots\otimes v_n)=\varphi(v_1)\cdots\varphi(v_n)\)，
+  并令 \(\Phi(1)=1\)。由张量积的多线性性，这是良定义的线性映射；
+  由乘法结合律，它是代数同态。唯一性由生成性得到。
+\end{proof}
+
+\begin{definition}[对称代数与外代数]\label{def:sym-exterior}
+  在 \(T(V)\) 中，记 \(I_{\mathrm{sym}}\) 为由 \(v\otimes w-w\otimes v\)
+  生成的理想，\(I_{\mathrm{alt}}\) 为由 \(v\otimes v\) 生成的理想。
+  称
+  \[
+    \operatorname{Sym}(V)=T(V)/I_{\mathrm{sym}},\qquad
+    \bigwedge(V)=T(V)/I_{\mathrm{alt}}
+  \]
+  为 \(V\) 的\emph{对称代数}与\emph{外代数}。
+\end{definition}
+
+\begin{example}\label{ex:sym-poly}
+  若 \(V\) 有基 \(x_1,\dots,x_n\)，则
+  \(\operatorname{Sym}(V)\cong k[x_1,\dots,x_n]\)，
+  \(\bigwedge(V)\) 是以 \(x_1,\dots,x_n\) 为生成元、满足
+  \(x_i^2=0\)、\(x_ix_j=-x_jx_i\) 的代数。
+\end{example}
+
+\section*{习题}
+
+\begin{exercise}\label{exe:sets-1}
+  证明：若 \(f\colon X\to Y\) 是双射，则 \(f^{-1}\) 也是双射。
+\end{exercise}
+
+\begin{exercise}\label{exe:sets-2}
+  设 \(H\trianglelefteq G\)。证明 \(G/H\) 是交换群当且仅当
+  \([G,G]\subseteq H\)，其中 \([G,G]\) 由全体换位子
+  \(ghg^{-1}h^{-1}\) 生成。
+\end{exercise}
+
+\begin{exercise}\label{exe:sets-3}
+  证明 \(\C\) 是特征 \(0\) 的域，\(\F_p\) 是特征 \(p\) 的域。
+\end{exercise}
+
+\begin{exercise}\label{exe:sets-4}
+  设 \(R\) 是环，\(M\) 是自由 \(R\)-模。证明 \(M\) 的任意两组基有相同
+  的基数（若 \(R\) 是交换环）。
+\end{exercise}
+
+\begin{exercise}\label{exe:sets-5}
+  写出 \(T(V)\) 到 \(\operatorname{Sym}(V)\) 与 \(\bigwedge(V)\) 的
+  自然商映射，并验证它们是代数同态。
+\end{exercise}

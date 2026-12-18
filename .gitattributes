@@ -1,0 +1,7 @@
+# Preserve the reviewed bytes across platforms.
+* -text
+*.pdf binary
+*.md diff
+*.tex diff
+*.lean diff
+*.py diff

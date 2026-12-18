@@ -1,0 +1,301 @@
+% !TeX program = xelatex
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[margin=25mm,top=26mm,bottom=24mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{16374C}
+\definecolor{sea}{HTML}{08665E}
+\definecolor{clay}{HTML}{954B2F}
+\definecolor{muted}{HTML}{486477}
+\definecolor{tint}{HTML}{EDF5F4}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={仿射单权模的支撑、同构与增长},pdfsubject={中文导读与合订稿索引}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}仿射单权模的支撑、同构与增长}
+\fancyhead[R]{\small\color{muted}研究稿\quad 2026 年 12 月 18 日}
+\fancyfoot[L]{\small\color{muted}中文导读\quad / \quad 编号对应合订稿书签}
+\fancyfoot[R]{\small\color{sea}\bfseries\thepage\quad /\quad 8}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.67em}
+\renewcommand{\arraystretch}{1.38}
+\renewcommand{\baselinestretch}{1.25}
+\setlength{\emergencystretch}{1em}
+\newcommand{\key}[1]{{\bfseries\color{sea}#1}}
+\newcommand{\paper}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\topic}[1]{\par\bigskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\start}[2]{\clearpage\pdfbookmark[1]{#2}{guide-#1}%
+{\bfseries\sffamily\color{sea}#1\hspace{1em}\textcolor{ink}{\LARGE #2}}\par\medskip}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\slie}{\mathfrak{sl}}\newcommand{\g}{\mathfrak g}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\GK}{GKdim}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{从支撑分类到同构分类}{guide-1}
+{\small\sffamily\bfseries\color{sea}01\quad 研究总览\qquad 40 篇本轮研究稿\quad / \quad 2 篇前期论文}\par
+{\fontsize{25}{34}\selectfont\bfseries\color{ink}仿射单权模的支撑、同构与增长}\par
+{\large\color{muted}固定支撑以后，还需要知道哪些算子的作用？}\par
+\medskip
+固定复数域上不可分解的普通仿射 Kac--Moody 代数 \(\g\)，包括扭型。
+固定 Cartan、中心元 \(c\) 和次数导子 \(d\)，取 \(\delta(d)=1\)。
+同构须保留这些作用。对单权模 \(V\) 记录
+\[
+ \begin{aligned}
+ S&=\Supp V,\qquad F=\{\nu\in S:0<\dim V_\nu<\infty\},\\
+ D(V)&=\{j\in\Z:\exists\,P\in\operatorname{Aut}_{[\g,\g]}V,\ [d,P]=jP\}=s\Z .
+ \end{aligned}
+\]
+约定 \(s\ge0\)。\(s=0\) 表示没有非零移位。若 \(S+t\delta=S\) 对某个
+正整数 \(t\) 成立，称 \(S\) 有周期，并取最小的 \(t\)。
+
+\note{\key{主结论}\quad 对每个可实现的三元组 \((S,F,s)\)，该类单模的同构问题能用可数结构分类，当且仅当 \(F\ne\varnothing\) 或 \(S\) 没有非零的 \(\delta\) 方向周期。见 \paper{A01} 定理 1.1。}
+
+\topic{这个判据离逐个分类还有多远}
+\key{有一个有限维权空间。} \paper{A03} 给出参数、识别规则和重构。
+哪怕其余权空间中有无限维的，仍能用这个有限维空间上的返回算子判定同构。
+
+\key{没有周期。} \paper{A02} 从 \(S\) 本身识别最后一个有限维 Levi 子代数。
+即使 \(F=\varnothing\)，也能确定同构关系的复杂度。列出全部具体参数还取决于该 Levi 的单模。
+
+\key{有周期且每个权空间都无限维。} 每个可实现的固定三元组中都含有一个同构不变的 Borel 子类，其同构关系恰为 \(E_1\) 的难度。整个分支不能用可数结构分类。一般的 \(E_1\) 上界仍未知。
+
+\topic{只读三处}
+先读 \paper{A01} 第 1 节掌握结论，再读 \paper{A03} 第 3--4 节看原支撑二分的短证，
+最后读 \paper{A04} 推论 6.1 看增长怎样区分同一支撑上的模。
+合订稿中可点击绿色编号跳转。各文保留原有的页码、公式和定理编号。
+
+\start{02}{支撑二分的短证与单模重构}
+\key{定位}\quad \paper{R01} 定理 1.1 给出原命题，正文第 5--10 页集中证明。
+\paper{A03} 的第 3 节从第 6 页开始，第 4 节从第 7 页开始，至第 9 页完成两个分支。
+这里的支撑论证不预设存在有限维权空间。
+
+设 \(Q\) 是根格，\(\Lambda=\lambda+Q\) 包含 \(S\)。支撑二分说，要么
+\(S=\Lambda\)，要么存在一个本原整值线性型，使它在 \(S\) 上有最大值。
+线性型在陪集上按权差计算。\key{最大值必须在支撑上取到。}
+
+\topic{第一步，投影已缺少一个点}
+沿 \(\Z\delta\) 投影，记像为 \(\bar S\)。令 \(J\) 由满足
+\(\bar S+\alpha\subseteq\bar S\) 的实根梯度组成。
+当 \(\alpha\notin J\) 时，某个非零权向量被该梯度的所有模态杀死。
+一次交换子沿 \(\alpha\) 改变梯度，允许的梯度只有有限多个。
+于是对给定字长能统一控制所有模态的作用。将 PBW 单项式按梯度分块，得到
+\[
+             \bar S=B+\Z_{\ge0}J,\qquad |B|<\infty .
+\]
+若 \(J\) 的锥充满水平空间，格平移和可积根串会补齐投影。故投影有缺口时可取非零整值法向，且最大值已在有限集 \(B\) 上取得。见 \paper{A03} 引理 3.2、命题 3.3--3.4。
+
+\topic{第二步，投影已满而某个次数缺失}
+全可积情形用根串直接处理。存在单射实根时，对单射根生成的锥取极锥。
+可积反射的平均排除在 \(\delta\) 上为零的非零法向。统一次数方向以后，每一梯度充分靠后的允许模态都单射。顶端模态给出有限个有理生成元。正向算子在适当向量上只生成有限维空间，从而取得最大值。见 \paper{A03} 引理 4.1--4.5 与命题 4.6。第 5 节进一步给出精确不等式。
+
+\topic{从一个权空间恢复整个单模}
+取 \(0<l=\dim V_\nu<\infty\)，记 \(U=U(\g)\)，\(U_0\) 为根格零次部分。
+\paper{A03} 定理 13.2 证明 \(\theta(a)=\tr(a|_{V_\nu})\) 在 \(U_0\) 上的全部值确定同构类，且
+\[
+ \rank\big(\theta(yx)\big)_{y\in\mathcal B_{-\beta},\,x\in\mathcal B_\beta}
+          =l\,\dim V_{\nu+\beta}.
+\]
+这里 \(\mathcal B_{\pm\beta}\) 是对应齐次部分的基。仅知道这些秩会遗失返回算子的信息。
+前期 55 页稿引理 3.1 的矩阵平方关系不适用于泛包络代数。修订稿第 5 页改用迭代交换子，原命题不变。
+
+\start{03}{怎样读出同构类的数目}
+\key{比较标准}\quad 一个 Borel 归约把对象可测地编码到另一个分类问题中，并且双向保持同构判断。下表中 \(=_{\R}\) 表示与实数相等关系双向归约，称为光滑的连续统情形。\(E_0\) 是二进序列从某项起相同，\(E_1\) 是实数序列从某项起相同。两者均有连续统多个等价类。难度的区别在于能使用何种完整不变量。
+
+\topic{无周期支撑}
+固定能出现的 \(S\)。设 \(\operatorname{Per}(S)=\{\beta\in Q:S+\beta=S\}\)，
+\(\Phi=\Delta\cap\operatorname{Per}(S)\)。由 \paper{A02} 定理 1.1，\(\Phi\) 是有限约化根系，且 \(\operatorname{Per}(S)=\Z\Phi\)。
+
+\begin{tabularx}{\linewidth}{@{}Ycc@{}}
+\toprule
+末级根系 \(\Phi\) & 不限制重数 & 每个重数无限\\\midrule
+空根系 & 一个同构类 & 无此模\\
+\(A_1^m,\ m\ge1\)& \(=_{\R}\) & 无此模\\
+\(A_1^m\sqcup A_2,\ m\ge0\)& \(=_{\R}\)& \(=_{\R}\)\\
+其余 & \(E_0\)& \(E_0\)\\\bottomrule
+\end{tabularx}
+
+若要求 \(F\ne\varnothing\)，则存在时 \(F\) 由 \(S\) 唯一确定。非空根系须只有 \(A,C\) 分量，并在每个 \(C_l\ (l\ge2)\) 分量满足
+\(\xi(h_{2\varepsilon_i})\notin\tfrac12+\Z\)，\(\xi\) 为末级权。
+恰好全为合格的 \(C_l\ (l\ge2)\) 时有可数无穷多类，含 \(A\) 分量时有连续统多类。这里 \(C_1=A_1,\ B_2=C_2\)。见 \paper{A02} 定理 1.2。
+
+\topic{有周期且存在有限重数权}
+此时水平为零、\(s=t\)。\paper{A03} 第 9--12 节把参数写成评价点、有限维李代数上的单权模和补空间上的 Cartan 序列。所有数据只能同时缩放一次。
+正整数系数的纯指数和检验可积性，有限平移张成空间检验有限重数。这两种条件不同，例如 \(n a^n\) 满足后者，\(a\ne0\)。
+
+固定可实现的 \(S,F\)。依 \paper{A01} 的记号，\(H\) 是双向平移部分，\(I\) 是可积节点，\(O\) 是其余节点。仅当 \(H=O=\varnothing\) 且
+\(\sum_{i\in I}\mu_i/a_i(t)=1\) 时只有一类。其余为 \(=_{\R}\)，其中可取连续统多个模共用同一个完整重数函数。见定理 2.2。
+
+\start{04}{同一支撑上的移位与增长}
+\topic{集合的周期与作用的移位}
+若有次数为 \(s>0\) 的移位，必有 \(S+s\delta=S\)。反过来，知道 \(S\) 的最小周期，通常无法确定 \(s\)。在零水平上，固定一个可实现的周期支撑，先不指定 \(F\)。
+沿用 \paper{A01} 第 2 节的分解 \(H\sqcup I\sqcup O\)，记 \(m_i\) 为简单梯度的模态间隔，\(b_i\) 为折叠余根因子，\(\mu_i=\lambda(h_i)/b_i\)。置
+\[
+ e=\gcd_{i\in H}m_i,\qquad M=\gcd_{i\in I}(m_i\mu_i),
+ \qquad \gcd\varnothing=0 .
+\]
+由 \paper{A01} 推论 3.3，全部可行移位参数恰好满足
+\[
+ \gcd(e,s)=t,\quad M\in s\Z,\quad
+ s=0\Longrightarrow\lambda(h_i)\ne0\ \ (i\in O,\ i\perp H).
+\]
+若 \(H\ne\varnothing\)，每种可行移位均能取 \(F=\varnothing\)。
+
+\note{\key{一个例子}\quad 非扭型 \(A_3^{(1)}\) 的水平节点依次取
+\(H=\{1\}, O=\{2\}, I=\{3\}\)。令 \(\lambda(h_3)=6\) 并取周期一的顶。
+此时 \(e=t=1,\ M=6\)，所以恰有 \(s=1,2,3,6\)。
+各值都能实现全无限重数。只有 \(s=1\) 时能有有限重数权。
+见 \paper{A01} 例 7.1。}
+
+\topic{增长只有两种可能}
+对有或没有 \(d\) 的环路代数及相应中心扩张，取非零有限生成模，以 \(f(n)\) 表示长度至多 \(n\) 的字作用于固定有限生成空间所得维数。
+\paper{A04} 定理 1.1、5.3 给出多项式增长与
+\(\exp(\Theta(\sqrt n))\) 的二分。中心已置零时，有限 GK 维数等价于包络代数中有非零双边零化理想。
+存在仅依赖代数和生成空间约定的常数 \(C,D_0\)，使得在一个正整数 \(q\) 上有
+\(f(Cq^2)\le 2^q\) 就推出普遍评价核 \(I_{D_0q^2}\) 杀死整个模。
+
+\topic{回到单权模}
+排除流作用平凡的情形。非零水平或没有非零移位时必为后一种增长。
+零水平有正移位时，若 \(F\ne\varnothing\)，则恰在 \(F=S\) 时为多项式增长。
+若 \(F=\varnothing\)，固定同一可实现三元组，多项式分支的同构难度恰为 \(E_0\)，另一分支含有难度恰为 \(E_1\) 的不变 Borel 子类。见 \paper{A04} 推论 6.1。
+
+\start{05}{秩一时，有限增长能细分到哪一步}
+以下固定 \(A_1^{(1)}\)、零水平、满陪集
+\((\lambda+2\Z)\times(\tau+\Z)\)，并要求每个重数无限。设
+\(d_0=\GK V<\infty\)，\(s>0\) 为最小正移位。取相应的 \(T\) 并压缩为
+\(W=V/(T-1)V\)。每个非平凡评价点取起作用的最短截断长度，略去有限维评价因子，余下长度之和记为 \(N\)。
+
+\topic{只固定移位与增长维数}
+据 \paper{D07} 定理 6.1 和 \paper{D08} 推论 6.1，\(d_0\) 必为整数，可行的 \(N\) 恰为
+\[
+ \left\{N\ge2:\ s\mid N,\quad
+            \left\lceil(d_0+1)/2\right\rceil\le N\le d_0-1\right\}.
+\]
+固定其中一个 \(N\) 时，恰在 \(d_0=N+1\) 时为 \(=_{\R}\)，较高层均为 \(E_0\)。
+让 \(N\) 变化可得下表。\par\smallskip
+\begin{tabularx}{\linewidth}{@{}lYll@{}}
+\toprule
+移位 & 可行的有限维数 \(d_0\) & \(=_{\R}\) & \(E_0\)\\\midrule
+\(s=1\)& \(d_0\ge3\)& \(3,4\)& 所有 \(d_0\ge5\)\\
+\(s\ge2\)& \(d_0\ge s+1,\ d_0\ne 2s\)& \(s+1,\,2s+1\)& 其余非空层\\\bottomrule
+\end{tabularx}
+
+例如 \(s=3\) 时，第一个区间只有 \(4,5\)，第二个区间从 \(7\) 开始。
+维数 \(6\) 缺失，因为此处 \(N\) 要在 \(4\) 与 \(5\) 之间且被 \(3\) 整除。
+若没有非零移位，整个类都没有有限 GK 维数。
+
+\topic{再固定一个非零原始理想}
+固定无中心次数扩张中的原始理想，设标记点集的旋转群阶为 \(\ell\)。
+标记包括最短长度、中心特征和有限维矩阵因子。由 \paper{D10} 定理 1.1，
+在最低层 \(d_0=N+1\)，恰好所有 \(s\mid\ell\) 可行，难度均为 \(=_{\R}\)。
+在更高的允许层，若有一个高阶点，或有效点至少有两个 \(\mu_s\) 轨道，或唯一普通轨道的 Casimir 值为 \((k+\tfrac12)^2-1\)（\(k\ge0\) 是整数），均能实现 \(E_0\)。这些构造还可要求所有实根算子单射。
+
+\note{\textcolor{clay}{\bfseries 停止位置}\quad 同时固定理想与移位时，单一普通轨道 \(s=N\ge3\)、上述清单之外的 Casimir、\(N+1<d_0\le 2N-1\) 仍未解决。上表没有这个额外的固定理想条件。}
+
+\start{06}{补充结果与结论边界}
+\topic{忘去次数导子的流代数}
+\paper{D09} 讨论有限维约化李代数 \(\g_0\) 和有限生成交换含幺复代数 \(A\)。
+在 \(\g_0\otimes A\) 上只要求 \(\mathfrak h_0\otimes 1\) 的权分解。
+用 Levi 的半单部分上的评价模和中心流上的线性泛函重构一个含有限重数权的单模。
+对每个外部节点的中心投影泛函 \(\chi_i\)，令
+\[
+ I_i=\{a:\chi_i(aA)=0\},\qquad
+ r_i=\dim A/I_i=\rank\big((a,b)\mapsto\chi_i(ab)\big).
+\]
+权重数有限恰在从顶向下的展开中，所有 \(r_i=\infty\) 的节点系数都是零。
+各 \(r_i\) 有限允许高阶评价。普通评价还要求这些泛函都是点值的有限线性组合。
+
+取 \(A=\C[u]/(u^2)\)，在 \(\slie_2\) 上令
+\(e_0v=e_1v=h_0v=0,\ h_1v=v\)。
+第 \(n\) 层有 \(n+1\) 个 PBW 基向量。对一非零组合，令 \(j\) 为其中最大的 \(f_0\) 指数。
+作用 \((h_1-1)^j\) 得非零倍的 \(f_1^nv\)，再用 \(e_0^n\) 回到最高线。
+故此模简单，且普通评价不能给出它。另取 \(A=\C[t]\) 和
+\(\chi(a)=\int_0^1 a(t)\,dt\)，顶为一条线，第一层已无限维。
+后者见 Calixto、Futorny、Rocha 例 3.14。
+这两个例子分别指出 Lau 2018 刊本命题 4.1、定理 4.3(ii) 的穷尽性与定理 3.2、4.3(i) 反向断言的适用问题。正向的抛物归约仍可用。
+
+\topic{另三条阅读线索}
+\paper{B06}、\paper{B07} 将非零水平、满支撑且固定移位群的分次 Heisenberg 同构问题与可数 Weyl 代数的单模联系起来，难度均为 \(E_1\)。
+\paper{F01} 定理 7.2 表明，有限维约化李代数的单权模同构关系光滑恰在半单部分是若干 \(A_1\) 加至多一个 \(A_2\) 时，其余均为 \(E_0\)。
+\paper{E06} 的 \(E_0\) 结论限于受限的仿射 \(\slie_2\) 单模。固定满陪集、水平、二次标量和零移位群仍可达到这个下界。
+
+\topic{尚未推出的结论}
+即使指定 \(\Ann V=(c-k)\)，一般周期支撑上的全无限重数分支仍没有完整参数表。
+\paper{B02} 排除了自由群二元移位的归约，尚不能推出一般 \(E_1\) 上界。
+\paper{C01} 的局部化模本身不能直接用于普通单模，后续构造见 \paper{C02}--\paper{C04}。
+本卷为未署名研究稿，独立模型审读与排版复核均不等同期刊同行评审或全文形式化证明。
+
+\start{07}{篇目索引（上）}
+点击编号打开合订稿中的对应论文。右列为合订稿的连续页码。文内引用保留各自的页码。参考文献中本卷其他论文的首行也可点击。
+\par\medskip
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule 编号 & 内容 & 全卷页码 \\\midrule
+\addlinespace[4pt]\multicolumn{3}{@{}l}{\bfseries\color{ink} A\quad 周期与同构分类} \\
+\paper{A01} & 固定支撑、有限重数位置与移位后的分类判据 & 9--19 \\
+\paper{A02} & 非周期支撑的末级 Levi 与同构类计数 & 20--24 \\
+\paper{A03} & 有一个有限维权空间的单模及支撑二分短证 & 25--58 \\
+\paper{A04} & 循环模增长的两种可能与评价核 & 59--70 \\
+\addlinespace[4pt]\multicolumn{3}{@{}l}{\bfseries\color{ink} B\quad 同构不变量与可测复杂度} \\
+\paper{B01} & 同构关系、矩阵编码与非零水平的下界 & 71--84 \\
+\paper{B02} & 次指数增长的单模与强遍历性 & 85--95 \\
+\paper{B03} & 在自身原始商上有限表示的单模 & 96--105 \\
+\paper{B04} & 有限表示与有限阶评价的可数归约 & 106--114 \\
+\paper{B05} & 如何从旋转与次数识别分次提升 & 115--119 \\
+\paper{B06} & 分次 Heisenberg 模与无穷 Weyl 代数 & 120--128 \\
+\paper{B07} & 可数 Weyl 代数及有限维李代数的同构上界 & 129--140 \\
+\paper{B08} & 第一 Weyl 代数与三阶特殊线性李代数 & 141--152 \\
+\paper{B09} & Holonomic 模、微分系统与 Weyl 模的增长分层 & 153--160 \\
+\addlinespace[4pt]\multicolumn{3}{@{}l}{\bfseries\color{ink} C\quad 零水平的无限重数构造} \\
+\paper{C01} & 尾部 Hankel 行列式与局部化的局限 & 161--177 \\
+\paper{C02} & 有正移位时如何得到普通单模 & 178--187 \\
+\paper{C03} & 没有非零移位的单模 & 188--197 \\
+\paper{C04} & 扭仿射秩一的全体移位 & 198--209 \\
+\paper{C05} & 压缩后不经有限阶评价的模 & 210--214 \\
+\bottomrule
+\end{tabularx}}
+\par\medskip
+\key{阅读提示}\quad 只查分类定理可从 A 组选一篇。B 组给出比较工具，C 组构造零水平下界。最早的证明中若保留当时的开放问题，请结合后文阅读。
+\start{08}{篇目索引（下）}
+下表中的前期论文保留原稿日期。涉及后续进展时，以本卷相应新稿为准。
+\par\smallskip
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule 编号 & 内容 & 全卷页码 \\\midrule
+\addlinespace[4pt]\multicolumn{3}{@{}l}{\bfseries\color{ink} D\quad 原始理想、有限阶评价与增长} \\
+\paper{D01} & 环路代数及其次数扩张的原始理想 & 215--225 \\
+\paper{D02} & 普遍评价核何时有限生成 & 226--232 \\
+\paper{D03} & 有限阶评价上的环路模、旋转与分次 & 233--246 \\
+\paper{D04} & 固定移位的零水平下界与非张量积例子 & 247--258 \\
+\paper{D05} & 截断流代数上的最优增长下界 & 259--268 \\
+\paper{D06} & 截断流代数包络代数的素理想 & 269--275 \\
+\paper{D07} & 对角 Cartan 权条件与最小增长 & 276--287 \\
+\paper{D08} & 固定最小移位时，哪些增长维数可以出现 & 288--297 \\
+\paper{D09} & 无次数导子的流代数与一个有限维权空间 & 298--310 \\
+\paper{D10} & 固定原始理想和最小移位的秩一构造 & 311--322 \\
+\addlinespace[4pt]\multicolumn{3}{@{}l}{\bfseries\color{ink} E\quad 受限模与导子的作用} \\
+\paper{E01} & 逐向量线性相关对流作用的限制 & 323--332 \\
+\paper{E02} & 受限秩一单模的结构 & 333--340 \\
+\paper{E03} & 临界水平与指定的移位 & 341--345 \\
+\paper{E04} & 每个水平上满支撑的受限单模 & 346--350 \\
+\paper{E05} & 忘去次数导子后的水平权分解 & 351--353 \\
+\paper{E06} & 零移位群下的受限模同构问题 & 354--362 \\
+\paper{E07} & 受限秩一作用与其余振子 & 363--372 \\
+\addlinespace[4pt]\multicolumn{3}{@{}l}{\bfseries\color{ink} F\quad 有限维 Levi 子代数} \\
+\paper{F01} & A 型与任意约化李代数的总判据 & 373--384 \\
+\paper{F02} & 两个 \(A_2\) 因子的联合单模 & 385--391 \\
+\paper{F03} & 辛李代数的非光滑族 & 392--399 \\
+\paper{F04} & \(C_2\) 型的每个中心特征 & 400--409 \\
+\paper{F05} & \(G_2\) 型的每个满陪集 & 410--417 \\
+\addlinespace[4pt]\multicolumn{3}{@{}l}{\bfseries\color{ink} R\quad 前期论文与支撑二分} \\
+\paper{R01} & 支撑与有限重数权集合的分类，含原证明的定量补充 & 418--474 \\
+\paper{R02} & 从支撑到同构的第一篇补注 & 475--488 \\
+\bottomrule
+\end{tabularx}}
+
+\end{document}

@@ -1,0 +1,282 @@
+\chapter{李代数与包络代数}\label{ch:lie}
+
+本章从零定义李代数、表示与包络代数，并陈述 PBW 定理。PBW 是后面
+“\(U(\g)\) 有基、有分次、有过滤”的全部来源；我们把它的证明路线讲清楚，
+并把完整证明留给标准的李代数教材（Bourbaki 或 Humphreys）。
+
+\section{李代数}
+
+\begin{definition}[李代数]\label{def:lie-algebra}
+  设 \(k\) 是域。一个\emph{李代数}是 \(k\)-向量空间 \(\g\) 连同双线性
+  映射
+  \[
+    [\cdot,\cdot]\colon\g\times\g\longrightarrow\g,
+  \]
+  满足
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item 反称性：\([x,x]=0\)（等价地 \([x,y]=-[y,x]\)）；
+  \item Jacobi 恒等式：
+        \([x,[y,z]]+[y,[z,x]]+[z,[x,y]]=0\)。
+  \end{enumerate}
+  称 \([\cdot,\cdot]\) 为李括号。
+\end{definition}
+
+\begin{example}\label{ex:gl-lie}
+  设 \(A\) 是结合 \(k\)-代数。在 \(A\) 上定义
+  \([a,b]=ab-ba\)。则 \(A\) 成为李代数，记作 \(A_{\mathrm{Lie}}\)。
+  特别地，\(\gl_N(k)=M_N(k)_{\mathrm{Lie}}\) 是李代数。
+\end{example}
+
+\begin{example}\label{ex:sln-lie}
+  令
+  \[
+    \sln(k)=\{A\in M_N(k):\tr A=0\}.
+  \]
+  它是 \(\gl_N(k)\) 的李子代数（因为 \(\tr([A,B])=0\)），称为
+  \emph{特殊线性李代数}。
+\end{example}
+
+\begin{definition}[李子代数、理想、商]\label{def:lie-ideal}
+  子空间 \(\mathfrak a\subseteq\g\) 称为\emph{李子代数}，若
+  \([\mathfrak a,\mathfrak a]\subseteq\mathfrak a\)。称为\emph{理想}，
+  若 \([\g,\mathfrak a]\subseteq\mathfrak a\)。若 \(\mathfrak a\) 是理想，
+  商空间 \(\g/\mathfrak a\) 以
+  \([x+\mathfrak a,y+\mathfrak a]=[x,y]+\mathfrak a\) 成为李代数。
+\end{definition}
+
+\begin{proposition}\label{prop:lie-quotient}
+  商括号良定义，自然映射 \(\pi\colon\g\to\g/\mathfrak a\) 是李代数
+  同态，核为 \(\mathfrak a\)。
+\end{proposition}
+
+\begin{proof}
+  若 \(x_1=x+a\)、\(y_1=y+b\)（\(a,b\in\mathfrak a\)），则
+  \([x_1,y_1]=[x,y]+[x,b]+[a,y]+[a,b]\in[x,y]+\mathfrak a\)，
+  故良定义。其余公理逐项验证。
+\end{proof}
+
+\begin{definition}[中心、导子]\label{def:center-derivation}
+  李代数 \(\g\) 的\emph{中心}为
+  \(Z(\g)=\{x\in\g:[x,\g]=0\}\)。线性映射 \(D\colon\g\to\g\) 称为
+  \emph{导子}，若
+  \[
+    D([x,y])=[Dx,y]+[x,Dy].
+  \]
+  记 \(\operatorname{Der}(\g)\) 为全体导子，它在换位子下成为李代数。
+\end{definition}
+
+\begin{proposition}\label{prop:ad-derivation}
+  对 \(x\in\g\)，\(\ad x\colon\g\to\g\)，\(\ad x(y)=[x,y]\)，是导子。
+  映射 \(\ad\colon\g\to\operatorname{Der}(\g)\) 是李代数同态，核为
+  中心。
+\end{proposition}
+
+\begin{proof}
+  Jacobi 恒等式等价于
+  \([x,[y,z]]=[[x,y],z]+[y,[x,z]]\)，即 \(\ad x\) 是导子。
+  \(\ad[x,y]=\ad x\circ\ad y-\ad y\circ\ad x\) 也是 Jacobi 的改写。
+  核为 \(\{x:[x,\g]=0\}=Z(\g)\)。
+\end{proof}
+
+\section{表示与模}
+
+\begin{definition}[李模]\label{def:lie-module}
+  一个\emph{\(\g\)-模}是向量空间 \(V\) 连同双线性映射
+  \(\g\times V\to V\)，\((x,v)\mapsto xv\)，满足
+  \[
+    [x,y]v=x(yv)-y(xv).
+  \]
+  等价地，\(\g\to\End_k(V)\) 是李代数同态，称为\emph{表示}。
+\end{definition}
+
+\begin{example}\label{ex:adjoint}
+  \(\g\) 本身以 \(x\cdot y=[x,y]\) 成为 \(\g\)-模，称为\emph{伴随模}；
+  对应的表示是 \(\ad\)。
+\end{example}
+
+\begin{definition}[子模、商模、单模]\label{def:lie-submodule}
+  子空间 \(W\subseteq V\) 称为\emph{子模}，若 \(\g W\subseteq W\)。
+  此时 \(V/W\) 以 \(x(v+W)=xv+W\) 成为模。称 \(V\ne0\) 为\emph{单模}，
+  若它没有非零真子模。称 \(V\) 为\emph{半单}，若它是单模的直和。
+\end{definition}
+
+\section{包络代数}
+
+\subsection{构造}
+
+设 \(\g\) 是李代数。令 \(T(\g)=\bigoplus_{n\ge0}\g^{\otimes n}\) 是
+张量代数（第 \ref{ch:sets} 章）。令 \(I\) 为由全体
+\[
+  x\otimes y-y\otimes x-[x,y]\qquad(x,y\in\g)
+\]
+生成的\emph{双边理想}。定义
+\[
+  U(\g)=T(\g)/I.
+\]
+它是结合代数，称为 \(\g\) 的\emph{泛包络代数}。复合
+\[
+  \iota\colon\g\hookrightarrow T(\g)\twoheadrightarrow U(\g)
+\]
+是线性映射。
+
+\begin{proposition}[泛性质]\label{prop:U-universal}
+  设 \(A\) 是结合 \(k\)-代数，\(\varphi\colon\g\to A_{\mathrm{Lie}}\)
+  是李代数同态。则存在唯一结合代数同态
+  \(\Phi\colon U(\g)\to A\) 使 \(\Phi\circ\iota=\varphi\)。
+\end{proposition}
+
+\begin{proof}
+  由张量代数的泛性质，\(\varphi\) 延拓为代数同态
+  \(\tilde\Phi\colon T(\g)\to A\)。对 \(x,y\in\g\)，
+  \[
+    \tilde\Phi(x\otimes y-y\otimes x-[x,y])
+    =\varphi(x)\varphi(y)-\varphi(y)\varphi(x)-\varphi([x,y])=0,
+  \]
+  故 \(\tilde\Phi\) 在 \(I\) 上为零，下降到 \(U(\g)\)。唯一性由
+  \(\iota(\g)\) 生成 \(U(\g)\)。
+\end{proof}
+
+\begin{corollary}\label{cor:U-representation}
+  \(\g\)-模与 \(U(\g)\)-模是同一范畴：每个 \(\g\)-模 \(V\) 通过
+  \(x_1\cdots x_nv=x_1(\cdots(x_nv))\) 成为 \(U(\g)\)-模，反之亦然。
+\end{corollary}
+
+\begin{proof}
+  由泛性质，\(\g\to\End(V)_{\mathrm{Lie}}\) 延拓为代数同态
+  \(U(\g)\to\End(V)\)。反向由限制得到。
+\end{proof}
+
+\subsection{过滤与分次}
+
+在 \(T(\g)\) 中令 \(T_{\le n}=\bigoplus_{j\le n}\g^{\otimes j}\)。
+这是递增过滤：\(T_{\le n}T_{\le m}\subseteq T_{\le n+m}\)。
+商 \(U(\g)\) 继承过滤
+\[
+  U_{\le n}=\pi(T_{\le n}),\qquad
+  U_{\le n}U_{\le m}\subseteq U_{\le n+m}.
+\]
+定义分次代数
+\[
+  \operatorname{gr}U(\g)=\bigoplus_{n\ge0}U_{\le n}/U_{\le n-1}.
+\]
+
+\begin{theorem}[PBW 定理]\label{thm:pbw}
+  设 \(\{x_\lambda\}_{\lambda\in\Lambda}\) 是 \(\g\) 的一组全序基。
+  则单项式
+  \[
+    x_{\lambda_1}x_{\lambda_2}\cdots x_{\lambda_n},
+    \qquad \lambda_1\le\lambda_2\le\cdots\le\lambda_n,
+  \]
+  连同 \(1\)，构成 \(U(\g)\) 的基。特别地，\(\iota\colon\g\to U(\g)\)
+  是单射，且自然映射
+  \[
+    \operatorname{Sym}(\g)\longrightarrow\operatorname{gr}U(\g)
+  \]
+  是分次代数同构。
+\end{theorem}
+
+\begin{proof}[证明路线]
+  这是标准的 PBW 定理。完整证明见 Bourbaki《Lie Groups and Lie
+  Algebras》第 I 章 \S2.7，或 Humphreys《Introduction to Lie Algebras
+  and Representation Theory》第 5 章。证明分两步：
+
+  \textbf{张成。} 任一长度 \(n\) 的张量单项式 \(x_{\lambda_1}\cdots
+  x_{\lambda_n}\) 可用关系
+  \[
+    x_\lambda x_\mu=x_\mu x_\lambda+[x_\lambda,x_\mu]
+    \qquad(\lambda>\mu)
+  \]
+  重排为递增序；\([x_\lambda,x_\mu]\) 是基元素的线性组合，长度不增，
+  且首项在适当的字典序下严格下降，故重排过程终止。因此递增单项式
+  张成 \(U(\g)\)。
+
+  \textbf{无关。} 在递增单项式张成的向量空间 \(M\) 上定义
+  \(x_\lambda\) 的左乘：把 \(x_\lambda x_{\mu_1}\cdots x_{\mu_n}\)
+  按上述规则重排。需要验证这给出 \(\g\)-模结构，即
+  \([x_\lambda,x_\mu]\) 的作用等于换位子。逐项检查归结为
+  “重排的三次交结”（diamond lemma）：两种重排顺序给出同一结果，
+  这正是 Jacobi 恒等式。于是 \(M\) 是 \(U(\g)\)-模，且 \(1\) 在
+  \(M\) 中的轨道张成 \(M\)；由 \(U(\g)\) 的泛性质得到代数同态
+  \(U(\g)\to\End(M)\)，其把递增单项式送到 \(M\) 的基元素，故这些
+  单项式线性无关。
+\end{proof}
+
+\begin{remark}\label{rem:pbw-consequences}
+  由 PBW：
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item \(U(\g)\) 是整环（无零因子）当 \(\g\) 是有限维？不，PBW 只给
+        基；整环性需要 \(\operatorname{Sym}(\g)\) 整环，由过滤得到。
+  \item 若 \(\g=\bigoplus_{q\in Q}\g_q\) 是 \(Q\)-分次李代数（\(Q\) 是
+        加法群），则 \(U(\g)=\bigoplus_{q\in Q}U(\g)_q\) 是 \(Q\)-分次
+        代数：因为张量代数按 \(Q\)-分次，关系是齐次的。
+  \item 对 \(x\in\g\)，\(\ad x\) 在 \(U(\g)\) 上是局部幂零的，若 \(\ad x\)
+        在 \(\g\) 上局部幂零（用 PBW 基与二项式展开）。
+  \end{enumerate}
+\end{remark}
+
+\begin{definition}[\(Q\)-分次]\label{def:Q-grading}
+  设 \(Q\) 是加法群。\(Q\)-\emph{分次向量空间}是
+  \(V=\bigoplus_{q\in Q}V_q\)。分次代数还要求
+  \(V_qV_{q'}\subseteq V_{q+q'}\)。若 \(\g=\bigoplus_q\g_q\) 且
+  \([\g_q,\g_{q'}]\subseteq\g_{q+q'}\)，称 \(\g\) 是 \(Q\)-分次李代数。
+\end{definition}
+
+\begin{proposition}\label{prop:U-graded}
+  若 \(\g=\bigoplus_{q\in Q}\g_q\) 是 \(Q\)-分次李代数，则
+  \(U(\g)=\bigoplus_{q\in Q}U(\g)_q\) 是 \(Q\)-分次结合代数，且
+  \(\g_q\subseteq U(\g)_q\)。
+\end{proposition}
+
+\begin{proof}
+  张量代数按总次数分次，关系 \(x\otimes y-y\otimes x-[x,y]\) 是齐次的
+  （三项次数分别为 \(q+q'\)、\(q'+q\)、\(q+q'\)），故理想齐次，商继承
+  分次。
+\end{proof}
+
+\section{自由李代数与泛性质（补充）}
+
+\begin{definition}[自由李代数]\label{def:free-lie}
+  设 \(X\) 是集合。由 \(X\) 生成的\emph{自由李代数}
+  \(\mathfrak{L}(X)\) 是满足以下泛性质的李代数：对每个李代数 \(\g\)
+  与映射 \(\varphi\colon X\to\g\)，存在唯一李代数同态
+  \(\mathfrak{L}(X)\to\g\) 延拓 \(\varphi\)。
+\end{definition}
+
+\begin{proposition}\label{prop:free-lie-exists}
+  自由李代数存在，且由 \(X\) 的括号词（有限次括号）张成。
+\end{proposition}
+
+\begin{proof}
+  取以 \(X\) 为基的自由向量空间 \(V\)，在张量代数 \(T(V)\) 上取
+  由所有 \(a\otimes a\) 与 Jacobi 元素生成的理想，商即为自由李代数。
+  泛性质由构造直接验证。
+\end{proof}
+
+\section*{习题}
+
+\begin{exercise}\label{exe:lie-1}
+  验证 \(\gl_N(k)\) 与 \(\sln(k)\) 满足 Jacobi 恒等式。
+\end{exercise}
+
+\begin{exercise}\label{exe:lie-2}
+  证明 \(\ad\colon\g\to\operatorname{Der}(\g)\) 是李代数同态，并求其核。
+\end{exercise}
+
+\begin{exercise}\label{exe:lie-3}
+  证明 \(U(\g)\) 的泛性质，并说明为什么 \(\iota\) 不必是单射（在 PBW
+  之前）。
+\end{exercise}
+
+\begin{exercise}\label{exe:lie-4}
+  对 \(\g=\sln(k)\)，取标准基 \(E_{ij}\)（\(i\ne j\)）与
+  \(H_i=E_{ii}-E_{i+1,i+1}\)，写出 \(U(\g)\) 的 PBW 基的前几个元素。
+\end{exercise}
+
+\begin{exercise}\label{exe:lie-5}
+  证明命题 \ref{prop:U-graded}：为什么理想是齐次的？
+\end{exercise}
+
+\begin{exercise}\label{exe:lie-6}
+  设 \(\ad x\) 在 \(\g\) 上局部幂零。用 PBW 基证明 \(\ad x\) 在
+  \(U(\g)\) 上局部幂零。
+\end{exercise}

@@ -1,0 +1,184 @@
+\chapter{形式化路线图}\label{ch:appE}
+
+这份讲义的证明是“纸笔数学”。若要把主定理搬进证明助手（例如 Lean 4 +
+mathlib），会遇到一些在纸上是隐含约定、在机器上必须显式写出的问题。
+本附录给出一份路线图：先列难点，再分层，再评估每条关键引理的难度，
+最后给出一个“最小可形式化目标”。
+
+\section{为什么这份证明难以直接形式化}
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{无限维对象。} $\g$ 是无限维李代数；$U(\g)$ 的 PBW 基是
+      Hamel 基，不是可数基。形式化需要 `Basis` 与选择公理，且要小心
+      “有限单项式”的表述。
+\item \textbf{权空间可以无限维。} 论文反复强调“点态局部幂零”，即
+      $\forall v\,\exists n,\ x^nv=0$。机器上必须把“局部”写成显式的
+      量词，不能误用“存在统一指数”。
+\item \textbf{单性的使用。} 多处论证依赖“非零子模等于全空间”。形式化
+      时需要把“$V$ 单”编码为 `IsSimpleModule`，并在每个子模处显式
+      构造。
+\item \textbf{实泛函与离散格。} 半空间法向 $f\in E^{*}$ 是实线性泛函，
+      而 $Q$ 是整格。形式化需要同时处理 $E\to\R$ 的线性映射与 $Q$ 的子模，
+      并在“$f(q)\le0$”处连接两者。
+\item \textbf{凸几何。} 锥分离、Weyl 多面体、内切球都依赖有限维实
+      凸分析。mathlib 有 `ConvexCone`、`Convex`，但“真锥可分离”等
+      结论需要自己补。
+\item \textbf{指数共轭。} 第 \ref{ch:neutral} 章的 $\exp(e)$ 是逐点有限
+      和；机器上可以定义为“对每个 $v$，取足够大的截断”，但需要证明
+      这与基的选择无关。
+\end{enumerate}
+
+\section{分层路线}
+
+\subsection{第 0 层：基础库}
+
+\begin{itemize}[leftmargin=1.8em]
+\item 李代数、理想、包络代数、PBW：mathlib 已有
+      `LieAlgebra`、`UniversalEnvelopingAlgebra`。
+\item 模、子模、单模、直和：mathlib 已有。
+\item 权分解：需要自己定义“$\mathfrak h$-半单”与权空间。
+\end{itemize}
+
+\subsection{第 1 层：仿射 \texorpdfstring{$\mathfrak{sl}_N$}{sl\_N} 的具体模型}
+
+需要形式化：
+\begin{itemize}[leftmargin=1.8em]
+\item 矩阵单位 $E_{ij}$、迹形式、loop 括号 \eqref{eq:loop-bracket-lecture}；
+\item 括号的 Jacobi 恒等式（命题 \ref{prop:jacobi}）；
+\item 根空间分解与 $Q$-分次（引理 \ref{lem:root-spaces}）；
+\item 权、$\delta$、$\eps_i$、余根 $h_\gamma$。
+\end{itemize}
+这一层是“坐标计算”，适合先做；难度中等，但琐碎。
+
+\subsection{第 2 层：权模与支撑}
+
+\begin{itemize}[leftmargin=1.8em]
+\item 权模定义、权空间、支撑；
+\item $U(\g)_qV_\mu\subseteq V_{\mu+q}$（引理 \ref{prop:U-Q-graded}）；
+\item 单陪集引理（引理 \ref{lem:single-coset}）。
+\end{itemize}
+难点：$U(\g)$ 的 $Q$-分次需要先形式化“张量代数的分次”。
+
+\subsection{第 3 层：实根影子}
+
+\begin{itemize}[leftmargin=1.8em]
+\item $(\ad x_\gamma)^3=0$（引理 \ref{lem:adjoint-nilpotence}）；
+\item 局部幂零轨迹是子模（引理 \ref{lem:ln-locus}）；
+\item 实根二分（定理 \ref{thm:real-root-dichotomy}）；
+\item $A_2$ 括号与两步交换子（引理 \ref{lem:a2-bracket}、
+      \ref{lem:two-step}）；
+\item 颜色律（定理 \ref{thm:color-law}）。
+\end{itemize}
+这一层是“线性代数 + 坐标”，难度可控；$(\ad x_\gamma)^3=0$ 的证明需要展开
+中心项，但都是有限计算。
+
+\subsection{第 4 层：格--锥几何}
+
+\begin{itemize}[leftmargin=1.8em]
+\item 第三顶点整格引理（引理 \ref{lem:third-vertex}）；
+\item 真锥分离（引理 \ref{lem:cone-separation}）；
+\item 有限精确幺半群（引理 \ref{lem:finite-monoid}）。
+\end{itemize}
+难点：有限幺半群的“有理系数”论证需要 Cramer 法则与“正支撑极小”
+的组合论证；形式化会很冗长。
+
+\subsection{第 5 层：仿射 Weyl 几何}
+
+\begin{itemize}[leftmargin=1.8em]
+\item 整单位移动（引理 \ref{lem:ar-unit-transfers}）；
+\item 仿射 Weyl 正规形（引理 \ref{lem:ar-weyl-formula}）；
+\item 正/负/零 level 的 alcove、可达性、内切球。
+\end{itemize}
+这是形式化工作量最大的一层：需要离散格上的范数最小点、凸包、
+支撑函数、排列群作用。建议先把“整单位移动”单独形式化，因为它是
+纯组合的。
+
+\subsection{第 6--7 层：两条极分支}
+
+\begin{itemize}[leftmargin=1.8em]
+\item conductor（引理 \ref{lem:nn-conductor}）：需要有限性、
+      zonotope、整数分解；
+\item 截断与同步化（引理 \ref{lem:nn-cutoff-annihilates}--
+      \ref{lem:nn-synchronization}）：需要有限维商与根齐次基；
+\item 中性塔（引理 \ref{lem:pointwise-conjugation}）：需要逐点指数；
+\item 块商与森林（第 \ref{ch:forest} 章）：组合最复杂，但每一步都是
+      有限的。
+\end{itemize}
+
+\subsection{第 8 层：PBW 出口与装配}
+
+这一层反而是最容易的：PBW 分解、半空间定义、分支穷尽都是“接口”
+工作。只要前七层就位，装配可以在一两天内完成。
+
+\section{难度评估}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{0.36\textwidth}p{0.10\textwidth}p{0.46\textwidth}@{}}
+\toprule
+引理 & 难度 & 主要障碍 \\
+\midrule
+仿射括号与 Jacobi & 中 & 坐标计算，中心项 \\
+根空间与 $Q$-分次 & 中 & 无限维直和 \\
+$U(\g)$ 分次 & 中 & 张量代数分次 \\
+单陪集 & 低 & 只需单性 \\
+$\ad^3=0$ & 低 & 有限展开 \\
+局部幂零轨迹 & 低 & 二项式恒等式 \\
+实根二分 & 低 & 子模 + 单性 \\
+$A_2$ 括号 & 中 & 指标情形 \\
+两步交换子 & 中 & 算子恒等式 \\
+颜色律 & 低 & 前两条的组合 \\
+第三顶点 & 中 & 指标分解 \\
+真锥分离 & 高 & 凸分析 \\
+有限幺半群 & 高 & 有理系数 + Cramer \\
+整单位移动 & 高 & 优超 + 终止性 \\
+仿射 Weyl 正规形 & 中 & 反射计算 \\
+正/负 level & 高 & 离散格 + 凸包 \\
+零 level 内切球 & 高 & 矩计算 + 支撑函数 \\
+conductor & 高 & 有限性 + 整数分解 \\
+截断/同步化 & 高 & 有限商 + 归纳 \\
+中性塔/指数 & 高 & 逐点指数 \\
+块商 & 中 & 短正合列 \\
+森林控制器 & 高 & 组合归纳 \\
+PBW 出口 & 中 & PBW 基 \\
+装配 & 低 & 接口 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{一个最小可形式化目标}
+
+若不想一次吞下整个主定理，建议先形式化：
+
+\begin{quote}
+\itshape
+$N=3$、$I(V)=\varnothing$ 情形下的命题 \ref{prop:allreal-main}。
+\end{quote}
+
+理由：
+\begin{enumerate}[leftmargin=2em]
+\item $N=3$ 时 $Q_0$ 秩为 $2$，Weyl 群是 $S_3$，凸几何可以手算；
+\item $I(V)=\varnothing$ 省去了极锥、conductor、森林；
+\item 仍保留“无限维权空间 + 点态局部幂零 + PBW”这些核心难点；
+\item 一旦完成，可以逐步加入 $I\ne\varnothing$ 与 $N>3$。
+\end{enumerate}
+
+\begin{remark}[与现有 Lean 工程的关系]
+  本仓库的 \texttt{formal/} 目录已经形式化了部分基础设施与若干引理
+  （593 条登记目标，其中 29 条登记为未完成/部分完成）。主定理的完整
+  形式化仍是一个开放工程；本附录的路线图可以作为下一步的接口清单。
+\end{remark}
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{E.\arabic*}]
+\item 用 Lean 写出“点态局部幂零”的精确量词表述，并与“存在统一指数”
+      区分。
+\item 形式化 $[E_{ij}t^r,E_{kl}t^s]$ 的括号公式，并证明中心项。
+\item 给出单陪集引理的形式化陈述（不需要证明），标出所需的单性假设。
+\item 在 mathlib 中查找 `ConvexCone` 与 `Basis`，写出“真锥可分离”的
+      形式化陈述。
+\item 设计一个“整单位移动”的递归函数，并证明其终止（用
+      $\mathcal M(x)$ 递减）。
+\item 说明为什么“逐点指数”不能用“统一指数”代替；给出一个反例。
+\end{enumerate}

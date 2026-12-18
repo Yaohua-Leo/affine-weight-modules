@@ -1,0 +1,213 @@
+\chapter{森林控制器：补充计算与例子}\label{ch:appB}
+
+第 \ref{ch:forest} 章已经给出森林控制器的完整证明。本附录补三类
+内容：交换子的完整表格、低秩显式例子、以及稳定因子分解的图示化解释。
+
+\section{矩阵单位交换子表}
+
+对 $i\ne j$、$k\ne l$、$r,s\in\Z$，记
+$x_{ij}(r)=E_{ij}t^r$。由式 \eqref{eq:2-2}，
+\begin{align}
+  [x_{ij}(r),x_{kl}(s)]
+  &=\delta_{jk}x_{il}(r+s)-\delta_{li}x_{kj}(r+s)
+    +r\delta_{r+s,0}\delta_{jk}\delta_{li}c .
+  \label{eq:appB-bracket}
+\end{align}
+在森林论证中只会出现以下几种情形。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{0.20\textwidth}p{0.26\textwidth}p{0.18\textwidth}p{0.24\textwidth}@{}}
+\toprule
+端点关系 & 交换子 & 中心项 & 用途 \\
+\midrule
+四条边端点不交 & $0$ & 无 & 稳定因子分解 \\
+同源不同子女 & $0$ & 无 & 稳定因子分解 \\
+$A$--$D$ 与森林边 & $0$ & 无 & 森林湮灭 \\
+$v$--$D$ 与离路径边 & $0$ & 无 & 稳定因子分解 \\
+相邻边 $y\to p\to r$ & $-x_{yr}(r+s)$ & 无 & 不能搬过入边 \\
+路径末端 $p\to v$ 与 $v\to d$ & $-x_{pd}(r+s)$ & 无 & 不能搬过末端 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[表格的验证]
+  逐项代入 \eqref{eq:appB-bracket}。端点不交时 $\delta_{jk}=\delta_{li}=0$。
+  同源不同子女 $p\to z$、$p\to r$（$z\ne r$）时，取
+  $(i,j)=(p,z)$、$(k,l)=(p,r)$：$\delta_{jk}=\delta_{zp}=0$（$z\ne p$），
+  $\delta_{li}=\delta_{rp}=0$（$r\ne p$）。$A$--$D$：
+  $(i,j)=(a,d)$、$(k,l)=(p,r)$，$\delta_{dp}=0$（$d\notin A\sqcup K$），
+  $\delta_{ra}=0$（$a\notin K$）。$v$--$D$ 与离路径边：
+  $(i,j)=(v,d)$、$(k,l)=(p,r)$，$\delta_{dp}=0$，且离路径子女 $r\ne v$，
+  故 $\delta_{vr}=0$。
+
+  相邻边：$(i,j)=(p,r)$、$(k,l)=(y,p)$，唯一非零项是
+  $-\delta_{rp}x_{yp}$？直接代入：$\delta_{jp}=\delta_{rp}=0$（$r\ne p$），
+  $\delta_{li}=\delta_{yp}$（$y\ne p$ 时为 $0$）… 用第
+  \ref{ch:forest} 章的四元组公式更清楚：对两两不同的 $y,p,r$，
+  把 $[x_{pr}(m),x_{yp}(\ell)]$ 展开，唯一存活项是
+  $-x_{yr}(m+\ell)$；中心项的两个 delta 因子分别因 $y\ne r$ 与
+  $p\ne y$ 消失。路径末端同理。
+\end{proof}
+
+\section{低秩例子}
+
+\subsection{\texorpdfstring{$N=3$}{N=3}：两步块，零森林步}
+
+取 $N=3$，层块 $B_1=\{1,2\}$、$B_2=\{3\}$（所以 $s=2$，奇异）。
+设见证四元组 $(i,j)=(1,2)$，$b=1$。则
+\[
+  H_b=\varnothing,\quad
+  A=\{1\},\quad
+  K=B_1\setminus\{1,2\}=\varnothing,\quad
+  D=\{2\}\cup B_2=\{2,3\}.
+\]
+森林没有可出生的顶点（$K=\varnothing$），故步数为 $0$。初始矩形
+\[
+  V_{\nu+\eps_a-\eps_d+m\delta}=0
+  \qquad(a\in\{1\},\ d\in\{2,3\},\ m\in\Z)
+\]
+直接由定理 \ref{thm:zero-fiber} 的零柱（$i=1,j=2$）与固定柱传播得到。
+切割 $S=\{1\}$、$T=\{2,3\}$ 立即给出原始向量。这与
+$|B_b|-2=0\le N-3=0$ 一致。
+
+\subsection{\texorpdfstring{$N=5$}{N=5}：三元素块，一步森林}
+
+取 $N=5$，层块
+\[
+  B_1=\{1,2,3\},\qquad B_2=\{4\},\qquad B_3=\{5\}
+\]
+（$s=3$）。设见证四元组 $(i,j)=(1,2)$，$b=1$。则
+\[
+  H_b=\varnothing,\quad
+  A=\{1\},\quad
+  K=\{3\},\quad
+  D=\{2\}\cup\{4,5\}=\{2,4,5\}.
+\]
+初始矩形覆盖 $a\in\{1\}$、$d\in\{2,4,5\}$。控制器至多出生一个顶点
+$3$，把它接到 $A$ 或已出生的顶点上（这里只能接 $1$），于是至多一步：
+\[
+  w_1=x_{13}(m)u\ne0
+\]
+（若这样的 $m$ 存在；否则零步终止）。终止时
+$S_*=\{1,3\}$、$T_*=\{2,4,5\}$，切割非平凡。步数
+$|K|=1=|B_b|-2\le N-3=2$。
+
+\begin{remark}
+  这个例子说明 $|B_b|-2$ 可以严格小于 $N-3$；界是“至多”，不是
+  “恰好”。
+\end{remark}
+
+\section{稳定因子分解的图示}
+
+设 $A=\{a\}$，$K=\{r_1,r_2,r_3,s\}$，森林为
+\[
+  a\to r_1\to r_2\to r_3,
+  \qquad
+  r_1\to s \quad(\text{非路径边}).
+\]
+出生顺序：$r_1,r_2,s,r_3$（$s$ 与 $r_2$ 的顺序可交换）。
+
+路径到 $v=r_3$ 的因子为 $X_{r_1}X_{r_2}X_{r_3}$（按出生序的逆序），
+非路径因子为 $X_s$。总的 $P_F$ 按出生序为
+\[
+  P_F=X_{r_3}X_sX_{r_2}X_{r_1}.
+\]
+稳定因子分解要把路径因子 $X_{r_3},X_{r_2},X_{r_1}$ 移到右边，得到
+\[
+  P_F=Q^{\mathrm{off}}_{F,v}\,P_{F,v},
+\]
+其中 $Q^{\mathrm{off}}_{F,v}$ 只含 $X_s$ 以及可能的交换修正。需要把
+$X_s$ 搬过 $X_{r_2},X_{r_1}$：$s$ 与 $r_2,r_1$ 的边端点不交（$r_1\to s$
+与 $r_1\to r_2$ 同源不同子女；与 $r_2\to r_3$ 端点不交），故交换无
+中心项。但 $X_s$ 不能搬过 $X_{r_1}$ 的“入边” $a\to r_1$——在本例中
+$X_{r_1}$ 是路径因子，其入边是 $a\to r_1$；$r_1\to s$ 与 $a\to r_1$
+共享端点 $r_1$，但方向相反，交换会产生新根。稳定分解的做法是：
+不把 $X_s$ 搬过 $a\to r_1$，而是保持 $X_s$ 在 $a\to r_1$ 的左边。
+这样得到的非路径词只含 $X_s$，且 $X_s$ 与 $x_{vd}(n)$（$v=r_3$）的边
+$r_1\to s$ 不在路径上，由 \eqref{eq:v-D-offpath} 交换。
+
+\begin{center}
+\begin{tikzpicture}[
+  v/.style={circle,draw,minimum size=6mm,inner sep=0pt,font=\small},
+  e/.style={-{Stealth[length=2mm]},thick},
+  f/.style={-{Stealth[length=2mm]},thick,dashed}
+]
+\node[v] (a) at (0,0) {$a$};
+\node[v] (r1) at (1.6,0) {$r_1$};
+\node[v] (r2) at (3.2,0) {$r_2$};
+\node[v] (r3) at (4.8,0) {$r_3$};
+\node[v] (s) at (1.6,-1.5) {$s$};
+\draw[e] (a)--(r1);
+\draw[e] (r1)--(r2);
+\draw[e] (r2)--(r3);
+\draw[f] (r1)--(s);
+\end{tikzpicture}
+\end{center}
+
+实线是路径 $a\to r_1\to r_2\to r_3$，虚线是非路径边 $r_1\to s$。
+稳定分解把路径因子整体移到右边，但不把 $s$ 的分支搬过 $a\to r_1$。
+
+\section{终止性的不变量}
+
+对当前森林 $F$，记 $t=|S_F\setminus A|$ 为已出生顶点数。则
+\[
+  |U_F|=|K|-t .
+\]
+每次继续出生一个新顶点，$t$ 增加 $1$，$|U_F|$ 减少 $1$。由于 $K$
+有限，至多 $|K|$ 次继续。终止时 $U_F=\varnothing$（或提前满足
+$\mathcal K$），故
+\[
+  t\le |K| .
+\]
+在满块商分支中，$|K|=|B_b|-2$；在抽象分解中，$|K|\le N-2$。
+
+\begin{remark}[为什么不能出生 $D$ 中的顶点]
+  $D$ 是“吸收边界”：矩形假设只保证从 $S_F$ 到 $D$ 的根空间湮灭
+  当前向量。若把 $D$ 中的顶点接到森林里，它会变成新的“源”，而矩形
+  假设不再覆盖从它出发的根。故森林只在 $K$ 中出生。
+\end{remark}
+
+\section{秩一致界的正式陈述}
+
+\begin{proposition}[森林控制器的秩一致界，论文命题 B.7]\label{prop:forest-bounds}
+  对第 \ref{ch:forest} 章的块分划，内部块格的秩为 $N-s$。对每个满足
+  $A,D\ne\varnothing$ 的抽象分解 $[N]=A\sqcup K\sqcup D$，
+  \begin{equation}\label{eq:appB-abstract-bound}
+    |K|\le N-2=n-1 .
+  \end{equation}
+  对满块商分支中出现的分解，
+  \begin{equation}\label{eq:appB-actual-bound}
+    |K|=|B_b|-2\le N-3=n-2 .
+  \end{equation}
+  当 $N=3$ 时，实际满分支森林有 $K=\varnothing$，尽管抽象界
+  $|K|\le N-2$ 是最优的。
+\end{proposition}
+
+\begin{proof}
+  秩等式来自引理 \ref{lem:block-exact}。对抽象分解，$A,D$ 非空给出
+  \[
+    |K|=N-|A|-|D|\le N-2=n-1,
+  \]
+  即 \eqref{eq:appB-abstract-bound}。在满商构造中，
+  \eqref{eq:forest-partition} 给出 $|K|=|B_b|-2$。奇异情形
+  \eqref{eq:full-block-singular} 保证至少还有一个非空块异于 $B_b$，
+  故 $|B_b|\le N-1$，得 \eqref{eq:appB-actual-bound}。
+
+  若 $N=3$，内部首次缺失根迫使 $|B_b|\ge2$；另一个非空块的存在迫使
+  $|B_b|\le2$。故 $|B_b|=2$、$K=\varnothing$。另一方面，抽象地把
+  $[N]$ 分成三个单点集 $A,K,D$ 给出 $|K|=1=N-2$，故没有额外
+  满分支假设时抽象界不能改进。$N\ge3$ 的假设排除了秩一仿射情形。
+\end{proof}
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{B.\arabic*}]
+\item 用 \eqref{eq:appB-bracket} 逐项验证交换子表中的四行。
+\item 在 $N=3$ 的例子中，写出切割泛函 $f_{S\mid T}$ 在三个单根上的值。
+\item 在 $N=5$ 的例子中，若 $x_{13}(m)u=0$ 对所有 $m$ 成立，控制器
+      是否立即终止？终止切割是什么？
+\item 画出 $N=5$ 例子的森林图，标出 $A,K,D$。
+\item 证明 $|U_F|=|K|-t$，并说明为什么这是终止性证明的全部。
+\item 若把 $D$ 中顶点也允许出生，会破坏矩形假设的哪一条？
+\end{enumerate}

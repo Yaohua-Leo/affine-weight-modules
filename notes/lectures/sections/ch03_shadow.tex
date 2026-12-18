@@ -1,0 +1,492 @@
+\chapter{实根影子与颜色律}\label{ch:shadow}
+
+从本章起进入主定理的实质部分。全章只围绕一个问题：
+
+\begin{quote}
+\itshape
+一个实根向量 $x_\gamma$ 作用在单权模 $V$ 上，究竟是“单射”，还是“局部幂零”？
+这个二选一能否沿根的方向传播？
+\end{quote}
+
+答案是：对每个实根恰有其一（定理 \ref{thm:real-root-dichotomy}），而且这种
+“颜色”满足一条乘法规律（定理 \ref{thm:color-law}）：两个局部幂零根的和若仍是
+实根，则和也局部幂零。这条规律看起来简单，却是第 \ref{ch:entry} 章把局部信息
+升级为整格信息的唯一入口。
+
+\section{为什么要研究单个算子的性态}
+
+设 $V$ 是单 $\g$-模，$0\ne x\in\g$。线性算子 $x\colon V\to V$ 只有三种可能：
+单射、非单射但局部幂零、既非单射又非局部幂零。对一般的 $x$，第三种完全可能
+发生（例如 $V=\C[t]$ 上乘以 $t$：非单射，也不局部幂零）。实根向量的特殊之处
+在于：
+
+\begin{itemize}[leftmargin=1.8em]
+\item $x_\gamma$ 的伴随作用 $\ad x_\gamma$ 是局部幂零的（引理
+      \ref{lem:adjoint-nilpotence}）；
+\item 由此，$x_\gamma$ 的“局部幂零向量”全体构成一个子模（引理
+      \ref{lem:ln-locus}）；
+\item 在单模中，一个非零子模只能是全体。
+\end{itemize}
+
+第三条把“存在一个被 $x_\gamma$ 杀死的非零向量”升级为“$x_\gamma$ 在整个 $V$
+上局部幂零”。于是第三种可能被排除：非单射 $\Rightarrow$ 有核向量
+$\Rightarrow$ 局部幂零轨迹非零 $\Rightarrow$ 等于 $V$。这就是二分定理的全部
+逻辑。下面把每一步写细。
+
+\section{伴随作用的局部幂零性}
+
+\begin{lemma}[论文引理 3.1]\label{lem:adjoint-nilpotence}
+  设 $\gamma\in\Dre$，$0\ne x_\gamma\in\g_\gamma$。则
+  $(\ad x_\gamma)^3=0$ 在整个 $\g$ 上成立；特别地，$\ad x_\gamma$
+  局部幂零。
+\end{lemma}
+
+\begin{proof}
+  写 $\gamma=\alpha+m\delta$，其中 $\alpha\in\Delta_0$，$m\in\Z$。根空间
+  一维，故 $x_\gamma$ 是 $e_\alpha t^m$ 的某个非零倍数；除以这个倍数不改变
+  “$\ad$ 的三次方为零”，所以不妨设 $x_\gamma=e_\alpha t^m$。
+
+  有限部分：$e_\alpha$ 是偏离对角线的矩阵单位（或其后和），故 $e_\alpha^2=0$。
+  对 $y\in\mathfrak{sl}_N$，
+  \[
+    (\ad e_\alpha)^2(y)=e_\alpha^2y-2e_\alpha ye_\alpha+ye_\alpha^2
+    =-2e_\alpha ye_\alpha,
+  \]
+  再作用一次：
+  \[
+    (\ad e_\alpha)^3(y)
+    =e_\alpha(-2e_\alpha ye_\alpha)-(-2e_\alpha ye_\alpha)e_\alpha
+    =-2e_\alpha^2ye_\alpha+2e_\alpha ye_\alpha^2=0 .
+  \]
+  所以 $\ad e_\alpha$ 在 $\mathfrak{sl}_N$ 上三次为零。
+
+  记 $D=\ad x_\gamma$。对 $y\in\mathfrak{sl}_N$ 与 $r\in\Z$，由 loop 括号
+  \eqref{eq:loop-bracket-lecture}，
+  \[
+    D(yt^r)=[e_\alpha,y]t^{r+m}
+    +m\delta_{r+m,0}\tr(e_\alpha y)c .
+  \]
+  再作用两次。注意 $D(c)=0$，所以含 $c$ 的项在后续作用中不再产生新的
+  $c$ 项；而有限部分按 $\ad e_\alpha$ 的三次零性消失。具体地，
+  \[
+    D^2(yt^r)=[e_\alpha,[e_\alpha,y]]t^{r+2m}
+    +m\delta_{r+2m,0}\tr(e_\alpha[e_\alpha,y])c,
+  \]
+  \[
+    D^3(yt^r)=[e_\alpha,[e_\alpha,[e_\alpha,y]]]t^{r+3m}
+    +m\delta_{r+3m,0}\tr(e_\alpha[e_\alpha,[e_\alpha,y]])c .
+  \]
+  第一项为零（$\ad e_\alpha$ 三次零）；第二项的中心系数为
+  $\tr(e_\alpha[e_\alpha,z])$，其中 $z=[e_\alpha,y]$。由
+  \[
+    \tr(e_\alpha[e_\alpha,z])
+    =\tr(e_\alpha^2z)-\tr(e_\alpha z e_\alpha)
+    =-\tr(e_\alpha z e_\alpha)
+    =-\tr(e_\alpha^2z)=0
+  \]
+  （用了迹的循环性与 $e_\alpha^2=0$），故 $D^3(yt^r)=0$。
+
+  剩下 $d$ 与 $c$：$D(c)=0$；$D(d)=[e_\alpha t^m,d]=-m e_\alpha t^m=-mx_\gamma$，
+  而 $D^2(d)=-mD(x_\gamma)=-m[x_\gamma,x_\gamma]=0$，故 $D^3(d)=0$。
+
+  于是 $D^3$ 在 $\mathfrak{sl}_N\otimes\C[t,t^{-1}]$、$c$、$d$ 上全为零，
+  即 $D^3=0$ 在 $\g$ 上成立。
+\end{proof}
+
+\begin{remark}[三次零与局部幂零]
+  $D^3=0$ 比“局部幂零”强得多：它是\emph{一致}的三次零。这里之所以能得到
+  一致指数，是因为我们计算的是 $\g$ 的伴随作用，而 $\g$ 的根空间一维、
+  矩阵单位平方为零。作用在模 $V$ 上的算子 $x_\gamma$ 就没有这种一致性
+  （见第 \ref{ch:prelim} 章的例 \ref{ex:shift}）。
+\end{remark}
+
+\section{局部幂零轨迹是子模}
+
+\begin{lemma}[论文引理 3.2]\label{lem:ln-locus}
+  设 $\mathfrak a$ 是复李代数，$V$ 是 $\mathfrak a$-模，$x\in\mathfrak a$
+  满足 $\ad x$ 在 $\mathfrak a$ 上局部幂零。则
+  \[
+    V_x^{\mathrm{ln}}=\{v\in V:\ x^sv=0\ \text{对某个 }s\ge1\}
+  \]
+  是 $\mathfrak a$-子模。
+\end{lemma}
+
+\begin{proof}
+  $V_x^{\mathrm{ln}}$ 是子空间：若 $x^sv=0$、$x^tw=0$，则
+  $x^{\max(s,t)}(v+w)=0$；标量乘法显然。
+
+  稳定性：设 $v\in V_x^{\mathrm{ln}}$，$y\in\mathfrak a$。取 $s\ge1$ 使
+  $x^sv=0$，取 $r\ge1$ 使 $(\ad x)^r(y)=0$。令 $L=s+r-1$。要证
+  $x^L(yv)=0$。用下面的恒等式（对 $L$ 归纳）：
+  \begin{equation}\label{eq:binomial-identity}
+    x^L y=\sum_{a=0}^{L}\binom La(\ad x)^a(y)\,x^{L-a}.
+  \end{equation}
+  当 $a\ge r$ 时 $(\ad x)^a(y)=0$；当 $a\le r-1$ 时 $L-a\ge s$，故
+  $x^{L-a}v=0$。于是右边作用在 $v$ 上为零，即 $x^L(yv)=0$，
+  $yv\in V_x^{\mathrm{ln}}$。
+\end{proof}
+
+\begin{remark}[恒等式 \eqref{eq:binomial-identity} 的来源]
+  它是“导子版的二项式定理”。对 $L=1$ 就是 $xy=yx+(\ad x)(y)$。
+  归纳一步：
+  \[
+    x^{L+1}y=x\cdot x^Ly
+    =\sum_a\binom La x(\ad x)^a(y)x^{L-a}
+    =\sum_a\binom La\bigl((\ad x)^{a+1}(y)+(\ad x)^a(y)x\bigr)x^{L-a},
+  \]
+  合并同类项即得。它只用到 $\ad x$ 是导子，与 $V$ 的维数无关。
+\end{remark}
+
+\section{实根算子的二分}
+
+\begin{theorem}[论文定理 3.3]\label{thm:real-root-dichotomy}
+  设 $V\ne0$ 是单 $\g$-模。对每个 $\gamma\in\Dre$ 与每个
+  $0\ne x_\gamma\in\g_\gamma$，下列两条恰有一条成立：
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item $x_\gamma\colon V\to V$ 是单射；
+  \item $x_\gamma$ 在 $V$ 上点态局部幂零。
+  \end{enumerate}
+  该结论不假设权空间有限维，且与根空间中非零向量的选取无关。
+\end{theorem}
+
+\begin{proof}
+  由引理 \ref{lem:adjoint-nilpotence}，$\ad x_\gamma$ 局部幂零；由引理
+  \ref{lem:ln-locus}，$V_{x_\gamma}^{\mathrm{ln}}$ 是子模。
+
+  若 $x_\gamma$ 不是单射，取 $0\ne v\in\ker x_\gamma$。则
+  $v\in V_{x_\gamma}^{\mathrm{ln}}$，故该子模非零；由 $V$ 单，它等于 $V$，
+  即 $x_\gamma$ 在 $V$ 上局部幂零。
+
+  反之，若 $x_\gamma$ 局部幂零且 $V\ne0$，取 $0\ne v\in V$；存在 $s$ 使
+  $x_\gamma^s v=0$，故 $x_\gamma$ 有非零核，不是单射。两条不能同时成立。
+
+  最后说明与选取无关：若 $x_\gamma'=\lambda x_\gamma$（$\lambda\ne0$），
+  则 $x_\gamma'$ 单射当且仅当 $x_\gamma$ 单射；且
+  $(x_\gamma')^s=\lambda^s x_\gamma^s$，局部幂零性也相同。
+\end{proof}
+
+\begin{remark}[“全局二分”的含义]
+  定理说的是：只要 $x_\gamma$ 在\emph{某一个}向量上不单（有非零核），
+  它就在\emph{所有}向量上局部幂零。这是“单性 + 局部幂零轨迹是子模”
+  的直接后果，也是全文反复使用的“全有或全无”现象。
+\end{remark}
+
+\section{颜色：定义与基本性质}
+
+\begin{definition}[颜色]\label{def:colors}
+  对单权模 $V$，定义
+  \begin{align*}
+    F(V)&=\{\gamma\in\Dre:\ x_\gamma\ \text{在 }V\text{ 上局部幂零}\},\\
+    I(V)&=\{\gamma\in\Dre:\ x_\gamma\ \text{在 }V\text{ 上单射}\}.
+  \end{align*}
+  称 $F(V)$ 中的根为\emph{局部幂零根}（或“$F$-根”），$I(V)$ 中的根为
+  \emph{单射根}（或“$I$-根”）。定理 \ref{thm:real-root-dichotomy} 给出
+  \[
+    \Dre=F(V)\mathbin{\dot\cup}I(V).
+  \]
+\end{definition}
+
+\begin{lemma}\label{lem:color-opposite}
+  对每个 $\gamma\in\Dre$，$\gamma\in F(V)$ 当且仅当 $-\gamma\in F(V)$；
+  等价地，$\gamma\in I(V)$ 当且仅当 $-\gamma\in I(V)$。
+\end{lemma}
+
+\begin{proof}
+  只需证第一个等价。若 $\gamma\in F(V)$，取 $0\ne x_\gamma\in\g_\gamma$ 与
+  $0\ne x_{-\gamma}\in\g_{-\gamma}$。设 $v\in V$。由 $x_\gamma$ 局部幂零，
+  存在 $s$ 使 $x_\gamma^s v=0$。考虑有限维空间
+  \[
+    U=\Span\{x_{-\gamma}^a x_\gamma^b v: a,b\ge0\}.
+  \]
+  它为什么有限维？$x_\gamma$ 局部幂零使 $x_\gamma$-链有限；
+  $\mathfrak{sl}_2$ 的三元组关系 $[x_\gamma,x_{-\gamma}]=h_\gamma$、
+  $[h_\gamma,x_{\pm\gamma}]=\pm2x_{\pm\gamma}$ 让 $x_{-\gamma}$ 至多把
+  $x_\gamma$-链“拉回”有限次；更标准的写法是：$U(\mathfrak{sl}_2)v$ 是
+  局部 $\mathfrak{sl}_2$-有限的，因为 $v$ 在 $x_\gamma$ 下局部幂零，
+  而局部有限性对 $\mathfrak{sl}_2$ 的生成元封闭。于是 $v$ 落在某个有限维
+  $\mathfrak{sl}_2$-子模中；在有限维 $\mathfrak{sl}_2$-模上 $x_{-\gamma}$
+  幂零，故 $x_{-\gamma}$ 在 $v$ 上局部幂零。由 $v$ 任意，$-\gamma\in F(V)$。
+  反向同理。
+\end{proof}
+
+\begin{remark}
+  引理 \ref{lem:color-opposite} 也可以直接用定理 \ref{thm:real-root-dichotomy}
+  证明：若 $-\gamma\in I(V)$，则 $x_{-\gamma}$ 单射；但 $x_{-\gamma}$ 与
+  $x_\gamma$ 的复合给出 $h_\gamma$，而 $h_\gamma$ 在 $x_\gamma$-链上作用为
+  对角，这不直接矛盾，所以还是需要 $\mathfrak{sl}_2$ 局部有限性。
+  读者若只记住结论，可以把它当作“颜色关于 $\gamma\mapsto-\gamma$ 对称”。
+\end{remark}
+
+\section{\texorpdfstring{$A_2$}{A2} 构型与括号}
+
+\subsection{什么是 \texorpdfstring{$A_2$}{A2} 构型}
+
+\begin{definition}[$A_2$ 构型]\label{def:a2-config}
+  设 $\alpha,\beta\in\Dre$ 且 $\alpha+\beta\in\Dre$。称
+  $(\alpha,\beta,\alpha+\beta)$ 为一个 \emph{$A_2$ 构型}的仿射实根。
+  六个根 $\pm\alpha,\pm\beta,\pm(\alpha+\beta)$ 构成一个有限型
+  $A_2$ 根系的拷贝。
+\end{definition}
+
+注意这里的 $A_2$ 是\emph{有限型} $A_2$，不是仿射型 $A_2^{(1)}$。论文
+特意把记号分开，以免混淆。
+
+\begin{lemma}[论文引理 3.4]\label{lem:a2-bracket}
+  设 $\alpha,\beta\in\Dre$ 且 $\alpha+\beta\in\Dre$。对任意非零
+  \[
+    x\in\g_\alpha,\qquad y\in\g_\beta,\qquad z\in\g_{\alpha+\beta},
+  \]
+  存在 $\kappa\in\C^{\times}$ 使
+  \begin{equation}\label{eq:a2-bracket}
+    [x,y]=\kappa z,\qquad [x,z]=0,\qquad [y,z]=0 .
+  \end{equation}
+  三个括号都没有中心项。
+\end{lemma}
+
+\begin{proof}
+  先看有限部分。写
+  \[
+    \alpha=\eps_i-\eps_j+r\delta,\qquad
+    \beta=\eps_k-\eps_l+s\delta .
+  \]
+  $\alpha+\beta$ 是实根，故其有限部分 $\eps_i-\eps_j+\eps_k-\eps_l$
+  必须等于某个 $\eps_p-\eps_q$。这迫使 $\{i,j\}$ 与 $\{k,l\}$ 恰好共享
+  一个指标。若共享的是 $j=k$，则
+  \[
+    \alpha=\eps_i-\eps_j+r\delta,\qquad
+    \beta=\eps_j-\eps_k+s\delta
+  \]
+  （把共享指标记作 $j$，另两个记作 $i,k$），且 $i,j,k$ 两两不同。若共享的
+  是 $l=i$，则交换 $\alpha$ 与 $\beta$ 后回到同样的形状。故不妨设上式。
+
+  取 $x=E_{ij}t^r$，$y=E_{jk}t^s$，$z=E_{ik}t^{r+s}$（各自可差非零倍数）。
+  由矩阵单位括号 \eqref{eq:2-2}，
+  \[
+    [E_{ij}t^r,E_{jk}t^s]
+    =\delta_{j,j}E_{ik}t^{r+s}-\delta_{k,i}E_{kj}t^{r+s}
+    +r\delta_{r+s,0}\delta_{j,j}\delta_{k,i}c
+    =E_{ik}t^{r+s},
+  \]
+  因为 $i\ne k$ 使后两项为零。又
+  \[
+    [E_{ij}t^r,E_{ik}t^{r+s}]
+    =\delta_{j,i}E_{ik}t^{r+s}-\delta_{k,i}E_{kj}t^{r+s}
+    +r\delta_{2r+s,0}\delta_{j,i}\delta_{k,i}c=0,
+  \]
+  因为 $j\ne i$ 且 $k\ne i$。同理 $[y,z]=0$。
+
+  根空间一维，故一般的 $x,y,z$ 都是上述矩阵单位的非零倍数：
+  $x=\lambda E_{ij}t^r$，$y=\mu E_{jk}t^s$，$z=\nu E_{ik}t^{r+s}$。
+  于是 $[x,y]=\lambda\mu E_{ik}t^{r+s}=(\lambda\mu/\nu)z$，取
+  $\kappa=\lambda\mu/\nu\ne0$。括号 \eqref{eq:a2-bracket} 得证。
+\end{proof}
+
+\begin{remark}[Heisenberg 结构]
+  三个正根空间 $\g_\alpha,\g_\beta,\g_{\alpha+\beta}$ 张成一个三维
+  Heisenberg 子代数：$\g_{\alpha+\beta}$ 是中心，$[\g_\alpha,\g_\beta]
+  \subseteq\g_{\alpha+\beta}$，其余括号为零。它与 $\mathfrak{sl}_3$ 的
+  正幂零子代数同构。这个“局部 Heisenberg 块”是颜色律的代数基础。
+\end{remark}
+
+\section{两步交换子的局部幂零性}
+
+\begin{lemma}[论文引理 3.5]\label{lem:two-step}
+  设 $W$ 是复向量空间，$x,y,z\in\operatorname{End}_{\C}(W)$ 满足
+  \begin{equation}\label{eq:two-step-relations}
+    [x,y]=\kappa z,\qquad [x,z]=[y,z]=0,\qquad \kappa\in\C^{\times}.
+  \end{equation}
+  若 $x$ 与 $y$ 在 $W$ 上点态局部幂零，则 $z$ 在 $W$ 上点态局部幂零。
+\end{lemma}
+
+\begin{proof}
+  固定 $v\in W$。令 $F_v=\Span\{x^jv:j\ge0\}$。由于 $x$ 局部幂零，
+  $x^jv=0$ 对充分大的 $j$，故 $F_v$ 有限维。$y$ 在 $F_v$ 的每个基向量上
+  局部幂零，故存在 $N\ge1$ 使 $y^NF_v=0$（取各基向量所需指数的最大值）。
+
+  关键恒等式：
+  \begin{equation}\label{eq:ad-power}
+    (\ad x)^N(y^N)=\sum_{j=0}^{N}(-1)^j\binom Nj x^{N-j}y^Nx^j .
+  \end{equation}
+  由于 $\ad x$ 是导子且 $\ad x(y)=\kappa z$、$\ad x(z)=0$，有
+  \[
+    \ad x(y^N)=N y^{N-1}\ad x(y)=N\kappa\, z\,y^{N-1},
+  \]
+  再作用一次，因 $\ad x(z)=0$、$\ad x(y^{N-1})=(N-1)\kappa z y^{N-2}$，
+  \[
+    (\ad x)^2(y^N)=N(N-1)\kappa^2 z^2y^{N-2},
+  \]
+  归纳得
+  \[
+    (\ad x)^N(y^N)=N!\,\kappa^N z^N .
+  \]
+
+  另一方面，\eqref{eq:ad-power} 的右边作用在 $v$ 上：
+  \[
+    x^{N-j}y^Nx^jv=0
+  \]
+  因为 $x^jv\in F_v$ 且 $y^NF_v=0$。故右边为零，左边
+  $N!\kappa^N z^Nv=0$。$\kappa\ne0$、$N!\ne0$，故 $z^Nv=0$。
+  由于 $v$ 任意，$z$ 点态局部幂零。
+\end{proof}
+
+\begin{remark}[这个引理在算什么]
+  它把一个“二阶”信息（$x,y$ 都局部幂零）转化为“和方向”的局部幂零性。
+  核心是恒等式 $(\ad x)^N(y^N)=N!\kappa^Nz^N$：交换子把 $x$ 的幂与
+  $y$ 的幂“转置”成 $z$ 的幂。这个技巧在后面处理虚根与森林时还会以
+  不同形式出现。
+\end{remark}
+
+\section{颜色律}
+
+\begin{theorem}[论文定理 3.6]\label{thm:color-law}
+  设 $W$ 是 $\g$-模，$F(W),I(W)$ 为其局部幂零根与单射根。对
+  $\alpha,\beta\in\Dre$，若
+  \[
+    \alpha,\beta\in F(W),\qquad \alpha+\beta\in\Dre,
+  \]
+  则 $\alpha+\beta\in F(W)$。即
+  \begin{equation}\label{eq:color-law}
+    \alpha,\beta\in F(W),\ \alpha+\beta\in\Dre
+    \ \Longrightarrow\ \alpha+\beta\in F(W).
+  \end{equation}
+  若进一步 $\Dre=F(W)\dot\cup I(W)$，则等价地
+  \begin{equation}\label{eq:color-contrapositive}
+    \alpha+\beta\in I(W)\ \Longrightarrow\ \alpha\in I(W)\ \text{或}\ \beta\in I(W).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  由引理 \ref{lem:a2-bracket}，取 $0\ne x\in\g_\alpha$、$0\ne y\in\g_\beta$、
+  $0\ne z\in\g_{\alpha+\beta}$，则 $[x,y]=\kappa z$、$[x,z]=[y,z]=0$。
+  已知 $x,y$ 在 $W$ 上点态局部幂零，引理 \ref{lem:two-step} 给出 $z$
+  点态局部幂零，即 $\alpha+\beta\in F(W)$。
+
+  第二式是第一式在划分 $\Dre=F\dot\cup I$ 下的逆否命题：
+  “若 $\alpha+\beta\in I$，则不能同时 $\alpha,\beta\in F$”，
+  即 $\alpha\in I$ 或 $\beta\in I$。
+\end{proof}
+
+\begin{remark}[颜色律只说“$F+F\to F$”]
+  颜色律不是“同色相加保持同色”的完整二分：它只断言 $F+F\subseteq F$。
+  对 $I$ 没有对称的断言（$I+I$ 可以给出任何颜色）；对 $F+I$ 也没有断言。
+  这一点在后面的入口三分中很关键：我们只能从“两个局部幂零根”推出
+  “和局部幂零”，不能反推。
+\end{remark}
+
+\begin{corollary}[同色链]\label{cor:same-color-chain}
+  若 $\alpha_1,\dots,\alpha_r\in F(V)$ 且部分和
+  $\alpha_1+\cdots+\alpha_s\in\Dre$（$1\le s\le r$），则
+  $\alpha_1+\cdots+\alpha_r\in F(V)$。
+\end{corollary}
+
+\begin{proof}
+  对 $r$ 归纳。$r=1$ 显然。设 $r\ge2$，则
+  $\beta=\alpha_1+\cdots+\alpha_{r-1}\in F(V)$（归纳假设），
+  $\alpha_r\in F(V)$，且 $\beta+\alpha_r=\alpha_1+\cdots+\alpha_r\in\Dre$。
+  由颜色律，和属于 $F(V)$。
+\end{proof}
+
+\section{例子：颜色在具体模中的样子}
+
+\subsection{可积最高权模}
+
+设 $V=L(\Lambda)$ 是可积最高权模。可积性等价于所有实根向量在 $V$ 上局部
+幂零（这是可积模的定义之一，见 \cite{Kac90}）。所以
+\[
+  F(V)=\Dre,\qquad I(V)=\varnothing .
+\]
+颜色律自动成立（没有 $I$-根）。这个例子说明 $I(V)=\varnothing$ 的全实根
+分支确实会发生；第 \ref{ch:allreal} 章将处理这一分支。
+
+\subsection{Verma 模}
+
+设 $M(\lambda)$ 是 Verma 模。正根向量 $e_\alpha$（$\alpha>0$）在
+$M(\lambda)$ 上局部幂零：因为 $M(\lambda)$ 的权都 $\le\lambda$，而
+$e_\alpha$ 把权升高 $\alpha$，反复作用至多有限次就会跳出权集（或落在
+零）。负根向量 $f_\alpha$ 单射：$M(\lambda)$ 作为 $U(\n^-)$-模自由，
+$f_\alpha$ 是自由代数中的非零因子。于是
+\[
+  \Delta^+\subseteq F(M(\lambda)),\qquad
+  \Delta^-\subseteq I(M(\lambda)).
+\]
+对 $\alpha,\beta>0$，$\alpha+\beta>0$ 仍是正根，颜色律说和仍在 $F$ 中，
+与计算一致。对 $\alpha>0,\beta<0$，若 $\alpha+\beta$ 是根，其颜色由
+正负决定；颜色律不涉及这种混合情形。
+
+\begin{remark}
+  Verma 模不是单模，但颜色律的第一式对任意模成立（定理
+  \ref{thm:color-law} 的第一句只用了括号关系与引理 \ref{lem:two-step}），
+  所以这个例子是合法的。
+\end{remark}
+
+\subsection{一个“混合”例子}
+
+在 $\hat{\mathfrak{sl}}_2$ 的某个模中，可能出现正根局部幂零、负根单射
+（Verma 型），也可能出现正负都单射（稠密型），或正负都局部幂零（可积型）。
+颜色律排除了“正根局部幂零、负根也局部幂零，但某个和方向单射”的怪现象。
+第 \ref{ch:entry} 章会看到，正是这条限制把颜色组合压缩成三种入口。
+
+\begin{warning}[颜色依赖模，不依赖根向量]
+  颜色 $I(V),F(V)$ 是模的性质，与根空间中非零向量的选取无关（定理
+  \ref{thm:real-root-dichotomy} 的最后一句）。但对不同的模，同一个根
+  可以有不同的颜色。不要把“$F(V)$”读成“局部幂零根”的固定集合；
+  它随 $V$ 变化。
+\end{warning}
+
+\section{本章小结}
+
+本章的主线是：
+\[
+  \ad x_\gamma\ \text{三次零}
+  \ \Rightarrow\
+  V_{x_\gamma}^{\mathrm{ln}}\ \text{是子模}
+  \ \Rightarrow\
+  \text{实根二分}
+  \ \Rightarrow\
+  \text{颜色}.
+\]
+颜色律
+\[
+  F+F\subseteq F
+\]
+是唯一的“乘法”信息。下一章将把颜色与锥几何结合，证明入口三分：
+要么没有单射根，要么单射根张成整个 $E$，要么单射根落在一张真锥里。
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{3.\arabic*}]
+\item 补全引理 \ref{lem:adjoint-nilpotence} 中 $D^3(yt^r)$ 的计算，特别验证
+      中心项系数 $\tr(e_\alpha[e_\alpha,z])=0$。
+\item 用归纳法证明恒等式 \eqref{eq:binomial-identity}。
+\item 证明：若 $x$ 在 $V$ 上局部幂零，则 $V_x^{\mathrm{ln}}=V$。
+\item 证明定理 \ref{thm:real-root-dichotomy} 中“两条互斥”：若 $x_\gamma$
+      既单射又局部幂零，则 $V=0$。
+\item 验证引理 \ref{lem:a2-bracket} 的指标情形：若 $\alpha+\beta$ 是实根，
+      为什么 $\{i,j\}$ 与 $\{k,l\}$ 必须恰好共享一个指标？给出所有可能情形。
+\item 在 $\mathfrak{sl}_2$ 中取 $x=e$、$y=f$、$z=h$，验证
+      $[x,y]=z$、$[x,z]=-2x$、$[y,z]=2y$，说明为什么引理 \ref{lem:two-step}
+      的假设 $[x,z]=[y,z]=0$ 对 Heisenberg 块成立、对 $\mathfrak{sl}_2$ 不成立。
+\item 证明推论 \ref{cor:same-color-chain}。
+\item （论证型）证明：若 $V$ 是可积最高权模，则 $F(V)=\Dre$。
+\item （论证型）在 Verma 模中证明正根向量局部幂零、负根向量单射。
+\item 举例说明颜色律不能加强为“$I+I\subseteq I$”：找出 $\alpha,\beta\in I$
+      但 $\alpha+\beta\in F$ 的情形（提示：考虑 Verma 模中两个负根之和仍为负根
+      的情形，或 $\mathfrak{sl}_2$ 的有限维模）。
+\end{enumerate}
+
+\section*{研究型讨论}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{颜色律的逆命题。} 若 $\alpha+\beta\in F$，能否推出
+      $\alpha\in F$ 或 $\beta\in F$？一般不能：在 Verma 模中取 $\alpha>0$
+      （$F$）、$\beta<0$（$I$），和可能是正根（$F$）。所以颜色律严格是
+      单向的。这种单向性在入口三分中造成了一个“信息缺口”，
+      第 \ref{ch:entry} 章的锥论证正是为了绕开它。
+\item \textbf{一致指数。} 引理 \ref{lem:adjoint-nilpotence} 给出 $\ad x_\gamma$
+      的一致三次零；作用在模上的 $x_\gamma$ 一般没有一致指数。能否对
+      某一类模（例如最高权模）给出统一指数？这对形式化与计算都有意义。
+\item \textbf{有限型类比。} 在有限维半单情形，颜色律对应“局部幂零根集合
+      是抛物子的根集”这一事实。仿射情形下，颜色集合不一定是抛物根集
+      （因为可能有无限多个单射根），但颜色律仍成立。这种“局部抛物、
+      整体非抛物”的现象值得进一步研究。
+\end{enumerate}

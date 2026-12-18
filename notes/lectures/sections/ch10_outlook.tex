@@ -1,0 +1,234 @@
+\chapter{研究型讨论}\label{ch:outlook}
+
+讲义写到这里，主定理的证明已经完整。本章不再引入新的技术，而是退后
+一步，讨论三类问题：这份证明的方法论特征、它没有解决的问题、以及它
+与更广的表示论纲领（尤其是 Bunke 的原始向量纲领与分类问题）的关系。
+
+\section{三种机制的对照}
+
+主定理的证明之所以可行，是因为它在三个互不重叠的区域用了三种完全
+不同的机制。把它们并排看，能看清每种机制的适用边界。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{0.16\textwidth}p{0.26\textwidth}p{0.26\textwidth}p{0.24\textwidth}@{}}
+\toprule
+区域 & 核心机制 & 为什么能用 & 失效点 \\
+\midrule
+全实根 & 仿射 Weyl 群 + 实根 $\mathfrak{sl}_2$-串 & 所有实根局部幂零，
+        $V$ 可积，Weyl 群作用在支撑上 & 需要 $I(V)=\varnothing$ \\
+非中性极 & 半群 conductor + 有限维幂零商 & $\ell(\delta)\ne0$，次数
+          方向可数 & 需要 $\cP\cap\delta^\perp=\{0\}$ \\
+中性极 & 对偶塔 + 洞传播 + 森林 & $\ell(\delta)=0$，但极锥整体中性，
+         塔提供单射方向 & 需要非稠密 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+三者的共同点是：最终都归结为“存在原始向量”，然后由第 \ref{ch:pbw}
+章的 PBW 出口一视同仁地转成半空间。换句话说，\textbf{主定理的证明
+被设计成“三条互不干扰的分支 + 一个统一的出口”}。这种结构的好处是
+每条分支可以独立改进：改进零 level 常数、改进 conductor 常数、改进
+森林步数，都不会影响另外两条。
+
+\section{尚未解决的问题}
+
+下面按“从近到远”排列。前几个是技术性的、可能有确定答案的问题；
+后几个更接近纲领性的。
+
+\subsection{秩一情形 \texorpdfstring{$A_1^{(1)}$}{A1(1)}}
+
+主定理要求 $n\ge2$。第三顶点引理（引理 \ref{lem:third-vertex}）在
+$N=2$ 时失效，因为只有两个指标，无法把 $\eps_1-\eps_2$ 拆成两段。
+问题：
+
+\begin{problem}\label{prob:rank1}
+  对 $A_1^{(1)}$ 上的单权模，支撑是否仍满足“满陪集或锚定半空间”的
+  二分？
+\end{problem}
+
+可能路线：直接用 $\mathfrak{sl}_2$-链的组合代替第三顶点；或者把
+$A_1^{(1)}$ 嵌入 $A_2^{(1)}$，用 $A_2$ 的结论限制回来（但限制可能
+破坏单性）。目前没有已知的反例。
+
+\subsection{有理法向}
+
+主定理的半空间法向 $f$ 可以是任意实泛函。对分类而言，有理法向
+（$f(Q)\subseteq\Z$）会方便很多。
+
+\begin{problem}\label{prob:rational}
+  能否把主定理中的 $f$ 取成有理系数？
+\end{problem}
+
+第 \ref{ch:allreal} 章的 $f$ 由 level 或有限投影构造，通常有理；
+第 \ref{ch:forest} 章的 $f_{S\mid T}$ 由整数块大小定义，也有理；
+第 \ref{ch:nonneutral} 章的 $\ell$ 取自极锥，可能不是有理的。一个
+自然的想法是用有理极锥逼近，但“逼近”不保持 $\n_\ell w=0$。
+
+\subsection{步数与常数的优化}
+
+第 \ref{ch:forest} 章给出满块商至多 $|B_b|-2$ 步；第
+\ref{ch:allreal} 章的内切球常数是 $(N!-1)\sqrt{N-1}$，可以改进到
+$N-1$。
+
+\begin{problem}\label{prob:sharp}
+  \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item $|B_b|-2$ 是否最优？能否构造达到它的例子？
+  \item 内切球常数 $N-1$ 能否进一步改进？它与 $\mathfrak{sl}_N$ 的
+        有限 Weyl 群有关，可能已经最优。
+  \item conductor 的 $\kappa_\Gamma$ 能否显式估计？
+  \end{enumerate}
+\end{problem}
+
+\subsection{从原始向量到分类}
+
+Bunke 的纲领不只是“存在原始向量”，而是“非稠密模都由抛物诱导得到”。
+主定理给出了几何前提，但离分类还有距离。
+
+\begin{problem}\label{prob:classification}
+  能否用支撑二分与原始向量，把非稠密单模分类为“抛物诱导 + 单商”？
+\end{problem}
+
+已知的障碍：
+\begin{itemize}[leftmargin=1.8em]
+\item 原始向量只给出一个抛物子代数，不保证模是\emph{诱导}模；
+\item 诱导模可能不单，需要描述其单商；
+\item 稠密模（cuspidal 型）本身也需要分类。
+\end{itemize}
+
+Bunke 在 $A_1^{(1)},\dots,A_4^{(1)}$ 上已经走了很远；本文的贡献是把
+几何前提推广到所有 $n\ge2$。
+
+\subsection{有限重数情形}
+
+Dimitrov--Grantcharov 分类了权空间有限维的仿射单权模。本文不假设
+有限重数，因此覆盖更广，但也失去了有限维带来的工具（例如有限维
+$\mathfrak{sl}_2$-模的完全可约性只对循环模成立，不对整个模成立）。
+
+\begin{problem}\label{prob:finite-mult}
+  在有限重数情形，支撑二分能否加强为更精确的结构定理？例如，能否
+  从支撑直接读出模的“抛物类型”？
+\end{problem}
+
+\subsection{扭型与超代数}
+
+证明中的第三顶点、颜色律、森林都依赖 $A_n^{(1)}$ 的具体根结构。
+扭型 $A_{2n}^{(2)}$、$D_n^{(1)}$、超仿射代数是否也有类似二分？
+
+\begin{problem}\label{prob:twisted}
+  对扭型仿射李代数，支撑二分是否成立？哪些步骤会失效？
+\end{problem}
+
+可能的失效点：根空间维数、虚根空间的交换性、仿射 Weyl 群的结构。
+第三顶点的类比可能需要更复杂的根链。
+
+\section{可形式化接口}
+
+如果把这份证明形式化（例如在 Lean 4 / mathlib 中），需要先形式化
+哪些基础设施？下面列出一个最小路线图。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\toprule
+优先级 & 内容 & 难点 \\
+\midrule
+1 & 仿射 $\mathfrak{sl}_N$ 的根空间、$Q$-分次、PBW 基 & 无限维李代数的
+    PBW；Hamel 基的处理 \\
+2 & 权模、支撑、单性、$V=U(\g)v$ & 权空间可无限维，需要“点态”表述 \\
+3 & 实根二分、颜色律 & 局部幂零轨迹是子模；$\ad^3=0$ 的坐标计算 \\
+4 & 第三顶点、锥分离、有限幺半群 & 有限维凸几何；Cramer 法则 \\
+5 & 仿射 Weyl 几何（正/负/零 level） & 离散格上的范数最小点、内切球 \\
+6 & conductor、截断、同步化 & 有限商、根齐次理想旗 \\
+7 & 森林控制器 & 出生序、稳定因子分解（组合复杂） \\
+8 & PBW 出口、主定理 & 主要是装配 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+已有的 Lean 工程（本仓库 \texttt{formal/}）覆盖了部分基础设施，
+但主定理的完整形式化仍有缺口。形式化的价值不只在“验证”，还在于
+它会强迫我们把“点态局部幂零”“适当选择的根向量”这类隐含约定写成
+显式假设。
+
+\section{与 Bunke 纲领的对照}
+
+Bunke 的原始向量纲领可以概括为三条：
+\begin{enumerate}[label=(\Roman*),leftmargin=2.4em]
+\item 每个非稠密单模含原始向量；
+\item 原始向量决定一个抛物子代数；
+\item 非稠密单模由抛物诱导得到。
+\end{enumerate}
+本文（在 $A_n^{(1)}$、$n\ge2$、任意重数下）证明了 (I) 的几何版本：
+非稠密模的支撑被锚定半空间挡住，从边界权得到原始向量。(II) 在
+本文中是显式的：原始向量对应 $\n_{f_{S\mid T}}$ 或 $\n_\ell$。(III)
+没有涉及。
+
+一个有趣的中间问题是：
+
+\begin{problem}\label{prob:intermediate}
+  能否证明：若 $V$ 非稠密，则存在一个抛物子代数 $\mathfrak p$ 与一个
+  单的 Levi 模 $S$，使 $V$ 是某个广义 Verma 模的单商？
+\end{problem}
+
+这比完整分类弱，但已经能连接本文的几何结论与诱导理论。
+
+\section{给读者的建议}
+
+如果要把这份讲义继续用作研究起点，建议按以下顺序深入：
+
+\begin{enumerate}[leftmargin=2em]
+\item 先吃透第 \ref{ch:shadow} 章的颜色律与第 \ref{ch:entry} 章的
+      第三顶点论证——它们是全文的“发动机”。
+\item 再选一条分支精读：全实根分支适合喜欢 Weyl 群与凸几何的读者；
+      非中性分支适合喜欢半群与 PBW 的读者；中性分支适合喜欢组合
+      （森林）的读者。
+\item 最后读第 \ref{ch:pbw} 章的 PBW 出口——它很短，但是把所有分支
+      统一起来的关键。
+\item 若要做研究，从第 \ref{ch:outlook} 章的问题列表里挑一个具体的、
+      有明确验收标准的问题（例如“把零 level 常数改进到 $N-1$”），
+      先用小例子验证，再尝试一般证明。
+\end{enumerate}
+
+\section*{结语}
+
+这份讲义试图做一件朴素的事：把一篇压缩得很紧的论文，还原成“一个人
+在黑板前会怎么讲”。论文的作者把很多“显然”留给了读者；讲义把这些
+“显然”一条条展开，并在展开的过程中显露出证明的设计逻辑——为什么
+要分三条分支、为什么每条分支都需要一个不同的“造原始向量”的机器、
+为什么最后可以用同一个 PBW 出口收尾。
+
+数学证明的细节是硬的，但细节之间的动机是软的。希望这份讲义能让
+读者既看到硬的细节，也看到软的动机。
+
+\section*{进一步的阅读}
+
+\begin{itemize}[leftmargin=1.8em]
+\item V.~G.~Kac, \emph{Infinite-Dimensional Lie Algebras}：仿射根数据、
+      可积模、Weyl 群的标准参考。
+\item O.~Mathieu, \emph{Classification of irreducible weight modules}：
+      有限维半单情形的支撑二分与 cuspidal 理论。
+\item S.~L.~Fernando, \emph{Lie algebra modules with finite dimensional
+      weight spaces}：有限重数框架下的抛物结构。
+\item I.~Dimitrov, O.~Mathieu, I.~Penkov, \emph{On the structure of
+      weight modules}：局部幂零轨迹与 torsion 论证。
+\item I.~Dimitrov, D.~Grantcharov, \emph{Classification of simple weight
+      modules over affine Lie algebras}：有限重数仿射分类。
+\item T.~Bunke, \emph{On the support of weight modules for affine
+      Kac--Moody algebras}：原始向量纲领与低秩定理。
+\end{itemize}
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{10.\arabic*}]
+\item 用第 \ref{ch:allreal} 章的内切球改进，重写零 level 的“放大”
+      论证，看看哪些不等式可以简化。
+\item 对 $N=3$ 的满块商分支，显式写出层块、$Q_L$、森林与步数，
+      验证 $|B_b|-2\le1$。
+\item 尝试构造一个 $A_1^{(1)}$ 的反例，说明第三顶点论证为什么不能
+      直接推广；若构造不出，说明障碍在哪里。
+\item 把第 \ref{ch:nonneutral} 章的 conductor 常数 $\kappa_\Gamma$
+      对 $N=2$ 的具体例子算出来。
+\item （开放）选一个第 \ref{ch:outlook} 章的问题，写出你认为可行的
+      第一步。
+\end{enumerate}

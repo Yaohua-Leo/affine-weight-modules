@@ -1,0 +1,225 @@
+\chapter{\texorpdfstring{\(\mathfrak{sl}_N\)}{slN} 与有限 Weyl 群}\label{ch:sln}
+
+本章把 \(\mathfrak{sl}_N\) 的根空间、Cartan 子代数、不变型与 Weyl
+群算清楚。这些计算是后面仿射化的“有限部分”：仿射根
+\(\eps_i-\eps_j+m\delta\) 的有限部分就是这里的 \(\eps_i-\eps_j\)。
+
+\section{矩阵单位与 Cartan}
+
+固定 \(N\ge2\)。令 \(E_{ij}\in M_N(\C)\) 为 \((i,j)\) 位置为 \(1\)、
+其余为 \(0\) 的矩阵。它们满足
+\begin{equation}\label{eq:matrix-unit-product}
+  E_{ij}E_{kl}=\delta_{jk}E_{il}.
+\end{equation}
+因此
+\begin{equation}\label{eq:matrix-unit-bracket}
+  [E_{ij},E_{kl}]
+  =\delta_{jk}E_{il}-\delta_{li}E_{kj}.
+\end{equation}
+
+\begin{definition}[对角 Cartan]\label{def:cartan-sln}
+  令
+  \[
+    \h_0=\Bigl\{\mathrm{diag}(h_1,\dots,h_N):\sum_i h_i=0\Bigr\}
+    \subseteq\sln.
+  \]
+  称 \(\h_0\) 为 \(\sln\) 的\emph{对角 Cartan 子代数}。
+\end{definition}
+
+\begin{proposition}\label{prop:sln-decomposition}
+  作为向量空间，
+  \[
+    \sln=\h_0\oplus\bigoplus_{i\ne j}\C E_{ij}.
+  \]
+\end{proposition}
+
+\begin{proof}
+  每个矩阵 \(A=(a_{ij})\) 可写成
+  \[
+    A=\mathrm{diag}(a_{11},\dots,a_{NN})
+      +\sum_{i\ne j}a_{ij}E_{ij},
+  \]
+  对角部分迹为零，故属于 \(\h_0\)；非对角部分按矩阵单位展开。直和性：
+  对角矩阵与非对角矩阵的交为零。
+\end{proof}
+
+\section{根}
+
+\begin{definition}[根与根空间]\label{def:roots-sln}
+  对 \(\alpha\in\h_0^{*}\)，令
+  \[
+    \g_\alpha=\{x\in\sln:[h,x]=\alpha(h)x\ \ \forall h\in\h_0\}.
+  \]
+  若 \(\g_\alpha\ne0\) 且 \(\alpha\ne0\)，称 \(\alpha\) 为\emph{根}，
+  \(\g_\alpha\) 为根空间。
+\end{definition}
+
+令 \(\eps_i\in\h_0^{*}\) 为第 \(i\) 个坐标函数：
+\(\eps_i(\mathrm{diag}(h_1,\dots,h_N))=h_i\)。注意在 \(\h_0\) 上
+\(\sum_i\eps_i=0\)。
+
+\begin{proposition}\label{prop:sln-roots}
+  根集合为
+  \[
+    \Delta_0=\{\eps_i-\eps_j:i\ne j\},
+  \]
+  且 \(\g_{\eps_i-\eps_j}=\C E_{ij}\)。特别地每个根空间一维。
+\end{proposition}
+
+\begin{proof}
+  对 \(h=\mathrm{diag}(h_1,\dots,h_N)\in\h_0\)，
+  \[
+    [h,E_{ij}]=(h_i-h_j)E_{ij}=(\eps_i-\eps_j)(h)E_{ij}.
+  \]
+  故 \(E_{ij}\) 是权为 \(\eps_i-\eps_j\) 的向量。由分解
+  \ref{prop:sln-decomposition}，非对角部分恰由这些一维空间张成，
+  对角部分是零权空间。
+\end{proof}
+
+\begin{definition}[正根、单根、高度]\label{def:positive-roots}
+  称 \(\eps_i-\eps_j\) 为\emph{正根}，若 \(i<j\)；全体正根记为
+  \(\Delta_0^+\)。称
+  \[
+    \alpha_i=\eps_i-\eps_{i+1}\qquad(1\le i\le N-1)
+  \]
+  为\emph{单根}。对 \(\alpha=\sum_i n_i\alpha_i\)（\(n_i\in\Z\)），
+  定义\emph{高度} \(\operatorname{ht}\alpha=\sum_i n_i\)。
+\end{definition}
+
+\begin{proposition}\label{prop:roots-positive}
+  每个根可唯一写成单根的整系数组合；正根恰是高度为正的根。
+\end{proposition}
+
+\begin{proof}
+  \(\eps_i-\eps_j=\sum_{k=i}^{j-1}\alpha_k\)（\(i<j\)）；
+  反之 \(\eps_j-\eps_i=-\sum_{k=i}^{j-1}\alpha_k\)。唯一性：把
+  \(\sum n_k\alpha_k=0\) 写成坐标形式，逐项比较可得所有 \(n_k=0\)。
+\end{proof}
+
+\section{不变型与余根}
+
+\begin{definition}[迹形式]\label{def:trace-form-sln}
+  在 \(\sln\) 上定义
+  \[
+    (x|y)=\tr(xy).
+  \]
+  这是对称、非退化、\(\sln\)-不变的双线性型：
+  \(([x,y]|z)+(y|[x,z])=0\)。
+\end{definition}
+
+\begin{proposition}\label{prop:trace-form-h0}
+  迹形式在 \(\h_0\) 上的限制非退化，故给出线性同构
+  \[
+    \h_0\longrightarrow\h_0^{*},\qquad h\longmapsto (h|\cdot).
+  \]
+\end{proposition}
+
+\begin{proof}
+  若 \(h\in\h_0\) 满足 \((h|h')=0\) 对一切 \(h'\in\h_0\)，取
+  \(h'=\mathrm{diag}(h_1,\dots,h_N)\) 的适当对角矩阵，得
+  \(\sum_i h_i h'_i=0\) 对一切零和 \(h'\)；这迫使所有 \(h_i\) 相等，
+  又 \(\sum h_i=0\)，故 \(h=0\)。有限维下单射即同构。
+\end{proof}
+
+\begin{definition}[余根]\label{def:coroot-sln}
+  对根 \(\alpha=\eps_i-\eps_j\)，定义
+  \[
+    \alpha^{\vee}\in\h_0
+  \]
+  为对应于 \(\alpha\) 的元素，即
+  \((\alpha^{\vee}|h)=\alpha(h)\) 对一切 \(h\in\h_0\)。
+  显式地 \(\alpha^{\vee}=E_{ii}-E_{jj}\)。
+\end{definition}
+
+\begin{proposition}\label{prop:coroot-pairing}
+  \((\alpha^{\vee}|\beta^{\vee})=2\) 若 \(\beta=\alpha\)；
+  并且 \(\alpha(\alpha^{\vee})=2\)。
+\end{proposition}
+
+\begin{proof}
+  以 \(\alpha=\eps_i-\eps_j\) 为例，\(\alpha^{\vee}=E_{ii}-E_{jj}\)。
+  \((\alpha^{\vee}|\alpha^{\vee})=\tr((E_{ii}-E_{jj})^2)=2\)。
+  一般地，\(\alpha(\alpha^{\vee})=\tr(\alpha^{\vee}\alpha^{\vee})=2\)。
+\end{proof}
+
+\section{有限 Weyl 群}
+
+\begin{definition}[Weyl 群]\label{def:weyl-sln}
+  对根 \(\alpha\)，定义反射
+  \[
+    s_\alpha\colon\h_0^{*}\longrightarrow\h_0^{*},\qquad
+    s_\alpha(\lambda)=\lambda-\lambda(\alpha^{\vee})\alpha.
+  \]
+  由全体 \(s_\alpha\) 生成的群称为 \(\sln\) 的\emph{Weyl 群}，
+  记 \(W_0\)。
+\end{definition}
+
+\begin{theorem}\label{thm:weyl-SN}
+  映射 \(S_N\to W_0\)，把置换 \(w\) 送到
+  \(\lambda\mapsto\lambda\circ w^{-1}\)（即 \(w(\eps_i)=\eps_{w(i)}\)），
+  是同构。特别地 \(W_0\cong S_N\)。
+\end{theorem}
+
+\begin{proof}
+  \(S_N\) 作用在 \(\h_0^{*}\) 上：\((w\lambda)(h)=\lambda(w^{-1}h)\)，
+  其中 \(w\) 置换对角坐标。这个作用保持根集合，且对换 \((ij)\)
+  对应的反射正是 \(s_{\eps_i-\eps_j}\)：
+  \[
+    s_{\eps_i-\eps_j}(\lambda)
+    =\lambda-\lambda(E_{ii}-E_{jj})(\eps_i-\eps_j),
+  \]
+  与交换 \(i,j\) 坐标一致。由于对换生成 \(S_N\)（命题
+  \ref{prop:SN-generated}），\(S_N\to W_0\) 满。核：若 \(w\) 作用平凡，
+  则它固定每个 \(\eps_i\)，故 \(w=\id\)。所以是同构。
+\end{proof}
+
+\begin{corollary}\label{cor:weyl-permutes}
+  \(W_0\) 置换 \(\{\eps_1,\dots,\eps_N\}\)，从而保持
+  \(\Delta_0\)、\(\Delta_0^+\) 与根格 \(Q_0\)。
+\end{corollary}
+
+\begin{proof}
+  由定理 \ref{thm:weyl-SN}，\(w(\eps_i)=\eps_{w(i)}\)；根是坐标差，
+  正根是 \(i<j\)，故保持。根格由根生成，故保持。
+\end{proof}
+
+\begin{definition}[根格]\label{def:root-lattice-sln}
+  令
+  \[
+    Q_0=\Bigl\{z=(z_1,\dots,z_N)\in\Z^N:\sum_i z_i=0\Bigr\}.
+  \]
+  它由 \(\Delta_0\) 生成，称为 \(\sln\) 的\emph{根格}。
+\end{definition}
+
+\begin{proposition}\label{prop:Q0-basis}
+  单根 \(\alpha_1,\dots,\alpha_{N-1}\) 构成 \(Q_0\) 的整基。
+\end{proposition}
+
+\begin{proof}
+  张成：\(\eps_i-\eps_j=\sum_{k=i}^{j-1}\alpha_k\)。无关：若
+  \(\sum n_k\alpha_k=0\)，读坐标得 \(n_1=0\)，\(n_2-n_1=0\)，…，
+  故所有 \(n_k=0\)。
+\end{proof}
+
+\section*{习题}
+
+\begin{exercise}\label{exe:sln-1}
+  用矩阵单位乘法规则证明 \eqref{eq:matrix-unit-bracket}。
+\end{exercise}
+
+\begin{exercise}\label{exe:sln-2}
+  证明 \(\sln\) 的中心为零（\(N\ge2\)）。
+\end{exercise}
+
+\begin{exercise}\label{exe:sln-3}
+  显式计算 \(\alpha_i^{\vee}\) 并验证
+  \(\alpha_j(\alpha_i^{\vee})=2\delta_{ij}-\delta_{|i-j|,1}\)。
+\end{exercise}
+
+\begin{exercise}\label{exe:sln-4}
+  证明 \(W_0\) 在 \(\h_0^{*}\) 上的作用保持迹形式。
+\end{exercise}
+
+\begin{exercise}\label{exe:sln-5}
+  写出 \(N=3\) 的全部正根与单根，并画出 \(A_2\) 的根图。
+\end{exercise}

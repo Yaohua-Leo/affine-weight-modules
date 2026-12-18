@@ -1,0 +1,143 @@
+\chapter{习题选解}\label{ch:solutions}
+
+本附录给出各章部分习题的解答或关键步骤。未列出的习题通常与正文中的
+某条证明平行，读者可参照对应段落完成。
+
+\section*{第 \ref{ch:sets} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{1.\arabic*}]
+\item 若 \(f\) 双射，\(f^{-1}\) 的定义是：对每个 \(y\) 取唯一的
+      \(x\) 使 \(f(x)=y\)。单射：若 \(f^{-1}(y)=f^{-1}(y')=x\)，则
+      \(y=f(x)=y'\)。满射：对每个 \(x\)，\(f^{-1}(f(x))=x\)。
+\item \(G/H\) 交换 \(\iff\) 对一切 \(g,g'\)，\(gg'H=g'gH\)
+      \(\iff\) \(g'^{-1}g^{-1}gg'\in H\) \(\iff\) 换位子属于 \(H\)。
+\item \(\C\) 中 \(n\cdot1\ne0\) 对一切 \(n>0\)；\(\F_p\) 中
+      \(p\cdot1=0\)，且没有更小的正整数。
+\item 交换环上自由模的基的基数由“向量空间维数”约化得到：取极大理想
+      \(\mathfrak m\)，\(M/\mathfrak mM\) 是 \(R/\mathfrak m\)-向量空间，
+      其维数等于基的基数。
+\item 商映射 \(T(V)\to\operatorname{Sym}(V)\) 与
+      \(T(V)\to\bigwedge(V)\) 是代数同态，因为它们由张量代数的
+      泛性质诱导，且在生成元上保持乘法。
+\end{enumerate}
+
+\section*{第 \ref{ch:linear} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{2.\arabic*}]
+\item 极小张成集 \(B\) 若线性相关，则某个 \(b\in B\) 是其余元素的
+      线性组合，删去 \(b\) 仍张成，矛盾。
+\item 取 \(\ker f\) 的基 \(u_1,\dots,u_r\)，扩充为 \(V\) 的基
+      \(u_1,\dots,u_r,v_1,\dots,v_s\)。像由 \(f(v_j)\) 张成；若
+      \(\sum a_jf(v_j)=0\)，则 \(\sum a_jv_j\in\ker f\)，写成 \(u_i\)
+      的组合，由基的无关性得所有 \(a_j=0\)。
+\item 若 \(A\in\sln\) 与 \(\sln\) 的迹形式配对为零，则 \(\tr(AB)=0\)
+      对一切 \(B\in\sln\)。取 \(B=E_{ij}\)（\(i\ne j\)）得
+      \(a_{ji}=0\)；取 \(B=E_{ii}-E_{jj}\) 得 \(a_{ii}=a_{jj}\)。
+      故 \(A\) 是标量；又 \(\tr A=0\)，故 \(A=0\)。
+\item 两个张量积 \(T,T'\) 互相映射：由泛性质得
+      \(\Phi\colon T\to T'\) 与 \(\Psi\colon T'\to T\)，在生成元上
+      互逆，故互逆。
+\item 对每个 \((i,j)\) 定义双线性型 \(\beta_{ij}(v_k,w_l)
+      =\delta_{ik}\delta_{jl}\)，泛性质给出线性泛函
+      \(\varphi_{ij}\)，作用在 \(\sum c_{kl}v_k\otimes w_l\) 上得
+      \(c_{ij}\)。
+\item 取 \(V=\R^2\)，\(T\) 为旋转 \(90^\circ\)，特征多项式
+      \(x^2+1\) 在 \(\R\) 上不分裂，故没有实特征值，更不能直和分解
+      为一维特征空间。
+\end{enumerate}
+
+\section*{第 \ref{ch:lie} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{3.\arabic*}]
+\item 对矩阵单位直接验证 Jacobi；或把 \(\gl_N\) 嵌入
+      \(\End(V)_{\mathrm{Lie}}\)，用结合代数的结合律。
+\item \(\ad[x,y]=\ad x\ad y-\ad y\ad x\) 由 Jacobi；核为
+      \(\{x:[x,\g]=0\}=Z(\g)\)。
+\item 泛性质：\(\varphi\) 延拓到 \(T(\g)\)，在关系
+      \(x\otimes y-y\otimes x-[x,y]\) 上为零，故下降到 \(U(\g)\)。
+      在 PBW 之前，\(\iota\) 可能是单射也可能不是；PBW 保证它是单射。
+\item 例如 \(\sln(2,\C)\)：PBW 基为 \(f^ah^be^c\)（\(a,b,c\ge0\)），
+      按 \(f<h<e\) 排序。
+\item 关系 \(x\otimes y-y\otimes x-[x,y]\) 的三项次数分别为
+      \(q+q'\)、\(q'+q\)、\(q+q'\)，故理想齐次。
+\item 用 PBW 基 \(x_{\lambda_1}\cdots x_{\lambda_n}\)（递增），
+      \(\ad x\) 把长度 \(n\) 的单项式送到长度不超过 \(n\) 的项；
+      对固定单项式，反复作用有限次后为零。
+\end{enumerate}
+
+\section*{第 \ref{ch:sln} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{4.\arabic*}]
+\item 用 \(E_{ij}E_{kl}=\delta_{jk}E_{il}\) 展开。
+\item 若 \(z=\sum a_{ij}E_{ij}\) 中心，则 \([z,E_{kl}]=0\) 对一切
+      \(k\ne l\)。取 \(k\ne l\) 比较系数得 \(a_{ik}=0\)（\(i\ne k\)）
+      与 \(a_{lj}=0\)（\(j\ne l\)），故只可能 \(z\) 为标量；又
+      \(\tr z=0\)，故 \(z=0\)。
+\item \(\alpha_i^{\vee}=E_{ii}-E_{i+1,i+1}\)；
+      \(\alpha_j(\alpha_i^{\vee})=2\delta_{ij}-\delta_{|i-j|,1}\)。
+\item \(W_0\) 由反射生成，反射保持迹形式，故作用保持。
+\item \(A_2\)：单根 \(\alpha_1=\eps_1-\eps_2\)、
+      \(\alpha_2=\eps_2-\eps_3\)；正根 \(\alpha_1,\alpha_2,
+      \alpha_1+\alpha_2\)。图是三点链。
+\end{enumerate}
+
+\section*{第 \ref{ch:affine} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{5.\arabic*}]
+\item 逐项展开 Jacobi，矩阵部分用 \(\sln\) 的 Jacobi，中心项由
+      \(\psi\) 的上闭链。
+\item 三项分别为 \(m\tr([A,B]C)\)、\(n\tr([B,C]A)\) 与
+      \(l\tr([C,A]B)\)。由迹的循环性，三者都等于
+      \(\tr(A[B,C])\)，故总和为 \((m+n+l)\tr(A[B,C])=0\)。
+\item 含 \(c\) 的项由 \(\psi\) 的上闭链；含 \(d\) 的项因为 \(d\)
+      是导子。
+\item 非退化：若 \((x|y)=0\) 对一切 \(y\)，取 \(y=At^m\) 得
+      \(\tr(x_{-m}A)=0\) 对一切 \(A\)，故 \(x_{-m}=0\)；再取
+      \(y=c,d\) 得 \(x\) 的 \(d,c\) 分量为零。
+\item \(\alpha^{\vee}=E_{ii}-E_{jj}\)，\(h_\gamma=\alpha^{\vee}+mc\)。
+\item \(\delta=\alpha_0+\alpha_1+\alpha_2\) 直接相加。
+\end{enumerate}
+
+\section*{第 \ref{ch:weight} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{6.\arabic*}]
+\item 对 \(h'\in\widehat{\h}\)，\(h'(hv)=h(h'v)=\mu(h')hv\)。
+\item \(c\) 与 \(\h\) 交换，故保持每个权空间；\(c-\lambda(c)\) 是
+      \(\g\)-模自同态，单性迫使它为零。
+\item 权为 \(\lambda_i+n\delta\)；支撑的有限投影是有限集
+      \(\{\lambda_i\}\)，故不是满陪集。
+\item 由 \(H^-_{\mu,f}=\mu+\{e:f(e)\le0\}\) 与 \(\mu+Q\) 取交。
+\item 取两个不同陪集的单模直和。
+\end{enumerate}
+
+\section*{第 \ref{ch:convex} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{7.\arabic*}]
+\item 凸包是凸集，且任何包含 \(S\) 的凸集包含所有有限凸组合，
+      故包含凸包。
+\item 取 \(S=\{(1,t):t>0\}\)，锥为 \(\{(x,y):x>0\}\cup\{0\}\)，
+      不闭。
+\item 见引理 \ref{lem:proper-closure} 的最近点不等式。
+\item 距离函数连续，闭凸集上强制：取一个紧球，球外距离大于球内
+      最小值，故最小值在球内取到。
+\item 分部求和：
+      \(\sum_i c_i(p_i-q_i)=\sum_{a=1}^{N-1}(c_a-c_{a+1})
+      \sum_{i=1}^a(p_i-q_i)\)。
+\item 若 \(x\notin P\)，取最近点 \(p\)，\(u=x-p\)，则
+      \(\langle u,x\rangle>h_P(u)\)，故 \(x\) 不在交中。
+\end{enumerate}
+
+\section*{第 \ref{ch:sl2} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{8.\arabic*}]
+\item 直接矩阵乘法。
+\item \(L(d)\) 的基 \(v_j=f^jv_0\)，\(hv_j=(d-2j)v_j\)，
+      \(fv_j=v_{j+1}\)，\(ev_j=j(d-j+1)v_{j-1}\)。
+\item 取最高权向量生成的 \(L(d)\)，其权空间在 \(V\) 中有
+      \(h\)-不变补空间；对补空间归纳。
+\item 对 \(N\) 归纳：\(\ad x(y^N)=Ny^{N-1}\ad x(y)=N\kappa z y^{N-1}\)，
+      再用 \(\ad x(z)=0\)。
+\item \(\C[t]\) 上的 \(\dd/\dd t\)：局部幂零但无一致指数。
+\item 展开 \(\exp(x)\exp(-x)\)，用
+      \(\sum_{a+b=n}(-1)^b/(a!b!)=0\)（\(n>0\)）。
+\end{enumerate}

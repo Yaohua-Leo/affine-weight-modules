@@ -1,0 +1,535 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=29mm,top=28mm,bottom=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,xcolor}
+\definecolor{deep}{HTML}{194E67}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Two sharp bounds in affine type A}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\lieL}{\mathfrak l}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\de}{\delta_*}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ovG}{\overline\Gamma}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\Di}{\mathcal D}
+\newcommand{\Ot}{\mathcal A}
+\newcommand{\ba}{\mathfrak a}
+\newcommand{\bz}{\mathfrak z}
+\newcommand{\wt}{\operatorname{wt}}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\numberwithin{equation}{section}
+\title[Two sharp bounds in affine type \(A\)]{Two sharp bounds in affine type \(A\)\\
+\large Injective-root monoids and the length of the forest construction}
+\date{Research supplement, 16 December 2026}
+\begin{document}
+\begin{abstract}
+In untwisted type \(A\) the nonneutral monoid of injective real roots is saturated
+or misses exactly the negative primitive imaginary root. In the neutral
+case the two-block construction always ends at the same cut for fixed
+initial data. We exhibit simple weight modules forcing every permitted
+update of the original procedure, even though the initial weight
+already supports a primitive vector. These results concern auxiliary
+constructions in the longer proof of the support dichotomy.
+\end{abstract}
+\maketitle
+
+Let \(V\) be a nonzero simple weight module over
+\(\g=\widehat{\slie}_N\) with its full Cartan subalgebra.
+The root lattice is \(Q=Q_0\oplus\Z\delta\), where
+\(Q_0=\{z\in\Z^N:\sum z_i=0\}\). Write \(I\) for the set of
+injective real roots. We use two elementary facts recalled in
+Section~2 of \cite{Short}. Every real root outside \(I\) acts
+locally nilpotently, since the locally nilpotent locus is a
+submodule. If both signs lie outside \(I\), the corresponding
+\(\slie_2\) is integrable, its coroot takes integral values
+throughout the support, and the reflection preserves \(I\).
+
+\section{The entire injective monoid}
+
+Assume \(N\ge2\), \(I\ne\varnothing\), and that a real form
+\(\ell\) satisfies \(\ell(I)\le0\) and \(\ell(\delta)\ne0\).
+Orient \(\de=\pm\delta\) so that \(\ell(\de)>0\), and rescale
+to \(\ell(\de)=1\). Set
+\[
+ \rho_{ij}(m)=\eps_i-\eps_j+m\de,\quad
+ \Gamma=\NN I,\quad C=\cone I,\quad \ovG=C\cap Q .
+\]
+Here \(\ovG\) denotes the lattice points of the cone, without
+taking a topological closure.
+
+\begin{lem}\label{l:levels}
+There are integers \(m_{ij}\) such that
+\[
+ \rho_{ij}(m)\in I\quad\Longleftrightarrow\quad m\le m_{ij},
+ \qquad -2\le m_{ij}+m_{ji}\le0.
+\]
+If every pair sum equals \(-2\), then
+\(m_{ij}=h_i-h_j-1\) for integers \(h_1,\ldots,h_N\).
+\end{lem}
+\begin{proof}
+The finite gradients in \(I\) span the finite root space. Their
+span is invariant under every finite reflection. For a root in
+the span this is automatic, and for one outside it both signs at
+mode zero are locally nilpotent. Use irreducibility.
+
+In a fixed gradient at most one mode is an integrable pair.
+Otherwise the two reflections generate a nontrivial translation
+of the modes of some member of \(I\) with nonorthogonal gradient,
+contradicting the bound by \(\ell\). All sufficiently positive
+modes have positive value, so by taking opposites all sufficiently
+negative modes are injective. Let \(m=m_{ij}\) be the largest
+injective mode. If \(a<m\) were missing, then
+\(\beta=\rho_{ij}(a)\) would be integrable because its opposite
+has positive value. For \(\gamma=\rho_{ij}(m)\),
+\[
+  \ell(s_\beta\gamma)=\ell(\gamma)-2\ell(\beta)
+   =-\ell(\gamma)+2(m-a)>0,
+\]
+contradicting \(s_\beta\gamma\in I\).
+
+The upper bound on the pair sum follows from \(\ell\). If
+\(m_{ji}\le-m-3\), the root \(\rho_{ij}(m+1)\) is integrable.
+Its reflection sends \(\rho_{ij}(m)\) to
+\(\rho_{ji}(-m-2)\), above the opposite top. This proves the
+lower bound.
+
+If all pair sums are \(-2\), set \(b_{ij}=m_{ij}+1=-b_{ji}\).
+The root \(\rho_{ij}(b_{ij})\) is integrable. For distinct \(i,j,k\)
+its reflection sends \(\rho_{jk}(t)\) to
+\(\rho_{ik}(t+b_{ij})\). Comparing tops yields
+\(b_{ik}=b_{ij}+b_{jk}\). Fixing a reference index gives
+\(b_{ij}=h_i-h_j\), also immediate for \(N=2\).
+\end{proof}
+
+\begin{thm}\label{t:saturation}
+Take the finite set of two consecutive modes per gradient
+\[
+    B=\{\rho_{ij}(m_{ij}),\rho_{ij}(m_{ij}-1):i\ne j\}.
+\]
+Then \(\cone B=C,\ \Z B=Q\), and
+\[
+ \NN B=\Gamma=
+ \begin{cases}
+   \ovG\setminus\{-\de\},&
+      m_{ij}+m_{ji}=-2\text{ for all }i\ne j,\\
+   \ovG,&\text{otherwise}.
+ \end{cases}
+\]
+In particular the smallest \(a\in\NN\) with
+\(-a\de\in\Gamma\) and \(-a\de+\ovG\subseteq\Gamma\) is \(2\)
+in the first case and \(0\) otherwise.
+\end{thm}
+\begin{proof}
+The differences of consecutive modes give \(\de\) in the group,
+then the tops give \(Q_0\). If a pair sum is \(-1\), its tops add
+to \(-\de\). If it is zero, use one top and one mode below the
+opposite top. In the remaining case the sums give \(-2\de\)
+and \(-3\de\), hence \(-a\de\) for all \(a\ge2\). Thus
+\(-\de\in\cone B\), and every lower mode lies in that cone.
+In the exceptional case, a sum of \(s\) injective roots of total
+finite degree zero has mode at most \(-s\) by the telescoping
+potential in Lemma~\ref{l:levels}. A nonempty such sum requires
+at least two edges, so \(-\de\notin\Gamma\).
+
+Let \(p+d\de\in C\cap Q\). Using the tops and the downward ray,
+choose nonnegative real edge values \(x_{ij}\) satisfying
+\[
+  \sum_{j\ne i}(x_{ij}-x_{ji})=p_i,\qquad
+                  \sum_{i\ne j}m_{ij}x_{ij}\ge d.
+\]
+They may be made integral without decreasing the second sum.
+In the undirected multigraph of fractional edges, keeping opposite
+arrows as parallel edges, no vertex has valence one since the
+divergences are integral. A nonempty graph therefore contains a
+cycle. Its signed circulation preserves divergence. Choose the
+sign that does not decrease the second sum and move until a first
+edge meets its floor or ceiling. Nonnegativity is preserved and
+the number of fractional edges decreases. Repetition terminates.
+
+Use the resulting integral multiplicities of the tops. If the
+degree excess is at least two, or if \(-\de\) is available, use the
+pure downward sums. An excess of one on a nonempty flow is removed
+by replacing a single top by the next lower mode. With zero flow
+the only possible exception is \(-\de\), already settled.
+The conductor assertion now follows, since \(\ell(-2\de+x)\le-2\)
+for \(x\in\ovG\).
+\end{proof}
+
+\begin{cor}\label{c:actual}
+Even in the exceptional case, \(S=\Supp V\) satisfies
+\(S+\ovG=S\).
+\end{cor}
+\begin{proof}
+Injectivity gives \(S+\Gamma=S\). In the exceptional case fix
+\(\beta=\rho_{ij}(h_i-h_j)\). Both \(\beta-\de\) and
+\(-\beta-\de\) belong to \(I\). Suppose \(\mu\in S\) and
+\(\mu-\de\notin S\). A nonzero \(v\in V_\mu\) is killed by the
+imaginary space at \(-\de\), and by \(x_\beta\) since the operator
+at \(-\beta-\de\) is injective. But for a suitable diagonal
+\(H\), the commutator of \(H\) in degree \(-\de\) and \(x_\beta\)
+is a nonzero vector at \(\beta-\de\). It cannot kill \(v\).
+\end{proof}
+
+\begin{ex}\label{x:sharp}
+Take a simple standard highest weight module whose highest weight
+is zero on the finite coroots and irrational on \(c\).
+The horizontal simple lowering operators kill the highest vector
+because their images in the Verma module are singular.
+All horizontal real roots therefore act locally nilpotently,
+as do the positive modes. If a negative-mode real root were
+locally nilpotent, its opposite pair would imply an integral
+coroot value on the highest vector, impossible at this level.
+Thus all \(m_{ij}=-1\), so \(-\de\) is missing from the monoid.
+Corollary~\ref{c:actual} shows that the corresponding support step
+is always available.
+\end{ex}
+
+\subsection*{Arbitrary finite choices of generators}
+Section~6 of \cite{Long} permits thinning the set of injective roots.
+The sharp pure bound above concerns the full monoid and the
+specified witness \(B\). There is no bound in the rank alone for
+an arbitrary witness. In Example~\ref{x:sharp}, take just the modes
+\(-M,-M-1\) in all gradients, \(M\ge1\). The group is still \(Q\).
+The downward ray is interior to their cone, since the tops sum to
+a negative multiple of \(\de\) and span the space. Yet \(-\de\)
+is missing and any nonzero pure downward sum costs at least \(2M\).
+
+\begin{prop}\label{p:generalbound}
+Let \(a_1,\ldots,a_s\in\Z^d\) generate \(\Z^d\) as a group,
+and write \(\Gamma_0=\sum_i\NN a_i\). Choose a nonsingular
+\(d\)-column submatrix \(B_0=(b_1,\ldots,b_d)\). Put
+\(D=|\det B_0|\) and \(u_0=\min\{d,s-d\}\). Set
+\[
+ A=\left\lceil(u_0+D-1)\max_i\|B_0^{-1}a_i\|_\infty\right\rceil,
+ \qquad \kappa=A\sum_{j=1}^d b_j .
+\]
+Then \(\kappa+(\cone\Gamma_0\cap\Z^d)\subseteq\Gamma_0\).
+\end{prop}
+\begin{proof}
+Take a nonnegative expression for the target with minimal support.
+Its columns are independent, since otherwise a dependence would
+allow elimination of a positive coefficient. Subtract integral parts.
+The remainder \(u=\sum_i\theta_i a_i\) is integral with
+\(0\le\theta_i<1\). In \(\Z^d/B_0\Z^d\) the generators generate as
+a monoid since the group is finite. A shortest word for the residue
+of \(u\) has at most \(D-1\) terms, since repeated intermediate
+residues could be deleted. Let \(z\) be its lift as a nonnegative
+sum. Then \(v=B_0^{-1}(u-z)\) is integral. In \(B_0^{-1}u\) the
+selected basis columns contribute nonnegatively, so only the at
+most \(u_0\) other columns occurring in \(u\) can lower a coordinate.
+Together with the \(D-1\) term bound for \(z\) this gives
+\(v_j\ge-A\) for all \(j\). Hence
+\(u+\kappa=z+\sum_j(v_j+A)b_j\in\Gamma_0\).
+Restore the subtracted integral parts.
+\end{proof}
+
+\section{The terminal cut is determined at the initial weight}
+
+Return to the original mode notation \(x_{ij}(m)=E_{ij}\otimes t^m\).
+Suppose \([N]=A\sqcup K\sqcup D\) with \(A,D\) nonempty, and
+\(\nu\in\Supp V\) satisfies
+\begin{equation}\label{e:rectangle}
+ V_{\nu+\eps_a-\eps_d+m\delta}=0
+ \qquad(a\in A,\ d\in D,\ m\in\Z).
+\end{equation}
+Start with \(B=A\) and a nonzero vector \(u\in V_\nu\).
+Whenever possible choose \(p\in B,\ r\in K\setminus B\) and \(m\)
+such that \(x_{pr}(m)u\ne0\). Replace \(u\) by that vector and
+adjoin \(r\) to \(B\). This is the forest rule of \cite[Appendix B]{Long}.
+At the \emph{initial} weight form the directed graph
+\[
+ i\longrightarrow j
+ \quad\Longleftrightarrow\quad
+ i\ne j\ \text{ and }\
+ V_{\nu+\eps_i-\eps_j+m\delta}\ne0\text{ for some }m .
+\]
+Let \(R_\nu(A)\) be the set reachable from \(A\), including \(A\).
+
+\begin{thm}\label{t:graph}
+Every run ends at \(B=R_\nu(A)\), disjoint from \(D\), after
+exactly \(\lvert R_\nu(A)\setminus A\rvert\) updates.
+For this cut the whole original weight space \(V_\nu\) is killed
+by all \(x_{ij}(m)\) with \(i\in B,\ j\notin B\).
+\end{thm}
+\begin{proof}
+Each new vertex has a unique earlier parent. For a current vertex
+\(i\) take its unique path from \(a\in A\), allowing an empty path.
+In the current product move the path factors to the right, keeping
+their order. A needed swap is between a later path edge and an
+earlier off-path edge. The off-path child is outside the path,
+and its parent cannot be the later child. Thus both Kronecker
+symbols in the matrix-unit bracket vanish. The operator \(x_{id}(n)\)
+commutes with every off-path factor, since none has child \(i\)
+or parent \(d\). Applied after the path factors to the original
+vector, it lands in the missing space \eqref{e:rectangle} by
+telescoping. Hence the current vector is killed towards \(D\).
+
+Termination takes at most \(|K|\) steps. At termination the same
+annihilation holds towards the unused vertices by the stopping
+rule. Thus the terminal vector is primitive for the cut \(B\).
+For \(f_B(\nu+\sum z_i\eps_i+m\delta)=\sum_{i\in B}z_i\), PBW and
+simplicity make the terminal weight a maximizer of \(f_B\).
+Every update had both endpoints in this final \(B\). Therefore
+the original weight \(\nu\) has the same value and is also a
+maximizer. This proves the claimed annihilation and shows that
+\(B\) is closed under outgoing edges. Thus \(R_\nu(A)\subseteq B\).
+
+Conversely \(R=R_\nu(A)\) is closed under outgoing edges.
+It is proper by the inclusion just proved. Every vector of \(V_\nu\)
+is primitive for the cut \(R\), so PBW bounds the support by
+\(f_R(\nu)\). A first update exiting \(R\) would strictly increase
+this value, after moves internal to \(R\), which is impossible.
+This proves the reverse inclusion and the count.
+\end{proof}
+
+\begin{cor}\label{c:direct}
+The graph is transitive on distinct endpoints. In particular
+\[
+ R_\nu(A)=A\cup\{j:\text{some }a\in A\text{ has an edge to }j\}.
+\]
+The normal cone of the projected support at \(\pi\nu\) consists
+of the forms \(\sum a_i z_i\) with \(a_i\le a_j\) on every arrow.
+It is generated by cuts with no outgoing edge.
+\end{cor}
+\begin{proof}
+For a missing arrow \(i\to j\) apply Theorem~\ref{t:graph} with
+\(A=\{i\},D=\{j\}\). This precludes any path from \(i\) to \(j\).
+Alternatively, the projected row of \cite[Theorem~5.1]{Short}
+gives a proof without the forest. In type \(A\) every simple-root
+coordinate is a prefix sum of the coordinates in some order.
+Its Weyl translates are subset sums. A missing neighbour violates
+one integral subset-sum inequality. Adding \(\eps_i-\eps_j\)
+changes that sum by at most one, so the inequality was tight at
+\(\pi\nu\) and separates \(i\) from \(j\). It gives a closed cut
+directly.
+
+A supporting form must be nonpositive on arrows. Conversely this
+sign condition means that every strictly positive direction is
+absent at the original weight in every mode. Apply PBW again.
+Sorting the distinct \(a_i\) writes the form, up to an irrelevant
+constant on all coordinates, as a nonnegative combination of the
+indicators of its upper level sets. Those sets have no outgoing
+edge.
+\end{proof}
+
+\section{Sharpness for genuine simple modules}\label{sec:example}
+
+The size of \(K\) alone is not a lower bound for the number of
+updates. We construct modules forcing every vertex of \(K\) to
+be used, with the full block quotient required in the longer paper.
+We give the simplicity check since a reducible module with the
+same support would be insufficient.
+
+\subsection*{A simple module for the natural Levi}
+Let \(s=N-1\ge2\), \(S_0=\{1,\ldots,s\}\), and take the Levi
+\(\lieL\) of the cut \(S_0\mid\{N\}\). It contains the affine
+\(\slie_s\) and the currents of
+\(H=\diag(1,\ldots,1,-s)\), with common \(c,d\).
+Write \(x(n)=x\otimes t^n\).
+
+Choose a simple highest weight \(\lieL\)-module \(W\) of level one
+with highest vector \(w_0\), with degree-zero space \(\C w_0\),
+trivial horizontal \(\slie_s\) on that line, and integrable
+\(\slie_s\) real roots. Such a module is obtained by taking the
+\(\lieL\)-cyclic submodule of the highest line in the level-one
+basic \(\widehat{\slie}_N\)-module and its simple highest weight
+quotient. The spanning properties follow from PBW. Integrability
+passes to a subquotient, and the highest line survives since a
+proper submodule cannot meet it. The action of \(H(0)\), central in
+the Levi, can be shifted by any scalar. We use the standard existence
+of the basic representation \cite[Chapters~10, 12]{Kac}.
+
+The finite projection of \(W\) in the \(\slie_s\) direction contains
+the full finite root lattice \(Q_{S_0}\). Indeed the affine Weyl
+translations at level one shift the finite part of \(w_0\) by
+every element of \(Q_{S_0}\), and integrability preserves support.
+The degrees of \(W\) are nonpositive integers, so all sufficiently
+large modes kill any fixed finite collection of vectors.
+
+Take a simple highest weight module \(M\) for finite \(\slie_s\)
+with highest vector \(m_0\) and highest weight \(\lambda\) nonintegral
+on every coroot, for instance \(\lambda(h_i)=\sqrt2\) on each simple
+coroot. No finite dimension is asserted for \(M\). Put
+\[
+                   T=W\otimes M\otimes\C[z,z^{-1}].
+\]
+For \(x\in\slie_s\) use the diagonal current action
+\begin{align*}
+ x(n)(w\otimes u\otimes z^b)
+    &=x(n)w\otimes u\otimes z^b+w\otimes xu\otimes z^{b+n},\\
+ d(w\otimes u\otimes z^b)
+    &=(dw+bw)\otimes u\otimes z^b .
+\end{align*}
+The \(H(n)\) and \(c\) act only on \(W\). The level-zero evaluation
+action in the second term commutes with the first factor, so the
+current and degree brackets hold. The support is exactly
+\begin{equation}\label{e:levicoset}
+           \nu+Q_{S_0}+\Z\delta,\qquad
+           \nu=\wt(w_0\otimes m_0\otimes1),
+\end{equation}
+by the translation property of \(W\) and the independent powers of \(z\).
+
+\begin{lem}\label{l:simple}
+The \(\lieL\)-module \(T\) is simple.
+\end{lem}
+\begin{proof}
+Let \(U\ne0\) be a submodule and choose a nonzero homogeneous
+weight vector in it of total degree \(t\). Write it as a finite
+sum \(\sum_i w_i\otimes u_i\otimes z^{t-d_i}\) with linearly
+independent Cartan weight vectors \(w_i\in W\) of degrees \(d_i\)
+and nonzero weight vectors \(u_i\). Choose one \(M\)-weight
+\(\lambda-\beta\) of maximal depth, the sum of the simple
+coefficients of \(\beta\). Simplicity and PBW give a word of
+positive finite roots of total weight \(\beta\) sending some
+chosen \(u_i\) there to a nonzero multiple of \(m_0\).
+Indeed in an expression reaching the highest line, no negative
+factor can occur after the positive factors. This word kills all
+shallower terms and all different weights of the same depth.
+
+Realize that word by modes each large enough to kill every \(w_i\).
+Their sum can be any sufficiently large \(K\). If the depth was
+zero, use a single Cartan mode \(h_i(K)\) with
+\(\lambda(h_i)\ne0\). Thus \(U\) contains a nonzero family
+\[
+           \sum_i c_i w_i\otimes m_0\otimes z^{t-d_i+K}
+                       \qquad(K\gg0)
+\]
+with fixed coefficients. Independence prevents cancellation.
+
+On any such tail \(v_K\) we can apply \(x(n)\) to \(W\) alone.
+Subtract the diagonal action \(x(L)v_{K+n-L}\) from \(x(n)v_K\),
+where \(L\) is fixed sufficiently large to kill the \(W\)-terms.
+For large \(K\) both inputs are available and the evaluation terms
+cancel. The \(H\)-currents already act on \(W\) alone.
+After collecting equal degrees, choose the smallest occupied
+\(W\)-degree \(d_0\). A homogeneous enveloping-algebra element on
+\(W\) of degree \(-d_0\) takes its nonzero coefficient to \(w_0\)
+by simplicity. Commute \(d\) to the right via \([d,x(n)]=nx(n)\)
+and evaluate it as \(d_0\) on this coefficient, with \(c=1\).
+This leaves a polynomial in currents of the same degree.
+It kills the higher degrees automatically.
+The subtraction argument works on each word, since only finitely
+many thresholds arise. We have obtained
+\[
+             w_0\otimes m_0\otimes z^b\in U\qquad(b\gg0).
+\]
+
+Fix any desired exponent \(a\in\Z\). Let \(e,h,f\) be a horizontal
+simple triple and \(Y=f(-1)|_W\). The real root
+\(\alpha+\delta\) has coroot value one on \(w_0\) and its raising
+operator kills \(w_0\), so \(Y^2 w_0=0\).
+For one sufficiently large integer \(b\ge2\), take
+\[
+ w_0\otimes m_0\otimes z^{a+b},\qquad
+ w_0\otimes fm_0\otimes z^{a+b-1}.
+\]
+Both are in \(U\), the second by \(f(1)\) on the top at exponent
+\(a+b-2\). Apply diagonal \(f(-1)^b\) to the first and
+\(f(-1)^{b-1}\) to the second. The outputs are \(A+bB\) and
+\(A+(b-1)B\), where
+\[
+ A=w_0\otimes f^bm_0\otimes z^a,\qquad
+ B=Yw_0\otimes f^{b-1}m_0\otimes z^{a+1}.
+\]
+Thus \(A\in U\). The operator \(e(0)^b\) sends it to
+\(w_0\otimes m_0\otimes z^a\) times the nonzero scalar
+\(b!\prod_{j=0}^{b-1}(\lambda(h)-j)\).
+All exponents are now available. Positive modes on the first
+factor's highest line realize arbitrary words on \(M\), choosing
+the initial exponent as needed. Subtracting the evaluation part
+then generates \(W\) separately, again evaluating \(d\) on the
+initial homogeneous vector, so \(U=T\).
+\end{proof}
+
+\begin{thm}\label{t:sharp}
+For each \(N\ge3\) and \(2\le b\le N-1\), there are a simple
+weight \(\widehat{\slie}_N\)-module and a valid full block-quotient
+witness with chosen block of size \(b\) for which every run uses
+\(b-2\) steps. In particular the bound \(N-3\) is attained.
+With singleton initial sides the abstract \(N-2\) bound is
+attained on the same module.
+\end{thm}
+\begin{proof}
+Choose the \(H(0)\)-scalar so all finite coroot values of \(\nu\)
+are nonintegral. Those internal to \(S_0\) already are, and
+the remaining finitely many conditions exclude only countably
+many scalars. Extend \(T\) by zero on \(x_{iN}(m)\),
+\(i\in S_0\), and let \(V\) be the unique simple quotient of the
+induced module \cite[Proposition~1.9]{DFG}. PBW embeds \(T\)
+in the induced module. It survives in the quotient because it
+is simple and generates the module. We have
+\[
+       \nu+Q_{S_0}+\Z\delta\ \subseteq\ \Supp V\
+       \subseteq\{\nu+q+m\delta:q\in Q_0,\ q_N\ge0,\ m\in\Z\}.
+\]
+For every \(i<j\), \(x_{ij}(m)\) acts locally nilpotently.
+For \(j=N\) it kills the top, and for internal pairs it acts there
+as the sum of two commuting locally nilpotent operators. The
+nonzero locally nilpotent locus extends to \(V\) by simplicity.
+Every opposite is injective, for otherwise the integrable pair
+would force an integer value at \(\nu\), impossible even after
+adding the integral level-one mode contribution. Thus there are
+no integrable pairs, and the polar consists of the neutral forms
+whose coordinates are weakly decreasing. In fact the right-hand
+inclusion above is equality by the negative cross shifts.
+
+Take the invariant polar with values one on
+\(B_1=\{1,\ldots,N-b\}\) and zero on
+\(B_2=\{N-b+1,\ldots,N\}\). Put \(i=N-b+1\).
+The quotient by the block-internal lattice and \(\Z\delta\)
+has rank one and is full on the support, since
+\(\nu+\Z(\eps_1-\eps_i)\) is already supported. In the second
+block take \(N\) as representative. The single step
+\(\eps_i-\eps_N\) from \(\nu\) has absent
+target at every mode. This is a valid first absence, with
+\[
+        A=B_1\cup\{i\},\qquad D=\{N\},\qquad K=B_2\setminus\{i,N\}.
+\]
+At the initial weight all arrows within \(S_0\) are present and
+none from \(S_0\) to \(N\) is present. Hence \(R_\nu(A)=S_0\),
+so Theorem~\ref{t:graph} gives exactly \(b-2\) births. Taking
+\(A=\{1\}\), \(D=\{N\}\) instead gives exactly \(N-2\) births.
+\end{proof}
+
+The sharpness here concerns a prescribed rule and witness.
+Theorem~\ref{t:graph} proves at the same time that the original
+weight is already on the terminal supporting hyperplane. Determining
+the cut from the support requires no updates to the vector.
+
+\begin{thebibliography}{Short}
+\raggedright
+\bibitem[DFG]{DFG}
+I. Dimitrov, V. Futorny and D. Grantcharov, \emph{Parabolic sets of
+roots}, Contemp. Math. \textbf{499} (2009), 61--73.
+\href{https://arxiv.org/abs/0904.0041v2}{arXiv:0904.0041v2}.
+\bibitem[Kac]{Kac}
+V. G. Kac, \emph{Infinite-Dimensional Lie Algebras}, 3rd ed.,
+Cambridge University Press, 1990.
+\bibitem[Long]{Long}
+\emph{A dense-support versus half-space dichotomy for simple weight
+modules over \(A_n^{(1)}\)}, revised working draft, 16 December 2026.
+\bibitem[Short]{Short}
+\emph{Support and parabolic reduction for simple affine weight modules},
+companion research draft, 16 December 2026.
+\end{thebibliography}
+\end{document}

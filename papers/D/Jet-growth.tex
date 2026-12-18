@@ -1,0 +1,921 @@
+% !TeX program = xelatex
+% Independent source. Compile twice with XeLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Sharp growth bounds for simple modules over truncated current algebras},
+  pdfsubject={Coadjoint orbits, primitive quotients and weight modules}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\kfr}{\mathfrak k}
+\newcommand{\pfr}{\mathfrak p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\DeclareMathOperator{\GK}{GKdim}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\rank}{rank}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Growth over truncated current algebras]{Sharp growth bounds for simple modules\\
+over truncated current algebras}
+\date{18 December 2026}
+\subjclass[2020]{17B10, 17B35, 16P90, 16S32}
+\keywords{Truncated current algebra, Takiff algebra, primitive ideal,
+Gelfand--Kirillov dimension, weight module}
+\begin{document}
+\begin{abstract}
+Let \(\s\) be a complex simple Lie algebra of dual Coxeter number
+\(h^\vee\). A simple module over \(\s[t]/t^m\s[t]\) on which the
+last layer acts nontrivially has Gelfand--Kirillov dimension at
+least \(m(h^\vee-1)\) for \(m\ge2\). More precisely, each
+coadjoint orbit of dimension \(D\) in the zero set of the
+annihilator on the last layer gives the bounds \(mD/2\) for the
+module and \(mD\) for its primitive quotient. These estimates
+add over distinct factors. For the closure of every nonzero
+orbit both bounds are attained on every root-lattice coset by
+simple weight modules of infinite weight multiplicities. For odd
+lengths the same construction retains an arbitrary simple module
+over a Weyl algebra. At one degree of growth above the orbit
+bound this gives an isomorphism problem of the Borel complexity
+of eventual equality on binary sequences whenever \(D\ge4\).
+\end{abstract}
+\maketitle
+
+\section{Bounds and realizations}
+All Lie algebras and modules are over \(\C\). Modules are algebraic
+and unital. For a finite-dimensional simple Lie algebra \(\s\) put
+\[
+ \s[m]=\s\otimes\C[t]/(t^m),\qquad x_j=x\otimes t^j,\qquad
+ d(\s)=h^\vee(\s)-1 .
+\]
+The length is \(m\), so the last nonzero index is \(m-1\).
+Write \(G\) for the connected adjoint group. Fix a Cartan
+subalgebra \(\h\subset\s\) with root lattice \(Q\) and
+\(\ell=\dim\h\). We use weights for \(\h\otimes1\) only.
+For a nonzero module \(M\) put \(B(M)=U(\g)/\Ann M\), where
+\(\g\) denotes the acting Lie algebra.
+
+Suppose \(\g=\bigoplus_{i=1}^q\s^{(i)}[m_i]\).
+For \(m_i\ge2\), the last layer of factor \(i\) is abelian.
+Identify its enveloping algebra with \(S(\s^{(i)})\), viewed as
+polynomial functions on \((\s^{(i)})^*\), and set
+\[
+ Y_i(M)=V\bigl(\Ann M\cap S(\s^{(i)})\bigr),\qquad
+ D_i=\max_{\chi\in Y_i(M)}\dim G_i\chi .
+\]
+This uses the actual annihilator on that layer, before passing
+to an associated graded algebra. We call the factor active if its last
+layer acts nontrivially. For \(m_i=1\) call the factor active
+if it does not act locally finitely, and put \(D_i=2d(\s^{(i)})\)
+in that case and \(D_i=0\) otherwise.
+
+\begin{thm}\label{t:bound}
+Every simple \(\g\)-module \(M\) satisfies
+\begin{equation}\label{eq:bound}
+ 2\GK M\ \ge\ \GK B(M)\ \ge\ \sum_i m_iD_i\
+ \ge\ 2\sum_{i\ {\rm active}}m_i d(\s^{(i)}).
+\end{equation}
+No weight condition or factorization of \(M\) is required.
+The final bound is sharp for each prescribed set of active
+factors, even among weight modules.
+\end{thm}
+
+An inactive factor of length \(m_i>1\) may still contribute
+growth. One may first replace it by the shortest quotient through
+which it acts, dropping a zero action. A factor of length one
+acting locally finitely contributes zero even if its action is
+nontrivial.
+
+\Needspace{14\baselineskip}
+\begin{thm}\label{t:realize}
+Fix \(m\ge2\), a nonzero coadjoint orbit
+\(\oo\subset\s^*\) of dimension \(D=2b\), and any coset
+\(\Lambda=\lambda+Q\). There is a primitive ideal \(P_{\oo,m}\)
+of \(U(\s[m])\), independent of the coset, such that
+\[
+ V(P_{\oo,m}\cap S(\s))=\overline{\oo},\qquad
+ \GK\bigl(U(\s[m])/P_{\oo,m}\bigr)=mD .
+\]
+There are continuum many pairwise nonisomorphic simple weight
+modules with annihilator \(P_{\oo,m}\), support \(\Lambda\),
+all weight spaces countably infinite dimensional and
+\(\GK M=mD/2\).
+
+For \(m=2r+1\ge3\) one can also assign to each simple module
+\(E\) over the Weyl algebra on \(b\) pairs a simple weight module
+\(W(E)\) with the same annihilator, support and multiplicities,
+such that
+\[
+ \GK W(E)=rD+\GK E,\qquad
+ W(E)\simeq W(E')\ \Longleftrightarrow\ E\simeq E'.
+\]
+The assignment is Borel in column-finite matrix codes.
+\end{thm}
+
+The last assertion leads to an exact Borel bound for a prescribed
+growth stratum in Section~\ref{sec:borel}. The construction
+classifies the modules it produces. It does not assert that
+the orbit determines a unique primitive ideal, or that these
+modules exhaust the simple modules of minimum growth.
+
+\subsection*{Comparison with earlier work}
+For a simple Lie algebra the minimum dimension of a nonzero
+coadjoint orbit and Joseph's realization of a minimal representation
+underlie the length-one case
+\cite[\S\S3--7]{Jos}, \cite[Theorem~1]{Wang}.
+The first inequality in \eqref{eq:bound} is the classical
+Bernstein--Gabber--Joseph bound for algebraic Lie algebras,
+recalled with its attribution in \cite[p.~311]{BL}.
+Our short proof uses adjoint nilpotence in a PBW basis to
+obtain the linear detection bound in the restriction argument
+of \cite[Theorem~8]{BL}. The further estimate
+on the primitive quotient uses successive commutators with
+complementary current degrees.
+
+In positive characteristic Chaffe and Topley
+\cite[Proposition~5.3]{CT} prove cases of the second
+Kac--Weisfeiler conjecture for truncated currents, including
+homogeneous \(p\)-characters. Their invariant is the dimension
+of a finite-dimensional module in characteristic \(p\).
+In characteristic zero Chen, Huang and Zhou
+\cite[Theorem~4.8]{CHZ} give a parabolic irreducibility criterion
+in highest weight theory. Our inducing subalgebra uses a
+coadjoint stabilizer and the upper half of the current degrees.
+The subsequent passage to weight modules uses the functor
+introduced by Nilsson following a suggestion of Mathieu
+\cite[\S2.3, Proposition~8]{Nil}.
+
+For \(\mathfrak{sl}_2[2]\), Bavula and Lu give the prime and
+primitive spectra and a classification of simple weight modules
+under the identification with the Euclidean algebra
+\cite[Theorem~1.1, Corollary~2.10 and \S VI]{BLu}.
+We identify our subfamily in their notation below.
+Zhu also constructs simple weight modules with infinite multiplicities
+\cite[Theorem~1.3 and Proposition~4.1]{ZhuW}.
+The proof of \cite[Theorem~4.2(c), pp.~12--14]{Zhu}
+uses induction at a nonzero nilpotent last-layer character,
+a stabilizer relation and a growth calculation of dimension
+four for the corresponding primitive quotient. These are close
+precedents for the rank-one case. We treat all lengths and all
+nonzero orbits, recover the input from each weight, and keep the
+primitive quotient fixed while varying the module.
+
+\section{Growth of a primitive quotient}\label{sec:bound}
+Write \(U_n\) for the PBW filtration, including \(1\) in
+\(U_0\). We use the induced filtration on quotients and the
+cyclic filtration \(U_nv\) on a cyclic module. Their growth
+functions are eventually polynomial by the Hilbert polynomial
+theorem applied to the associated graded objects. The degrees
+are the respective Gelfand--Kirillov dimensions.
+
+\begin{lem}\label{l:bern}
+Let a finite-dimensional Lie algebra \(\mathfrak a\) have a
+basis of elements acting nilpotently in the adjoint representation.
+For every cyclic \(\mathfrak a\)-module \(M\),
+\(\GK B(M)\le 2\GK M\).
+\end{lem}
+\begin{proof}
+Let \(a_1,\ldots,a_s\) be such a basis. Choose \(c\) so
+\((\ad a_i)^{c+1}\mathfrak a=0\) for all \(i\). By the
+Leibniz rule \((\ad a_i)^{cn+1}U_n=0\). PBW in the adjoint
+representation therefore gives
+\[
+ (\ad U(\mathfrak a))u=(\ad U_{scn})u\qquad(u\in U_n).
+\]
+Indeed in an ordered product each exponent is at most \(cn\)
+unless the product kills \(U_n\), which is stable under the
+adjoint action. If \(u\) kills \(U_{scn}v\), with \(v\)
+cyclic, then every commutator of length at most \(scn\) applied
+to \(u\) kills \(v\), by expanding it. Thus the whole adjoint
+span of \(u\) kills \(v\). Moving its elements across successive
+generators shows inductively that this span kills \(M\).
+Restriction gives an injection
+\[
+ B(M)_n\longrightarrow \Hom_\C(U_{scn}v,U_{(sc+1)n}v).
+\]
+Comparison of dimensions gives the assertion.
+\end{proof}
+
+In degree zero a basis can be chosen from the conjugates of a
+highest root vector since their span is a nonzero ideal.
+Every positive-degree current acts nilpotently in the adjoint
+representation. Hence Lemma~\ref{l:bern} applies to \(\g\).
+
+The next argument uses the shortest tensor method attributed
+to Martindale in \cite[Lemma~3, pp.~4--5]{Lo}.
+Compare also \cite[Lemma~5, p.~7]{Lo}. Here the simple joint
+module supplies the scalar endomorphism argument directly.
+
+\begin{lem}\label{l:tensor}
+If \(M\) is simple, and \(B_i\) is the image in \(\End M\)
+of the enveloping algebra of the \(i\)-th factor, multiplication
+identifies \(B(M)\) with \(\bigotimes_i B_i\). In particular
+\(\GK B(M)=\sum_i\GK B_i\).
+\end{lem}
+\begin{proof}
+Put \(B=B(M)\). First \(\End_B M=\C\). Indeed an endomorphism
+without an eigenvalue would have all its scalar translates
+invertible by simplicity. Applied to one nonzero vector their
+inverses would give an uncountable linearly independent family,
+by clearing denominators, contradicting countable dimension.
+An endomorphism having an eigenvalue is scalar.
+
+Let \(A,C\subset B\) be the commuting unital images of any
+two complementary blocks of factors. Suppose a nonzero tensor
+in the kernel of multiplication has shortest expression
+\(\sum_{j=1}^n a_j\otimes c_j\) among such tensors.
+Each list is linearly independent. If \(n=1\), then
+\(a_1 Bc_1=0\), impossible since \(Bc_1M=M\). For \(n>1\)
+and \(x\in A\), subtracting two products of the relation gives
+\[
+ \sum_{j>1}(a_1xa_j-a_jxa_1)c_j=0.
+\]
+Minimality gives \(a_1xa_j=a_jxa_1\) for \(x\in A\), hence
+for all \(x\in B\) by commutation with \(C\). The assignment
+\[
+ \sum_k x_k a_1v_k\longmapsto\sum_k x_k a_jv_k
+ \qquad(x_k\in B,\ v_k\in M)
+\]
+defines an endomorphism of \(M=Ba_1M\). If the input vanishes,
+the output is killed by \(a_1B\), hence vanishes by simplicity.
+The endomorphism is scalar, contrary to independence. The same
+argument splits off successive factors, since each partial tensor
+kernel embeds in the full kernel. The product filtration lies
+between the tensor products of the individual filtrations of
+orders \(\lfloor n/q\rfloor\) and \(n\), giving the dimension
+formula.
+\end{proof}
+
+\begin{prop}\label{p:orbit}
+Let \(m\ge2\) and let \(B=U(\s[m])/I\) for a proper two-sided
+ideal \(I\). For every \(\chi\in V(I\cap S(\s))\) on the last
+layer one has
+\[
+                        \GK B\ge m\dim G\chi .
+\]
+\end{prop}
+\begin{proof}
+The zero set contains \(G\chi\). Indeed the ideal in \(S(\s)\)
+is stable under \(\s_0\), and each bounded polynomial degree is
+a finite-dimensional rational \(G\)-module. Put \(D=\dim G\chi\)
+and choose \(u_1,\ldots,u_D,y_1,\ldots,y_D\in\s\) so that
+\[
+             L(\chi)=\bigl(\chi([y_k,u_j])\bigr)_{k,j}
+\]
+is invertible. This is possible since the alternating form
+\(\chi([\,\cdot\,,\,\cdot\,])\) has radical the infinitesimal
+stabilizer of \(\chi\). We may assume \(D>0\).
+
+Write \(u_{j,a}=(u_j)_a\), \(y_{k,a}=(y_k)_a\).
+In \(B\) the ordered monomials in the \(mD\) elements
+\[
+    u_{j,a}\quad(0\le a\le m-2,\ 1\le j\le D),
+       \qquad y_{k,m-1}\quad(1\le k\le D)
+\]
+are linearly independent. To see this, put the last-layer
+variables on the right and group any relation by ordered
+lower-layer words, with coefficients polynomial in the
+\(y_{k,m-1}\). Choose the lexicographically largest tuple
+\((n_0,\ldots,n_{m-2})\) of total word lengths by layer among
+terms with nonzero formal coefficients.
+
+For \(a=0,\ldots,m-2\), in that order, apply \(n_a\)
+commutators with
+\(\sum_k z_{a,k}y_{k,m-1-a}\), with independent indeterminates
+\(z_{a,k}\). After the preceding steps only layers \(a\) and
+higher remain. The commutator kills every higher layer, including
+all previously produced coefficients. It replaces a letter in
+layer \(a\) by a last-layer letter, which it also kills.
+Consequently words with fewer than \(n_a\) such letters vanish.
+On the surviving terms it replaces all \(n_a\) letters, with
+factor \(n_a!\). This argument uses the Leibniz expansion before
+reordering. In particular it also works at \(a=0\), when
+last-layer letters need not commute with unprocessed letters.
+
+What remains is a relation in the last layer. Evaluate it at
+any \(\eta\in G\chi\) with \(\det L(\eta)\ne0\). Up to the
+common nonzero factorial the formal leading polynomial in the
+lower-layer variables has been evaluated under the independent
+invertible substitutions
+\[
+      u_{j,a}\longmapsto \sum_k z_{a,k}\eta([y_k,u_j]).
+\]
+Thus every coefficient for the chosen tuple vanishes at
+\((\eta(y_1),\ldots,\eta(y_D))\). These tuples fill a dense
+subset of \(\C^D\), since the differential of this map on the
+orbit is surjective at \(\chi\) by the same matrix. All those
+coefficients are zero polynomials, a contradiction. Counting
+monomials proves the growth bound.
+\end{proof}
+
+\begin{proof}[Proof of the inequalities in Theorem~\ref{t:bound}]
+Identify \(\s^*\) with \(\s\) by the Killing form. Every
+nonzero orbit has dimension at least \(2d(\s)\). Indeed
+conjugate a nonzero element to have a nonzero highest-root
+component, possible since its orbit spans \(\s\). Apply a
+strictly dominant cocharacter and rescale to retain just that
+component in the limit. The rank of the adjoint map is constant
+along the nonzero rescalings and cannot increase in the limit.
+The orbit of a highest root vector has dimension
+\(2(h^\vee-1)\) by \cite[Theorem~1 and Lemma~1]{Wang}.
+
+For an active factor with \(m_i\ge2\), \(Y_i(M)\) contains a
+nonzero point. Otherwise each basis element of the abelian last
+layer acts nilpotently by the Nullstellensatz. A finite commuting
+family of nilpotents has nonzero common kernel. This kernel is
+a \(\g\)-submodule since the layer is an ideal, a contradiction.
+Now apply Proposition~\ref{p:orbit} to \(B_i\).
+
+For an active length-one factor \(B_i\) is infinite dimensional.
+The spectrum of its associated graded algebra is a \(G_i\)-stable
+closed cone containing a nonzero point, by finite generation and
+the Nullstellensatz. Its dimension is \(\GK B_i\), hence is at
+least \(2d(\s^{(i)})\). If the action is locally finite, its
+image is determined by its restriction to the finite-dimensional
+space generated by a cyclic vector under that factor, since the
+other factors commute with it. Lemmas~\ref{l:bern}
+and~\ref{l:tensor} now prove \eqref{eq:bound}.
+\end{proof}
+
+\section{Induction and Cartan weights}\label{sec:induce}
+We work with a single factor \(\g=\s[m]\), \(m\ge2\), and fix
+\(\oo\) and \(D=2b\) as in Theorem~\ref{t:realize}.
+For every root \(\alpha\) fix a nonzero \(e_\alpha\in\s_\alpha\).
+Let \(H\subset G\) be the adjoint torus with Lie algebra \(\h\).
+In the orbit use the open set
+\[
+ \oo^\circ=\{\chi\in\oo:\chi(e_\alpha)\ne0
+                      \text{ for every root }\alpha\}.
+\]
+It is nonempty, since the orbit spans \(\s^*\) and is irreducible.
+Each \(H\)-orbit there has a unique representative in
+\[
+ \Sigma=\{\chi\in\oo^\circ:\chi(e_\delta)=1
+                              \text{ for each simple root }\delta\}.
+\]
+Indeed the simple roots form a basis of the character lattice
+of \(H\). The normalization and its inverse identify
+\(\oo^\circ\) with \(H\times\Sigma\). Moreover \(D\ge2\ell\).
+The tangent space to the \(H\)-orbit at a point of
+\(\oo^\circ\) has dimension \(\ell\) and is isotropic for the
+orbit form, since \(\h\) is abelian. In particular \(\Sigma\)
+has positive dimension and continuum many complex points.
+
+\subsection*{The inducing representation}
+Fix \(\chi\in\Sigma\) and set
+\[
+ \kfr=\s^\chi,\qquad V=\s/\kfr,\qquad
+ \omega(\bar x,\bar y)=\chi([x,y]).
+\]
+Here bars denote classes modulo \(\kfr\). The form is symplectic
+and \(\kfr\) acts on \(V\) by symplectic endomorphisms
+\(\rho(a)\), by Jacobi. Put \(r=\lfloor m/2\rfloor\) and let
+\[
+ \pfr=\bigoplus_{j=0}^{r-1}\kfr_j
+       \ \oplus\ \bigoplus_{j=r}^{m-1}\s_j .
+\]
+Here \(\s_j=\s\otimes t^j\), and likewise for \(\kfr\).
+This is a Lie subalgebra of codimension \(rD\).
+
+For even \(m=2r\) set \(\A=\C\). For odd \(m=2r+1\)
+let \(\A\) be the Weyl algebra generated by \(V\) with
+\([u,v]=\omega(u,v)1\). Choose a symplectic basis and thus
+an identification with the usual algebra \(A_b\).
+We recall the quadratic oscillator action. Compare the moment
+matrix in \cite[pp.~4--6, (2.9) and Theorem~2.3]{Osc}.
+For the mixed generator \(X^0_{ij}\) of (2.1) there, the
+half-trace pairing with (2.9), with the indicated factor
+\(\mathrm i\), gives
+\(-\tfrac12(x_j\partial_i+\partial_i x_j)\).
+The first line of (2.10) there interchanges \(i,j\).
+For example \([X^0_{11},X^0_{12}]=X^0_{12}\), whereas the
+printed operators have the opposite sign in this bracket.
+We use the following coordinate-free calculation.
+If \(S\in\mathfrak{sp}(V)\), write \(\mu(S)\) for its
+symmetrized quadratic operator, characterized by
+\[
+ [\mu(S),w]=Sw\qquad(w\in V).
+\]
+Indeed the commutator of \((uv+vu)/2\) with \(w\) is
+\(\omega(v,w)u+\omega(u,w)v\). The resulting identification
+of \(S^2 V\) with \(\mathfrak{sp}(V)\) follows by lowering an
+index with \(\omega\). Commuting with a symmetrized quadratic
+preserves the subspace of symmetrized quadratics by the product
+rule, so Jacobi and the identification give
+\([\mu(S),\mu(T)]=\mu([S,T])\).
+
+Define a Lie map \(\pi:\pfr\longrightarrow\A\) with commutator
+bracket by
+\begin{equation}\label{eq:pi}
+ \pi(x_{m-1})=\chi(x)1,\qquad
+ \pi(x_r)=\bar x,\quad
+ \pi(a_0)=\mu(\rho(a))\quad\text{if \(m\) is odd},
+\end{equation}
+where the first rule holds in both parities and all unlisted
+layers act by zero. In the odd case the middle-layer bracket
+is the last-layer scalar and the degree-zero bracket with the
+middle layer is the symplectic action. Every bracket of two
+lower \(\kfr\)-layers landing in the middle layer maps to zero
+there. All remaining brackets that can reach the last layer
+involve \(\kfr\) and have zero \(\chi\)-value. This proves
+the assertion in both parities.
+
+For a simple \(\A\)-module \(E\), including \(E=\C\) in the
+even case, put
+\[
+ I_\chi(E)=U(\g)\otimes_{U(\pfr)} E .
+\]
+In the polynomial representation of \(A_b\), \(b\) generators
+act by multiplication and their partners by differentiation.
+This is simple by successive differentiations and has growth
+degree \(b\). We shall use it for equality in odd length.
+
+\subsection*{Weighting the induced module}
+We have \(\kfr\cap\h=0\), since \(\chi(e_\alpha)\ne0\)
+for all roots. Choose a complement \(L_0\) to
+\(\h+\kfr\) in \(\s\) and, for \(1\le j<r\), a complement
+\(L_j\) to \(\kfr\) in \(\s\), each placed in degree \(j\).
+Order a PBW basis with \(\h\) first, then the \(L_j\) in
+increasing order, and finally \(\pfr\). Write \(\B\) for the
+span of ordered monomials of the \(L_j\) alone. As a left
+\(U(\h)\)-module,
+\begin{equation}\label{eq:free}
+ I_\chi(E)=U(\h)\otimes\B\otimes E .
+\end{equation}
+There are \(rD-\ell\) variables in the ordered monomials of
+\(\B\). The \(L_j\) need not be stable under \(\h\).
+
+For \(\nu\in\h^*\) let \(\mathfrak m_\nu\subset U(\h)\)
+be the maximal ideal of evaluation at \(\nu\). Form the coset
+part of the weighting functor \cite[Proposition~8]{Nil},
+\begin{equation}\label{eq:weight}
+ W_{\chi,\Lambda}(E)=
+   \bigoplus_{\nu\in\Lambda} I_\chi(E)/\mathfrak m_\nu I_\chi(E),
+ \qquad x[v]_\nu=[xv]_{\nu+\alpha}
+ \quad\text{if }[h,x]=\alpha(h)x\ \ (h\in\h).
+\end{equation}
+The rule includes \(\alpha=0\). It is well-defined because
+\(x(h-\nu(h))=(h-\nu(h)-\alpha(h))x\), and composition on
+homogeneous words checks the brackets. By \eqref{eq:free}
+each summand is a copy of \(\B\otimes E\), with the indicated
+weight. Its dimension is countably infinite since \(rD-\ell>0\)
+and a simple \(\A\)-module is cyclic. Denote the copy of
+\(1\otimes E\) at weight \(\nu\) by \(E_\nu\).
+
+Write \(R=S(\s)\) for the last-layer polynomial algebra, with
+the root grading. For homogeneous \(F\in R\) of weight \(\gamma\),
+\begin{equation}\label{eq:shifts}
+        F[e]_\nu=F(\chi)[e]_{\nu+\gamma}\qquad(e\in E).
+\end{equation}
+For every \(\gamma\in Q\) there is a monomial \(T_\gamma\)
+times a nonzero scalar, of weight \(\gamma\), evaluating to
+one at \(\chi\). Use the positive or negative simple root
+coordinates according to the signs of the simple-root coefficients
+of \(\gamma\). Its degree equals the sum \(|\gamma|\) of their
+absolute values. In particular all \(E_\nu\) are connected by
+these operators.
+
+\begin{lem}\label{l:access}
+For any \(u\in U_n(\g)\), \(\nu,\nu'\in\Lambda\), there is an
+operator in \(U_{cn+|\nu'-\nu|}(\g)\) taking
+\([e]_\nu\) to \([ue]_{\nu'}\) for every \(e\in E\).
+The constant \(c\) depends only on the root system.
+\end{lem}
+\begin{proof}
+Write \(u=\sum_\alpha u_\alpha\) in adjoint weights.
+The operator
+\(\sum_\alpha u_\alpha T_{\nu'-\nu-\alpha}\)
+has the required effect by \eqref{eq:shifts}. The order of the
+factors is important, since \eqref{eq:shifts} is asserted only
+on \(E_\nu\). Each \(|\alpha|\) is bounded by \(n\) times the
+maximum absolute coefficient sum of a root.
+\end{proof}
+
+\section{Recovery of the input}\label{sec:recovery}
+Let \(J_\chi\) denote the ideal in \(R\) of functions vanishing
+on \(H\chi\). It is homogeneous for the root grading. Thus a
+homogeneous \(F\) belongs to it if and only if \(F(\chi)=0\).
+
+\begin{lem}\label{l:cotangent}
+The differentials at \(\chi\) of homogeneous elements of
+\(J_\chi\), restricted to the tangent space of \(G\chi\),
+annihilate exactly the tangent space of \(H\chi\).
+\end{lem}
+\begin{proof}
+Use linear coordinates \(X_\alpha(\eta)=\eta(e_\alpha)\)
+and the coordinates of \(\eta|_\h\). On the open set where
+the positive simple-root coordinates are nonzero, the torus
+orbit is a graph over those \(\ell\) coordinates. Each Cartan
+coordinate is constant on the graph. For
+\(\alpha=\sum_\delta n_\delta\delta\) other than a simple root,
+the graph equation is
+\[
+ X_\alpha=\chi(e_\alpha)\prod_\delta X_\delta^{n_\delta}.
+\]
+Clearing negative powers gives homogeneous polynomial equations
+whose differentials, together with those from the Cartan
+coordinates, cut out the indicated tangent space. The clearing
+factors are nonzero at \(\chi\).
+\end{proof}
+
+\begin{prop}\label{p:simple}
+The module \(W_{\chi,\Lambda}(E)\) is simple. Inside each weight
+space its subspace \(E_\nu\) is precisely the common kernel of
+\begin{equation}\label{eq:ker}
+        J_\chi,\qquad \s_{m-1-i}\quad(1\le i<r).
+\end{equation}
+Every nonzero submodule meets some \(E_\nu\) nontrivially.
+\end{prop}
+\begin{proof}
+The operators in \eqref{eq:ker} kill \(E_\nu\) by construction.
+Consider a weight vector in the PBW coordinates
+\(\B\otimes E\). Filter first by total degree in \(L_0\).
+A homogeneous \(F\in J_\chi\) lowers this degree by at least
+one. In fact \(F\) commutes with all positive-degree letters,
+and acts by zero on the inducing space. Commuting it past a
+letter \(z_0\) gives a last-layer polynomial with value
+\[
+ [F,z_0](\chi)=dF_\chi(\ad^*(z)\chi),
+ \qquad(\ad^*(z)\chi)(y)=\chi([y,z]).
+\]
+Terms using a second commutator lose a second letter. Thus from
+degree \(n>0\) to degree \(n-1\) the action on the leading
+polynomial, in the target weight space, is the derivation
+specified by the displayed linear functional on \(L_0\).
+This calculation takes place on PBW representatives before
+passing to the target quotient in \eqref{eq:weight}. It needs
+no homogeneity of individual PBW letters.
+
+By Lemma~\ref{l:cotangent} these functionals span \(L_0^*\),
+since the inverse image of \(T_\chi(H\chi)\) in \(\s\)
+is \(\h+\kfr\). Any nonzero leading polynomial of positive
+degree has a nonzero derivative of this kind. Hence the common
+kernel of \(J_\chi\) has \(L_0\)-degree zero, and a nonzero
+weight vector can be taken to a nonzero vector of that degree
+by repeated homogeneous operations.
+
+Proceed successively through \(1\le i<r\), with the earlier
+letters absent. For a homogeneous \(y\in\s\), the current
+\(y_{m-1-i}\) kills the inducing space and commutes with
+letters of degree \(>i\). Its action differentiates the
+polynomial in \(L_i\) by the functional
+\(z\mapsto\chi([y,z])\). These functionals span \(L_i^*\)
+by the definition of \(\kfr\). This proves the common-kernel
+claim and gives the required descent from a nonzero vector of
+any weight. Every nonzero submodule contains a nonzero weight
+vector, by interpolation on a finite sum of weights.
+
+Once \(0\ne[e]_\nu\) has been obtained, \(\pi(U(\pfr))=\A\)
+and simplicity of \(E\) allow us to generate the entire
+inducing space. Lemma~\ref{l:access} then gives every PBW
+representative at every weight. The module is simple.
+\end{proof}
+
+\begin{prop}\label{p:iso}
+For fixed \(m\) and fixed symplectic coordinates at each
+normalized character, two modules \(W_{\chi,\Lambda}(E)\)
+and \(W_{\chi',\Lambda'}(E')\) are isomorphic exactly when
+\(\Lambda=\Lambda'\), \(\chi=\chi'\), and \(E\simeq E'\).
+\end{prop}
+\begin{proof}
+The support gives the coset. If \(\chi\ne\chi'\), some
+homogeneous polynomial \(F\) as in the graph equations of
+Lemma~\ref{l:cotangent} vanishes at \(\chi\) and is nonzero
+at \(\chi'\). On the first module \(F\) is locally nilpotent
+by the \(L_0\)-degree argument. On \(E'_\nu\) in the second
+module its arbitrary powers are nonzero scalar translations.
+This precludes an isomorphism.
+
+At fixed \(\chi\), an isomorphism preserves the common kernels
+in \eqref{eq:ker}. In odd length, for \(x=\sum_\alpha x^\alpha\)
+decomposed into Cartan weights, the operator
+\[
+           \sum_\alpha (x^\alpha)_r T_{-\alpha}
+\]
+restricts on \(E_\nu\) to \(\bar x\in V\), by the proof of
+Lemma~\ref{l:access}. The restrictions recover every generator
+of \(\A\), so we recover \(E\). In even length the input is
+one-dimensional. Conversely an isomorphism of the inputs lifts
+by induction and \eqref{eq:weight}.
+\end{proof}
+
+\begin{prop}\label{p:gk}
+In both parities
+\[
+           \GK W_{\chi,\Lambda}(E)=rD+\GK E .
+\]
+\end{prop}
+\begin{proof}
+Fix \(0\ne e\in E\) and let \(E_n=\A_n e\) for the usual
+word filtration, with \(E_n=E\) in even length. The dimensions
+of \(E_n\) eventually agree with a polynomial of degree
+\(\GK E\), by the commutative associated graded argument.
+The image of the PBW ball of radius \(n\) on \([e]_\lambda\)
+uses only weights at distance \(O(n)\) from \(\lambda\), hence
+\(O((1+n)^\ell)\) weights. In each, ordering words as in
+\eqref{eq:free} leaves monomials of degree at most \(n\) in
+the \(rD-\ell\) variables of \(\B\) with coefficients in
+\(E_{2n}\), since \(\pi\) has degree at most two on
+\(\pfr\). The leftmost Cartan polynomials evaluate to scalars.
+This proves the upper bound.
+
+Conversely \(E_n\) is obtained from \(e\) by words of length
+at most \(n\) in \(\pfr\), using the middle layer in odd
+length. Prepend any ordered monomial in \(\B\) of degree
+at most \(n\). Lemma~\ref{l:access} realizes the result
+at every weight \(\lambda+\gamma\), \(|\gamma|\le n\),
+in a ball of radius at most \((2c+1)n\).
+These spaces form the direct sum in \eqref{eq:free} after
+Cartan evaluation. Their dimension is bounded below by a
+positive constant times \(n^{rD}\dim E_n\). This gives equality.
+\end{proof}
+
+\begin{prop}\label{p:ann}
+The annihilator of \(W_{\chi,\Lambda}(E)\) equals that of
+\(I_\chi(E)\). It depends only on \(m\) and \(\oo\), and its
+intersection with \(R\) is the vanishing ideal of
+\(\overline{\oo}\).
+\end{prop}
+\begin{proof}
+Both annihilators split into adjoint weights, since they are
+stable under \(\ad\h\) and each element has a finite homogeneous
+decomposition. One inclusion follows from \eqref{eq:weight}.
+Conversely, if homogeneous \(u\) of weight \(\gamma\)
+annihilates \(W_{\chi,\Lambda}(E)\), then for every
+\(v\in I_\chi(E)\) the vector \(uv\) lies in
+\(\mathfrak m_{\nu+\gamma} I_\chi(E)\) for every
+\(\nu\in\Lambda\). By \eqref{eq:free} its finitely many
+Cartan polynomial coefficients vanish on a Zariski dense
+lattice, hence vanish identically.
+
+Every simple input is faithful over \(\A\). For a Weyl
+algebra this follows by taking successive commutators with
+its generators to reduce a nonzero ideal element to a
+nonzero constant. Relative to the ordered complement basis
+of \(U(\g)\) over \(U(\pfr)\), left multiplication by any
+element of \(U(\g)\) has a column-finite matrix over
+\(U(\pfr)\). Its action on \(I_\chi(E)\) vanishes exactly
+when every entry maps to zero in \(\A\). Thus the annihilator
+is independent of \(E\) and of the chosen symplectic basis.
+Conjugating \(\chi\) transports the subalgebra, symplectic
+space and action \eqref{eq:pi}. Since every two-sided ideal
+is \(G\)-stable by the bounded PBW degree argument, the ideal
+is constant on the orbit.
+
+Finally \(F\in R\) in the annihilator must vanish at
+\(\chi\) by action on the inducing space, hence on the
+orbit by stability. Conversely the vanishing ideal of the
+orbit kills the inducing space. It is stable under adjoint
+action of \(\g\), since positive degrees commute with \(R\)
+and degree zero preserves the orbit. It therefore kills the
+induced module by commuting past successive generators.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:realize}]
+Take \(E=\C\) in even length and the polynomial module in odd
+length. The preceding propositions give simple modules of growth
+\(mD/2\) with common annihilator \(P_{\oo,m}\), indexed
+injectively by \(\Sigma\) at fixed \(\Lambda\).
+Proposition~\ref{p:orbit} and Lemma~\ref{l:bern} force
+\(\GK(U(\g)/P_{\oo,m})=mD\). The same propositions apply
+to arbitrary simple \(E\) in odd length. Fixing \(\chi\),
+the complements and the ordered PBW bases, the action on
+\eqref{eq:weight} involves finite PBW reordering, evaluation
+of fixed polynomials in the weight and finite products of
+input operators. These are Borel operations on column-finite
+matrices, since sums for matrix products are pointwise limits
+of finite sums. This proves the Borel assertion.
+\end{proof}
+
+\subsection*{The length-one factors}
+For completeness we finish the sharpness assertion in
+Theorem~\ref{t:bound}. In type \(A_\ell\), induce a
+one-dimensional character of the line-stabilizing parabolic
+of \(\mathfrak{sl}_{\ell+1}\) whose highest weight has a
+nonintegral value on the omitted simple coroot. Its simple
+highest weight quotient is infinite dimensional by the
+\(\mathfrak{sl}_2\) string at that coroot. The parabolic
+has codimension \(\ell\), giving the required upper bound
+\(\ell=d(\s)\) by PBW.
+
+For the other types we spell out how the classical construction
+in \cite[Lemma~4.1, Theorem~4.3, \S6 and Theorem~7.4]{Jos}
+gives the upper bound. Joseph embeds \(U(\s)/J_0\) in the
+enveloping algebra of the highest-root Heisenberg subalgebra
+extended by the highest coroot, with the highest root vector
+inverted. He realizes a nonzero cyclic highest weight module
+there in the polynomials on one half of the paired root
+variables together with Laurent powers of the central Heisenberg
+variable with exponents in \(s^{-1}\Z\) for one positive
+integer \(s\) \cite[pp.~13--15]{Jos}.
+There are \(d(\s)-1\) polynomial variables, by the
+root count in \cite[Lemmas~2--3]{Wang}. The Heisenberg
+generators act by multiplication or by differentiation times
+the central variable, and the coroot by a weighted Euler
+operator. Thus each Lie algebra generator, being a finite sum
+of products in this localization, changes every monomial
+exponent by a bounded amount. A cyclic ball has dimension
+\(O((1+n)^{d(\s)})\). A simple highest weight quotient
+remains infinite dimensional since \(J_0\) is maximal and
+\(U(\s)/J_0\) is infinite dimensional. This last fact also
+follows from the embedding being the identity on the
+Heisenberg subalgebra. In all types the lower bound now
+forces equality.
+
+Take these length-one modules and the modules in
+Theorem~\ref{t:realize} on the highest-root orbits for active
+higher lengths. For inactive factors take trivial modules.
+An external tensor product is simple here. Indeed on any
+finite independent list in a simple module with scalar
+endomorphisms its algebra can prescribe arbitrary images.
+To see this, the submodule generated by the list in the
+corresponding finite direct sum of copies is the whole sum,
+since otherwise a nonzero map from this semisimple sum onto
+one copy kills the list, a scalar dependence. Applying this
+observation to successive factors gives simplicity. Growth
+adds by the same filtration comparison as in
+Lemma~\ref{l:tensor}. This proves the remaining assertion
+of Theorem~\ref{t:bound}.
+
+\subsection*{The rank-one case at length two}
+For \(\s=\mathfrak{sl}_2\), take \([e,f]=h\),
+\([h,e]=2e\), \([h,f]=-2f\).
+In the notation of Bavula and Lu \cite[pp.~011701-1 and
+011701-29--30]{BLu}, set
+\[
+ (H,E,F)=(h_0,e_0,f_0),\qquad
+ (X,Y,Z)=(e_1,-2f_1,-h_1).
+\]
+Write \((x,y,z)=(\chi(e),-2\chi(f),-\chi(h))\).
+On an inducing vector of weight \(\nu\) in
+\eqref{eq:weight}, \(Z\) acts by \(z\) and the central
+element \(C_1=XY-Z^2/2\) acts by \(xy-z^2/2\).
+The other central element \(C_2=EY+HZ-2FX\) acts by zero.
+Indeed, on the unweighted inducing vector its value is the
+action of \(ye+zh-2xf\in\s^\chi\), hence zero, and
+\(C_2\) has weight zero. Since \(xy\ne0\), the resulting
+cyclic module is the simple module of
+\cite[Theorem~6.20]{BLu} with
+\[
+          (\lambda_1,\lambda_2,\mu,\gamma)
+           =(xy-z^2/2,0,\nu(h),z).
+\]
+The defining relations give a surjection from that module,
+and simplicity makes it an isomorphism. This comparison
+identifies the whole \(\lambda_2=0\) subfamily of that
+theorem when the orbit varies.
+
+In the notation of \cite[Theorem~1.3(i) and Proposition~4.1]{ZhuW},
+this is also the family \(M_{\alpha,\beta}^{\lambda,a,b}\)
+with \(b=0\), \(\lambda\ne0\) and \(\beta^2+a\ne0\).
+Indeed on the vector \(\eta_{\alpha_k,\beta}\) with \(s=1\)
+in the notation of p.~17, formulas (4.1)--(4.4) there give
+\((H,Z,C_1,C_2)=(-\alpha_k,\beta,a/2,b)\) as eigenvalues.
+For \(C_1\) use \(XY=(\beta^2+a)/2\) on this vector.
+For \(C_2\) the terms with \(s=2\) in \(EY\) and \(-2FX\)
+cancel, leaving the scalar \(b\) after adding \(HZ\).
+Thus the same simple cyclic presentation applies.
+We use the nilpotent example in \cite[pp.~12--14]{Zhu}
+only as a comparison of methods. Our construction chooses
+a point with all root coordinates nonzero within the orbit.
+In rank one this does not follow for an arbitrary point from
+the equation of the nilpotent cone.
+
+\section{One degree above the orbit bound}\label{sec:borel}
+Let \(E_0\) denote eventual equality of binary sequences.
+We use Borel reducibility, so a reduction is a Borel map
+preserving and reflecting equivalence. Codes are matrices on
+a fixed countable basis with finite support in each column.
+Only this section uses the two companion results
+\cite{Weyl,Zero}.
+
+\begin{cor}\label{c:borel}
+Fix \(m=2r+1\ge3\), a nonzero orbit \(\oo\) of dimension
+\(D=2b\ge4\) and any coset \(\Lambda\). On the class of
+simple \(\h\)-weight modules with annihilator \(P_{\oo,m}\),
+support \(\Lambda\), all weight spaces countably infinite
+dimensional and
+\[
+                    \GK M=mD/2+1 ,
+\]
+isomorphism is Borel bireducible with \(E_0\). For a highest
+root orbit this applies in every rank at least two, including
+\(A_2,C_2\) with \(D=4\) and \(G_2\) with \(D=6\).
+\end{cor}
+\begin{proof}
+The upper bound follows from the finite-dimensional Lie
+algebra case of \cite[Theorem~1.1]{Weyl}. The restrictions
+here are Borel. At each bounded PBW degree the kernel of
+the action is tested by countably many finite minors and
+vanishing on a fixed basis of the prescribed kernel.
+Dimensions of the cyclic filtration at the first basis
+vector are also Borel by finite minors and determine growth
+degree on simple modules. For every weight of the countable
+coset, simultaneous eigenvectors with support in an initial
+finite coordinate space are found by linear equations.
+Their dimensions must grow without bound as the coordinate
+space increases. Requiring each basis vector to lie in a
+finite sum of these eigenspaces gives the weight condition
+and excludes all other weights.
+
+For the lower bound use the Borel family \(N_\xi\) of
+simple \(A_2\)-modules in \cite[Corollary~3.2, \S5 and
+Remark~5.1]{Zero} carrying a reduction of \(E_0\).
+In the notation of that construction put
+\[
+  D_0=ts(1+t+s),\quad S=s\partial_s,\quad
+  Z=t\partial_t+\sqrt2\,S .
+\]
+Its cyclic vector \(v\) is killed by the nonzero Weyl
+operator \(D_0^2(Z-\xi)+1\). The associated graded
+annihilator of the cyclic vector contains the nonzero
+principal symbol, so \(\GK N_\xi\le3\). Conversely the
+vectors \(t^a s^c S^jv\) for \(a,c,j\ge0\) are independent
+by the direct-sum normal form in \cite[\S2]{Zero}. They
+cost \(a+c+2j\) generators, proving equality.
+
+Tensor with the polynomial representation on \(b-2\)
+further pairs, interpreted as \(\C\) when \(b=2\).
+This gives simple \(A_b\)-modules of growth \(b+1\).
+The common kernel of the extra derivatives recovers
+\(N_\xi\), so this Borel operation reflects isomorphism.
+At one fixed \(\chi\in\Sigma\), Theorem~\ref{t:realize}
+transfers the reduction with growth
+\(rD+b+1=mD/2+1\).
+\end{proof}
+
+The argument does not determine the Borel complexity at
+the exact minimum, or for even lengths. The continuum of
+parameters at the minimum in Theorem~\ref{t:realize} alone
+does not imply nonsmoothness.
+
+\Needspace{24\baselineskip}
+\begin{thebibliography}{BLu}
+\raggedright
+\bibitem[BL]{BL} V.~V. Bavula and T.~H. Lenagan,
+\emph{A Bernstein--Gabber--Joseph theorem for affine algebras},
+Proc. Edinburgh Math. Soc. (2) \textbf{42} (1999), 311--332.
+\bibitem[BLu]{BLu} V.~V. Bavula and T. Lu,
+\emph{Prime ideals of the enveloping algebra of the Euclidean
+algebra and a classification of its simple weight modules},
+J. Math. Phys. \textbf{58} (2017), 011701.
+\bibitem[CHZ]{CHZ} F. Chen, X. Huang and R. Zhou,
+\emph{Parabolic induction for Takiff algebras and character
+formulas in Chari's category \(\widetilde{\mathcal O}\)},
+\href{https://arxiv.org/abs/2610.02787v1}{arXiv:2610.02787v1}.
+\bibitem[CT]{CT} M. Chaffe and L. Topley,
+\emph{Modular representations of truncated current Lie algebras},
+\href{https://arxiv.org/abs/2311.08208v2}{arXiv:2311.08208v2}.
+\bibitem[H]{Osc} T. Hashimoto,
+\emph{The moment map on symplectic vector space and oscillator
+representation},
+\href{https://arxiv.org/abs/1408.6597v4}{arXiv:1408.6597v4}.
+\bibitem[J]{Jos} A. Joseph,
+\emph{The minimal orbit in a simple Lie algebra and its associated
+maximal ideal}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{9}
+(1976), 1--29.
+\bibitem[Lo]{Lo} M. Lorenz, \emph{Group actions and rational ideals},
+\href{https://arxiv.org/abs/0801.3472v3}{arXiv:0801.3472v3}.
+\bibitem[N]{Nil} J. Nilsson,
+\emph{\(U(\h)\)-free modules and coherent families},
+\href{https://arxiv.org/abs/1501.03091v2}{arXiv:1501.03091v2}.
+\bibitem[Wa]{Wang} W. Wang,
+\emph{Dimension of a minimal nilpotent orbit},
+\href{https://arxiv.org/abs/math/9907141v1}{arXiv:math/9907141v1}.
+\bibitem[W]{Weyl} \emph{Isomorphism of simple modules over the
+countable Weyl algebra}, companion manuscript, 18 December 2026.
+\bibitem[Z]{Zero} \emph{Nonsmooth isomorphism at level zero with
+prescribed commuting shifts}, companion manuscript, 18 December 2026.
+\bibitem[Zh1]{ZhuW} X. Zhu,
+\emph{Simple modules over the Takiff Lie algebra for
+\(\mathfrak{sl}_2\)},
+\href{https://arxiv.org/abs/2211.07261v1}{arXiv:2211.07261v1}.
+\bibitem[Zh2]{Zhu} X. Zhu,
+\emph{Induced modules and central character quotients for
+Takiff \(\mathfrak{sl}_2\)},
+\href{https://arxiv.org/abs/2401.17627v1}{arXiv:2401.17627v1}.
+\end{thebibliography}
+\end{document}

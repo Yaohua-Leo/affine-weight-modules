@@ -1,0 +1,327 @@
+\chapter{导读：一个关于“支撑能有多大”的问题}\label{ch:reading}
+
+\section{从权模的支撑说起}
+
+设 $\g=\widehat{\mathfrak{sl}}_{N}$ 是 $A_{n}^{(1)}$ 型的仿射 Kac--Moody 代数
+（$N=n+1\ge 3$）。一个 \emph{权模} 是指作为 Cartan 子代数
+$\widehat{\h}=\h_0\oplus\C c\oplus\C d$ 的作用可对角化的 $\g$-模
+\[
+  V=\bigoplus_{\mu\in\widehat{\h}^{*}}V_\mu ,
+  \qquad
+  V_\mu=\{v\in V: hv=\mu(h)v\ \ \forall h\in\widehat{\h}\}.
+\]
+它的\emph{支撑}是
+\[
+  \Supp V=\{\mu\in\widehat{\h}^{*}: V_\mu\ne 0\}.
+\]
+我们\emph{不}假设 $V_\mu$ 有限维。这一点非常重要：经典的 Kac--Moody 表示论
+大多在“权空间有限维”的框架内工作，而本文的主定理对任意维数的权空间成立。
+
+仿射李代数的权有一个天然的算术结构。把 $\delta$ 取为 null root，
+$\delta|_{\h_0\oplus\C c}=0$、$\delta(d)=1$，并令
+\[
+  Q=Q_0\oplus\Z\delta,\qquad
+  Q_0=\Bigl\{z\in\Z^{N}:\sum_{i=1}^{N}z_i=0\Bigr\}.
+\]
+$\g$ 关于 $\h_0$ 的根分解给出 $\g=\bigoplus_{\alpha\in Q}\g_\alpha$，
+于是 $U(\g)$ 带有 $Q$-分次。若 $v\in V_\lambda$ 非零且 $V=U(\g)v$（单模中恒成立），
+则
+\[
+  \Supp V\subseteq \lambda+Q .
+\]
+换句话说，\textbf{一个单权模的支撑一定落在某个固定的 $Q$-陪集里}。这是全文的起点：
+支撑的“大小”问题，于是变成“在一个离散陪集 $\lambda+Q$ 中，哪些点被占据”的问题。
+
+最极端的情形是整个陪集都被占据。论文把这种情形称为\emph{稠密}：
+
+\begin{definition}[稠密支撑]\label{def:dense}
+  设 $V$ 是非零单权 $\g$-模。若存在 $\lambda\in\Supp V$ 使
+  $\Supp V=\lambda+Q$，则称 $V$ 的支撑是\emph{稠密}的。
+\end{definition}
+
+“稠密”在这里是一个纯算术的说法，与 Zariski 拓扑或范数拓扑无关：
+它只表示支撑等于一个完整的根格陪集。
+
+另一个极端是支撑被一张“刀切”下来的半空间挡住：
+
+\begin{definition}[锚定半空间]\label{def:halfspace}
+  设 $\mu\in\Supp V$，$0\ne f\in E^{*}$，其中 $E=Q\otimes_\Z\R$。
+  称
+  \[
+    H^{-}_{\mu,f}=\{\mu+x: x\in E,\ f(x)\le 0\}
+  \]
+  为\emph{以 $\mu$ 为锚点、以 $f$ 为法向的半空间}。若还有
+  $\Supp V\subseteq H^{-}_{\mu,f}$，则称支撑落在该半空间中。
+\end{definition}
+
+这里有两个细节值得先停下来看。
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{锚点必须是实际支撑权。} 即 $\mu\in\Supp V$，而不只是某个抽象权。
+      这保证了半空间的边界真正“碰到”支撑，而不是悬在外面。后文会看到，
+      这个要求使得边界上的任意非零向量自动成为某个抛物子代数的原始向量
+      （primitive vector），从而与 Bunke 的猜想形式对接。
+\item \textbf{法向 $f$ 定义在 $E$ 上，而不是整个 $\widehat{\h}^{*}$ 上。}
+      原因是：关于支撑的信息只依赖于权重之间的差，而所有差都落在 $E$ 里。
+      一个在 $E$ 上恒为零、只在 $c$ 或 $d$ 的“垂直方向”上非零的泛函，
+      切不出任何有内容的半空间。论文因此规定 $f\in E^{*}$ 且 $f\ne 0$ 是在
+      $E$ 上非零。第 \ref{ch:prelim} 章会把这个约定讲透。
+\end{enumerate}
+
+\section{主定理}
+
+现在可以准确地陈述全文的主角。
+
+\begin{theorem}[主定理 \paper{定理 1.1}]\label{thm:main-lecture}
+  设 $n\ge 2$，$N=n+1$，$V\ne 0$ 是 $\widehat{\mathfrak{sl}}_{N}$ 上的单权模，
+  不对权空间作任何有限维假设。则存在实际支撑权 $\lambda_0\in\Supp V$ 使得
+  \[
+    \Supp V\subseteq \lambda_0+Q,
+  \]
+  并且下列两条互斥的结论恰有一条成立：
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item $\Supp V=\lambda_0+Q$；
+  \item 存在实际支撑权 $\mu\in\Supp V$ 与非零泛函 $f\in E^{*}$，使得
+    \[
+      \Supp V\subseteq\{\mu+q: q\in Q,\ f(q)\le 0\}
+      \subseteq H^{-}_{\mu,f}.
+    \]
+  \end{enumerate}
+\end{theorem}
+
+把定理拆开看，它其实包含三层信息。
+
+\textbf{第一层：支撑落在一个陪集里。} 这由单性立刻得到（第 \ref{ch:root} 章），
+并不困难；它的作用是把问题从“整个 $\widehat{\h}^{*}$”缩小到“一个离散格”。
+
+\textbf{第二层：在一个陪集里，支撑要么全占，要么被半空间挡住。} 这是定理的
+实质内容，也是全部技术工作的所在。注意半空间条件等价于说：存在一个非零线性泛函
+$f$，使得支撑中所有点相对锚点 $\mu$ 的 $f$-值都 $\le 0$。换言之，支撑“躲”在
+一张过实际点的超平面的一侧。
+
+\textbf{第三层：两条结论互斥。} 若支撑已经是整个陪集，它不可能同时落在一张
+真半空间里：因为 $f$ 在 $Q$ 上不恒为零，取 $q\in Q$ 使 $f(q)>0$，则
+$\mu+kq$（$k$ 任意大）都在支撑中，而 $f(kq)=kf(q)>0$ 会把它们推出半空间。
+这个论证在第 \ref{ch:pbw} 章会被写成正式证明；它的漂亮之处在于只用到了
+“$Q$ 张成 $E$”与“$f$ 在 $E$ 上非零”这两件事。
+
+定理要求 $n\ge 2$，即 $N\ge 3$。这个限制不是技术上的偷懒：证明在第一个
+“秩一致”的闭合步骤中需要“任给两个指标，再找一个第三指标”，从而在一个
+有限型 $A_2$ 的仿射实根构型中做括号计算。$A_1^{(1)}$ 没有第三个顶点，
+这个方法失效，论文对 $n=1$ 不作断言。第 \ref{ch:shadow} 章会解释这一步
+为什么必须如此。
+
+\section{为什么“半空间”是自然的答案}
+
+初看之下，“支撑被半空间挡住”像是一个分析学的结论，为什么它会出现在一个
+纯表示论的问题里？有三个互相独立的理由。
+
+\subsection{理由一：有限维的类比}
+
+设 $\mathfrak{g}_0$ 是有限维半单李代数，$V$ 是单权 $\mathfrak{g}_0$-模且权空间
+有限维。Fernando 与 Mathieu 的理论（\cite{Fer90,Mat00}）说明：$V$ 的支撑要么
+是整个根格陪集（这时称 $V$ 是\emph{稠密}的，典型例子是“广义 Weyl 模”或
+“局部化模”），要么落在某个真抛物子代数的正根方向的补集里——用几何语言说，
+就是支撑被一张过实际权重的半空间挡住。仿射情形应当有同样的二分，只是证明
+困难得多，因为：
+
+\begin{itemize}[leftmargin=1.8em]
+\item 仿射根格是无限秩的（作为 $\Z$-模秩为 $n+2$），没有“有限多个单根”可用；
+\item 权空间可以无限维，经典的“取最高权向量”论证失效；
+\item 虚根方向（$m\delta$）上的算子既不是单射也不一定局部幂零，需要单独处理。
+\end{itemize}
+
+\subsection{理由二：原始向量的几何含义}
+
+Bunke 研究的 primitive vector 概念是这样的（\cite{Bun18}）：向量 $v\in V$ 称为
+\emph{原始}的，如果存在一个抛物子代数 $\mathfrak{p}=\mathfrak{l}\oplus\mathfrak{n}$
+使其幂零部分 $\mathfrak{n}$ 作用在 $v$ 上为零。仿射情形下，最自然的一类抛物
+子代数由线性泛函 $f\in E^{*}$ 定义：
+\[
+  \mathfrak{p}_f=\mathfrak{l}_f\oplus\mathfrak{n}_f^{+},\qquad
+  \mathfrak{n}_f^{+}=\bigoplus_{f(\alpha)>0}\g_\alpha ,
+\]
+其中 $\mathfrak{l}_f=\h\oplus\bigoplus_{f(\alpha)=0}\g_\alpha$。
+如果半空间的锚点是 $\mu$，那么对每个 $f(\gamma)>0$ 的根 $\gamma$，权重
+$\mu+\gamma$ 已经在半空间外，故 $V_{\mu+\gamma}=0$；于是
+$\g_\gamma$ 把整个 $V_\mu$ 杀掉。结论是：
+
+\begin{proposition}[边界即原始]\label{prop:boundary-primitive}
+  若 $\Supp V\subseteq H^{-}_{\mu,f}$，则 $V_\mu$ 中每个非零向量都被
+  $\mathfrak{n}_f^{+}$ 湮灭，因而是关于 $\mathfrak{p}_f$ 的原始向量。
+\end{proposition}
+
+\begin{proof}
+  设 $\gamma$ 是正根，即 $f(\gamma)>0$。若 $0\ne v\in V_\mu$，则对任意
+  $x\in\g_\gamma$，$xv\in V_{\mu+\gamma}$。但 $\mu+\gamma\notin H^{-}_{\mu,f}$
+  （因为 $f(\gamma)>0$），而 $\Supp V\subseteq H^{-}_{\mu,f}$，故
+  $V_{\mu+\gamma}=0$，从而 $xv=0$。对正根求和即得
+  $\mathfrak{n}_f^{+}v=0$。
+\end{proof}
+
+反过来，第 \ref{ch:pbw} 章的 PBW 出口定理说明：若 $v$ 是关于某个
+$\mathfrak{p}_f$ 的原始向量，则 $\Supp V$ 落在以 $\wt(v)$ 为锚点的半空间里。
+于是\textbf{几何的“半空间”与代数的“原始向量”是同一件事的两种说法}。
+这正是主定理第二款与 Bunke 猜想对接的地方：猜想说非稠密模必有原始向量，
+主定理说非稠密模的支撑被一张锚定半空间挡住，两者通过上述命题互相翻译。
+
+\subsection{理由三：与分类纲领的关系}
+
+表示论里对“支撑”的兴趣最终来自分类问题。若已知所有单模的支撑只有两种形态，
+就可以按支撑把单模分成两大族，再在每族内部研究结构。Bunke 的纲领更进一步：
+他猜想非稠密单模都可以由抛物诱导得到（\emph{cuspidal} 与 \emph{parabolic
+induction} 的语言）。本文不证明分类定理，但它给出了分类所需的第一个几何输入：
+支撑的二分。用一句夸张的话说，主定理把“单模的支撑长什么样”这个连续统问题，
+压缩成了一个离散的二选一。
+
+\section{证明地图}
+
+主定理的证明是一条长长的分支树。为了不在细节中迷路，先看全局。
+
+\subsection{第一步：把问题化为对 \texorpdfstring{$I(V)$}{I(V)} 的讨论}
+
+对每个实根 $\gamma\in\Dre$ 与每个非零根向量 $x_\gamma\in\g_\gamma$，
+由单性可以证明 $x_\gamma$ 要么在 $V$ 上单射，要么在 $V$ 上局部幂零
+（第 \ref{ch:shadow} 章，论文定理 3.3）。这个二分是全局的：它不依赖于向量，
+也不依赖于权。据此把实根分成两类：
+\[
+  I(V)=\{\gamma: x_\gamma\ \text{单射}\},\qquad
+  F(V)=\{\gamma: x_\gamma\ \text{局部幂零}\}.
+\]
+颜色的乘法规律（“颜色律”，论文定理 3.6）进一步说明：两个同色根的和若仍是实根，
+则和根同色；两个异色根的和若仍是实根，则和根的颜色由某个 $A_2$ 构型决定。
+颜色律把“逐根”的信息升级成“整格”的信息。
+
+\subsection{第二步：入口三分}
+
+令 $C=\cone(I(V))\subseteq E$ 为单射根生成的锥。第 \ref{ch:entry} 章证明
+（论文定理 4.4）恰好有三种可能：
+\begin{enumerate}[label=(\Alph*),leftmargin=2.2em]
+\item $I(V)=\varnothing$：所有实根都局部幂零；
+\item $I(V)\ne\varnothing$ 且 $C=E$：单射根张成整个空间；
+\item $I(V)\ne\varnothing$ 且 $C\subsetneq E$：单射根落在一张真锥里。
+\end{enumerate}
+这三种情形对应三条完全不同的证明路线：
+\begin{itemize}[leftmargin=1.8em]
+\item (A) 走第 \ref{ch:allreal} 章：全实根局部幂零分支，用仿射 Weyl 几何
+      直接证明支撑要么满、要么被半空间挡住；
+\item (B) 走第 \ref{ch:nonneutral} 章：非中性极分支，用“半群 conductor”
+      制造一条万有单射尾，再用虚根与同步化造出原始向量；
+\item (C) 走第 \ref{ch:neutral}、\ref{ch:forest} 章：中性极分支，用仿射 Weyl
+      共轭造出完整的对偶塔，把缺失的权传播成一整条缺失的 $\delta$-纤维，
+      再用森林论证造出原始向量。
+\end{itemize}
+
+\subsection{第三步：PBW 出口}
+
+三条分支最后都归结为“存在原始向量”。第 \ref{ch:pbw} 章用一个纯代数的
+PBW 分解把原始向量翻译成半空间：
+\[
+  U(\g)=U(\mathfrak{n}_f^{-})\otimes U(\mathfrak{l}_f)\otimes U(\mathfrak{n}_f^{+}).
+\]
+若 $\mathfrak{n}_f^{+}v=0$，则 $U(\g)v$ 被 $U(\mathfrak{n}_f^{-})U(\mathfrak{l}_f)v$
+张成；后者的权都落在 $\wt(v)$ 的“负方向”，于是支撑被半空间挡住。
+这一步的美妙之处在于它完全不依赖前面分支的细节：无论原始向量怎么来的，
+PBW 出口都一视同仁。
+
+\subsection{三条分支的技术核心}
+
+为便于查阅，把三条分支各自的关键工具列成一张表。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.18\textwidth}p{0.36\textwidth}p{0.36\textwidth}@{}}
+\toprule
+分支 & 核心工具 & 关键困难 \\
+\midrule
+全实根 & 实根 $\mathfrak{sl}_2$-串、仿射 Weyl 群在权上的作用、
+         正/负/零 level 的三套几何 & 零 level 时支撑的有限投影可能有界也可能无界，
+         需要 Weyl 多面体饱和与内切球估计 \\
+非中性极 & 精确仿射半群 conductor、正虚根空间的局部幂零性、
+           有限维商上的同步化 & 虚根算子没有 $\mathfrak{sl}_2$ 结构，
+            必须用 PBW 与有限维商“模拟”最高权论证 \\
+中性极 & 逐点仿射 Weyl 共轭、完整对偶塔、
+         投影支撑的首次缺失、森林控制器 & 缺失的权只能传播成整条 $\delta$-纤维；
+         要把它变成“整块”的缺失，需要块商与森林的组合论证 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{与已有结果的关系}
+
+把主定理放回文献中，可以看到它的位置。
+
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{有限维半单情形。} Fernando 与 Mathieu 的分类（\cite{Fer90,Mat00}）
+      给出了有限维半单李代数上单权模的支撑二分；本文可以看作它在仿射情形、
+      且在“不假设权空间有限维”条件下的类比。
+\item \textbf{仿射、有限重数情形。} Dimitrov 与 Grantcharov（\cite{DG09}）
+      分类了权空间有限维的仿射单权模；他们的结果蕴含支撑的二分，但方法
+      依赖有限重数。本文不假设有限重数，因此覆盖了更广的模类。
+\item \textbf{Bunke 的原始向量纲领。} Bunke（\cite{Bun18}）提出并研究了
+      “非稠密模含原始向量”的猜想，证明了 $A_1^{(1)},A_2^{(2)},A_2^{(1)},
+      A_3^{(1)},A_4^{(1)}$ 情形（他的定理 16）。本文对每个 $n\ge 2$ 给出
+      支撑的二分，并由命题 \ref{prop:boundary-primitive} 得到相应抛物子代数
+      的原始向量；在 Bunke 已覆盖的秩上，两者结论相容。
+\item \textbf{可积模。} Chari 与 Pressley（\cite{Cha86,CP87}）研究可积模的
+      结构与支撑；可积模的支撑通常是整个陪集，属于本文的“稠密”分支。
+\end{itemize}
+
+需要强调：本文\textbf{不}证明 Bunke 的完整分类猜想（即“非稠密模都是抛物诱导”），
+只证明其几何前提（支撑二分 + 原始向量存在）。把几何前提升级为分类定理，
+还需要额外的工作（见第 \ref{ch:outlook} 章的研究型讨论）。
+
+\section{讲义的结构与阅读建议}
+
+本讲义按论文的节次组织：
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+讲义章 & 内容 & 对应论文 \\
+\midrule
+第 \ref{ch:prelim} 章 & 预备：仿射代数、根格、权模、例子 & 第 1--2 节背景 \\
+第 \ref{ch:root} 章 & 根数据与单陪集引理 & 第 2 节 \\
+第 \ref{ch:shadow} 章 & 实根影子、颜色律 & 第 3 节 \\
+第 \ref{ch:entry} 章 & 格--锥几何、入口三分 & 第 4 节 \\
+第 \ref{ch:allreal} 章 & 全实根局部幂零分支 & 第 5 节 + 附录 A \\
+第 \ref{ch:nonneutral} 章 & 非中性极分支 & 第 6 节 \\
+第 \ref{ch:neutral} 章 & 中性塔与投影缺失 & 第 7 节 \\
+第 \ref{ch:forest} 章 & 块商与森林闭合 & 第 8 节 + 附录 B \\
+第 \ref{ch:pbw} 章 & PBW 出口与主定理装配 & 第 9 节 \\
+第 \ref{ch:outlook} 章 & 研究型讨论 & 论文之外 \\
+附录 A--C & 几何细节、森林细节、习题提示 & 附录 A、B \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+第一次读时，建议按“导读 $\to$ 预备 $\to$ 根数据 $\to$ 实根影子 $\to$ 入口三分”
+的顺序走，先把主定理的逻辑骨架搭起来；然后任选一条分支精读，最后读 PBW 出口。
+第二次读时，可以带着具体问题跳读：例如“为什么需要第三个顶点”“零 level 的
+内切球估计到底在估什么”“森林的出生序为什么能保证终止”。
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{0.\arabic*}]
+\item 用自己的话解释：为什么“稠密”是一个算术条件，而不是拓扑条件？
+\item 主定理第二款中的锚点 $\mu$ 为什么必须属于 $\Supp V$？若允许
+      $\mu\notin\Supp V$，结论会变强还是变弱？
+\item 写出命题 \ref{prop:boundary-primitive} 的证明，并说明它为什么
+      把“半空间”与“原始向量”联系起来。
+\item 证明：若 $V$ 是有限维单模，则 $\Supp V$ 有限，因此必落在某张
+      真半空间中（除非 $Q$ 只有零点）。
+\end{enumerate}
+
+\section*{章末讨论}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item 主定理的结论是“支撑要么满、要么被半空间挡住”。能否举出一个具体的
+      非稠密单模，使它的支撑恰好落在半空间边界上？第 \ref{ch:prelim} 章会给出
+      一类例子（Verma 型模），第 \ref{ch:nonneutral} 章会给出更精细的例子。
+\item 半空间的法向 $f$ 能否取为有理系数（即 $f(Q)\subseteq\Z$）？主定理只保证
+      $f\in E^{*}$ 非零。对分类而言，有理法向会方便很多；这是讲义在第
+      \ref{ch:pbw} 章末提出的开放问题之一。
+\item 若把 $A_n^{(1)}$ 换成 twisted 型 $A_{2n}^{(2)}$ 等，证明的哪一步会失效？
+      提示：颜色律依赖有限型 $A_2$ 的括号计算，twisted 型的根空间维数不同。
+\end{enumerate}

@@ -1,0 +1,452 @@
+% !TeX program = xelatex
+% Draft for independent mathematical review.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Full-support restricted simple weight modules at every level}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\bfa}{\mathfrak a}
+\newcommand{\bfb}{\mathfrak b}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\del}{\delta}
+\newcommand{\ad}{\operatorname{ad}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Restricted full support at every level]{Full-support restricted simple weight modules\\
+for affine \(\mathfrak{sl}_2\) at every level}
+\date{18 December 2026}
+\subjclass[2020]{17B10, 17B67, 03E15}
+\begin{document}
+\begin{abstract}
+At every complex level, including zero and the critical level,
+we construct a continuum of restricted simple weight modules for
+affine \(\mathfrak{sl}_2\) on any prescribed full root-lattice coset.
+All multiplicities are countably infinite. We can fix the scalar
+of the affine quadratic Casimir throughout the family. The modules are simple
+on forgetting the degree derivation. We prove ordinary simplicity
+by an identity on Laurent monomials that realizes the inverse of
+a horizontal raising operator using three current words. On an
+intrinsic Borel class with one remaining Weyl pair we give a
+complete scalar invariant, compared by equality.
+\end{abstract}
+\maketitle
+
+\section{The family}
+Normalize the affine brackets by
+\[
+ [x_i,y_j]=[x,y]_{i+j}+ki(x,y)\delta_{i+j,0},\qquad
+       [d,x_i]=i x_i,\qquad (e,f)=1,\quad (h,h)=2.
+\]
+Here \(x_i=x\otimes t^i\) for \(x\in\mathfrak{sl}_2(\C)\).
+A module is restricted if every vector is killed by all sufficiently
+high positive current modes. We use the ordinary Lie algebra with
+the degree derivation and the centre acting by \(k\). Our
+quadratic Casimir is one half of \cite[eq.~(2.1), p.~7]{FGXZ}.
+
+\begin{thm}\label{t:full}
+Fix \(k,\lambda,\tau,\rho\in\C\). Put
+\(\gamma_\beta=\rho-(k+2)(\tau-\beta-1)\).
+For each \(\beta\) satisfying
+\[
+   \beta,\ k-\lambda-\beta\notin\Z,\qquad
+    \gamma_\beta\ne u(u+1)\quad
+       \text{for every }u\in\beta+\lambda/2+\Z ,
+\]
+there is a restricted simple weight module \(M_\beta\)
+with support \((\lambda+2\Z)\times(\tau+\Z)\) on \(h_0,d\),
+all multiplicities \(\aleph_0\), and simple restriction to the
+current algebra with centre. If \(S_0\) is the unnormalized
+quadratic mode of \eqref{eq:recur}, then
+\((k+2)d+S_0=\rho\operatorname{id}\).
+In particular the group of degrees
+of commuting shifts is zero. The tables are Borel in \(\beta\), and
+\(M_\beta\simeq M_{\beta'}\) if and only if \(\beta=\beta'\).
+\end{thm}
+
+The degree offset is part of this assertion. Although two Laurent
+exponents differing by an integer give the same set of exponents,
+we will place the chosen exponent \(\beta\) itself in a specified
+degree. The construction uses the rank-one free-field realization
+of \cite[Propositions~3.1--3.2]{A} and
+\cite[Proposition~11.3]{ALZ}, in the mode form of
+\cite[Lemma~2.1]{C}. The point requiring a separate argument is
+ordinary simplicity for a module with diagonal \(h_0,d\) and
+unbounded degrees. In particular the Virasoro Whittaker module in
+\cite{D} does not give such a grading.
+
+\section{One Laurent variable}
+Use \(B_\beta=x^\beta\C[x,x^{-1}]\) as an algebraic space with
+basis \(x^b\), \(b\in\beta+\Z\), and the usual Weyl operators
+\(x,\partial_x\), where \(\partial_x x^b=b x^{b-1}\).
+It is simple for this Weyl pair by nonintegrality. Interpolation in
+\(x\partial_x\) isolates a monomial and all shifts are nonzero.
+
+As in \cite[\S3]{C} put
+\[
+ H=B_\beta\otimes
+      \C[y_i\ (i\ge1), z_i\ (i\ge2)]\otimes\C[q,q^{-1}] .
+\]
+For \(i>0\) take \(X_{-i}=y_i,\ J_i=2i\partial_{y_i}\), and
+\[
+  X_1=x,\quad J_{-1}=-2\partial_x,\qquad
+  X_i=2i\partial_{z_i},\quad J_{-i}=z_i\quad(i\ge2).
+\]
+Set \(J_0=0,\ h_0=\lambda+2q\partial_q,\ E=q\),
+\(h_i=X_i+(k/2)J_i\) for \(i\ne0\), and
+\begin{equation}\label{eq:e}
+ \sum_i e_i w^{-i}=
+        E\exp\left(-\sum_{j\ne0}J_j w^{-j}/j\right).
+\end{equation}
+The positive \(J_i\) differentiate the \(y\)-variables. The
+weighted \(y\)-degree bounds the sum of the positive indices
+in each surviving term. Thus coefficients in \eqref{eq:e} are
+well defined, the currents are restricted, \(e_0\) is invertible
+and each \(e_i\), \(i>0\), is locally nilpotent. The \(h_i\)
+commutators follow from
+\([h_i,J_j]=2i\delta_{i+j,0}\) and \([h_0,E]=2E\).
+Give \(x^{\beta+n}\) degree \(n\), \(y_i,z_i\) degree \(-i\),
+and \(q\) degree zero.
+
+If \(k=-2\), take \(M_\beta=H\), \(S_0=\rho\operatorname{id}\)
+and all other \(S_i=0\). Otherwise let
+\(C_\eta\) be the simple highest weight Virasoro module of charge
+\(3k/(k+2)-2-6k\) and highest weight
+\(\eta=\gamma_\beta/(k+2)-k/4\), with operators
+\(R_i\), \([R_0,R_i]=-i R_i\). It is the unique simple quotient
+of the corresponding Verma module, by its grading. Put
+\begin{gather*}
+ M_\beta=H\otimes C_\eta,\qquad
+ S_i=(k+2)(A_i+R_i),\\
+ A_i=\tfrac12\sum_j:h_jJ_{i-j}:
+       -\tfrac{k}{4}\sum_j:J_jJ_{i-j}:
+       +\tfrac i2(h_i-kJ_i)+\tfrac k4\delta_{i,0}.
+\end{gather*}
+Normal ordering places a negative first index on the left, a
+nonnegative one on the right. Use \(\eta-R_0\) as degree on
+\(C_\eta\). In both cases let \(d\) act by total degree plus \(\tau\).
+The calculation in \cite[\S3]{R} and \cite[\S3]{D} gives the
+hypotheses of \cite[Lemma~2.1]{C}, whose reconstruction produces
+a unique restricted family \(f_i\) with the affine brackets and
+\begin{equation}\label{eq:recur}
+ S_j=\sum_{i\le0}e_i f_{j-i}+
+      \sum_{i>0}f_{j-i}e_i+
+       \tfrac14\sum_i:h_i h_{j-i}:+\tfrac{j-1}{2}h_j .
+\end{equation}
+The \(S_j\) are the quadratic Sugawara modes before division by
+\(k+2\). In particular every ordinary current submodule is
+stable under the \(S_j\).
+
+\section{Recovering a lowering in horizontal weight}
+Omit the final factor at the critical level. Denote its highest
+vector otherwise by \(v\). Consider the monomials
+\[
+ w_{b,r}=x^b q^r\otimes v,\qquad b=\beta+n,\quad n,r\in\Z .
+\]
+Write \(w=w_{b,r}\), \(m=\lambda+2r\),
+\(a=(k-m-b)/2\), and \(u=b+m/2\).
+On the span of these monomials, \(e_0=E\) and \(e_i=0\) for
+\(i>0\). We have
+\begin{gather*}
+ h_1w=xw,\quad h_iw=0\ (i>1),\quad h_{-1}=y_1-k\partial_x,\\
+ S_jw=0\ (j>1),\qquad S_1w=(k+2)xw/2,\qquad
+ S_0w=(\gamma_\beta-(k+2)(b+1))w .
+\end{gather*}
+Indeed off the critical level the mixed normal product in \(A_0\) contributes
+\(J_{-1}h_1/2=-\partial_x x\), and
+\((k+2)(\eta+k/4)=\gamma_\beta\).
+At \(k=-2\) the formulas for \(S_jw\) follow directly from
+\(\gamma_\beta=\rho\).
+
+\begin{lem}\label{l:return}
+On the indicated monomial,
+\[
+ e_0\left(f_0+\frac{h_{-1}f_1}{2a}
+      -\frac{e_{-2}f_1^2}{4a(a+1/2)}\right)w
+                      =(\gamma_\beta-u(u+1))w .
+\]
+\end{lem}
+\begin{proof}
+Use \eqref{eq:recur} in descending order. All \(f_j w=0\) for
+\(j>2\). The terms with negative \(e\)-index involve larger
+\(f\)-indices, and the positive \(e\)-modes kill \(w\).
+On all \(y\)-free vectors
+\[
+ e_{-1}=-2E\partial_x,\qquad
+ e_{-2}=E(z_2/2+2\partial_x^2).
+\]
+Consequently the equations at \(2,1\) give
+\[
+    f_2 w=-E^{-1}x^2w/4,\qquad f_1 w=a E^{-1}xw,\qquad
+    f_1^2 w=a(a+1/2)E^{-2}x^2w .
+\]
+The last formula uses the new label \(m-2\) and exponent \(b+1\).
+Now the equation at zero gives
+\begin{align*}
+ e_0 f_0w={}&\bigl(\gamma_\beta-(k+2)(b+1)-m^2/4+m/2
+                   +(k/2+2a)(b+1)\\
+            &\qquad +(b+2)(b+1)/2-y_1x/2+z_2x^2/8\bigr)w .
+\end{align*}
+Use \([e_0,h_{-1}]=-2e_{-1}\) and \([e_0,e_{-2}]=0\) to obtain
+\begin{align*}
+ e_0 h_{-1}f_1w&=a\big(y_1x+(4-k)(b+1)\big)w,\\
+ e_0 e_{-2} f_1^2w
+        &=a(a+1/2)\big(z_2x^2/2+2(b+2)(b+1)\big)w .
+\end{align*}
+Thus both polynomial variables cancel in the specified combination.
+The remaining coefficient is
+\[
+     \gamma_\beta-m^2/4+m/2-(m+b)(b+1)=\gamma_\beta-u(u+1).
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:full}]
+With \(e_0^{-1}\) adjoined the current action alone is simple.
+Indeed \cite[Lemma~3.1]{R} recovers \(J_i,E^{\pm1}\), and hence
+the \(X_i\), from the rank-one currents and this inverse.
+The resulting operators act simply on \(H\) by Laurent interpolation,
+polynomial differentiation and the simplicity of \(B_\beta\).
+At a noncritical level the \(R_i\) are also recovered and act
+simply on \(C_\eta\). The tensor product is simple by the scalar
+commutant and simultaneous prescription of the images of a finite
+independent tuple, as in \cite[\S5]{R}.
+
+For a nonzero current submodule \(Y\), the Ore localization gives
+the full module, so some nonnegative power of \(e_0\) applied to
+each \(w_{b,r}\) belongs to \(Y\). The parameter exclusions ensure
+that \(2a\notin\Z\) and \(\gamma_\beta-u(u+1)\ne0\)
+at every such monomial.
+The identity in Lemma~\ref{l:return} therefore recovers
+\(w_{b,r-1}=e_0^{-1} w_{b,r}\) by ordinary currents whenever
+\(w_{b,r}\in Y\). Repeating gives every indicated monomial.
+The logarithm of \eqref{eq:e} recovers the negative \(J_i\) on the
+\(y\)-free part, using products of negative \(e_i\) and starting
+with compensating powers of \(E^{-1}\) on the monomials already
+available. Thus every \(z\)-polynomial occurs. Applying
+\(h_{-i}=y_i+(k/2)J_{-i}\) and inducting on \(y\)-degree gives
+all of \(H\otimes v\). At a noncritical level, whenever a whole
+copy \(H\otimes v'\) is present, the identity
+\(R_i=S_i/(k+2)-A_i\) gives the copy \(H\otimes R_i v'\).
+This proves ordinary simplicity without \(d\). Its scalar
+commutant excludes nonzero commuting shifts.
+
+The monomials \(x^{\beta+n+j}y_1^j q^r\otimes v\), \(j\ge0\),
+show that every required weight has infinite multiplicity. No
+others occur. The operator \((k+2)d+S_0\) commutes with the
+currents by the quadratic brackets in \cite[Lemma~2.1]{C}.
+Its value on the monomials is \(\rho\), proving the scalar claim.
+
+To distinguish the parameters take the subspace of horizontal weight
+\(\lambda\) and degree label \(\tau\) killed by all \(J_i\) with
+\(i>0\) and all \(X_i\) with \(i\ge2\). Off the critical level
+also impose \(R_i=0\) for \(i>0\) on this subspace. The common
+positive kernel in \(C_\eta\) is its highest line, since any
+singular vector of higher \(R_0\)-eigenvalue would generate
+only higher grades. By polynomial differentiation and the two
+weight conditions our subspace is the line
+\(\C x^\beta\otimes v\) with the usual omission at critical
+level. The recovered
+operator \(-X_1J_{-1}/2\) acts on it by \(\beta\).
+These recovered operators are respected by ordinary isomorphisms
+since \(e_0\) is bijective. Conversely equal parameters give the
+same table. The construction is Borel in the monomial basis by the
+finite weighted-degree bounds and the descending recursion of
+\cite[\S4]{C}. The varying Virasoro factor, if present, is also
+Borel. In each finite Verma grade take the kernel of all positive
+PBW words of opposite grade followed by projection to the highest
+line. These finite matrices have polynomial entries in \(\eta\).
+By PBW the kernels form the largest submodule missing the highest
+line. Indeed if a word takes a vector nontrivially to that line,
+only the terms with no negative factors in negative, zero, positive
+order can contribute. Thus successive independent images in the
+finite matrices give Borel bases of the simple quotients.
+\end{proof}
+
+Each last exclusion in Theorem~\ref{t:full} removes at most two
+values, by comparison of a linear and a quadratic polynomial in
+\(\beta\). The excluded values form a countable set, so equality of reals
+reduces to isomorphism on this restricted, zero-shift stratum.
+The upper bound from \cite[Theorem~1.1]{R} is \(E_0\) using
+the finite-dimensional comparison there. We do not obtain the
+reverse reduction from \(E_0\) on this stratum.
+
+\section{An intrinsic class with one remaining Weyl pair}
+\label{sec:intrinsic}
+Fix \(k,\lambda,\tau,\rho\) as in Theorem~\ref{t:full}.
+Start with all ordinary restricted simple weight modules \(V\) of
+the indicated support, multiplicities and quadratic scalar. Require
+\(D(V)=0\), where \(D(V)\) denotes the group of degrees of
+invertible current-linear shifts of the original module \(V\).
+Also require \(e_0\) injective and \(e_i\) locally nilpotent
+for each \(i>0\). Thus in \cite[\S2]{R} the last injective
+\(e\)-index is zero. Form the ordinary localization \(M=V[e_0^{-1}]\).
+
+All subsequent operators and kernels in the definition are on
+\(M\). Use the logarithmic derivative of \cite[Lemma~3.1]{R}:
+\begin{gather*}
+ F(w)=\sum_i e_i w^{-i},\qquad
+ a(w)=\log(e_0^{-1}F(w)),\\
+ J(w)=\sum_i J_i w^{-i}=w\frac{d}{dw}a(w),\qquad
+ E=e_0\exp\bigl([w^0]a(w)\bigr).
+\end{gather*}
+The formulas are coefficientwise finite on vectors, with \(J_0=0\).
+Put \(X_i=h_i-(k/2)J_i\) for \(i\ne0\).
+When \(k\ne-2\), define \(R_i=S_i/(k+2)-A_i\) by the quadratic
+formula of Section~2 on this localization.
+Take
+\[
+ Y=\bigcap_{i>0}\ker J_i\ \cap\ \bigcap_{i>1}\ker h_i,
+ \qquad
+ K=\begin{cases}
+       Y\cap\bigcap_{i>0}\ker R_i& k\ne-2,\\
+       Y & k=-2.
+    \end{cases}
+\]
+In particular the \(J_1\)-kernel is imposed and the \(h_1\)-kernel
+is not. Define \(\mathcal X\) by requiring, in addition to the
+initial conditions, that \(K\ne0\) and that both
+\[
+                x=X_1,\qquad \partial=-J_{-1}/2
+\]
+be injective on \(K\). These operators preserve \(K\) and form
+a Weyl pair with \([\partial,x]=1\).
+
+\begin{thm}\label{t:intrinsic}
+The class \(\mathcal X\) is invariant and Borel. Its isomorphism
+relation is smooth and Borel bireducible with equality of reals.
+More precisely \(K\) has a one-dimensional space of weight
+\((\lambda,\tau)\), and the scalar \(\beta\) of \(x\partial\)
+on that line is a complete Borel invariant. Its range lies in
+\(\C\setminus\Z\) and includes every parameter allowed by
+Theorem~\ref{t:full}.
+\end{thm}
+\begin{proof}
+Localization is simple with the inverse adjoined and contains
+\(V\) as its unique minimal nonzero submodule for the ordinary
+affine algebra with \(d\). Indeed any nonzero submodule meets
+\(V\) on applying a power of \(e_0\). The quadratic scalar is
+unchanged on \(M\), since the quadratic Casimir commutes with
+\(e_0\). At \(k=-2\) all \(S_i\) for \(i\ne0\) vanish on \(V\):
+each commutes with currents and has degree \(i\), so a nonzero
+one has invariant kernel and image for the affine algebra and
+would be a bijective shift. This uses \(D(V)=0\) before
+localization. Since these modes commute with \(e_0\), the
+vanishing extends to \(M\). No shift assumption on \(M\)
+has been made.
+
+By \cite[Proposition~3.3]{R} the localized data are equivalently
+the \(h,J\) operators, \(E^{\pm1},d\), and the commuting-factor
+Virasoro modes off the critical level, or the prescribed critical
+scalars. For the nonzero indices the \(X_i\) commute among
+themselves and \([X_i,J_j]=2i\delta_{i+j,0}\).
+The space \(Y\) is exactly the common vacuum for the pairs
+\[
+ (X_{-i},J_i/(2i))\quad(i\ge1),\qquad
+ (J_{-i},X_i/(2i))\quad(i\ge2),
+\]
+with derivative second. Here \(h_i\) can be replaced by \(X_i\)
+inside the kernel because the positive \(J_i\) already vanish.
+The only remaining nonzero-index pair is \(x,\partial\).
+The polynomial span on \(Y\) in the displayed multiplication
+variables is stable under all the data, since \(d\) acts by
+degrees and the other remaining operators commute with the pairs.
+It is therefore all of \(M\), and free on \(Y\) by differentiation
+in a multi-index of maximal total degree. The same argument on
+a subspace proves simplicity of \(Y\) for the remaining operators.
+This gives recovery by identical polynomial monomials.
+
+At a noncritical level the residual Virasoro action is restricted
+by \cite[Lemma~3.2]{R}. Since its positive common kernel in
+\(Y\) is nonzero, the cutoff-zero case of
+\cite[Proposition~4.2]{R} applies. It shows that \(R_0\) is
+scalar on \(K\), that \(K\) is simple for the remaining operators
+\(x,\partial,h_0,E^{\pm1},d\), and that \(Y\) is the unique
+simple quotient obtained by adjoining negative Virasoro modes,
+once the \(R_0\)-scalar and charge are given. At critical level
+the same simplicity holds directly since \(K=Y\).
+
+On \(K\) the operator \(d-x\partial\) commutes with all the
+remaining operators, so it is scalar. The weights on \(K\) still
+belong to the prescribed coset because the fractions are homogeneous.
+From any nonzero joint weight vector the commuting horizontal
+shifts \(E^{\pm1}\) and the injective \(x,\partial\) reach every
+weight of that coset. Each such space is one-dimensional: on
+a given \(d\)-eigenspace \(x\partial\) is scalar, so reordering
+any word on the generating weight vector leaves at most one
+monomial up to scalar for each pair of weight differences.
+In particular the eigenvalue \(\beta\) at \((\lambda,\tau)\)
+is nonintegral. Otherwise zero occurs as an eigenvalue of
+\(x\partial\) somewhere, contradicting injectivity. In the basis
+obtained by powers of \(E\) and \(x\) from that line, the
+\(x,\partial\) action is exactly the Laurent pair of Section~2
+and \(d-x\partial=\tau-\beta\).
+
+Off critical level the value of \(R_0\) on \(K\) is forced by
+\(\rho\). Indeed \(A_0=-\partial x+k/4\) on \(K\), so this
+value is \(\gamma_\beta/(k+2)-k/4\).
+Thus any isomorphism preserves \(\beta\). Conversely equal
+\(\beta\)'s identify the displayed bases of \(K\) with all
+their operators. The unique Virasoro quotient when applicable
+and the polynomial decomposition recover isomorphic localizations.
+Their unique minimal ordinary submodules must then be isomorphic.
+
+All initial conditions are Borel on the matrix tables. For shifts
+test isomorphism with the table having \(d\) replaced by
+\(d-j\), \(j\ne0\). This asks whether the annihilator of a
+fixed cyclic vector has a nonzero common kernel in the second
+table. Both its spanning list and the kernel test use ranks on
+successive finite spans. Homogeneous localization,
+coefficient extraction, the common kernels and the two injectivity
+tests are Borel by \cite[\S5]{R}: on each finite coordinate
+space a stacked matrix has rank detected by finitely many rows.
+The scalar on the specified line is read by a nonzero coordinate.
+For the modules in Theorem~\ref{t:full} localization changes
+nothing and the above \(K\) consists of the constant \(y,z\)
+vectors with the highest Virasoro line when present. Both
+Laurent operators are injective there. Thus every parameter
+of that theorem is realized, giving the reverse Borel reduction.
+\end{proof}
+
+The range statement leaves only countably many possible extra
+parameters. It does not assert ordinary simplicity of the
+displayed construction at any excluded value. Nor is the
+one-pair kernel condition asserted for the whole zero-shift
+stratum.
+
+\Needspace{14\baselineskip}
+\begin{thebibliography}{ALZ}
+\raggedright
+\bibitem[A]{A} D. Adamovi\'c, \emph{Realizations of simple affine
+vertex algebras and their modules: the cases
+\(\widehat{\mathfrak{sl}(2)}\) and \(\widehat{\mathfrak{osp}(1,2)}\)},
+\href{https://arxiv.org/abs/1711.11342v3}{arXiv:1711.11342v3},
+pp.~9--10.
+\bibitem[ALZ]{ALZ} D. Adamovi\'c, R. L\"u and K. Zhao,
+\emph{Whittaker modules for the affine Lie algebra \(A_1^{(1)}\)},
+\href{https://arxiv.org/abs/1409.5354v2}{arXiv:1409.5354v2}, p.~30.
+\bibitem[C]{C} \emph{A critical restricted family with prescribed shifts},
+companion manuscript, 18 December 2026.
+\bibitem[D]{D} \emph{Restricted horizontal weight modules without the
+derivation}, companion manuscript, 18 December 2026.
+\bibitem[FGXZ]{FGXZ} V. Futorny, X. Guo, Y. Xue and K. Zhao,
+\emph{Smooth representations of affine Kac--Moody algebras},
+\href{https://arxiv.org/abs/2404.03855v2}{arXiv:2404.03855v2}, p.~7.
+\bibitem[R]{R} \emph{Restricted simple modules over affine
+\(\mathfrak{sl}_2\)}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

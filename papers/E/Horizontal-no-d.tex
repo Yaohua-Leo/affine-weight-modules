@@ -1,0 +1,264 @@
+% !TeX program = xelatex
+% Draft for independent mathematical review.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Horizontal weight modules without the derivation}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\bfa}{\mathfrak a}
+\newcommand{\bfb}{\mathfrak b}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\del}{\delta}
+\newcommand{\ad}{\operatorname{ad}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Restricted horizontal weight modules]{Restricted horizontal weight modules\\without the derivation}
+\date{18 December 2026}
+\subjclass[2020]{17B10, 17B67, 17B68, 03E15}
+\begin{document}
+\begin{abstract}
+At every noncritical level, including zero, we construct restricted
+simple modules for the central extension of the loop algebra of
+\(\mathfrak{sl}_2\), without the degree derivation. At fixed horizontal
+support and infinite multiplicities they encode the simple modules of
+the second Weyl algebra. The proof uses a Virasoro Whittaker
+character supported at mode five and two pairs of low Heisenberg modes. The
+resulting modules admit no extension with a diagonal degree derivation.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+Fix \(k\ne-2\), \(\lambda\in\C\), and use the normalization
+\((e,f)=1\), \((h,h)=2\). Write \(x_i=x\otimes t^i\) for the
+affine modes. A restricted module is one on which all sufficiently
+high positive modes annihilate each fixed vector. Here the algebra
+includes the centre acting by \(k\) and omits \(d\). By a weight we
+mean an eigenvalue of \(h_0\).
+
+\begin{thm}\label{t:comparison}
+On restricted simple modules of support \(\lambda+2\Z\) with all
+weight spaces of countably infinite dimension, isomorphism admits a
+Borel reduction from isomorphism of arbitrary simple modules over
+the second Weyl algebra. In particular this holds on the infinite
+loop image locus at level zero. With \cite[Theorem~1.1]{R},
+\cite[Theorem~1.1]{W} and \cite[Corollary~3.2 and \S5]{Z} the
+isomorphism degree is exactly \(E_0\), eventual equality on binary
+sequences.
+\end{thm}
+
+The construction is at the level of the Lie algebra. It uses the
+free-field framework of \cite[Proposition~3.1]{A}. Compare also
+\cite[Theorem~8.1]{A}, where the Virasoro input is a highest
+weight module and the lattice input has a Whittaker vector.
+Here the Whittaker relation is imposed in the Virasoro factor,
+and the lattice component contains an arbitrary second Weyl
+algebra module.
+
+\section{The Virasoro vector}
+Use a Virasoro algebra with operators \(R_m\) and charge
+\(c_R=3k/(k+2)-2-6k\), with
+\[
+ [R_i,R_j]=(i-j)R_{i+j}+
+             \frac{c_R}{12}(i^3-i)\del_{i+j,0}.
+\]
+Induce from a vector \(v\) with \(R_jv=\chi_jv\) for \(j\ge3\),
+where \(\chi_5=1\) and all other \(\chi_j=0\) for \(j\ge3\).
+This is the Whittaker module of L\"u, Guo and Zhao
+\cite[Theorem~7, p.~715]{LGZ}, with \(m=3\),
+\(\psi_3(d_5)=-1\) and \(\psi_3(d_6)=0\). Their \(d_i\) and
+the \(l_i\) in \cite[\S4.3, Lemma~7 and Theorem~1]{MZ} correspond
+to \(-R_i\). We include the reduction on PBW monomials to
+identify the whole character space as well.
+
+\begin{lem}\label{l:whit}
+The induced Virasoro module \(C\) is simple and restricted. Its
+space of vectors satisfying the displayed character is exactly
+\(\C v\), and \(R_0\) has no eigenvector.
+\end{lem}
+\begin{proof}
+For clarity, give a factor \(R_i\), \(i\le2\), weight \(5-i\) in
+the ordered PBW monomials on \(v\). Reordering only adds terms
+of lower weight. For a nonconstant vector take the smallest index
+\(j\) occurring in its maximal weight terms. Apply
+\(R_{5-j}-\chi_{5-j}\). Moving this mode to the right, a term using
+\(l\ge1\) commutators and ending at a creation index at most \(2\)
+has weight drop \(5l-j\). The same holds for a term ending in
+the scalar \(R_5v=v\), while a central contribution has larger
+drop. The only terms with drop \(5-j\) from maximal weight terms
+come from hitting a single \(R_j\), since hitting a larger index
+gives a mode above \(5\) which must commute again or kill \(v\).
+The new leading polynomial is \((5-2j)\) times the derivative of
+the old one in that symbol. It is nonzero. This proves both
+simplicity and the uniqueness of the character line. Restriction
+follows by commuting sufficiently high modes past a fixed finite
+word. For the last assertion order the PBW generators with \(R_0\)
+first, so it acts by polynomial multiplication on free copies of
+\(\C[R_0]\).
+\end{proof}
+
+\section{Ordinary simplicity and recovery}
+For a simple second Weyl algebra module \(B\), with pairs
+\(u_i,\partial_i\), \(i=1,2\), set
+\[
+ H=B\otimes\C[y_i\ (i\ge1), z_i\ (i\ge3)]\otimes\C[q,q^{-1}],
+ \qquad M=H\otimes C .
+\]
+Use the coefficient operators of \cite[\S3]{C} for \(p=1\), now
+with \(h_i=X_i+(k/2)J_i\) for \(i\ne0\). Explicitly, for \(i>0\)
+take
+\[
+ X_{-i}=y_i,\quad J_i=2i\partial_{y_i},\qquad
+ (X_i,J_{-i})=
+ \begin{cases}
+ (u_i,-2i\partial_i)&i=1,2,\\
+ (2i\partial_{z_i},z_i)&i\ge3,
+ \end{cases}
+\]
+and \(J_0=0,\ h_0=\lambda+2q\partial_q,\ E=q\).
+Put
+\[
+ \sum_i e_i w^{-i}=
+        E\exp\left(-\sum_{j\ne0}J_j w^{-j}/j\right).
+\]
+As in \cite[\S3]{C}, these are well-defined restricted families.
+The \(e_i\) for positive \(i\) lower polynomial \(y\)-degree and
+\(e_0\) is invertible. The brackets are
+\([h_i,e_j]=2e_{i+j}\), \([h_i,h_j]=2ki\del_{i+j,0}\) and
+\([h_i,J_j]=2i\del_{i+j,0}\), with commuting \(J_i\).
+
+Define \(A_m\) by the Heisenberg formulas in \cite[\S3]{R}, namely
+\[
+ A_m=\tfrac12\sum_i:h_i J_{m-i}:
+        -\tfrac{k}{4}\sum_i:J_i J_{m-i}:
+        +\tfrac m2(h_m-kJ_m)+\tfrac{k}{4}\del_{m,0}.
+\]
+The two mixed normal orderings have identical sums, by their
+central bracket and the mode-zero convention. The charge of
+\(A_m\) is \(2+6k\). Its bracket with \(h_i\) is \(-i h_{m+i}\)
+and with \(e_i\) is \(-i e_{m+i}\): the latter follows by
+commuting through the exponential using
+\([A_m,E]=J_m E\) and
+\([A_m,J_i]=-iJ_{m+i}+m^2\del_{m+i,0}\).
+These computations are those of \cite[Lemmas~3.1--3.2]{R}
+in reverse. The operators
+\[
+                 S_m=(k+2)(A_m+R_m)
+\]
+therefore satisfy the hypotheses of \cite[Lemma~2.1]{C}.
+It yields restricted \(f_j\) satisfying the affine brackets
+and identifies the \(S_m\) with the usual unnormalized quadratic
+modes. They all preserve ordinary current submodules.
+
+\begin{prop}\label{p:ordinary}
+The module \(M\) is simple for the ordinary currents. Its
+isomorphism class determines \(B\).
+\end{prop}
+\begin{proof}
+Adjoining \(e_0^{-1}\) recovers \(J_i,E^{\pm1}\) as in
+\cite[Lemma~3.1]{R}, then \(X_i\), the Heisenberg \(A_m\)
+and every \(R_m\). The operators on \(H\) alone now act simply:
+separate Laurent powers by \(h_0\), remove polynomial factors
+by differentiation, then use simplicity of \(B\) and the
+available multiplications. The tensor product with \(C\) is
+simple for the localized algebra, by simultaneous prescription
+of images of finitely many independent vectors of \(H\) and
+simplicity of \(C\). The prescription follows from the scalar
+commutant, as in \cite[\S5]{R}.
+
+Let \(U\) be a nonzero ordinary current submodule. By the Ore
+property and localized simplicity, for every \(w\in M\) some
+\(e_0^a w\) belongs to \(U\). On
+\[
+              H^0\otimes v=(B\otimes\C[q,q^{-1}])\otimes v
+\]
+the \(e_i\) for \(i>0\) and \(h_i\) for \(i>2\) vanish. The
+\(A_i\) for \(i>2\) vanish there as well, by normal ordering and
+the positive \(J\)-mode annihilation. Hence \(S_j=0\) for \(j>5\)
+and \(S_5=(k+2)\operatorname{id}\) on this subspace. The
+descending recursion in \cite[Lemma~2.1]{C} gives
+\[
+               f_5=(k+2) E^{-1}\quad\text{on } H^0\otimes v .
+\]
+This identity uses the character vector \(v\) only. Since
+\(e_0=E\) here, \(U\) contains the entire displayed subspace.
+
+Taking products of the \(e_{-j}\) on vectors with a compensating
+power of \(E^{-1}\) now gives all \(z\)-polynomials by formal
+logarithm, and subsequently \(h_{-j}\) gives all \(y\)-polynomials,
+exactly as in \cite[Proposition~3.2]{C}. Thus \(H\otimes v\subset U\).
+For any \(v'\) with \(H\otimes v'\subset U\), the same inclusion
+holds with \(R_m v'\) because \(S_m/(k+2)\) acts on \(U\) and
+\(A_m\) acts within \(H\). Hence \(U=M\).
+
+An ordinary current isomorphism commutes with the inverse of the
+bijective \(e_0\), so it respects all the recovered operators.
+The common character space of the positive Virasoro modes
+\(R_j,\ j\ge3\), is precisely \(H\otimes v\) by
+Lemma~\ref{l:whit}. Taking the horizontal weight \(\lambda\)
+and the common kernel of \(J_i\) for \(i>0\) and \(X_i\) for
+\(i\ge3\) gives \(B\) with its two Weyl pairs. Conversely a
+Weyl isomorphism extends by the identity on the other factors
+and the uniqueness of reconstruction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:comparison}]
+The \(q\)-powers and polynomial factors give the indicated
+support and multiplicities. At zero level the modes \(h_{-j}\),
+\(j\ge1\), are linearly independent multiplication operators.
+All constructions are Borel on the column-finite tables. This
+follows by the finite coefficient bounds and descending recursion
+in \cite[\S4]{C}, with the fixed Virasoro PBW table adjoined.
+The final statement now follows from the cited bounds.
+\end{proof}
+
+\begin{rem}
+There is no diagonal \(d\) on these modules with the required
+commutators. Such a \(d\) would differ from \(-A_0-R_0\) by a
+scalar, since the currents act simply. But \(A_0+R_0\) has no
+eigenvector by highest polynomial degree in the free \(R_0\)
+coordinate of Lemma~\ref{l:whit}. This excludes using the
+construction itself as a lower bound for ordinary affine weight
+modules that include \(d\). No simplicity of an affinization
+is asserted.
+\end{rem}
+
+\begin{thebibliography}{MZ}
+\raggedright
+\bibitem[A]{A} D. Adamovi\'c, \emph{Realizations of simple affine
+vertex algebras and their modules: the cases
+\(\widehat{\mathfrak{sl}(2)}\) and \(\widehat{\mathfrak{osp}(1,2)}\)},
+\href{https://arxiv.org/abs/1711.11342v3}{arXiv:1711.11342v3},
+pp.~9--10, 22--24.
+\bibitem[C]{C} \emph{A critical restricted family with prescribed shifts},
+companion manuscript, 18 December 2026.
+\bibitem[LGZ]{LGZ} R. L\"u, X. Guo and K. Zhao,
+\emph{Irreducible modules over the Virasoro algebra},
+Doc. Math. \textbf{16} (2011),
+\href{https://doi.org/10.4171/DM/349}{709--721}.
+\bibitem[MZ]{MZ} V. Mazorchuk and K. Zhao, \emph{Simple Virasoro
+modules which are locally finite over a positive part},
+\href{https://arxiv.org/abs/1205.5937v2}{arXiv:1205.5937v2}, pp.~2--6, 9.
+\bibitem[R]{R} \emph{Restricted simple modules over affine
+\(\mathfrak{sl}_2\)}, companion manuscript, 18 December 2026.
+\bibitem[W]{W} \emph{Isomorphism of simple modules over the countable
+Weyl algebra}, companion manuscript, 18 December 2026.
+\bibitem[Z]{Z} \emph{Nonsmooth isomorphism at level zero with prescribed
+commuting shifts}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

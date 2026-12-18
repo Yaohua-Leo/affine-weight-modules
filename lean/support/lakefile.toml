@@ -1,0 +1,6 @@
+name = "support_check"
+version = "0.1.0"
+defaultTargets = ["SupportCheck"]
+
+[[lean_lib]]
+name = "SupportCheck"

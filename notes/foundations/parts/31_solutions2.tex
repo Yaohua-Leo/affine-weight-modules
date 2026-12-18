@@ -1,0 +1,102 @@
+\chapter{第二部分习题选解}\label{ch:solutions2}
+
+本附录给出第 \ref{ch:intro}--\ref{ch:pbw} 章部分习题的解答或关键
+步骤。
+
+\section*{第 \ref{ch:intro} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{9.\arabic*}]
+\item 稠密是“支撑等于一个完整的 \(Q\)-陪集”，只涉及格的算术；
+      拓扑上的稠密需要极限点，而支撑是离散子集。
+\item 锚点必须实际，否则边界不碰支撑，无法从 \(V_\mu\) 取原始向量。
+      若允许 \(\mu\notin\Supp V\)，结论变弱（半空间可能悬空）。
+\item 对 \(f(\gamma)>0\) 的根，\(\mu+\gamma\notin H^-_{\mu,f}\)，
+      故 \(V_{\mu+\gamma}=0\)，于是 \(\g_\gamma V_\mu=0\)。
+\item 有限维单模的权有限（\(\h\) 的特征值有限），故支撑有限；
+      取 \(p_0\) 最大化某泛函即可。
+\item \(N=2\) 时 \(\eps_1-\eps_2\) 无法拆成两段；第三顶点引理失效。
+\end{enumerate}
+
+\section*{第 \ref{ch:rootdata} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{10.\arabic*}]
+\item 代入矩阵单位公式，逐项验证 \(\delta\) 因子与中心项。
+\item 根空间分解给出权集合为 \(\Delta\cup\{0\}\)。
+\item 把 \(w=\sum u_qv\) 投影到 \(V_\mu\)，非零投影给出某个
+      \(u_qv\ne0\)，故 \(\mu=\lambda_0+q\)。
+\item 半空间与格截面的交式由定义；半空间含非格点，格截面不含。
+\item \(\alpha^{\vee}=E_{11}-E_{22}\)，\(h_\gamma=\alpha^{\vee}+c\)。
+\end{enumerate}
+
+\section*{第 \ref{ch:shadow} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{11.\arabic*}]
+\item 见引理 \ref{lem:adjoint-nilpotence} 的展开；中心项用
+      \(e_\alpha^2=0\) 与迹的循环性。
+\item 对 \(L\) 归纳，用 \(\ad x\) 是导子。
+\item 若既单射又局部幂零，取 \(0\ne v\)，\(x^sv=0\) 与单射矛盾。
+\item \(\{i,j\}\) 与 \(\{k,l\}\) 共享一个指标；分 \(j=k\) 与
+      \(l=i\)，后者交换两根。
+\item \(\sln(2,\C)\) 中 \([e,f]=h\)、\([h,e]=2e\)，不满足
+      \([x,z]=0\)。
+\item 在 Verma 模中取 \(\alpha>0\)、\(\beta<0\)，和为正根（\(F\)），
+      而 \(\beta\in I\)。
+\end{enumerate}
+
+\section*{第 \ref{ch:entry} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{12.\arabic*}]
+\item 直接相加得 \(\rho_{ik}(t)\)。
+\item 线性无关读坐标；张成用 \(z=-\sum_{a\ne i}z_au_a\)。
+\item 最近点不等式与支撑函数下界。
+\item 正支撑线性相关时，沿依赖向量扰动系数，减少支撑。
+\item 若 (II)、(III) 同时成立，\(Q\subseteq C\)，故 \(C=E\)，矛盾。
+\end{enumerate}
+
+\section*{第 \ref{ch:allreal} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{13.\arabic*}]
+\item PBW 基写 \(f^ah^be^q\)；\(e^qv\) 是 \(h\)-权向量，\(h^b\)
+      给标量。
+\item 直和项中像为零则每个分量为零。
+\item \(c=\sum h_i\)，每个 \(h_i\) 作用整数。
+\item 最小点的 \(y_1-y_N\le k\)；元组 \(a_i\) 非负且和为 \(k\)。
+\item \(R_a\) 只依赖 \(p_{a-1},q,k\)。
+\item 负 level 不等式反向；\(f(\delta)=-1\)。
+\item 饱和就是固定次数饱和。
+\item 矩计算用均匀分布与坐标对称性。
+\item 用 \((M-a)(T+a)\ge0\) 取平均。
+\item 取 \(q\) 使 \(f(q)>0\)，\(m\to\infty\) 矛盾。
+\end{enumerate}
+
+\section*{第 \ref{ch:nonneutral} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{14.\arabic*}]
+\item \(h=(-g(\delta))f+f(\delta)g\in P\) 且 \(h(\delta)=0\)，
+      故 \(h=0\)。
+\item 事实一用强分离；事实二用十字多面体逼近。
+\item 十字多面体含 \(-\delta_\ell\) 为内点。
+\item \(\gamma=\sum\lfloor\lambda_i\rfloor s_i\)，
+      \(u=x-\gamma\)。
+\item 对每个 \(M\ge M_0\) 重复估计。
+\item 复合单射；不需要交换性。
+\item 虚根括号 \(r+s\ne0\)。
+\item 由 \(\ell(\alpha)>T\) 得 \(k>U_\beta-r_0\)。
+\item 用初始张成理想性与 \(x_iK_{i-1}\subseteq K_{i-1}\)。
+\item 用 PBW 出口。
+\end{enumerate}
+
+\section*{第 \ref{ch:neutral}、\ref{ch:forest}、\ref{ch:pbw} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{15.\arabic*}]
+\item \([E_{ij}t^{-k},E_{ji}t^k]=E_{ii}-E_{jj}-kc\)。
+\item 逐项有限和用 \(\exp(e)\exp(-e)=1\)。
+\item 三个因子依次作用，\(e,f\) 项相消。
+\item 配对用 \(\gamma(\alpha^\vee)=-2\)。
+\item \(k=m\) 直接矛盾；\(k\ne m\) 时 \(\beta,-\beta\in F\)。
+\item 若 \(p(\delta)>0\) 取大 \(r\)，否则取小 \(r\)。
+\item 取 \(n_1=-r\)，其余为零。
+\item 首次缺失给出整条柱。
+\item 单射算子作用在假设向量上。
+\item PBW 出口：原始向量迫使 \(\mu+\delta_\ell\) 缺失。
+\end{enumerate}

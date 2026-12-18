@@ -1,0 +1,502 @@
+\chapter{预备：仿射李代数、根格与权模}\label{ch:prelim}
+
+本章把主定理所需的最小背景搭起来。已经熟悉 Kac--Moody 理论的读者可以快速浏览
+前两节，但建议至少读完 \S\ref{sec:why-E} 与 \S\ref{sec:local-nilp}：前者解释
+全文一个容易被忽略的约定（半空间泛函为什么定义在 $E$ 上），后者澄清“局部幂零”
+的确切含义。
+
+\section{从 loop 代数到仿射代数}
+
+\subsection{矩阵单位与迹形式}
+
+设 $N\ge 2$，$\mathfrak{sl}_N$ 是 $N\times N$ 迹零复矩阵组成的李代数。
+记 $E_{ij}$ 为 $(i,j)$ 位置为 $1$、其余为 $0$ 的矩阵单位，$\h_0\subseteq\mathfrak{sl}_N$
+为对角矩阵组成的 Cartan 子代数。
+
+在 $\mathfrak{sl}_N$ 上取迹形式
+\[
+  (A|B)=\tr(AB),\qquad A,B\in\mathfrak{sl}_N .
+\]
+它是非退化、对称、且 $\mathfrak{sl}_N$-不变的双线性型：
+\[
+  ([A,B]|C)+(B|[A,C])=0 .
+\]
+后一性质等价于 $\tr([A,B]C)=\tr(A[B,C])$，我们会在验证 loop 代数的 Jacobi
+恒等式时反复使用它。
+
+\begin{lemma}\label{lem:tracial-identity}
+  对任意 $A,B,C\in\mathfrak{sl}_N$，有
+  \[
+    \tr([A,B]C)=\tr(A[B,C])=\tr([B,C]A)=\tr([C,A]B).
+  \]
+\end{lemma}
+
+\begin{proof}
+  迹的循环性给出 $\tr([A,B]C)=\tr(ABC-BAC)=\tr(ABC)-\tr(BAC)$，
+  而 $\tr(BAC)=\tr(ACB)$（把 $B$ 从最左移到最右），故
+  $\tr([A,B]C)=\tr(ABC-ACB)=\tr(A[B,C])$。其余等式同理。
+\end{proof}
+
+\subsection{loop 代数与中心扩张}
+
+设 $\C[t,t^{-1}]$ 是 Laurent 多项式环。\emph{loop 代数}
+\[
+  L\mathfrak{sl}_N=\mathfrak{sl}_N\otimes_{\C}\C[t,t^{-1}]
+\]
+以逐项括号
+\[
+  [A\otimes t^m,\;B\otimes t^n]=[A,B]\otimes t^{m+n}
+\]
+成为李代数。仿射化（中心扩张 + 导子）得到
+\[
+  \widehat{\mathfrak{sl}}_N
+  =\bigl(\mathfrak{sl}_N\otimes\C[t,t^{-1}]\bigr)
+   \oplus\C c\oplus\C d,
+\]
+其中 $c$ 是中心元，$d$ 是度数导子，括号为
+\begin{equation}\label{eq:loop-bracket-lecture}
+  [At^m,Bt^n]=[A,B]t^{m+n}+m\,\delta_{m+n,0}\,\tr(AB)\,c,
+  \qquad
+  [d,At^m]=m\,At^m,\qquad [c,\cdot]=0 .
+\end{equation}
+这里 $At^m$ 是 $A\otimes t^m$ 的简写。
+
+\begin{remark}[为什么系数是 $m$ 而不是 $n$]
+  括号中的系数 $m$ 是一个“约定”：若把 $A$ 与 $B$ 交换，系数变成 $n$，而
+  $[At^m,Bt^n]$ 关于交换应当反称。由于 $\delta_{m+n,0}$ 在 $m+n=0$ 时才出现，
+  此时 $n=-m$，所以 $m$ 与 $-n$ 的差别恰好被反称性吸收：
+  \[
+    [Bt^{-m},At^m]=[B,A]+(-m)\tr(BA)c=-[A,B]-m\tr(AB)c,
+  \]
+  与 $[At^m,Bt^{-m}]$ 互为相反数。不同的书可能取 $m$ 或 $-m$，只影响 $c$ 的
+  符号；本文固定为 $m$，与论文一致。
+\end{remark}
+
+\begin{proposition}\label{prop:jacobi}
+  式 \eqref{eq:loop-bracket-lecture} 定义的括号满足 Jacobi 恒等式。
+\end{proposition}
+
+\begin{proof}
+  只需验证中心扩张部分的 2-上闭链条件；$d$ 是导子这一点直接由
+  $[d,[At^m,Bt^n]]= (m+n)[At^m,Bt^n]$ 与
+  $[[d,At^m],Bt^n]+[At^m,[d,Bt^n]]=(m+n)[At^m,Bt^n]$ 得到。
+
+  记 $\psi(At^m,Bt^n)=m\delta_{m+n,0}\tr(AB)$。对 $l=-(m+n)$，Jacobi 的
+  中心项为
+  \[
+    \psi([At^m,Bt^n],Ct^l)
+    +\psi([Bt^n,Ct^l],At^m)
+    +\psi([Ct^l,At^m],Bt^n).
+  \]
+  由于 $l=-(m+n)$，三项分别是
+  \[
+    m\tr([A,B]C),\qquad n\tr([B,C]A),\qquad l\tr([C,A]B).
+  \]
+  由引理 \ref{lem:tracial-identity}，三者都等于同一个数
+  $T=\tr(A[B,C])$，故总和为
+  \[
+    (m+n+l)T=0 .
+  \]
+  其余位置（例如 $[c,\cdot]$）为零。所以 Jacobi 恒等式成立。
+\end{proof}
+
+\begin{definition}[仿射代数]\label{def:affine-algebra-supp}
+  称 $\g=\widehat{\mathfrak{sl}}_N$ 为 $A_n^{(1)}$ 型（$n=N-1$）的
+  \emph{非扭仿射李代数}。其 Cartan 子代数为
+  \[
+    \widehat{\h}=\h_0\oplus\C c\oplus\C d .
+  \]
+\end{definition}
+
+\section{根、根格与根空间}
+
+\subsection{\texorpdfstring{$\delta$}{delta} 与有限根}
+
+在 $\widehat{\h}^{*}$ 中定义 \emph{null root} $\delta$ 为
+\[
+  \delta|_{\h_0}=0,\qquad \delta(c)=0,\qquad \delta(d)=1 .
+\]
+再令 $\eps_1,\dots,\eps_N\in\h_0^{*}$ 为对角坐标函数（即
+$\eps_i(\mathrm{diag}(h_1,\dots,h_N))=h_i$），并把它们限制到
+$\h_0=\{h:\sum h_i=0\}$。注意在 $\h_0$ 上 $\eps_1+\cdots+\eps_N=0$，
+所以 $\eps_i$ 只有 $N-1$ 个自由度。
+
+有限根是
+\[
+  \Delta_0=\{\eps_i-\eps_j: i\ne j\},
+\]
+仿射实根是
+\[
+  \Dre=\{\eps_i-\eps_j+m\delta: i\ne j,\ m\in\Z\},
+\]
+非零虚根是
+\[
+  \Dim=\{m\delta: m\in\Z\setminus\{0\}\}.
+\]
+全体根记为 $\Delta=\Dre\dot\cup\Dim$。
+
+\begin{lemma}[根空间]\label{lem:root-spaces}
+  对 $i\ne j$ 与 $m\in\Z$，$\g_{\eps_i-\eps_j+m\delta}$ 是一维的，
+  由 $E_{ij}t^m$ 张成。对 $m\ne 0$，$\g_{m\delta}=\h_0\otimes t^m$，
+  维数为 $N-1$。另外 $\g_0=\widehat{\h}$。
+\end{lemma}
+
+\begin{proof}
+  先算有限部分。对 $H=\mathrm{diag}(h_1,\dots,h_N)\in\h_0$，
+  \[
+    [H,E_{ij}]=(h_i-h_j)E_{ij}=(\eps_i-\eps_j)(H)\,E_{ij}.
+  \]
+  又 $[c,E_{ij}]=0$，$[d,E_{ij}]=0$，故 $E_{ij}$ 的权是
+  $\eps_i-\eps_j$（在 $\h_0$ 上），在 $c,d$ 上取 $0$。
+
+  加上 loop 模式：对 $m\in\Z$，
+  \[
+    [H,E_{ij}t^m]=(\eps_i-\eps_j)(H)\,E_{ij}t^m,\quad
+    [d,E_{ij}t^m]=m\,E_{ij}t^m,\quad
+    [c,E_{ij}t^m]=0 .
+  \]
+  所以 $E_{ij}t^m$ 的权是 $\eps_i-\eps_j+m\delta$。由于 $E_{ij}$ 张成
+  $\mathfrak{sl}_N$ 的一维根空间，$\{E_{ij}t^m\}$ 张成对应的一维根空间。
+
+  再看虚根。$\h_0\otimes t^m$ 中元素 $H t^m$ 满足
+  \[
+    [H',Ht^m]=0,\qquad [d,Ht^m]=m\,Ht^m,\qquad [c,Ht^m]=0,
+  \]
+  故其权为 $m\delta$。$\h_0$ 的维数是 $N-1$，所以 $\g_{m\delta}$ 的维数是
+  $N-1$。最后，$\g_0$ 包含 $\h_0,c,d$，且由定义扩张为 $\widehat{\h}$。
+\end{proof}
+
+\begin{remark}[“实根”与“虚根”的直观]
+  实根 $\alpha+m\delta$ 的根空间是一维的，且 $-\alpha-m\delta$ 也是根，
+  二者与 $h_{\alpha+m\delta}$ 组成一个 $\mathfrak{sl}_2$-三元组；这让我们可以
+  像有限维那样用 $\mathfrak{sl}_2$ 表示论处理。虚根 $m\delta$ 的根空间是
+  $N-1$ 维的交换子代数（因为 $[\h_0t^m,\h_0t^m]=0$），它没有“反向”的
+  $\mathfrak{sl}_2$ 结构，必须用完全不同的方法处理。这是全文技术分岔的根源。
+\end{remark}
+
+\subsection{根格}
+
+定义
+\[
+  Q_0=\Bigl\{z=(z_1,\dots,z_N)\in\Z^N:\sum_i z_i=0\Bigr\},
+  \qquad
+  Q=Q_0\oplus\Z\delta .
+\]
+$Q$ 是根格：它由全体根整系数生成。注意 $Q_0$ 的秩是 $N-1$，$Q$ 的秩是 $N$。
+
+\begin{lemma}\label{lem:Q-generated}
+  $Q$ 由 $\Dre$ 生成；事实上由有限根 $\Delta_0$ 与 $\delta$ 生成。
+\end{lemma}
+
+\begin{proof}
+  $\eps_i-\eps_j\in\Delta_0\subseteq Q$，故 $\Delta_0$ 生成的格包含于 $Q_0$。
+  反之，$Q_0$ 中元素 $z$ 满足 $\sum z_i=0$，可写成
+  $z=\sum_{i=1}^{N-1} a_i(\eps_i-\eps_N)$（取 $a_i=z_i$），故 $Q_0$ 由
+  $\Delta_0$ 生成。再加上 $\delta$ 即得 $Q$。
+\end{proof}
+
+把 $Q$ 张成实向量空间：
+\[
+  E=Q\otimes_\Z\R=E_0\oplus\R\delta,\qquad
+  E_0=\Bigl\{x\in\R^N:\sum_i x_i=0\Bigr\}.
+\]
+于是 $\dim E=N$，$\dim E_0=N-1$。$E$ 是权空间“差”的住所：若
+$\lambda,\mu\in\lambda_0+Q$，则 $\mu-\lambda\in E$。
+
+\subsection{不变型与余根}
+
+在 $\widehat{\h}$ 上取标准的不变双线性型 $(\cdot|\cdot)$，满足
+\[
+  (\alpha|\alpha)=2\quad(\alpha\in\Delta_0),\qquad
+  (\delta|\h_0\oplus\C c)=0,\qquad
+  (\delta|d)=1,\qquad
+  (c|d)=? 
+\]
+最后一项按 Kac 的约定取 $0$（$c$ 与 $d$ 在这个型下互相“对偶”的部分由
+$(\delta|d)=1$ 承担；不同书有不同符号，本文只用到
+$h_{\alpha+m\delta}=\alpha^{\vee}+mc$，它由
+$(\alpha+m\delta)(x)=(h_{\alpha+m\delta}|x)$ 定义）。
+
+\begin{definition}[余根]
+  对 $\gamma=\alpha+m\delta$（$\alpha\in\Delta_0$），定义
+  \[
+    h_\gamma=\alpha^{\vee}+m c,
+    \qquad \alpha^{\vee}\in\h_0 \text{ 由 } (\alpha^{\vee}|x)=\alpha(x)\ \ (x\in\h_0).
+  \]
+\end{definition}
+
+\begin{lemma}\label{lem:h-gamma}
+  对任意 $x\in\widehat{\h}$，$(h_\gamma|x)=\gamma(x)$。
+\end{lemma}
+
+\begin{proof}
+  分三种情形。若 $x\in\h_0$，$(\alpha^\vee|x)=\alpha(x)$ 且 $(c|x)=0$，故
+  $(h_\gamma|x)=\alpha(x)=\gamma(x)$。若 $x=c$，$(\alpha^\vee|c)=0$ 且
+  $(c|c)=0$，故为 $0=\gamma(c)$。若 $x=d$，$(\alpha^\vee|d)=0$ 且
+  $(c|d)=1$，故为 $m=\gamma(d)$。
+\end{proof}
+
+\section{权模与支撑}\label{sec:weight-modules}
+
+\begin{definition}[权模]\label{def:weight-module-supp}
+  一个 $\g$-模 $V$ 称为\emph{权模}，如果作为 $\widehat{\h}$-模它可对角化：
+  \[
+    V=\bigoplus_{\mu\in\widehat{\h}^{*}}V_\mu,\qquad
+    V_\mu=\{v\in V: hv=\mu(h)v\ \ \forall h\in\widehat{\h}\}.
+  \]
+  子空间 $V_\mu$ 称为\emph{权空间}，$\mu$ 称为\emph{权}。支撑定义为
+  \[
+    \Supp V=\{\mu\in\widehat{\h}^{*}: V_\mu\ne 0\}.
+  \]
+\end{definition}
+
+本文\textbf{不}假设 $V_\mu$ 有限维。这一点贯穿全文：所有论证都只使用
+$\h$-半单性，不使用权空间的维数。
+
+\begin{lemma}[根分次作用]\label{lem:root-grading-action}
+  对 $q\in Q$，$\g_q V_\mu\subseteq V_{\mu+q}$。特别地，
+  若 $V=U(\g)v$ 且 $v\in V_\lambda$，则 $\Supp V\subseteq\lambda+Q$。
+\end{lemma}
+
+\begin{proof}
+  若 $x\in\g_q$、$v\in V_\mu$、$h\in\widehat{\h}$，则
+  \[
+    h(xv)=x(hv)+[h,x]v=\mu(h)xv+q(h)xv=(\mu+q)(h)xv .
+  \]
+  这正是 $xv\in V_{\mu+q}$。
+
+  再设 $V=U(\g)v$。把张量代数 $T(\g)$ 按 $\g_q$ 的 $Q$-次数分次，得到的
+  分次是 $U(\g)$ 的代数分次：$U(\g)=\bigoplus_{q\in Q}U(\g)_q$，且
+  $U(\g)_q$ 由长度 $r$、总次数 $q$ 的张量积张成（$r$ 任意）。于是
+  $U(\g)_qv\subseteq V_{\lambda+q}$，从而
+  $V=\sum_q U(\g)_qv\subseteq\sum_q V_{\lambda+q}$，即
+  $\Supp V\subseteq\lambda+Q$。
+\end{proof}
+
+\begin{remark}
+  这里没有用到“$U(\g)_q$ 有限生成”或“$V_\mu$ 有限维”；分次是代数层面的，
+  权空间可以任意大。
+\end{remark}
+
+\section{为什么半空间泛函定义在 \texorpdfstring{$E$}{E} 上}\label{sec:why-E}
+
+这是全文最容易被误读的约定。设 $\mu\in\Supp V$，$f$ 是 $\widehat{\h}^{*}$ 上的
+线性泛函。定义
+\[
+  H^{-}_{\mu,f}=\{\mu+x:x\in E,\ f(x)\le0\}.
+\]
+注意 $x$ 只在 $E$ 中取，所以 $f$ 只需要在 $E$ 上有定义；把它看成 $E^{*}$ 的元素。
+
+\begin{lemma}[零泛函不给信息]\label{lem:zero-functional}
+  若 $f|_E=0$，则对任意 $\mu$，$H^{-}_{\mu,f}=\mu+E$，它相对 $\lambda_0+E$
+  不是真半空间。
+\end{lemma}
+
+\begin{proof}
+  对每个 $x\in E$，$f(x)=0\le0$，故 $\mu+x\in H^{-}_{\mu,f}$；反向包含由定义。
+  于是 $H^{-}_{\mu,f}=\mu+E$ 是整个仿射空间，不是“半”空间。
+\end{proof}
+
+\begin{lemma}[非零泛函给出真半空间]\label{lem:proper-halfspace}
+  设 $f\in E^{*}$ 且 $f\ne0$。则对任意 $\mu$，$H^{-}_{\mu,f}$ 是 $\mu+E$ 中的
+  真闭半空间，且其边界 $\{\mu+x:f(x)=0\}$ 非空。
+\end{lemma}
+
+\begin{proof}
+  取 $e\in E$ 使 $f(e)>0$（$f\ne0$ 保证这样的 $e$ 存在）。则
+  $\mu+e\notin H^{-}_{\mu,f}$，故半空间是真子集。它是闭的，因为
+  $x\mapsto f(x)$ 连续，而 $H^{-}_{\mu,f}$ 是 $(-\infty,0]$ 的原像。
+  边界包含 $\mu$ 本身（$f(0)=0$），非空。
+\end{proof}
+
+\begin{warning}[两个常见的误读]
+  \begin{enumerate}[leftmargin=2em]
+  \item 不能把 $f$ 取成“在 $c$ 或 $d$ 方向非零、在 $E$ 上为零”的泛函。
+        例如 $f(\lambda)=\lambda(c)$：它对所有 $q\in Q$ 都给 $0$，于是
+        $\{q:f(q)\le0\}=Q$，完全不能限制支撑。论文因此规定 $f\in E^{*}$
+        且 $f\ne0$。
+  \item 半空间的“真”是相对 $\mu+E$（也就是 $\lambda_0+E$）而言的，不是相对
+        整个 $\widehat{\h}^{*}$。在 $\widehat{\h}^{*}$ 中，$\mu+E$ 本身就是
+        一张超平面，谈不上“半空间”。这一点在第 \ref{ch:pbw} 章会再次出现。
+  \end{enumerate}
+\end{warning}
+
+\section{局部幂零：点态而非一致}\label{sec:local-nilp}
+
+\begin{definition}[局部幂零]\label{def:locally-nilpotent-supp}
+  设 $x$ 是向量空间 $V$ 上的线性算子。称 $x$ 在 $V$ 上\emph{局部幂零}，
+  如果对每个 $v\in V$ 存在整数 $r=r(v)\ge1$ 使 $x^{r}v=0$。
+  注意 $r$ 可以依赖于 $v$；不要求存在统一的 $r$。
+\end{definition}
+
+\begin{example}[指数确实会依赖向量]\label{ex:shift}
+  令 $V=\C[t]$，$x=\dfrac{\dd}{\dd t}$。对 $v=t^d$，$x^{d+1}v=0$；
+  但对任意固定的 $r$，$x^r t^r=r!\ne0$。所以 $x$ 局部幂零，但没有统一指数。
+\end{example}
+
+\begin{example}[不是局部幂零]\label{ex:multiplication}
+  令 $V=\C[t]$，$x$ 为乘以 $t$ 的算子。则 $x^r 1=t^r\ne0$ 对一切 $r$，
+  故 $x$ 不局部幂零（它甚至是单射）。
+\end{example}
+
+\begin{remark}
+  在有限维空间中，局部幂零等价于幂零。本文的权空间可以无限维，
+  所以“局部幂零”严格弱于“幂零”；这正是为什么论文反复强调“点态”。
+\end{remark}
+
+\section{基本例子}
+
+本节给出几个必须熟悉的例子。它们说明主定理的两条结论都不是空话，也说明
+“单性”与“权空间有限维”这两个假设各自的作用。
+
+\subsection{一维模}
+
+对每个 $k\in\C$，存在一维 $\g$-模 $\C_{k\delta}$：所有根空间与 $\h_0$
+作用为零，$c$ 作用为零，$d$ 作用为 $k$。其支撑是单点 $\{k\delta\}$。
+
+\begin{lemma}\label{lem:1dim}
+  $\C_{k\delta}$ 是单模，且其支撑为 $\{k\delta\}$。
+\end{lemma}
+
+\begin{proof}
+  一维模自动单。权：$\h_0$ 与 $c$ 作用为零，$d$ 作用为 $k$，故唯一的权是
+  $\mu$，满足 $\mu(\h_0)=0,\mu(c)=0,\mu(d)=k$，即 $k\delta$。
+\end{proof}
+
+\subsection{loop 模：支撑的有限投影}
+
+设 $S$ 是单的有限维 $\mathfrak{sl}_N$-模。令
+\[
+  V=S\otimes_{\C}\C[t,t^{-1}],
+\]
+$\mathfrak{sl}_N\otimes\C[t,t^{-1}]$ 以
+$(A\otimes t^m)(s\otimes t^n)=As\otimes t^{m+n}$ 作用，$c$ 作用为零，
+$d$ 作用为 $s\otimes t^n\mapsto n\,s\otimes t^n$。
+
+\begin{lemma}\label{lem:loop-module}
+  $V$ 是单 $\g$-模，其支撑等于
+  \[
+    \Supp V=\{\lambda_i+n\delta: i=1,\dots,d,\ n\in\Z\},
+  \]
+  其中 $\lambda_1,\dots,\lambda_d$ 是 $S$ 的权（在 $\h_0$ 上），$d=\dim S$。
+  其有限投影 $\{\lambda_i\}$ 是有限集，故 $V$ 的支撑落在某张真半空间中。
+\end{lemma}
+
+\begin{proof}[证明要点]
+  单性：设 $0\ne W\subseteq V$ 是子模，取 $0\ne w=\sum_{n=n_0}^{n_1}s_n\otimes t^n$
+  使 $n_1-n_0$ 最小。用 $A\otimes t^{N}$（$N$ 很大）作用，可把最高次数项分离，
+  再对 $\mathfrak{sl}_N$ 用 $S$ 的单性，得到 $s_{n_1}\otimes t^{n_1}\in W$；
+  递推得所有 $s_n\otimes t^n\in W$，故 $W=V$。
+
+  支撑：$S$ 的权是 $\lambda_i$，$t^n$ 贡献 $n\delta$，故权是 $\lambda_i+n\delta$。
+  有限投影 $\{\lambda_i\}$ 有限；取 $f\in E^{*}$ 在 $\h_0$ 上使某个 $\lambda_{i_0}$
+  最大化、并令 $f(\delta)=0$，则所有 $\lambda_i+n\delta$ 相对
+  $\lambda_{i_0}$ 的 $f$-值 $\le0$，即支撑落在以 $\lambda_{i_0}$ 为锚点的
+  半空间中。
+\end{proof}
+
+\begin{remark}
+  这个例子说明主定理的第二款确实会发生，而且半空间可以取成“$\delta$ 方向
+  为零、只在有限部分分离”的形式。
+\end{remark}
+
+\subsection{最高权模：半空间分支的典型}
+
+设 $\mathfrak{b}=\h\oplus\bigoplus_{\alpha>0}\g_\alpha$ 是 Borel 子代数，
+$\lambda\in\h^{*}$ 是支配整权。以 $\C_\lambda$ 记一维 $\mathfrak{b}$-模
+（$\h$ 作用为 $\lambda$，正根空间作用为零），定义 Verma 模
+\[
+  M(\lambda)=U(\g)\otimes_{U(\mathfrak{b})}\C_\lambda .
+\]
+它的权是 $\lambda-\sum_i n_i\alpha_i$（$n_i\ge0$），故
+$\Supp M(\lambda)\subseteq\lambda-\N\Delta^{+}$。
+
+取 $f\in E^{*}$ 由 $f(\alpha_i)=1$（单根）与 $f(\delta)=0$ 定义。对
+$\mu=\lambda-\sum n_i\alpha_i$，有
+\[
+  f(\mu-\lambda)=-\sum_i n_i\le0,
+\]
+故 $\Supp M(\lambda)\subseteq H^{-}_{\lambda,f}$。若 $M(\lambda)$ 的极大子模
+非零，取其商 $L(\lambda)$，支撑只会更小，仍在同一半空间中。这是主定理
+第二款的最标准例子。
+
+\begin{remark}
+  $M(\lambda)$ 不是单模（除少数情形），所以主定理并不直接适用于它；
+  但它的单商 $L(\lambda)$ 是单模，支撑落在同一半空间里。
+\end{remark}
+
+\subsection{非单模的反例：为什么“单”不可去掉}
+
+\begin{example}[单性不可去除]\label{ex:non-simple}
+  考虑 $N=2$（即 $\widehat{\mathfrak{sl}}_2$）的一维模
+  $\C_{k\delta}$（$k\in\Z$）。令
+  \[
+    M=\C_{0}\oplus\bigoplus_{j\ge0}\C_{2^j\delta}.
+  \]
+  这是权模，支撑为 $\{0\}\cup\{2^j\delta:j\ge0\}$。它既不是整个 $Q$-陪集
+  （$Q=\Z\delta$），也不落在任何真半空间中：若 $f(\delta)=c\ne0$，
+  则 $f(2^j\delta)=c2^j$ 在 $j\to\infty$ 时无界，不可能一致 $\le0$
+  （$c>0$）或一致 $\ge0$（$c<0$）；若 $c=0$，则 $f$ 在 $E$ 上为零。
+  所以主定理对非单模不成立。单性在证明中用于“$V=U(\g)v$”与
+  “$x_\gamma$ 要么单射要么局部幂零”这两处，缺一不可。
+\end{example}
+
+\begin{remark}
+  这个例子也说明：支撑的“形状”可以非常任意；主定理之所以有力，正是因为它
+  断言单性把形状限制成了两种。
+\end{remark}
+
+\section{本章小结}
+
+本章搭起了四样东西：
+\begin{enumerate}[leftmargin=2em]
+\item 仿射代数 $\g=\widehat{\mathfrak{sl}}_N$ 与它的根空间（引理 \ref{lem:root-spaces}）；
+\item 根格 $Q$ 与其实化 $E$，以及“权差落在 $E$ 中”的几何（\S\ref{sec:why-E}）；
+\item 权模、支撑、根分次作用，以及由此得到的“支撑落在一个 $Q$-陪集里”
+      （引理 \ref{lem:root-grading-action}）；
+\item 局部幂零的点态含义与几个必须记住的例子。
+\end{enumerate}
+
+下一章（第 \ref{ch:root} 章）将逐条精讲论文第 2 节：loop 括号与矩阵单位括号的
+完整推导、根分次的严格验证、单陪集引理的正式证明，以及半空间几何的几条
+基本性质。
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{1.\arabic*}]
+\item 验证 $\tr([A,B]C)=\tr(A[B,C])$，并说明它对 $A,B,C\in\mathfrak{gl}_N$
+      也成立。
+\item 证明式 \eqref{eq:loop-bracket-lecture} 中 $d$ 是导子，即
+      $[d,[x,y]]=[[d,x],y]+[x,[d,y]]$。
+\item 计算 $[E_{ij}t^m,E_{kl}t^n]$，写出所有非零项与中心项。
+\item 证明 $\h_0\otimes t^m$（$m\ne0$）是交换子代数，并求其中心化子。
+\item 证明 $\C_{k\delta}$ 是单模，并说明 $k$ 为什么可以取任意复数。
+\item 验证引理 \ref{lem:loop-module} 中的单性论证：对
+      $w=\sum_{n=n_0}^{n_1}s_n\otimes t^n$，用 $A\otimes t^{N}$ 作用后
+      为何能分离出 $s_{n_1}\otimes t^{n_1}$？需要 $S$ 的什么性质？
+\item 设 $V$ 是权模，证明每个权空间 $V_\mu$ 是 $\widehat{\h}$-稳定的，
+      并举例说明权空间不必有限维。
+\item 证明：若 $V$ 是单权模，则 $c$ 在 $V$ 上作用为常数（\emph{中心荷}）。
+      提示：$c$ 与 $\h$ 交换，故保持每个权空间；再用单性。
+\item 对 $N=3$，写出 $\eps_1-\eps_2+\delta$ 的余根 $h_\gamma$，并验证
+      $(h_\gamma|x)=\gamma(x)$ 对 $x\in\{\h_0,c,d\}$ 成立。
+\item （论证型）证明：若 $f\in E^{*}$ 非零，则存在 $e\in E$ 使 $f(e)>0$；
+      并说明为什么这给出 $H^{-}_{\mu,f}$ 的真性。
+\end{enumerate}
+
+\section*{研究型讨论}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{权空间无限维的障碍。} 经典仿射表示论大量使用“权空间有限维”
+      来取最高权向量或做维数计数。本章的例子说明，一旦放弃有限重数，
+      连“权空间是有限维”这一基本直觉都失效。后续章节的绕法是：所有
+      论证只对“单个向量生成的循环模”使用有限维性（第 \ref{ch:allreal}
+      章的引理 \ref{lem:ar-cyclic}），从不对整个权空间做有限维假设。
+\item \textbf{中心荷的取值。} $c$ 在单权模上作用为常数，但常数可以是任意
+      复数吗？对可积模，$k$ 是非负整数；对一般单模，$k$ 可以是任意复数
+      （第 \ref{ch:allreal} 章证明可积时 $k\in\Z$）。这种“可积性强制
+      整性”的现象值得注意。
+\item \textbf{一维模的角色。} 一维模 $\C_{k\delta}$ 看似平凡，却是构造
+      非单反例（例 \ref{ex:non-simple}）的基本砖块；它们也说明单模分类
+      不能只靠“支撑大小”。
+\end{enumerate}

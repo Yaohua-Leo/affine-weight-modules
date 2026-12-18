@@ -1,0 +1,186 @@
+\chapter{习题提示}\label{ch:appC}
+
+本附录按章给出提示。提示只指出关键一步，完整论证仍需读者自己补全；
+标“略解”的题目给出较完整的思路。
+
+\section*{第 \ref{ch:prelim} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{1.\arabic*}]
+\item 用 $\tr(ABC)=\tr(BCA)$ 循环移动；$\mathfrak{gl}_N$ 中同样成立，
+      因为证明只用了迹的循环性。
+\item 对 $[d,[x,y]]$ 用 Jacobi，或直接对 $x=At^r$、$y=Bt^s$ 计算。
+\item 代入 $(i,j)=(i,j)$、$(k,l)=(k,l)$：$\delta_{jk}E_{il}
+      -\delta_{li}E_{kj}+r\delta_{r+s,0}\delta_{jk}\delta_{li}c$。
+\item $[h_0t^m,h_0't^m]=m\delta_{2m,0}\tr(h_0h_0')c=0$（$m\ne0$）。
+      中心化子是 $\h_0t^m\oplus\C c\oplus\C d$ 中满足相应条件的部分。
+\item 一维模自动单；$\h_0,c$ 作用零，$d$ 作用 $k$，唯一权是 $k\delta$。
+\item 用 $A$ 把最高次数项与其余项分开：取 $A$ 使 $As_{n_1}\ne0$，
+      再对 $\mathfrak{sl}_N$ 用 $S$ 的单性；需要 $S$ 单且有限维。
+\item $V_\mu$ 在 $\h$ 下稳定，因为 $[h,h']=0$。无限维权空间例子：
+      loop 模的每个权空间是 $\dim S$ 维（有限），但 $\C[t]$ 上的
+      乘法算子给出无限维权空间。
+\item $c$ 与 $\h$ 交换，故保持每个权空间；$c-\lambda(c)$ 是 $\g$-模
+      自同态，单性迫使它为零。
+\item $h_\gamma=\alpha^\vee+mc$，$\alpha=\eps_1-\eps_2$；
+      对 $\h_0$ 用 $(\alpha^\vee|x)=\alpha(x)$，对 $c,d$ 直接验证。
+\item $f\ne0$ 在 $E$ 上，取 $e$ 使 $f(e)>0$；$\mu+e\notin H^-$。
+\end{enumerate}
+
+\section*{第 \ref{ch:root} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{2.\arabic*}]
+\item 用 $E_{ij}E_{kl}=\delta_{jk}E_{il}$ 展开。
+\item 根空间分解给出 $\g=\bigoplus_q\g_q$；$\g_0=\widehat{\h}$，
+      其余非零 $\g_q$ 对应根。
+\item 若 $q\ne0$ 不是根，则 $\g_q=0$，因为根空间分类已穷尽。
+\item 按张量长度与总次数分次；长度不固定。
+\item 关键步骤：$V=U(\g)v$ 与 $U(\g)_qv\subseteq V_{\lambda+q}$。
+\item 由 $H^-_{\mu,f}=\mu+\{e:f(e)\le0\}$ 与 $\mu+Q$ 取交。
+\item 取 $f(x)=x_1-x_2$，$s_0=0$ 或 $\eps_1$，比较三点。
+\item 有限支撑时取 $p_0$ 最大化某个泛函；例子：一维模。
+\item $Q$ 张成 $E$，故存在 $q$ 使 $f(q)\ne0$；换号。
+\item 单陪集只用分次；主定理用第三顶点（$N\ge3$）。
+\end{enumerate}
+
+\section*{第 \ref{ch:shadow} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{3.\arabic*}]
+\item $D^3(yt^r)$ 的有限部分由 $\ad e_\alpha$ 三次零消失；中心项
+      $\tr(e_\alpha[e_\alpha,z])=0$ 用 $e_\alpha^2=0$ 与循环性。
+\item 对 $L$ 归纳；用 $\ad x$ 是导子。
+\item 若 $x$ 局部幂零，对每个 $v$ 有 $x^sv=0$，故 $v\in V_x^{\ln}$。
+\item 若既单射又局部幂零，取 $0\ne v$，$x^sv=0$ 与单射矛盾。
+\item $\{i,j\}$ 与 $\{k,l\}$ 共享一个指标；分 $j=k$ 与 $l=i$ 两种，
+      后者交换两根。
+\item $\mathfrak{sl}_2$ 中 $[e,f]=h$、$[h,e]=2e$，不满足 $[x,z]=0$。
+\item 对 $r$ 归纳，用颜色律。
+\item 可积模定义：所有实根算子局部幂零。
+\item 正根升高权、有上界；负根是自由代数中的非零因子。
+\item 在 Verma 模中取 $\alpha>0$、$\beta<0$ 使和为正根（$F$），
+      而 $\beta\in I$。
+\end{enumerate}
+
+\section*{第 \ref{ch:entry} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{4.\arabic*}]
+\item 直接相加：$\eps_i-\eps_j+r\delta+\eps_j-\eps_k+(t-r)\delta
+      =\eps_i-\eps_k+t\delta$。
+\item 线性无关读坐标；张成用 $z=-\sum_{a\ne i}z_au_a$。
+\item 只知另一个加项属于 $L=\Z I$，不知它属于 $I$；例如它可能是
+      $F$-根但仍是 $I$ 的整系数组合。
+\item 对 $x\notin P_\eps$ 取最近点，用最近点不等式与支撑函数。
+\item $K^\circ$ 尖 $\iff$ $K$ 张成整个空间；用分离定理。
+\item 若正支撑线性相关，沿依赖向量扰动系数，保持非负并减少支撑。
+\item 方子式可逆，Cramer 法则给有理系数。
+\item $Q$ 含 $\eps_i-\eps_j$ 的整基及相反数。
+\item 第二、三条同时成立时 $\cone(Q)=E\subseteq C$，与 $C\ne E$ 矛盾。
+\item $N=2$ 无中间顶点；可能的反例：只含 $\pm(\eps_1-\eps_2)+m\delta$
+      的某子格。
+\end{enumerate}
+
+\section*{第 \ref{ch:allreal} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{5.\arabic*}]
+\item PBW 基写 $f^ah^be^q$；$e^q v$ 是 $h$-权向量，$h^b$ 给标量。
+\item 直和项中像为零则每个分量为零。
+\item $c=\sum h_i$；每个 $h_i$ 作用整数。
+\item 最小点 $y$ 的 $y_1-y_N\le k$；元组 $a_i$ 非负且和为 $k$。
+\item $R_a$ 只依赖 $p_{a-1},q,k$；$D_q=\sum R_a$。
+\item 负 level 所有不等式反向；$f(\delta)=-1$。
+\item 饱和就是固定次数饱和，逐次数应用。
+\item 矩计算用均匀分布与坐标对称性。
+\item 用 $(M-a)(T+a)\ge0$ 取平均；最优例子 $p=(N-1,-1,\dots,-1)$。
+\item 若满陪集在半空间中，取 $q$ 使 $f(q)>0$，$m\to\infty$ 矛盾。
+\end{enumerate}
+
+\section*{第 \ref{ch:nonneutral} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{6.\arabic*}]
+\item $h=(-g(\delta))f+f(\delta)g$ 属于 $P$ 且 $h(\delta)=0$，故 $h=0$。
+\item 事实一用强分离与锥性；事实二用十字多面体逼近。
+\item 十字多面体含 $-\delta_\ell$ 为内点，故其锥含内点。
+\item $\gamma=\sum\lfloor\lambda_i\rfloor s_i$，$u=x-\gamma\in\Pi\cap Q$。
+\item 对每个 $M\ge M_0$ 重复同一估计。
+\item 复合单射；不需要交换性，按顺序作用即可。
+\item 虚根括号 $[ht^r,h't^s]=r\delta_{r+s,0}(h,h')c$；正定向 $r+s\ne0$。
+\item 由 $\ell(\alpha)>T$ 与 $T$ 的定义得 $k>U_\beta-r_0$；空纤维时
+      任意 $U_\beta$ 均可。
+\item 用初始张成理想性与 $x_iK_{i-1}\subseteq K_{i-1}$。
+\item 用 PBW 出口：原始向量迫使 $\mu+\delta_\ell$ 缺失。
+\end{enumerate}
+
+\section*{第 \ref{ch:neutral} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{7.\arabic*}]
+\item $[E_{ij}t^{-k},E_{ji}t^k]=E_{ii}-E_{jj}-kc$。
+\item 对 $e^q$ 的有限和逐项用 $\exp(e)\exp(-e)=1$。
+\item 依次作用三个因子，$e,f$ 项相消。
+\item 配对用 $\gamma(\alpha^\vee)=-2$、$\gamma(c)=0$；反射用
+      $s_\beta\gamma=\gamma-\gamma(\beta^\vee)\beta$。
+\item $k=m$ 直接矛盾；$k\ne m$ 时 $\beta$ 与 $-\beta$ 都在 $F$。
+\item 若 $p(\delta)>0$ 取大 $r$，若 $<0$ 取小 $r$。
+\item 取 $n_1=-r$，其余 $0$；验证每步权。
+\item 起点支撑、终点缺失；首次缺失给出整条柱。
+\item 矩形假设正是定理 \ref{thm:zero-fiber} 的零柱。
+\item 单射算子作用在“假设存在的向量”上，不能作用在零空间上。
+\end{enumerate}
+
+\section*{第 \ref{ch:forest} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{8.\arabic*}]
+\item $\alpha+k\delta\in F$ 且 $-\alpha-k\delta\in F$ 蕴含
+      $-\alpha-k\delta\in F$，故 $\Phi_{\mathrm{int}}$ 取负稳定。
+\item 沿生成树用 $(b,u)(u,v)(b,u)=(b,v)$。
+\item 两次反射公式相加。
+\item 若和为零，则 $-p_1$ 是其余项之和，属于 $P$。
+\item 正 $\ell$-值的根不在 $I$ 中，由二分在 $F$。
+\item $\ker\Sigma$ 中每块和为零，用块内差表示。
+\item $\eta_p$ 映到 $e_p-e_{p+1}$，后者是 $H_s$ 的整基。
+\item 用 $-\eta_p\in I$ 与 $x_{b_{p+1}b_p}(0)$ 单射。
+\item 若所有 $d_p\le0$，则 $\tau=\sigma^-\in S_B$，矛盾。
+\item 两个新增根的 $\bar\ell$ 值为层差，严格正。
+\item $q=0$ 会使 $\nu_0$ 落在缺失柱中。
+\item 逐项代入矩阵单位公式，注意中心项的两个 delta。
+\item 入边出生早于分支边，已在右边；只有出边需要交换。
+\item 路径有限根望远镜求和。
+\item $|K|=|B_b|-2$，且奇异情形至少还有一个非空块。
+\end{enumerate}
+
+\section*{第 \ref{ch:pbw} 章}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{9.\arabic*}]
+\item 正次之和为正，零次被 $\widehat{\h}$ 吸收；虚根括号仍是虚根或零。
+\item 用次数加法与 $[\widehat{\h},\g_a]\subseteq\g_a$。
+\item 无限维 PBW：有限弱序单项式构成基；只需有限单项式。
+\item 最右生成元先作用；若属于 $\n_f^+$ 则杀死 $v$。
+\item 投影非零，故某个同权单项式存活。
+\item 由 $H^-$ 定义直接取交。
+\item 有限 $S$ 非负生成 $Q$，逐个 $q$ 用单射算子。
+\item 取 $q$ 使 $f(q)>0$，$m\to\infty$ 违反半空间不等式。
+\item 只在 $Q$ 上有定义的 $f$ 仍可定义 $\n_f^+$，但半空间需要 $E$ 上的
+      延拓；结论中的 $f(q)$ 只需 $q\in Q$，故定理仍成立，但“真性”
+      需要 $f$ 在 $E$ 上非零。
+\item conductor 给尾，截断/同步化给原始向量，PBW 给半空间。
+\end{enumerate}
+
+\section*{第 \ref{ch:open} 章与附录}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{10.\arabic*}]
+\item 用改进内切球重写零 level 的“球包含”步骤，注意常数变化。
+\item $N=3$ 时 $s=2$，$|B_b|=2$，$K=\varnothing$。
+\item $N=2$ 无第三顶点；障碍是分解 $\eps_1-\eps_2$ 需要中间指标。
+\item 对 $N=2$ 算 $\Pi\cap Q$ 与 conductor。
+\item 开放题：先写清楚“第一步”需要什么引理。
+\end{enumerate}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{A.\arabic*}]
+\item $L$ 是 $Q_0$ 的平移，秩 $N-1$。
+\item 分部求和：把 $c_i$ 写成相邻差的和。
+\item $x_i-x_j=1$ 时移动会使坐标差为 $-1$，破坏排序/优超。
+\item 范数恒等式与 $-2m+2$。
+\item 内积计算用 $(\alpha,\alpha)=2$。
+\item 逐项展开 $F_\eta(F_\beta)$。
+\item 两个因子非负，取平均。
+\item $M=N/\|p\|$，$T=\|p\|$。
+\item 子群情形常数变大；用 $|H|$ 替代 $N!$。
+\end{enumerate}

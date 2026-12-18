@@ -1,0 +1,178 @@
+\chapter{权模、根格与支撑}\label{ch:weight}
+
+本章把论文的两个基本对象定义清楚：权模与支撑。核心结果是“单权模的
+支撑落在单个 \(Q\)-陪集内”（引理 \ref{lem:single-coset}），它是全文
+所有论证的起点。
+
+\section{权与权空间}
+
+\begin{definition}[权模]\label{def:weight-module}
+  设 \(\g=\widehat{\mathfrak{sl}}_N\)，\(\widehat{\h}\) 是其 Cartan
+  子代数。一个 \(\g\)-模 \(V\) 称为\emph{权模}，若作为
+  \(\widehat{\h}\)-模它可对角化：
+  \[
+    V=\bigoplus_{\mu\in\widehat{\h}^{*}}V_\mu,\qquad
+    V_\mu=\{v\in V:hv=\mu(h)v\ \ \forall h\in\widehat{\h}\}.
+  \]
+  子空间 \(V_\mu\) 称为\emph{权空间}，\(\mu\) 称为\emph{权}。
+  支撑定义为
+  \[
+    \Supp V=\{\mu\in\widehat{\h}^{*}:V_\mu\ne0\}.
+  \]
+\end{definition}
+
+本书\textbf{不}假设 \(V_\mu\) 有限维。这是论文的关键一般性；后面
+所有论证都只使用权空间的半单性，不用维数。
+
+\begin{definition}[根分次作用]\label{def:root-grading-action}
+  对 \(q\in Q\)，记 \(\g_q\) 为权 \(q\) 的根空间（\(q=0\) 时
+  \(\g_0=\widehat{\h}\)）。称
+  \[
+    \g_qV_\mu\subseteq V_{\mu+q}
+  \]
+  为\emph{根分次作用}。
+\end{definition}
+
+\begin{proposition}\label{prop:root-grading-action}
+  对 \(x\in\g_q\)、\(v\in V_\mu\)、\(h\in\widehat{\h}\)，
+  \[
+    h(xv)=x(hv)+[h,x]v=\mu(h)xv+q(h)xv=(\mu+q)(h)xv.
+  \]
+  故 \(xv\in V_{\mu+q}\)。
+\end{proposition}
+
+\begin{proof}
+  第一等式由模的定义；第二等式用 \(hv=\mu(h)v\) 与
+  \([h,x]=q(h)x\)；最后合并。
+\end{proof}
+
+\section{\texorpdfstring{\(Q\)}{Q}-分次与单陪集}
+
+\begin{proposition}\label{prop:U-Q-graded}
+  若 \(\g=\bigoplus_{q\in Q}\g_q\) 是 \(Q\)-分次李代数，则
+  \[
+    U(\g)=\bigoplus_{q\in Q}U(\g)_q
+  \]
+  是 \(Q\)-分次结合代数，且 \(U(\g)_qV_\mu\subseteq V_{\mu+q}\)。
+\end{proposition}
+
+\begin{proof}
+  第一个断言是命题 \ref{prop:U-graded}。第二个：\(U(\g)_q\) 由长度
+  \(n\)、总次数 \(q\) 的单项式张成，对 \(n\) 归纳用命题
+  \ref{prop:root-grading-action}。
+\end{proof}
+
+\begin{lemma}[单陪集，论文引理 2.1]\label{lem:single-coset}
+  设 \(V\ne0\) 是单权 \(\g\)-模。则存在实际支撑权
+  \(\lambda_0\in\Supp V\) 使
+  \[
+    \Supp V\subseteq\lambda_0+Q.
+  \]
+  事实上对每个 \(\lambda_0\in\Supp V\) 都成立。
+\end{lemma}
+
+\begin{proof}
+  取 \(\lambda_0\in\Supp V\) 与 \(0\ne v\in V_{\lambda_0}\)。由单性，
+  \(V=U(\g)v\)。由 \(Q\)-分次，
+  \[
+    V=\sum_{q\in Q}U(\g)_qv,\qquad
+    U(\g)_qv\subseteq V_{\lambda_0+q}.
+  \]
+  若 \(V_\mu\ne0\)，取 \(0\ne w\in V_\mu\)，写
+  \(w=\sum_qu_qv\)（有限和，\(u_q\in U(\g)_q\)）；投影到 \(V_\mu\) 得
+  某个 \(u_qv\ne0\) 且 \(\mu=\lambda_0+q\)。故
+  \(\Supp V\subseteq\lambda_0+Q\)。若换 \(\lambda_0'\in\Supp V\)，
+  同样论证给出 \(\Supp V\subseteq\lambda_0'+Q\)，两式相容。
+\end{proof}
+
+\begin{remark}\label{rem:single-coset-simple}
+  证明中唯一使用单性的地方是 \(V=U(\g)v\)。非单模的支撑可以跨出
+  一个陪集（例如两个不同陪集的单模直和）。
+\end{remark}
+
+\section{半空间}
+
+\begin{definition}[半空间]\label{def:halfspace}
+  设 \(\mu\in\widehat{\h}^{*}\)，\(f\in E^{*}\)。定义
+  \[
+    H^-_{\mu,f}=\{\mu+x:x\in E,\ f(x)\le0\}.
+  \]
+  其边界为 \(\{\mu+x:f(x)=0\}\)。
+\end{definition}
+
+\begin{proposition}\label{prop:halfspace-basic}
+  设 \(f\ne0\)。则：
+  \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item \(H^-_{\mu,f}\) 是 \(\mu+E\) 中的闭凸集；
+  \item 它是真子集，边界非空且包含 \(\mu\)；
+  \item \((\mu+Q)\cap H^-_{\mu,f}=\{\mu+q:q\in Q,\ f(q)\le0\}\)。
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) 凸性：若 \(f(x),f(y)\le0\)，则对 \(t\in[0,1]\)，
+  \(f(tx+(1-t)y)\le0\)。闭性：\(f\) 连续。
+  (ii) 取 \(e\) 使 \(f(e)>0\)，则 \(\mu+e\notin H^-_{\mu,f}\)；
+  \(f(0)=0\) 给出 \(\mu\) 在边界。
+  (iii) 由定义直接得到。
+\end{proof}
+
+\begin{definition}[格截面]\label{def:lattice-section}
+  集合 \(\{\mu+q:q\in Q,\ f(q)\le0\}\) 称为 \(H^-_{\mu,f}\) 在
+  \(\mu+Q\) 中的\emph{格截面}。
+\end{definition}
+
+\begin{remark}
+  格截面是离散的，半空间是连续的；主定理第二款同时断言支撑包含在
+  格截面中，而格截面包含在半空间中。不要混淆两者。
+\end{remark}
+
+\section{例子}
+
+\begin{example}[一维模]\label{ex:one-dim}
+  对每个 \(k\in\C\)，存在一维 \(\g\)-模 \(\C_{k\delta}\)：\(\h_0\)
+  与所有根空间作用为零，\(c\) 作用为零，\(d\) 作用为 \(k\)。
+  其支撑是单点 \(\{k\delta\}\)。
+\end{example}
+
+\begin{example}[loop 模]\label{ex:loop-module}
+  设 \(S\) 是有限维 \(\sln\)-模，令
+  \(V=S\otimes\C[t,t^{-1}]\)，\(\sln\otimes\C[t,t^{-1}]\) 以
+  \((A\otimes t^m)(s\otimes t^n)=As\otimes t^{m+n}\) 作用，
+  \(c=0\)，\(d\) 作用为 \(n\)。其权为
+  \(\lambda_i+n\delta\)（\(\lambda_i\) 是 \(S\) 的权），
+  有限投影 \(\{\lambda_i\}\) 是有限集。
+\end{example}
+
+\begin{example}[Verma 模]\label{ex:verma}
+  设 \(\mathfrak b=\widehat{\h}\oplus\bigoplus_{\alpha>0}\g_\alpha\)，
+  \(\lambda\in\widehat{\h}^{*}\)。Verma 模
+  \[
+    M(\lambda)=U(\g)\otimes_{U(\mathfrak b)}\C_\lambda
+  \]
+  的权为 \(\lambda-\N\Delta^+\)，故支撑落在负锥中。
+\end{example}
+
+\section*{习题}
+
+\begin{exercise}\label{exe:weight-1}
+  证明：若 \(V\) 是权模，则每个权空间 \(V_\mu\) 是 \(\widehat{\h}\)-稳定
+  的。
+\end{exercise}
+
+\begin{exercise}\label{exe:weight-2}
+  证明：若 \(V\) 是单权模，则 \(c\) 在 \(V\) 上作用为常数（中心荷）。
+\end{exercise}
+
+\begin{exercise}\label{exe:weight-3}
+  写出例 \ref{ex:loop-module} 中的权与支撑，并说明它为什么不是满陪集。
+\end{exercise}
+
+\begin{exercise}\label{exe:weight-4}
+  证明命题 \ref{prop:halfspace-basic} 的 (iii)，并说明为什么格截面不是
+  半空间。
+\end{exercise}
+
+\begin{exercise}\label{exe:weight-5}
+  构造一个非单权模，其支撑不落在任何单个 \(Q\)-陪集中。
+\end{exercise}

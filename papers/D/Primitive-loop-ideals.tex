@@ -1,0 +1,952 @@
+% !TeX program = xelatex
+% Standalone manuscript, no external bibliography files.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=29mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Nonfaithful simple modules for loop algebras and their degree extensions},
+  pdfsubject={Primitive ideals, universal evaluation and the finite jet branch}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\Sym}{Sym}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\widowpenalty=5000
+\clubpenalty=5000
+\title[Nonfaithful simple loop modules]{Nonfaithful simple modules for loop algebras\\
+and their degree extensions}
+\date{18 December 2026}
+\subjclass[2020]{17B67, 16S30, 17B10}
+\keywords{Primitive ideal, loop algebra, universal evaluation, jet module, graded simplicity}
+\begin{document}
+\begin{abstract}
+For a diagram-twisted or untwisted complex loop algebra, a simple module
+has a nonzero enveloping algebra annihilator exactly when the
+Lie image is finite dimensional. In the presence of the degree
+derivation a graded simple module with nonzero current action has
+a nonzero annihilator exactly when it admits an invertible commuting
+shift of positive degree with finite-dimensional Lie image after
+compression. The proof
+uses an elementary version of the universal evaluation theorem
+of Petukhov and Sierra, valid also for diagram twists and for
+ideals involving the derivation. At the least universal evaluation
+length a symmetric Laurent polynomial ring acts on the module.
+Its last elementary symmetric function gives a positive shift.
+The resulting polynomial has degree equal to the total jet length
+on the ordinary module or its counterpart at minimal compression.
+We identify all primitive ideals, including
+for modules without a diagonalizable degree derivation.
+\end{abstract}
+\maketitle
+
+\section{The annihilator question}
+Fix a finite-dimensional simple complex Lie algebra \(\s\) and a
+diagram automorphism \(\sigma\) of order \(r\), possibly the
+identity. Use the notation
+\[
+ \s_{\bar j}=\ker(\sigma-\exp(2\pi\mathrm i j/r)),\qquad
+ L=\bigoplus_{j\in\Z}\s_{\bar j}t^j,\qquad
+ \g=L\rtimes\C d,\qquad [d,Xt^j]=jXt^j .
+\]
+Thus \(\g\) is the ordinary affine algebra modulo its centre,
+with loop degree normalized by \(\delta(d)=1\)
+\cite[Chapters~7--8]{Kac}. Put \(R=\C[u,u^{-1}]\), \(u=t^r\),
+\(A=U(L)\) and \(\A=U(\g)\). The zero action of the central
+element is already imposed in these algebras. Throughout,
+faithfulness refers to the indicated enveloping algebra.
+A graded simple module means a simple \(\g\)-module with
+diagonalizable \(d\). Its degrees lie in a single translate of
+\(\Z\). We do not require a weight decomposition for the horizontal
+Cartan unless specified.
+
+A simple module for a countable-dimensional complex algebra is
+cyclic and at most countable dimensional. Its endomorphisms are
+scalar. If \(T\) were nonscalar, the vectors
+\((T-z)^{-1}v\) for \(z\in\C\) and a fixed nonzero \(v\)
+would be independent, by clearing denominators and factoring a
+polynomial in \(T\).
+
+\begin{thm}\label{t:dichotomy}
+Assume that \(L\) acts nontrivially. A shift of degree \(j\)
+means an invertible \(L\)-linear map \(P\) satisfying \([d,P]=jP\).
+\begin{enumerate}
+\item For a simple \(L\)-module \(W\), the following are equivalent:
+\[
+        \Ann_A W\ne0,\qquad
+        \dim_\C \operatorname{im}(L\to\End_\C W)<\infty,\qquad
+        (p(u)L)W=0\text{ for some }0\ne p\in R .
+\]
+\item For a graded simple module \(V\), the following are equivalent:
+\begin{enumerate}
+\item \(\Ann_\A V\ne0\).
+\item \(\Ann_A V\ne0\).
+\item There is an invertible \(L\)-linear shift \(P\) of positive
+degree such that \(L\) has finite-dimensional image on
+\(V/(P-1)V\).
+\end{enumerate}
+In (c) one may use any shift of the least positive degree \(s\).
+The quotient at this degree is simple over \(L\).
+\end{enumerate}
+\end{thm}
+
+For a trivial \(L\)-action the simple modules are lines and
+there need not be a positive shift. The distinction between
+the two parts matters. In (2) the original action of \(L\)
+is faithful as a Lie action. A graded Lie ideal killing the
+module would vanish, as also follows from the evaluation
+description below. Finite Lie image is detected after compression.
+
+Petukhov and Sierra \cite[Theorem~6.16]{PS} proved that the
+kernels of universal evaluations are cofinal among nonzero
+two-sided ideals of the untwisted loop enveloping algebra.
+In Sections~\ref{sec:kernels}--\ref{sec:cofinal} we give
+a direct proof with a degree bound depending on a polynomial
+obtained from one element of the ideal. It treats diagram twists
+and the derivation at the same time. The key to
+Theorem~\ref{t:dichotomy} is the additional structure on the
+successive kernels, proved in Section~\ref{sec:coeff}.
+We will also describe the nonzero primitive ideals for \(A\)
+and the annihilators of nonfaithful graded simples for \(\A\).
+The proof of the dichotomy does not rely on a classification
+of all weight modules.
+
+Biswal and Sierra \cite[Theorem~1.1]{BS} proved just-infinite
+growth for both central reductions, with and without the
+derivation, and simplicity at nonzero level. In particular
+their growth bound already forces every nonzero two-sided
+ideal at zero level to intersect the polynomial algebra of an
+infinite commuting family of root modes. See also
+\cite[Lemma~4.2]{PS} for that intersection. We give a constructive
+extraction from a PBW symbol. The discussion of primitive
+ideals of the symmetric algebra in \cite[\S8]{PS} concerns
+Poisson ideals. Petukhov \cite[p.~2 and reference PS3]{Pet}
+mentions joint work in progress on primitive ideals of loop
+algebras. We make no assertion about the results of that work.
+
+\section{Universal evaluations and alternating words}\label{sec:kernels}
+Write \(Z_n=\C[z_1^{\pm1},\ldots,z_n^{\pm1}]\).
+For \(n\ge1\) use the homomorphism
+\[
+ \Phi_n:A\longrightarrow U(\s^{\oplus n})\otimes Z_n,\qquad
+ Xt^j\longmapsto\sum_{a=1}^n z_a^j X^{(a)},\qquad
+                       X\in\s_{\bar j}.
+\]
+Here \(X^{(a)}\) is in the \(a\)-th copy. Write \(I_n=\ker\Phi_n\)
+and let \(I_0\) be the augmentation ideal of \(A\).
+These ideals are graded, for the total Laurent degree on the
+target. They decrease with \(n\), by applying augmentation to the
+last factor. Compare \cite[\S3.1 and Proposition~6.8]{PS}.
+
+For \(x_i\in L,\ f_i\in R\), set
+\begin{equation}\label{eq:alt}
+  D_m(x_1,\ldots,x_m;f_1,\ldots,f_m)
+   =\sum_{\pi\in\mathfrak S_m}\operatorname{sgn}(\pi)
+       (f_{\pi(1)}x_1)\cdots(f_{\pi(m)}x_m).
+\end{equation}
+This is alternating also in the \(x_i\). On interchanging
+neighboring positions the commutator terms cancel because
+\([fx,gy]=fg[x,y]\) in \(L\). In evaluating at \(n<m\)
+points, each assignment of the factors to points has a repeated
+point. The determinant of the \(f_i\)-values vanishes. Thus
+\(D_m\in I_n\) for \(m>n\).
+
+\begin{lem}\label{l:vand}
+For variables \(y_1,\ldots,y_a\), the Laurent polynomials
+vanishing whenever there are at most \(n\) distinct nonzero
+values are generated as an ideal by the Vandermonde products
+\(\Delta_J=\prod_{i<j,\ i,j\in J}(y_j-y_i)\), \(|J|=n+1\).
+\end{lem}
+\begin{proof}
+This is the diagonal ideal theorem of Lov\'asz as quoted in
+\cite[Theorem~5.10]{PS}. We include an elementary proof.
+Clear Laurent denominators. The cases \(a\le n\) and \(n=0\)
+are immediate, with a size-one Vandermonde equal to one.
+Induct on \(a\) for all \(n\). For a polynomial \(F\) in
+the ideal, view it as a polynomial in \(y_a\).
+Its coefficients vanish whenever the first \(a-1\) variables
+take at most \(n-1\) values, by varying \(y_a\). By induction
+write \(F=\sum_{|J|=n}\Delta_J g_J\), with
+\(J\subseteq\{1,\ldots,a-1\}\). Divide each \(g_J\) by
+\(\prod_{i\in J}(y_a-y_i)\) in \(y_a\). The discarded products
+are multiples of the desired generators. The remainder has
+degree less than \(n\) in \(y_a\). When the first variables
+take exactly \(n\) values, the remainder has those \(n\) roots
+and so vanishes identically. It vanishes identically also
+when fewer values occur. Apply induction to its coefficients.
+\end{proof}
+
+\begin{prop}\label{p:kernel}
+The two-sided ideal \(I_n\) is generated by the words
+\(D_{n+1}\), and it suffices to take the \(f_i\) in order
+\(1,u,\ldots,u^n\). Each \(I_n\) is nonzero.
+\end{prop}
+\begin{proof}
+Use the PBW filtration. Choose a homogeneous basis \(X_i\)
+of \(\s\), with \(X_i\in\s_{\bar c_i}\), \(0\le c_i<r\);
+the elements \(X_it^{c_i}\) form a free \(R\)-basis of \(L\).
+In the symmetric algebra, take a component of length \(a\)
+with a fixed number of occurrences of each basis label.
+It is the space of Laurent polynomials in \(a\) variables,
+symmetric in positions with equal labels: a monomial in the
+loop vectors corresponds to the product of the powers of \(u\)
+in their respective positions, averaged over those permutations.
+
+The symmetric evaluation map in these coordinates has kernel
+the polynomials vanishing whenever there are at most \(n\)
+distinct values. Indeed, for an assignment \(\beta\) of
+positions to the \(n\) factors, the coefficient at the indicated
+commutative monomial is the value at
+\(y_i=z_{\beta(i)}^r\), times a positive integer and a unit
+monomial from the \(t^{c_i}\)-factors. Assignments producing
+the same monomial differ precisely by permutations within
+equal labels. All coordinates of the evaluation points may
+vary over \(\C^\times\). Distinct label counts give disjoint
+target monomials.
+
+By Lemma~\ref{l:vand} and averaging, this kernel is spanned by
+partial symmetrizations of \(\Delta_J\) times Laurent monomials.
+These are symbols of products of \eqref{eq:alt} with other
+letters: put the desired Laurent powers into the \(x_i\)
+and use the indicated \(f_i\) on the positions in \(J\).
+Thus the leading symbol of any element of \(I_n\) can be
+removed by subtracting a sum of elements of the proposed ideal.
+Induct on PBW degree. Finally, for \(m=n+1\), use one fixed
+basis vector \(x\) over \(R\) and the list
+\(x,ux,\ldots,u^n x\) in \eqref{eq:alt}. Its symbol corresponds,
+up to a nonzero scalar, to a squared Vandermonde. It is nonzero.
+The list of \(x_i\)'s in this generation result is unrestricted.
+The finite-generation question in \cite[Remark~6.17]{PS} is
+separate.
+\end{proof}
+
+\section{Cofinality, with the derivation included}\label{sec:cofinal}
+Fix a positive system of the parent preserved by \(\sigma\).
+Let \(e\) span its highest root space. Choose \(c\) so
+\(e\in\s_{\bar c}\), put \(y=t^c e\), and set \(Y=Ry\).
+Let \(h\in\s\) be the sum of the fundamental coweights.
+It is fixed by \(\sigma\), and \(\ad h\) has largest eigenvalue
+\(b>0\) with eigenspace \(\C e\). The unique highest PBW
+weight in length \(k\) is \(kb\), with space \(S^k(Y)\).
+This assertion also holds for the extension by \(d\), whose
+\(h\)-weight is zero. The subspace \(Y\) is abelian.
+
+\begin{lem}\label{l:extract}
+Every nonzero proper two-sided ideal \(K\) of \(A\) or of \(\A\)
+contains a nonzero element of \(S^k(Y)\), where \(k\) can be
+taken to be the PBW degree of any chosen nonzero element of \(K\).
+\end{lem}
+\begin{proof}
+For \(a\in\C^\times\) denote by \(E_a:\g\to\s\) the linear
+map \(x(t)+\lambda d\mapsto x(a)\). We use a linear map on
+symbols here. It is a Lie homomorphism only on \(L\).
+Take the nonzero principal symbol \(P\in S^k(\g)\) of the
+chosen element. In the case of \(A\) it lies in \(S^k(L)\).
+
+First, there are \(k\) points \(a_i\) with distinct \(r\)-th
+powers, linear functionals \(\ell_i\in\s^*\) and scalars
+\(\alpha_i\) such that the symmetric tensor \(P\) has nonzero
+pairing with the following \(k\) functionals in its \(k\) slots:
+\begin{equation}\label{eq:slots}
+            x(t)+\lambda d\longmapsto
+                         \ell_i(x(a_i))+\alpha_i\lambda.
+\end{equation}
+Indeed restrict to a finite-dimensional subspace containing the
+letters in the symbol. The indicated evaluations span its dual,
+even after excluding any finite list of points, since a Laurent
+polynomial vanishing at all remaining points is zero. Contract
+the tensor successively, keeping it nonzero at every step, excluding
+the already used \(r\)-th powers.
+
+These functionals can be chosen with \(\ell_i\) in the adjoint
+group orbit of a fixed highest-root coefficient functional
+\(\ell\) that selects the \(e\)-component. This orbit spans
+\(\s^*\) by simplicity. Moreover, for the chosen \(k\) points,
+independent adjoint group transformations of their values are
+induced by products of automorphisms \(\exp(\ad x(t))\) on
+\(\g\) preserving \(K\).
+To see this, take joint loop lifts of eigenvectors of \(\sigma\)
+in either the positive or the negative nilpotent subalgebra.
+For such an eigenvector \(X\in\s_{\bar i}\) and arbitrary
+\(f\in R\), the adjoint action of \(Xt^i f(u)\) is locally
+nilpotent, also on \(d\) and on enveloping algebra words.
+Interpolation in \(u\) makes its evaluation arbitrary along
+\(X\) at one point and zero at all others. The positive and
+negative eigenvectors together generate \(\s\), so the group
+generated by these exponentials has irreducible adjoint action.
+In fact only the spanning property of the corresponding orbit
+of \(\ell\) is needed. Equivalently, use this smaller orbit in
+the preceding choice of functionals.
+
+Such transformations can change the value of \(d\). After making
+the prescribed transformations on \(L\), compose on the left
+with \(\exp(\ad(y f(u)))\) where \(f(a_i^r)=0\) for each \(i\).
+This leaves all point values on \(L\) fixed. On \(d\) the change is
+\[
+         -t\frac{d}{dt}(t^c f(t^r))e .
+\]
+Its values on the \(k\) points are arbitrary multiples of \(e\),
+since one can prescribe the first derivatives at the distinct
+\(a_i^r\). This realizes the \(\alpha_i\) in \eqref{eq:slots}.
+Hence for a product of the indicated automorphisms the transformed
+symbol has nonzero pairing with the \(k\) maps \(\ell E_{a_i}\),
+which detect only highest-root components. Project the transformed
+element of \(K\) to \(h\)-weight \(kb\) by interpolation in
+\(\ad h\). The projection is nonzero and belongs to \(S^k(Y)\),
+since no shorter word can have this weight.
+\end{proof}
+
+\begin{lem}\label{l:alternating}
+If \(K\) contains a nonzero element of \(S^k(Y)\), then for some
+\(m\) it contains all words \eqref{eq:alt} of length \(m\) with
+\(x_i\in Y\).
+\end{lem}
+\begin{proof}
+Identify \(S^a(Y)\) with the symmetric Laurent polynomials in
+\(a\) variables as before. The intersection with \(K\) is an
+ideal for ordinary polynomial multiplication in these coordinates,
+as in \cite[Lemma~4.6]{PS}.
+Indeed, \(\ad(hu^j)\) acts as multiplication by
+\(b\sum_i y_i^j\), for all \(j\in\Z\). These power sums generate
+the symmetric Laurent ring by Newton's identities. Here \(y_i\)
+are scalar variables. Let \(F\ne0\) correspond to the given
+element at length \(k\). Multiply by a power of the product
+of the variables to make \(F\) a polynomial.
+
+For \(m\ge k\) the intersection at length \(m\) contains
+\[
+          \Sym_m\big(F(y_1,\ldots,y_k)Q(y_1,\ldots,y_m)\big)
+\]
+for every Laurent polynomial \(Q\), where \(\Sym_m\) denotes
+averaging. Indeed one may first average over the initial \(k\)
+positions and the remaining positions separately, and then use
+the ideal property at length \(k\) and multiplication by ordinary
+words in \(Y\). Thus we may use any permutation of \(F\)
+in the displayed expression.
+
+We use the alternation idea in \cite[Proposition~2.5,
+Theorems~5.8, 5.15, 6.1 and Lemma~6.13]{PS}.
+Let \(D\) bound the degree of \(F\) in each variable and put
+\(m=k(D+1)\). Choose one monomial with nonzero coefficient.
+Multiply \(F\) by \(\prod_{i=1}^k y_i^{(i-1)(D+1)}\).
+The exponents of the selected monomial are in distinct disjoint
+blocks of length \(D+1\) in \(\{0,\ldots,m-1\}\). Fill the
+remaining \(m-k\) positions by putting the unused exponents,
+one each, on \(y_{k+1},\ldots,y_m\). Now alternate over all
+\(m\) variables. Every other monomial in \(F\) has an exponent
+coinciding with one of the filled exponents and disappears.
+The result is a nonzero multiple of \(\Delta_{\{1,\ldots,m\}}\).
+Consequently the intersection at length \(m\) contains
+\(\Sym_m(\Delta_{\{1,\ldots,m\}} Q)\) for all \(Q\),
+by expanding the alternating sum first. The coefficient for
+any word \eqref{eq:alt} with letters in \(Y\) has this form,
+since the determinant of the \(f_i\) is alternating.
+\end{proof}
+
+\begin{thm}\label{t:cofinal}
+Every nonzero two-sided ideal in \(A\) or \(\A\) contains
+\(I_n\) for some \(n\).
+\end{thm}
+\begin{proof}
+It remains to pass from \(Y\) to all of \(L\).
+Compare the untwisted argument of \cite[Proposition~6.15]{PS}.
+The \(R\)-span of the translates of \(y\) by the automorphisms
+in Lemma~\ref{l:extract} is \(L\). Indeed, at each \(a\ne0\)
+the fiber modulo \(u-a^r\) identifies with \(\s\) by evaluation
+at \(a\). There the translates span the adjoint representation,
+as in the lemma. The quotient of the finite free \(R\)-module
+\(L\) by this span has all fibers zero and is zero by Nakayama's
+lemma. Thus some finite set of \(b_0\) such translates spans
+over \(R\).
+
+All the automorphisms are \(R\)-linear on \(L\) and preserve \(K\).
+Use the two lemmas to choose \(m\) as above. In an alternating
+word of length \(b_0(m-1)+1\) expand all letters in the spanning
+list with their Laurent coefficients. Some \(m\) positions are
+multiples of the same translate. Move them to the beginning by
+alternation in the \(x_i\). Expand the determinant sum according
+to the set of \(f_i\) assigned to those positions. Each term
+has an initial alternating word belonging to \(K\), by
+Lemma~\ref{l:alternating} and translation. Now apply
+Proposition~\ref{p:kernel} with \(n=b_0(m-1)\).
+\end{proof}
+
+\section{Central operations on consecutive kernels}\label{sec:coeff}
+Fix \(n\ge1\), let \(C_n=\Phi_n(A)\) and put
+\[
+   J_n=\Phi_n(I_{n-1})\ \lhd\ C_n,\qquad
+   S_n=\C[z_1^{\pm r},\ldots,z_n^{\pm r}]^{\mathfrak S_n}.
+\]
+Elements of \(S_n\) act by central multiplication in the ambient
+polynomial algebra. They need not belong to \(C_n\).
+
+\begin{prop}\label{p:mult}
+We have \(S_n J_n\subseteq J_n\). Its action preserves the total
+grading in the sense that a homogeneous multiplier of degree \(a\)
+sends the piece of degree \(j\) to degree \(j+a\).
+\end{prop}
+\begin{proof}
+It suffices by Proposition~\ref{p:kernel} to consider a generator
+\(D_n\) of \(I_{n-1}\). In the expansion of \(\Phi_n(D_n)\)
+only bijections from the \(n\) positions to the \(n\) evaluation
+points survive. Every other assignment has a zero determinant.
+Write \(f\in S_n\) as
+\(\sum_{\alpha\in\Z^n}c_\alpha\prod_i z_i^{r\alpha_i}\).
+Then
+\[
+    f\Phi_n(D_n(x_1,\ldots,x_n;f_1,\ldots,f_n))
+     =\sum_\alpha c_\alpha\Phi_n
+        (D_n(u^{\alpha_1}x_1,\ldots,u^{\alpha_n}x_n;f_1,\ldots,f_n)).
+\]
+Symmetry gives the same multiplier for every surviving bijection.
+Centrality in the ambient algebra now gives the assertion for
+two-sided multiples as well. The degree statement is immediate.
+\end{proof}
+
+\begin{lem}\label{l:operator}
+Let \(M\) be a simple \(A\)- or \(\A\)-module on which \(I_n\)
+acts by zero and \(I_{n-1}\) acts nontrivially.
+There is a unital algebra homomorphism
+\[
+            S_n\longrightarrow\End_A M,\qquad f\longmapsto T_f
+\]
+satisfying \(T_f(bv)=(fb)v\) for \(b\in J_n\), \(v\in M\).
+In the \(\A\)-case \([d,T_f]=aT_f\) for homogeneous \(f\)
+of degree \(a\). Each such \(T_f\) is zero or invertible.
+\end{lem}
+\begin{proof}
+Regard \(M\) as a module over \(C_n\). The subspaces \(J_n M\)
+and \(\{v:J_n v=0\}\) are invariant under \(A\), and under
+\(d\) when present since \(J_n\) is graded. They are respectively
+\(M\) and zero. For a relation \(\sum_i b_iv_i=0\) with
+\(b_i\in J_n\), and any \(c\in J_n\), we have
+\[
+                c\sum_i(f b_i)v_i=(fc)\sum_i b_i v_i=0 ,
+\]
+where both multiplications by \(f\) make sense by
+Proposition~\ref{p:mult}. This proves well-definedness.
+The formulas give linearity, multiplicativity and commutation
+with \(C_n\) by applying them on \(J_n M\). The assertion with
+\(d\) follows by taking \(b_i\) homogeneous. Kernel and image
+of a homogeneous operator are submodules, proving the last claim.
+\end{proof}
+
+Let \(e_j\) denote the \(j\)-th elementary symmetric function in
+the \(z_i^r\), with \(e_0=1\). The crucial identity on \(M\) is
+\begin{equation}\label{eq:rec}
+                 \sum_{j=0}^n(-1)^j T_{e_j}\,(u^{n-j}x)=0
+                                \qquad(x\in L).
+\end{equation}
+Indeed inserting \(\Phi_n(u^{n-j}x)\) in place of the action
+and \(e_j\) in place of \(T_{e_j}\) gives zero in the ambient
+algebra. The coefficient at the \(i\)-th point is obtained by
+evaluating \(\prod_{l=1}^n(X-z_l^r)\) at \(X=z_i^r\).
+Multiply this identity on the right by \(b\in J_n\) and apply
+Lemma~\ref{l:operator} to get \eqref{eq:rec} on \(J_n M=M\).
+In particular \(T_{e_n}\) is invertible and has degree \(rn\)
+when \(d\) acts.
+
+\begin{lem}\label{l:length}
+If \(p(u)L\) kills any \(L\)-module \(W\), where \(p\) is monic
+of degree \(m\) with nonzero constant coefficient, then \(I_m W=0\).
+The same holds on any repetition with integer degrees: the
+degree-\(j\) currents act on copies of subspaces of \(W\) by the
+given coefficient action and translate the exponent by \(j\).
+\end{lem}
+\begin{proof}
+For the untwisted version compare \cite[Proposition~7.2]{PS}.
+In \eqref{eq:alt} with \(m+1\) positions the action depends
+multilinearly and alternatingly on \(m+1\) elements of \(R/(p)\),
+which has dimension \(m\). It vanishes. Apply
+Proposition~\ref{p:kernel}. Since \(I_m\) is graded, its
+homogeneous elements act by zero also on a repetition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:dichotomy}]
+For the implication from finite Lie image to a polynomial
+relation, note that every Lie ideal in \(L\) is an \(R\)-submodule.
+Compare the stronger ideal description in \cite[Lemma~8.6]{Kac}.
+For a homogeneous parent basis \(X_i\in\s_{\bar c_i}\) and
+Killing-dual basis \(X^i\), the identity
+\[
+                 f x=\sum_i [f X_i t^{c_i},[X^i t^{-c_i},x]]
+                     \qquad(f\in R,\ x\in L)
+\]
+follows from the adjoint Casimir. In the Killing normalization
+the latter is scalar of trace \(\dim\s\). Thus multiplication
+by \(u\) acts invertibly on any finite-dimensional Lie image
+and has a monic annihilating polynomial with nonzero constant
+coefficient. The converse is immediate since \(L\) is finite
+free over \(R\).
+
+Suppose first that \(M=W\) has nonzero annihilator in \(A\).
+Take \(n\) least with \(I_n W=0\), by Theorem~\ref{t:cofinal}.
+Nontrivial action gives \(n\ge1\). Every \(T_{e_j}\) in
+\eqref{eq:rec} is scalar, giving a monic degree-\(n\) polynomial
+with nonzero constant coefficient. Conversely any polynomial
+annihilator gives a nonzero annihilator in \(A\), by
+Lemma~\ref{l:length} and Proposition~\ref{p:kernel}.
+
+For a graded simple \(V\), (a) implies (b) by
+Theorem~\ref{t:cofinal} and Proposition~\ref{p:kernel}.
+Again choose \(n\) least with \(I_n V=0\). The invertible
+operator \(T_{e_n}\) is a shift of positive degree \(rn\).
+Let \(P\) be a shift of least positive degree \(s\).
+The shift degrees form a subgroup of \(\Z\), so \(s\mid rn\).
+Each nonzero \(T_{e_j}\) is a scalar multiple of
+\(P^{rj/s}\), since their ratio commutes with the entire
+action. In particular it commutes with \(P\).
+Setting \(P=1\) in \eqref{eq:rec} now gives a polynomial
+annihilator of degree \(n\) on \(W=V/(P-1)V\).
+
+We recall why \(W\) is simple. This is the central specialization
+of \cite[Theorem~4.7]{EK}. In each degree the natural map onto
+the residue space of \(W\) modulo \(s\) is a bijection: take
+representative degrees and all their translates by powers of \(P\).
+Thus \(V\) is a repetition of \(W\), and \(W\) is graded
+simple over \(L\) for the residue grading modulo \(s\).
+It is cyclic over \(A\) on any nonzero homogeneous vector.
+A maximal proper \(A\)-submodule exists. Its translates by
+the finite cyclic grading operator have zero intersection, by
+graded simplicity. Hence \(W\) embeds in a finite sum of simples
+and is semisimple. Every endomorphism over \(A\) splits into its
+finitely many homogeneous components. A nonzero such component
+is invertible and lifts by repetition in every integral degree
+in its residue class. Minimality of \(s\) forces residue zero.
+The degree-zero lift is scalar, so the semisimple \(W\) is simple.
+Finally if (c) holds at any positive degree, the same repetition
+description applies there without ordinary simplicity of the
+coefficient. Lemma~\ref{l:length} gives (b), which implies (a).
+\end{proof}
+
+\begin{cor}[Minimal length]\label{c:min}
+For an ordinary nonfaithful simple with nonzero \(L\)-action,
+the least \(n\) with \(I_n W=0\) equals the degree of the monic
+generator with nonzero constant term of
+\(\{p\in R:(pL) W=0\}\). For a nonfaithful graded simple with
+nonzero \(L\)-action the
+least \(n\) with \(I_n V=0\) equals this degree on compression
+by any shift of the least positive degree \(s\), and \(s\mid rn\).
+\end{cor}
+\begin{proof}
+For the question of least length compare \cite[\S7,
+Proposition~7.2]{PS}. The proof constructs a polynomial of degree \(n\).
+Any smaller one would contradict Lemma~\ref{l:length}.
+\end{proof}
+
+The original nontrivial graded \(V\) has zero Lie kernel in \(L\).
+Indeed a graded ideal is \(R\)-stable by the Casimir calculation.
+If nonzero it contains a nonzero homogeneous mode, whose
+evaluation is nonzero at every \(a\in\C^\times\). The evaluated
+ideal is then all of \(\s\) at each point. Apply the same
+finite-module argument as in Theorem~\ref{t:cofinal}.
+
+\section{Identifying the annihilators}\label{sec:primitive}
+Write \(\phi_a(x_j)=a^j x_j\) for rotation,
+\(x_j\in L_j,\ a\in\C^\times\). For an ideal \(P\) of \(A\)
+write \(P^{\rm gr}=\bigcap_{a\in\C^\times}\phi_a(P)\).
+This is the largest graded ideal contained in \(P\), by
+Vandermonde interpolation.
+
+\begin{prop}\label{p:ordinary}
+The nonzero primitive ideals of \(A\) different from augmentation
+are parametrized without repetition by a monic nonconstant
+\(p(u)\) with \(p(0)\ne0\), and a primitive ideal of
+\(U(L/pL)\) containing no last jet Lie ideal. The ideal in \(A\)
+is the inverse image. If \(p=\prod_a(u-a)^{q_a}\), then
+\[
+                  L/pL\simeq
+                  \bigoplus_a \s\otimes\C[z_a]/(z_a^{q_a}).
+\]
+In the \(a\)-th factor the last jet Lie ideal is
+\(\s\otimes z_a^{q_a-1}\).
+\end{prop}
+\begin{proof}
+Use Theorem~\ref{t:dichotomy}(1), taking the monic generator of
+the coefficient annihilator with nonzero constant term.
+The displayed identification follows by Chinese remainders:
+choose \(b_a^r=a\), send \(t\) to \(b_a\exp(z_a)\) in each
+truncated factor, and use the invertible linear term of
+\(a\exp(rz_a)-a\) in the variable \(z_a\).
+Each residue of loop modes gives the full coefficient ring in
+its parent eigenspace, because the chosen roots are units.
+Decreasing any one \(q_a\) by one has kernel the corresponding
+last jet ideal. Thus the exclusion says precisely that \(p\)
+is minimal. The ordinary primitive ideals are now obtained by
+pullback, and their generating polynomial is intrinsic to their
+intersection with \(L\).
+\end{proof}
+
+\begin{thm}\label{t:orbits}
+For nonzero primitive ideals \(P,P'\) of \(A\),
+\[
+     P^{\rm gr}=(P')^{\rm gr}
+       \quad\Longleftrightarrow\quad
+                  P'=\phi_a(P)\quad\text{for some }a\in\C^\times .
+\]
+The annihilators in \(\A\) of graded simple modules with
+nonzero current action and nonzero annihilator are precisely
+\[
+                P^{\rm gr}[d]=\bigoplus_{j\ge0} P^{\rm gr}d^j
+\]
+for the ideals in Proposition~\ref{p:ordinary}. Thus they
+correspond bijectively to those rotation orbits.
+\end{thm}
+\begin{proof}
+We first compare the graded parts. Augmentation is graded,
+maximal and rotation invariant, so we can exclude it.
+Choose ordinary simple modules \(W,W'\) for \(P,P'\).
+If the graded parts agree, the least \(n\) with \(I_n\subset P\)
+is the same for both since the \(I_n\) are graded. Work in
+\(C_n\), using the images of the two ideals. By
+Lemma~\ref{l:operator} the multipliers \(e_j\) act by scalars
+\(c_j,c'_j\), respectively. In each case these are the signed
+coefficients of the minimal polynomial from
+Corollary~\ref{c:min}, by \eqref{eq:rec}. For homogeneous
+\(f\in S_n=\C[e_1,\ldots,e_n,e_n^{-1}]\),
+\begin{equation}\label{eq:centralzero}
+                 f(c_1,\ldots,c_n)=0
+        \quad\Longleftrightarrow\quad f J_n\subset \Phi_n(P).
+\end{equation}
+Indeed \(J_n W=W\). Since \(fJ_n\) is graded, this test agrees
+for the two ideals.
+
+Consequently the two scalar tuples agree up to
+\((c_j)\mapsto(z^{rj}c_j)\) for \(z\in\C^\times\).
+To verify this, normalize both last coordinates to one.
+If the remaining finite \(\mu_{rn}\)-orbits are distinct, a
+polynomial separating them by values zero and one can be
+chosen invariant by finite averaging. All its monomials have
+weighted degree divisible by \(rn\), using weights \(rj\).
+Multiply each monomial by the appropriate integral power of
+\(e_n\) to make its degree zero, without changing the values
+on the normalized tuples. This contradicts \eqref{eq:centralzero}.
+Rotation of the module action makes exactly the indicated change
+of coefficients, since \(u=t^r\). Rotate one module so that now
+\(c_j=c'_j\) for all \(j\).
+
+Put \(h=\gcd\{rj:1\le j\le n,\ c_j\ne0\}\).
+For every multiple \(a\) of \(h\) there exists a homogeneous
+multiplier \(f_a\in S_n\) of degree \(a\) with \(f_a(c)=1\).
+Indeed the degrees \(rj\) with nonzero values together with
+\(-rn\) generate \(h\Z\) as a monoid. Take a scaled monomial.
+For an element \(x=\sum x_i\) of \(C_n\) with all its
+homogeneous degrees \(i\) in one residue modulo \(h\), take a
+representative \(l\) of this residue. For any homogeneous \(b\in J_n\)
+the element
+\[
+                           \sum_i x_i(f_{l-i} b)
+\]
+belongs to \(C_n\), is homogeneous, and acts as \(xb\) on
+both \(W,W'\). It follows that \(xW=0\) if and only if
+\(xW'=0\), since \(J_n W=W\) and \(J_n W'=W'\).
+Taking all residues shows
+\[
+                \bigcap_{\zeta\in\mu_h}\phi_\zeta(P)
+           =    \bigcap_{\zeta\in\mu_h}\phi_\zeta(P').
+\]
+Primitive ideals are prime. The product of the finitely many
+ideals on the right lies in \(P\), so some translate of \(P'\)
+is contained in \(P\). The reverse argument and finiteness
+of the acting group force equality up to rotation. The converse
+is immediate.
+
+Let \(V\) now be a nonfaithful graded simple as in the theorem,
+with simple compressed coefficient \(W\) and least shift \(S\)
+of degree \(s\). Put \(P=\Ann_A W\). A homogeneous current word
+acts on the repetition by its coefficient action and translation.
+Testing on all residues shows
+\(\Ann_A V=P^{\rm gr}\). If \(\sum_{j=0}^l a_j d^j\) kills
+\(V\), conjugate by powers of \(S\). This replaces \(d\) by
+\(d-ks\) for all integers \(k\). Comparing coefficients in \(k\)
+first gives \(a_l V=0\), and descending induction gives the
+asserted form of \(\Ann_\A V\).
+
+For existence take an ordinary simple \(W\) with annihilator \(P\).
+We give the short version of the loop construction needed here.
+Compare \cite[Proposition~3.9]{EK} for the thinness condition.
+Write \(G=\mu_h\), where \(h\) is the greatest common divisor
+above. The stabilizer \(H\) of \(W\) under pullback by rotations
+is contained in \(G\), since a stabilizing rotation fixes the
+monic coefficient polynomial. Write \(H=\mu_s\), and choose
+\(J\) implementing a primitive rotation \(\xi=\exp(2\pi\mathrm i/s)\),
+so \(Jx_jJ^{-1}=\xi^j x_j\), \(J^s=1\). The latter normalization
+uses Schur's lemma. Let \(W_j\) be the \(\xi^j\)-eigenspace.
+On
+\[
+                  V=\bigoplus_{j\in\Z}W_j v^j
+\]
+let degree-\(l\) currents act as on \(W\) followed by a degree
+shift by \(l\), and let \(d\) act by \(j\).
+
+Given \(0\ne w\in W_j\) and \(w'\in W_{j+l}\), one can send
+\(w\) to \(w'\) by a degree-\(l\) element of \(A\).
+Indeed take the twists of \(W\) by representatives of \(G/H\)
+including one. The tuple with component \(w\) in each generates
+their sum, since these are pairwise nonisomorphic simples. The
+ideal \(J_n\) acts onto every summand. Choose \(b\in J_n\) sending
+this tuple to \(w'\) in the untwisted copy and zero elsewhere.
+Average \(\zeta^{-l}\phi_\zeta(b)\) over \(\zeta\in G\).
+The terms outside \(H\) kill \(w\), while those in \(H\)
+send it to \(w'\), by conjugation with powers of \(J\).
+After rescaling we have an element of \(J_n\) in residue
+\(l\bmod h\) sending \(w\) to \(w'\).
+Multiply each degree-\(i\) part by the multiplier \(f_{l-i}\)
+constructed above. The resulting representative is homogeneous
+of degree \(l\), with unchanged action, and has a lift in \(A\)
+of that degree. Thus \(V\) is simple by interpolation in \(d\).
+Testing all residues gives \(\Ann_A V=P^{\rm gr}\).
+Multiplication by \(v^s\) gives a shift, so the same difference
+argument gives \(\Ann_\A V=P^{\rm gr}[d]\).
+\end{proof}
+
+\begin{cor}\label{c:weight}
+Among the graded primitive ideals just described, the ones
+realized on weight modules correspond to the orbits for which
+some ordinary simple coefficient module is a weight module for
+the horizontal Cartan. In particular, for a simple affine weight
+module at level zero with nonzero current action and no
+invertible commuting shift of positive degree, the
+annihilator in the original affine enveloping algebra is exactly
+the ideal generated by the central element.
+\end{cor}
+\begin{proof}
+The condition is preserved in both directions by compression
+and repetition. The last assertion follows from
+Theorem~\ref{t:dichotomy} after taking the central quotient.
+\end{proof}
+
+\section{Arbitrary primitive ideals}\label{sec:ungraded}
+The list in Theorem~\ref{t:orbits} also suffices when \(d\)
+is not assumed diagonalizable. The proof uses the classical
+Dixmier--Moeglin equivalence only for a finite-dimensional
+Lie algebra.
+
+\begin{lem}\label{l:contract}
+Let \(\mathfrak b\) be a finite-dimensional complex Lie algebra.
+Suppose a nonzero complex vector space \(Y\) is simple for the
+algebra generated by the commuting actions of \(B=U(\mathfrak b)\)
+and a countable-dimensional algebra \(D\). Then \(P=\Ann_B Y\)
+is primitive in \(B\).
+\end{lem}
+\begin{proof}
+Write \(B'=B/P\). Every nonzero two-sided ideal \(I\) of \(B'\)
+satisfies \(IY=Y\) and has zero common kernel by joint simplicity.
+This proves primeness of \(B'\), since a product of two such
+ideals also acts onto \(Y\). The ring \(B'\) is Noetherian by
+PBW and has a classical Goldie ring of quotients. Let \(c\)
+be central in that ring. The ideal
+\[
+                     I=\{a\in B':ca\in B'\}
+\]
+contains a regular denominator. As in Lemma~\ref{l:operator},
+the formula \(\sum a_i y_i\mapsto\sum(ca_i)y_i\) for \(a_i\in I\)
+is well defined: multiply a proposed relation on the left
+by any \(b\in I\) and use \(b(ca_i)=(cb)a_i\).
+This endomorphism commutes with both actions, so is scalar by
+countable dimension of the acting algebra. Since \(Y\) is
+faithful over \(B'\) and \(I\) contains a regular element, \(c\)
+is the same scalar in the quotient ring. Thus \(P\) is rational.
+Use the finite-dimensional Lie algebra Dixmier--Moeglin theorem
+\cite[Theorem~1.1, pp.~1--2]{Bell} to conclude.
+\end{proof}
+
+\begin{thm}\label{t:all}
+The primitive ideals of \(\A\) are exactly
+\begin{enumerate}
+\item zero,
+\item \((L,d-\lambda)\) for \(\lambda\in\C\),
+\item the ideals \(P^{\rm gr}[d]\) in Theorem~\ref{t:orbits}.
+\end{enumerate}
+Every primitive ideal is the annihilator of a simple module
+on which \(d\) is diagonalizable. Zero is also primitive in \(A\).
+\end{thm}
+\begin{proof}
+Let \(M\) be an arbitrary simple \(\A\)-module with nonzero
+annihilator and nonzero current action. By
+Theorem~\ref{t:cofinal} and Lemma~\ref{l:operator} one still
+has \eqref{eq:rec} for the least \(n\). The operators \(T_{e_j}\)
+commute. The nonzero ones are invertible. Take
+\[
+             h=\gcd\{rj:1\le j\le n,\ T_{e_j}\ne0\}.
+\]
+A product of integral powers of these invertible operators
+gives \(S\) commuting with \(A\) and satisfying \([d,S]=hS\).
+Every nonzero \(T_{e_j}\) is \(c_j S^{rj/h}\) for some scalar
+\(c_j\), by taking the ratio. Set \(c_0=1\) and \(c_j=0\)
+for vanishing operators. The polynomial
+\[
+                          p(u)=\sum_{j=0}^n(-1)^jc_j u^{n-j}
+\]
+has nonzero constant term. The shift \(S\) implies
+\(\Ann_\A M=(\Ann_A M)[d]\) by the same polynomial comparison
+as before. Also \(\Ann_A M\) is graded by stability under
+\(\ad d\).
+
+Take \(h\) copies \(M^{(i)}\), \(0\le i<h\), of \(M\)
+and on their sum \(N\) let \(Z\) carry a copy to the next by
+the identity, wrapping from the last to the first by \(S\).
+Put \(D_0=d+i\) on \(M^{(i)}\), so \([D_0,Z]=Z\).
+Use the diagonal copies of the original action for \(x_j\in L_j\)
+and set
+\[
+                         \rho(x_j)=Z^{-j}x_j .
+\]
+These operators give a Lie action commuting with \(Z^{\pm1},D_0\).
+By \eqref{eq:rec}, applied to each copy and using \(Z^h=S\)
+diagonally, this action kills \(p(u)L\). Explicitly, multiplying
+\(\rho(p(u)x_j)\) by \(Z^{j+rn}\) yields
+\(\sum_{i=0}^n(-1)^ic_i Z^{ri}(u^{n-i}x_j)=0\).
+Let \(B=U(L/p(u)L)\), and let \(D\) be generated by
+\(Z^{\pm1},D_0\).
+
+For \(\zeta=\exp(2\pi\mathrm i/h)\) let \(K\) act by \(\zeta^i\)
+on \(M^{(i)}\). It normalizes both actions, multiplying \(Z\)
+by \(\zeta\) and \(\rho(x_j)\) by \(\zeta^{-j}\).
+The combined action of \(B,D,K\) is simple. Indeed any
+submodule splits by \(K\), the shifts \(Z^{\pm1}\) move a nonzero
+component to the first copy, and there \(D_0\) and
+\(Z^j\rho(x_j)\) give the original simple action.
+On restriction to the algebra generated by \(B,D\), the module
+is finitely generated, since the finitely many translates of a
+cyclic vector by \(K\) generate. A maximal proper submodule
+and its \(K\)-translates have zero intersection. It follows that
+\(N\) is semisimple on restriction. Take one simple summand
+\(Y\). Its \(K\)-translates span \(N\).
+
+By Lemma~\ref{l:contract} the annihilator of \(Y\) for \(\rho\)
+pulls back to a primitive ideal \(P\) in \(A\). For a homogeneous
+\(a\in A\) of degree \(j\),
+\[
+             aM=0\quad\Longleftrightarrow\quad
+             \rho(a)N=0\quad\Longleftrightarrow\quad
+             \rho(a)Y=0 .
+\]
+The first equivalence uses \(Z^j\rho(a)=a\) diagonally, the second
+the \(K\)-translates. The ideal \(P\) contains the nonzero
+current ideal \(p(u)L\) and cannot be augmentation since the
+current action on \(M\) is nonzero. Taking homogeneous pieces
+gives \(\Ann_A M=P^{\rm gr}\), as desired. The existence
+argument in Theorem~\ref{t:orbits} realizes all these ideals
+on graded simples. When \(L\) acts by zero we have just the
+characters of \(\C[d]\).
+
+For zero take the positive radical consisting of all currents
+of strictly positive horizontal gradient. On the neutral Cartan
+currents take a one-dimensional module of nonzero horizontal
+weight, with nonzero modes acting by zero and \(d\) by a scalar.
+Let the radical act trivially. The unique simple quotient of
+parabolic induction is obtained by dividing out the sum of
+submodules missing the top line. Indeed all proper submodules
+miss this generating line by the PBW weight decomposition.
+The only occurrence of its horizontal weight is that line,
+so there is no commuting shift of positive degree. This quotient has
+nonzero current action and is faithful by
+Theorem~\ref{t:dichotomy}. It is simple even over \(A\).
+To see this choose a nonzero vector of a given \(A\)-submodule
+with a single horizontal weight, by Cartan interpolation.
+Choose one nonzero degree component and apply a current word
+homogeneous for both the horizontal Cartan and \(d\) taking
+it nontrivially to the top, possible by
+graded simplicity. The other degree components cannot contribute
+at that horizontal weight. Thus the submodule contains the top
+line, which generates over \(A\). This proves primitivity of
+zero in both algebras.
+\end{proof}
+
+\begin{cor}\label{c:central}
+For the corresponding affine algebras with the centre retained,
+with or without the derivation, the primitive ideals are the
+pullbacks of the above lists at level zero, together with
+\((c-\lambda)\) for each \(\lambda\ne0\), where \(c\) is the
+central generator.
+\end{cor}
+\begin{proof}
+The central element acts by a scalar on every simple module.
+At nonzero level the central quotients are simple rings by
+\cite[Theorems~1.1(1) and 6.4(1)]{BS}.
+\end{proof}
+
+\section{Consequence for simple weight modules}
+Return to the full Cartan, including the derivation, at level
+zero. For a nontrivial current action the dichotomy identifies
+the entire nonfaithful class with the class of finite jet
+compressions. This also shows that the distinction is intrinsic:
+the polynomial on a compression is not a Lie annihilator of
+the original graded module.
+
+\begin{cor}\label{c:complex}
+Use the finite-dimensional comparison of \cite[Theorem~1.1]{W}
+and the finite-jet comparison of \cite[Corollary~6.2]{Jets}.
+On any full root-lattice coset of level zero, with all weight
+multiplicities infinite, the nonfaithful simple weight modules
+for \(\g\) have isomorphism Borel bireducible with eventual
+equality of binary sequences. This also holds at each prescribed
+least positive shift degree.
+\end{cor}
+\begin{proof}
+The tested class is Borel: by Theorem~\ref{t:cofinal}, nonzero
+annihilator is equivalent to vanishing of some \(I_n\).
+One may test \eqref{eq:alt} on countable bases by multilinearity.
+For the table and shift conditions see \cite[Lemmas~3.2 and~4.2]{Jets}.
+The two comparisons now follow from Theorem~\ref{t:dichotomy}
+and the cited corollary. Its lower bound uses the fixed
+squarefree polynomial of \cite[Theorem~6.1]{Zero}.
+\end{proof}
+
+The proof gives no reduction of the faithful simple modules
+to finite Lie quotients. In particular, for them the two
+algebras \(A\) and \(\A\) have zero annihilator simultaneously.
+
+\Needspace{17\baselineskip}
+\begin{thebibliography}{Bell}
+\raggedright
+\bibitem[BS]{BS} R. Biswal and S. J. Sierra,
+\emph{Ideals in enveloping algebras of affine Kac--Moody algebras},
+Algebra Number Theory \textbf{19} (2025),
+\href{https://doi.org/10.2140/ant.2025.19.1199}{1199--1230}.
+\bibitem[BL]{Bell} J. P. Bell and W. H. Leung,
+\emph{The Dixmier--Moeglin equivalence for cocommutative Hopf
+algebras of finite Gelfand--Kirillov dimension},
+\href{https://arxiv.org/abs/1403.7190v1}{arXiv:1403.7190v1}.
+\bibitem[EK]{EK} A. Elduque and M. Kochetov,
+\emph{Graded simple modules and loop modules},
+\href{https://arxiv.org/abs/1601.03008v2}{arXiv:1601.03008v2}.
+\bibitem[J]{Jets} \emph{Essential countability for finitely
+presented modules and affine jets}, companion manuscript, 18 December 2026.
+\bibitem[Kac]{Kac} V. G. Kac, \emph{Infinite-Dimensional Lie Algebras},
+3rd ed., Cambridge University Press, 1990.
+\bibitem[P]{Pet} A. Petukhov,
+\emph{Countable separation property for associative algebras},
+\href{https://arxiv.org/abs/2510.25455v1}{arXiv:2510.25455v1}.
+\bibitem[PS]{PS} A. V. Petukhov and S. J. Sierra,
+\emph{Ideals in enveloping algebras of loop algebras},
+\href{https://arxiv.org/abs/2610.22040v1}{arXiv:2610.22040v1}.
+\bibitem[W]{W} \emph{Isomorphism of simple modules over the countable
+Weyl algebra}, companion manuscript, 18 December 2026.
+\bibitem[Z]{Zero} \emph{Nonsmooth isomorphism at level zero with
+prescribed commuting shifts}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

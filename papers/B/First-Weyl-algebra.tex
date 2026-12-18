@@ -1,0 +1,1065 @@
+% !TeX program = xelatex
+% Standalone source, no figures or external bibliography files.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Smooth isomorphism for the first Weyl algebra and simple weight modules of sl3},
+  pdfsubject={Formal lattices for rational differential and difference systems}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sli}{\mathfrak{sl}}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Poly}{\C[x]}
+\newcommand{\K}{\C(x)}
+\newcommand{\Kt}{\C((t))}
+\newcommand{\Ot}{\C[[t]]}
+\newcommand{\Kz}{\C((z))}
+\newcommand{\Oz}{\C[[z]]}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rank}{rank}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Formal lattices and smooth isomorphism]{Smooth isomorphism for the first Weyl algebra\\
+and simple weight modules of \(\sli_3\)}
+\date{18 December 2026}
+\subjclass[2020]{16D60, 16S32, 17B10, 03E15, 39A06}
+\begin{document}
+\begin{abstract}
+We give complete Borel invariants, compared by equality, for
+simple modules over the first complex Weyl algebra, the ring of
+differential operators on a fixed smooth irreducible affine
+complex curve, and the enveloping
+algebra of \(\sli_2\). We obtain the same result for all simple
+weight modules of \(\sli_3\), without any restriction on weight
+multiplicities. The construction uses formal lattices to select
+finite-dimensional subspaces intrinsically. It applies to rational
+differential systems and additive difference systems of arbitrary
+finite rank, including systems with reflection. For noncommutative
+Kleinian singularities of type \(D\) we also give a bound of two
+on the dimensions of the generalized eigenspaces of the distinguished
+polynomial generator in any simple module.
+\end{abstract}
+\maketitle
+
+\section{What the invariants classify}\label{sec:main}
+All modules are algebraic left modules over \(\C\). We code modules
+on finite or countably infinite bases by the entries of column-finite
+matrices. An isomorphism relation is \emph{smooth} if a Borel map
+to a standard Borel space has equal values exactly at isomorphic
+inputs. Equivalently, one can take a single real number as the
+value. We will use more structured codes, in particular sequences
+of subspaces of fixed finite-dimensional spaces.
+
+\begin{thm}\label{t:modules}
+The following isomorphism relations are smooth.
+\begin{enumerate}
+\item Simple modules over \(\D(X)\) for a fixed smooth irreducible
+      affine complex curve \(X\), including the first Weyl algebra
+      \(A_1=\C\langle x,\partial\rangle/([\partial,x]-1)\).
+\item Simple modules over a rank-one generalized Weyl algebra with
+      base \(\C[h]\), translation by one and a nonzero defining
+      polynomial. This includes the central reductions at a character of
+      \(U(\sli_2)\). Isomorphism of all simple \(\sli_2\)-modules
+      is smooth as well.
+\item Simple modules over the noncommutative type \(D\) algebra
+      \(D(q)\) of Section~\ref{sec:klein}, for any monic complex
+      polynomial \(q\) of degree at least four.
+\item Simple weight modules of \(\sli_3\) for the diagonal Cartan
+      subalgebra, with arbitrary weight multiplicities.
+\end{enumerate}
+For the polynomial families in (2) and (3), the coefficients can
+vary Borelly when the polynomial is retained as an equality
+coordinate.
+\end{thm}
+
+For the first Weyl algebra and \(\sli_2\), Block's classification
+\cite{Block} is the classical point of departure. For
+\(\sli_3\) we use the identification of a central reduction of
+the Cartan centralizer with \(D(q)\) by Grantcharov, Hartwig and
+Nguyen \cite[Proposition~2.3]{GHN}. Their parametrization uses
+rational difference systems with an even change of basis
+\cite[(1.7)--(1.8) and Remark~6.2]{GHN}.
+The question here is how to assign a Borel invariant to a matrix
+table without retaining an isomorphism or rational gauge test on
+the output. We also answer that question for the systems themselves.
+
+Put \(K=\K\), and let \(\sigma f(x)=f(x+1)\). A rational connection
+is a finite-dimensional \(K\)-space with an operator \(\nabla\)
+satisfying \(\nabla(fv)=f'v+f\nabla v\). A rational difference
+system is such a space with a bijective \(\sigma\)-semilinear
+operator \(S\). A reflection is a bijective operator \(R\) semilinear
+over \(f(x)\mapsto f(-x)\), with \(R^2=1\), \(RSR=S^{-1}\).
+Use ordinary \(K\)-linear isomorphisms commuting with all specified
+operators. Rational functions are coded by relatively prime
+polynomials with monic denominator, and ranks are discrete data.
+
+\begin{thm}\label{t:rational}
+Rational connections and rational difference systems of arbitrary
+finite rank have smooth isomorphism relations. This holds also for
+difference systems with reflection. In particular, on matrices
+\(C\in\GL_r(K)\) satisfying \(C(x)C(1-x)=I\), the equivalence
+\begin{equation}\label{eq:even}
+   C'(x)=G(x)^{-1}C(x)G(x-1),\qquad G\in\GL_r(\C(x^2)),
+\end{equation}
+is smooth, with no irreducibility assumption.
+\end{thm}
+
+We use the formal classification of connections and of additive
+difference equations. These local classifications alone need not
+separate rational systems. The global step uses all rational
+sections satisfying prescribed lattice conditions and retains their
+relations under the given operators. In applications to a simple
+module it suffices to find one intrinsic nonzero finite-dimensional
+subspace and take its annihilator.
+
+\section{Two elementary coding principles}\label{sec:code}
+For a countable-dimensional algebra \(A\), every simple module
+is cyclic and has at most countable dimension. Isomorphisms
+may change the given bases. The space of simple action tables is
+standard Borel. Indeed the algebra identities are Borel tests,
+and every endomorphism of a simple module is scalar. Otherwise all
+\(T-z\) for a nonscalar endomorphism \(T\) and \(z\in\C\) would
+be invertible, and \((T-z)^{-1}v\), \(z\in\C\), would be linearly
+independent for \(v\ne0\), by clearing denominators and factoring
+polynomials. For independent \(v_1,\ldots,v_l\) in a simple module
+\(V\), the image of \(a\mapsto(av_1,\ldots,av_l)\) is \(V^l\).
+A proper submodule of that finite semisimple sum would be killed by
+a nonzero map to \(V\), contradicting independence. Conversely,
+these surjectivities on finite initial basis segments imply
+simplicity. Membership of the elementary target tuples in finite
+spans is checked by countably many ranks.
+
+\begin{lem}\label{l:ann}
+Suppose a simple \(A\)-module \(V\) has been assigned a nonzero
+finite-dimensional complex subspace \(W(V)\), carried to the assigned
+subspace by every isomorphism and admitting Borel choices of bases.
+Then \(\Ann_A W(V)\) is a complete Borel invariant.
+\end{lem}
+\begin{proof}
+Code the annihilator by its intersections with the successive
+finite spans of an ordered basis of \(A\). These intersections are
+kernels of evaluations on a basis of \(W(V)\), computed by row
+reduction. For \(l=\dim W(V)\), evaluation embeds
+\(A/\Ann_A W(V)\) as a nonzero submodule of \(V^l\). Any simple
+constituent is isomorphic to \(V\). Thus equality of annihilators
+implies isomorphism, and the converse follows from the hypothesis.
+\end{proof}
+
+The lemma also works for a Borel family of algebras with specified
+bases and Borel multiplication tables, comparing only equal algebra
+parameters. On a countable-dimensional space one obtains a Borel
+basis for a subspace given by countably many Borel linear equations
+by intersecting with increasing finite spans. On each such span a
+finite basis of the row space is selected by first independent
+rows. The kernels have compatible bases by successive extension.
+If their union has finite dimension, its final dimension is the
+supremum of the finite dimensions and a basis is obtained at the
+first span attaining it.
+
+\begin{lem}\label{l:fractions}
+Let \(E\) be a Borel family of countable-dimensional spaces with
+a specified Borel family of operators \(h\). Suppose they are torsion-free over
+\(\C[h]\) and \(E_{\rm rat}=\C(h)\otimes_{\C[h]} E\) has finite
+rank. One can choose Borelly a \(\C(h)\)-basis from \(E\) and
+the rational coordinates of every given Borel vector in \(E\).
+\end{lem}
+\begin{proof}
+A tuple \(v_1,\ldots,v_s\) is independent over \(\C(h)\) precisely
+when for every \(l\) the vectors \(h^j v_i\), \(0\le j\le l\),
+are independent over \(\C\). Take the first independent vectors
+of a fixed enumeration of a complex basis. Their number is a Borel
+integer, by the same tests. To find coordinates of \(w\), solve
+\[
+            b(h)w=\sum_i a_i(h)v_i,\qquad b\ne0,
+\]
+with increasing degree bounds. At a successful bound one can set
+a nonzero coefficient of \(b\) to one. Linear elimination and
+division give the coordinates. All the calculations are Borel,
+including reduction to relatively prime fractions.
+\end{proof}
+
+We use two basic descriptive facts in what follows. A total function
+between standard Borel spaces whose graph is analytic is Borel.
+Indeed for any Borel set its inverse image and the complement are
+both projections of analytic sets, so analytic separation applies
+\cite[Theorem~13.6]{Tse}. A Borel relation with countable sections
+can be enumerated by countably many partial Borel functions
+\cite[Theorem~14.6]{Tse}. This second fact suffices, for example,
+to enumerate the roots of any given nonzero polynomial with Borel
+coefficients.
+
+\section{Formal lattices}\label{sec:local}
+Write \(F=\Kz\), \(O=\Oz\). A lattice in \(F^r\) is a free
+\(O\)-submodule of rank \(r\) spanning \(F^r\). It lies between
+\(z^bO^r\) and \(z^{-b}O^r\) for some \(b\ge0\). Code it by
+the least such \(b\) and its image in \(z^{-b}O^r/z^bO^r\), a
+finite-dimensional complex subspace. This is a standard Borel
+coding, since stability under \(z\) and the bounds are finite
+linear conditions. For a ramification \(t^e=z\), write
+\(F_e=\Kt\), \(O_e=\Ot\).
+
+\begin{lem}\label{l:local}
+Each formal connection over \(F\) has an isomorphism-invariant
+lattice, Borel in the Laurent coefficients of its matrix. The
+same holds for each invertible formal difference system over \(F\)
+with the automorphism \(z\mapsto z/(1+z)\).
+\end{lem}
+\begin{proof}
+We describe the two normalizations separately. The differential
+one gives the Deligne--Malgrange lattice for the section of
+\(\C/\Z\) with real parts in \([0,1)\), as in
+\cite[Example~2.4.2 and Definition~2.4.4]{Ked}.
+
+\smallskip\noindent
+\emph{Connections.}
+Write the formal operator as \(z\,d/dz+A(z)\) and on \(F_e\)
+use the operator \(e\) times its extension, with derivative
+\(t\,d/dt\). After finite ramification it is a sum of blocks
+\begin{equation}\label{eq:dblock}
+            t\,d/dt+p(t)I+B,\qquad
+        p(t)\in t^{-1}\C[t^{-1}],\qquad B\in M_l(\C).
+\end{equation}
+Here we use the Hukuhara--Levelt--Turrittin decomposition and the
+regular singular normalization
+\cite[Theorem~2.3.3, Lemma~2.2.13 and Proposition~2.2.15]{Ked},
+cf.\ \cite[Proposition~2.3]{GS}. Split \(B\) into generalized
+eigenspaces and multiply the basis on each by an integral power of
+\(t\). This adds the power to the eigenvalue and allows us to impose
+\[
+                    0\le\Re\lambda<1 .
+\]
+Take the direct sum of standard lattices in these bases. To see
+independence at fixed \(e\), consider a nonzero block \(P\) of a
+horizontal map from data \(p',B'\) to \(p,B\). Its equation is
+\[
+     t\,dP/dt+(p-p')P+BP-PB'=0 .
+\]
+If \(p\ne p'\), the lowest
+power in the middle product cannot cancel. For equal polynomials
+write \(P=t^a(P_0+O(t))\), \(P_0\ne0\). Then
+\[
+                  aP_0+BP_0-P_0 B'=0 .
+\]
+Hence \(a\) is a difference of eigenvalues, by the spectrum of
+left minus right multiplication. Their real parts force \(a=0\).
+Applying this to a change of normalized basis and its inverse
+proves equality of the lattices.
+
+\smallskip\noindent
+\emph{Difference systems.}
+The lift to \(F_e\) is fixed throughout by
+\begin{equation}\label{eq:phi}
+           \phi_e(t)=t(1+t^e)^{-1/e},
+\end{equation}
+using the binomial series with constant term one. It is compatible
+with further ramification. We use the existence part of the
+formal classification of Praagman \cite{Pra}, in the forms of
+\cite[Definition~2.4 and Theorem~2.6]{GS} and
+\cite[Theorem~1]{GL}. After finite ramification the system is a
+direct sum of blocks \(A(t)\phi_e\) with
+\begin{equation}\label{eq:sblock}
+ A(t)=c t^m\left(I+\sum_{j=1}^{e-1}a_j t^j I+
+              t^e(\beta I+N)+O(t^{e+1})\right).
+\end{equation}
+Here \(c\ne0\), \(m\in\Z\), the \(a_j,\beta\) are scalars and
+\(N\) is constant nilpotent. In the notation of
+\cite[Theorem~1]{GL} one expands \(g_i(I+zN_i)\) in \(t\)
+and factors out its leading scalar monomial. The argument only
+uses the displayed terms. We specify the lift in \eqref{eq:phi}
+since an extension of the base field automorphism alone can also
+involve a root of unity.
+
+Multiplying the basis of a block by \(t^k\) changes the matrix
+by the scalar factor \((1+t^e)^{-k/e}\). Thus
+\[
+                  \lambda=-e\beta
+             \quad\text{changes to}\quad\lambda+k .
+\]
+Normalize again by \(0\le\Re\lambda<1\). For a nonzero block
+\(P=t^a(P_0+O(t))\) of an intertwiner the equation is
+\[
+                        A\phi_e(P)=P A',
+\]
+with primed letters for the source. Leading terms give \(m=m'\)
+and \(c=c'\). Induction on \(j<e\) gives \(a_j=a'_j\), since
+\(\phi_e(t^i)-t^i\) has order at least \(i+e\) for all integers
+\(i\). After cancellation the coefficient at relative order \(e\)
+gives
+\begin{equation}\label{eq:shift}
+       (\beta-\beta'-a/e)P_0 + NP_0-P_0N'=0 .
+\end{equation}
+The last two terms define a nilpotent operator on matrices, a
+difference of commuting nilpotents. Thus \(a=\lambda'-\lambda\),
+and the strip forces \(a=0\). Again the lattice in a normalized
+basis is independent of that basis.
+
+\smallskip\noindent
+\emph{Descent.}
+In both cases intersect the resulting lattice with \(F^r\).
+To see that this is independent of \(e\), consider \(t=u^b\).
+In the differential case the new operator is scaled by \(b\).
+In the difference case the coefficient \(\beta\) is unchanged
+and the ramification index becomes \(be\). In both cases the
+unadjusted exponent is \(b\lambda\). The basis on its block is
+multiplied by \(u^{-j}\), \(j=\lfloor b\Re\lambda\rfloor\),
+with \(0\le j<b\). In the old coordinates the resulting
+\(u^{-j}\C[[u]]\) intersects \(\Kt\) in \(\Ot\), since powers of
+\(u\) from \(\Kt\) are multiples of \(b\). Two ramifications
+can be compared at a common multiple. This also proves transport
+of the descended lattice by any isomorphism.
+
+\smallskip\noindent
+\emph{Borel dependence.}
+Laurent series are coded by their coefficients with a finite lower
+bound on exponents. The field operations, derivations and
+\eqref{eq:phi} are Borel by coefficient calculation. A witness
+for the construction consists of a ramification, block sizes,
+parameters and an invertible Laurent series matrix \(H\) whose
+columns are a normalized basis. The gauge equations, the block
+conditions and the strip are Borel. For \eqref{eq:dblock} one can
+require \(B=\lambda I+N\) with \(N\) nilpotent, and in
+\eqref{eq:sblock} no condition on coefficients beyond the displayed
+orders is needed.
+
+Given \(H\), the code of \(H O_e^r\cap F^r\) is Borel. Choose
+\(b\) with \(H,H^{-1}\) having entries of order at least \(-eb\).
+The two bounds \(z^bO^r\) and \(z^{-b}O^r\) then hold. For a
+truncated vector between those bounds require all negative
+coefficients of \(H^{-1}v\) to vanish. This is finite elimination,
+and one can reduce the bound to the least possible one. Thus the
+graph of the descended lattice is analytic by projection. It is
+total and single-valued by existence and the two independence
+arguments, and hence Borel by Section~\ref{sec:code}.
+\end{proof}
+
+\section{Rational sections and gauge equivalence}\label{sec:global}
+Let \(M=K^r\) carry a connection or an additive difference system.
+We now attach lattices \(L_p\) at all points \(p\) of the projective
+line. Use the parameters \(z=x-p\) at a finite point and \(z=1/x\)
+at infinity. In a fixed rational basis, the standard lattice is
+\(\Oz^r\).
+
+\begin{prop}\label{p:global}
+The lattices can be chosen Borelly and covariantly under rational
+isomorphisms, equal to the standard lattice off a Borelly computable
+finite list. With these choices the spaces
+\begin{equation}\label{eq:sections}
+    H_d(M)=\{v\in M:v\in L_p\text{ for every }p\in\C,\
+                            z^d v\in L_\infty\},\qquad d\ge0,
+\end{equation}
+are finite dimensional over \(\C\), have Borel bases and are
+carried to one another by every isomorphism. For any \(v\in M\)
+some nonzero polynomial multiple belongs to some \(H_d(M)\).
+The polynomial can be required to belong to \(\C[x^2]\).
+\end{prop}
+\begin{proof}
+For a connection use Lemma~\ref{l:local} at all points, with
+operator \((x-p)\nabla\) at \(p\) and \(-x\nabla\) at infinity.
+At a finite point where the matrix of \(\nabla-d/dx\) has no
+pole the standard lattice is the normalized one. Indeed the
+logarithmic matrix has zero constant term. A basis change with
+constant term \(I\) reduces it to zero by solving for the
+coefficient of order \(j\) by division by \(j\), successively
+for \(j\ge1\).
+
+For a difference system \(S=A(x)\sigma\), use
+Lemma~\ref{l:local} at infinity. At a finite point the map \(S\)
+identifies the formal vector space at \(p+1\) with that at \(p\),
+using the same local variable and the matrix \(A(p+z)\).
+Let \(P\) be the finite set of poles of the entries of \(A\)
+and \(A^{-1}\) in \(\C\). Outside \(P\) this map identifies the
+standard lattices. We use opposite ends of the translation orbit,
+as in the local lattice constructions of
+\cite[Construction~1.1, Definition~3.6 and Proposition~3.7]{Local}.
+Put
+\[
+ L_p=
+ \begin{cases}
+  S^l(\text{standard lattice at }p+l),&\Re p\ge0,\\
+  S^{-l}(\text{standard lattice at }p-l),&\Re p<0,
+ \end{cases}
+ \qquad l\gg0 .
+\]
+These formulas stabilize since each ray traverses only finitely
+many exceptional edges. A rational isomorphism and its inverse
+are regular at the starting point when \(l\) is large enough.
+Intertwining transport therefore proves covariance even if the
+two rational bases have different exceptional sets. Only the
+following finite list of points can have a nonstandard lattice:
+\[
+ \{q-j:q\in P,\ j\in\NN,\ \Re(q-j)\ge0\}
+ \ \cup\
+ \{q+j:q\in P,\ j\ge1,\ j\in\Z,\ \Re(q+j)<0\}.
+\]
+At these points one can take the first length exceeding every
+exceptional edge index on the specified ray. Roots of denominators,
+Laurent expansions and all these finite transports are Borel.
+The choice of the cut at real part zero is fixed across all systems.
+We do not require a reflection to preserve these lattices.
+
+For each listed finite point choose the lattice bound \(b_p\)
+of Section~\ref{sec:local} and put
+\(B(x)=\prod_p(x-p)^{b_p}\). A vector satisfying
+\eqref{eq:sections} has the form \(B^{-1}g\) with polynomial
+coordinates of degrees at most \(d+b_\infty+\deg B\).
+Conversely, on this finite-dimensional space the remaining lattice
+tests are finitely many linear conditions on Laurent coefficients.
+Row reduction gives Borel bases. To put a given rational vector
+into some \(H_d\), clear its finite poles and impose the finitely
+many extra zero orders \(b_p\) by multiplying by a nonzero
+polynomial \(f\). One may replace \(f(x)\) by \(f(x)f(-x)\).
+Increasing \(d\) then suffices at infinity.
+\end{proof}
+
+\begin{cor}\label{c:inside}
+Suppose a simple \(A\)-module \(V\) has a specified nonzero subspace
+\(E\), embedded linearly in a rational system \(M\) as above.
+Assume that the modules form a Borel family, that \(E\) is
+closed under \(\C[x^2]\), and that a basis of \(E\), its
+embedding coordinates and the rational system matrices are
+Borel in the module table. Assume also that every
+isomorphism of modules transports \(E\) and extends there to a
+rational isomorphism of the associated systems. Then isomorphism
+of the modules is smooth.
+\end{cor}
+\begin{proof}
+Take \(W(V)=E\cap H_d(M)\) at the first \(d\ge0\) for which this
+intersection is nonzero. Existence and covariance follow from
+Proposition~\ref{p:global}. On each finite initial span of the
+chosen basis of \(E\), compute the intersection by clearing
+rational denominators and equating polynomial coefficients.
+Its dimension stabilizes since \(H_d(M)\) is finite dimensional.
+The procedure of Section~\ref{sec:code} and Lemma~\ref{l:ann}
+apply.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:rational}]
+Rank zero is trivial. Let \(d\) be the first index with
+\(K H_d(M)=M\), which exists by Proposition~\ref{p:global}
+applied to a rational basis. It is selected by rational rank
+tests. Put \(W=H_d(M)\) and \(l=\dim_\C W\). Use any Borel
+basis \(w_1,\ldots,w_l\) of \(W\).
+
+Take as letters multiplication by \(x\), the connection or shift
+operator, and the reflection if present. For each \(j\) let \(B_j\)
+be the finite set of words of length at most \(j\), including the
+empty word. Record the subspace
+\[
+     L_j=\ker\left((\C^l)^{B_j}\longrightarrow M,\qquad
+             (c_{bi})\longmapsto
+                   \sum_{b\in B_j}\sum_{i=1}^l c_{bi} b w_i\right).
+\]
+These are complex linear relations, computable by clearing
+denominators. Changing the basis of \(W\) acts by
+\(\GL_l(\C)\), simultaneously in all the summands.
+
+Our invariant consists of the system kind, \(r,d,l\), and the
+ordinary compact closures of the \(\GL_l(\C)\)-orbits of the
+tuples \((L_0,\ldots,L_j)\) for every \(j\), in the respective
+products of Grassmannians. These are Borel data. Distances to
+fixed countable dense sets in the compact metric targets determine
+the closed sets, and the distances are computed using only
+\(\GL_l(\Q+i\Q)\), by continuity and density.
+
+Equal ordinary orbit closures imply equal Zariski closures.
+The orbit of each finite tuple is constructible by projection
+of its algebraic incidence equations with \(\det G\ne0\), in
+the usual affine charts. To recall this case of constructible
+projection, eliminate one scalar \(t\) at a time. For a system
+\(p_i(t)=0,\ q(t)\ne0\) with degrees bounded by \(D\ge1\),
+existence over \(\C\) is equivalent to
+\(q^D\notin(p_i)_i\) in \(\C[t]\), by factoring the greatest
+common divisor. This includes the case when all \(p_i\) are
+zero. Membership is a finite rank test in the coefficients.
+Indeed if some \(p_i\ne0\), reduce all other multipliers modulo
+it in a representation of \(q^D\) and the remaining product
+has degree at most \(\max(D^2,2D)\). Taking finite unions gives
+the assertion for any constructible set.
+
+The orbit closure in the Zariski topology is irreducible as
+the closure of the image of \(\GL_l(\C)\). The orbit contains a
+nonempty relatively open subset of that closure by constructibility.
+Thus two such orbits with equal closures meet. The
+sets of matrices identifying the two tuples through index \(j\)
+are now nonempty decreasing Zariski closed subsets of
+\(\GL_l(\C)\). They have nonempty intersection by Noetherianity.
+
+A single resulting identification \(W\to W'\) respects all the
+listed relations in both directions. It therefore induces an
+isomorphism on the complex spans of all word images, commuting
+with the letters. It is \(\C[x]\)-linear, so extends by fractions
+to a \(K\)-linear bijection \(M\to M'\). The Leibniz rule or
+semilinearity extends the intertwining identities to fractions.
+The converse follows from covariance of \(H_d\).
+
+Finally put \(T f(x)=C(x)f(x-1)\) and \(R f(x)=f(-x)\).
+The equation \(C(x)C(1-x)=I\) means \(RTR=T^{-1}\).
+Use \(S=T^{-1}\) for our positive shift. A rational change
+of basis commuting with \(R\) is exactly an even matrix, and
+its action on \(T\) is \eqref{eq:even}. This proves the last
+assertion without discarding the reflection from the relations.
+\end{proof}
+
+\section{Differential operators on a curve}\label{sec:curve}
+Let \(B=\Ocal(X)\) for a fixed smooth irreducible affine complex
+curve, \(L=\Frac(B)\), and \(A=\D(X)\). Recall that \(A\) is
+generated by \(B\) and \(\Der_\C(B)\), and that the associated
+graded algebra for the order filtration is
+\(\Sym_B\Der_\C(B)\), see \cite[\S2.1]{Ber}. One way to see the
+symbol calculation on a curve is to take the \(j\)-fold commutator
+of an operator of order at most \(j\) with multiplication operators.
+This gives a symmetric multiderivation, with kernel the operators of
+order at most \(j-1\). As the differential forms on a smooth curve
+are locally free of rank one, products of \(j\) derivations span
+the symbols locally, with the factor \(j!\) invertible. Thus they
+span the full symbol module, proving both assertions by induction.
+
+\begin{proof}[Proof of Theorem~\ref{t:modules}(1)]
+Let \(V\) be simple. Its \(B\)-torsion vectors form a submodule,
+since \(bw=0\) implies \(b^2\delta w=0\) for every derivation
+\(\delta\). If torsion occurs there is a common eigenvector \(v\)
+for \(B\), with character given by some \(p\in X\). Indeed
+\(B/(b)\) is finite dimensional for \(b\ne0\), so the commuting
+multiplications on \(Bw\) have a simultaneous eigenvector when
+\(w\ne0\) is killed by \(b\).
+
+Choose a derivation \(\delta\) nonzero at \(p\) and
+\(f\in\m_p\) with \(\delta(f)(p)=1\). The vectors
+\(\delta^jv\), \(j\ge0\), span \(V\). For an operator of order
+\(j\), modulo operators of smaller order and \(A_{\le j}\m_p\)
+its symbol is a scalar multiple of that of \(\delta^j\), because
+the symbol fiber at \(p\) is one dimensional. Induction on order
+gives the spanning assertion. Commuting \(f\) to the right gives
+\[
+             f\delta^jv=-j\delta^{j-1}v
+                            \pmod{\sum_{i<j-1}\C\delta^i v}.
+\]
+This proves independence, and the joint eigenspace at \(p\)
+is \(\C v\). Every \(b\in B\) acts triangularly with sole diagonal
+value \(b(p)\), so no other character occurs.
+
+This alternative is Borel. For a finite algebra generating set of
+\(B\), the common eigenvalue tuples form a Borel relation by the
+common kernel tests on successive finite vector spans. There is at
+most one tuple, and it selects the eigenline Borelly. Apply
+Lemma~\ref{l:ann}.
+
+In the torsion-free case choose once and for all a nonconstant
+\(x\in B\) and a derivation \(\delta\) nonzero on \(x\).
+Such a derivation exists since \(L/\C(x)\) is finite separable
+and a derivation of \(L\) can be multiplied by a common denominator
+on the generators of \(B\). Localizing \(B\) at the nonzero
+polynomials in \(x\) gives \(L\). In fact the localization is a
+finitely generated \(K\)-algebra inside the finite field extension
+\(L/K\), hence a finite-dimensional domain over \(K\) and a field.
+We have
+\[
+             V\ \subseteq\ V_L=L\otimes_B V
+                                   =K\otimes_{\C[x]}V .
+\]
+Extend derivations to \(V_L\) by the product rule. All are
+\(L\)-multiples of \(\delta\) there, since this holds on the
+field and clearing denominators gives the same identities in \(A\).
+Consequently \(\nabla=\delta(x)^{-1}\delta\) on \(V_L\)
+satisfies the required Leibniz rule over \(K\).
+
+For any cyclic vector \(v\), its annihilator in \(A\) is nonzero.
+Otherwise the left regular module would be simple, whereas
+\(A\delta\) is a nonzero proper left ideal as it kills the
+constant function. A nonzero annihilating operator of order \(j\)
+has \(j\ge1\). In the localization it gives
+\[
+             \sum_{i=0}^j b_i\delta^i v=0,\qquad b_i\in L,
+                  \quad b_j\ne0 ,
+\]
+by the symbol calculation over \(L\). The \(L\)-span of
+\(\delta^i v\), \(i<j\), is then stable under \(\delta\), hence
+contains \(Av\). This proves finite rank over \(L\) and over \(K\).
+
+Lemma~\ref{l:fractions} computes a rational basis from \(V\).
+Multiplication by \(\delta(x)\) in this basis is an invertible
+rational matrix, so applying its inverse to the coordinates of
+\(\delta\) on the basis computes the connection matrix Borelly.
+Every \(A\)-isomorphism extends to a rational isomorphism of these
+connections. Apply Corollary~\ref{c:inside} with \(E=V\).
+\end{proof}
+
+\section{Translation algebras and \texorpdfstring{\(\sli_2\)}{sl2}}
+\label{sec:gwa}
+For \(0\ne a\in\C[h]\) let \(A(a)\) be the generalized Weyl
+algebra with generators \(h,X,Y\) and relations
+\begin{equation}\label{eq:gwa}
+\begin{gathered}
+ X f(h)=f(h-1)X,\qquad Y f(h)=f(h+1)Y,\\
+                 YX=a(h),\qquad XY=a(h-1).
+\end{gathered}
+\end{equation}
+This is the classical translation family, cf.\
+\cite[\S1.1, Examples~1.2--1.3]{LN}. In
+\(\C(h)[T,T^{-1}]\) with \(Tf(h)=f(h-1)T\), use
+\(X=T,\ Y=a(h)T^{-1}\). Reordering shows that the powers of
+\(X\) and positive powers of \(Y\) span over \(\C[h]\).
+Distinct Laurent degrees show independence and prove injectivity
+of this realization.
+
+\begin{proof}[Proof of Theorem~\ref{t:modules}(2)]
+If a simple module \(V\) has \(\C[h]\)-torsion, it contains an
+\(h\)-eigenvector \(w\). The displayed basis and cyclicity imply
+that \(h\) acts diagonally with one-dimensional eigenspaces and
+spectrum in \(b+\Z\), where \(hw=bw\). Choose the eigenvalue
+of least modulus, breaking ties lexicographically by real and
+imaginary parts. Existence follows from local finiteness of the
+coset in \(\C\). The eigenvalue relation is Borel by testing
+the kernel on successive finite spans, with countable sections
+since distinct eigenvalues give independent vectors. Thus this
+alternative and its distinguished eigenline are Borel, and
+Lemma~\ref{l:ann} applies.
+
+Otherwise \(M=\C(h)\otimes_{\C[h]}V\) contains \(V\).
+The operators \(X,Y\) extend by the respective semilinearity
+rules, and the product identities make them invertible. In
+particular \(S=X^{-1}\) has the positive shift of
+Theorem~\ref{t:rational}. The span of \(X^i w\), \(i\in\Z\),
+for a cyclic \(w\) is all of \(M\) over \(\C(h)\). There is a
+nonzero relation among them. In fact the annihilator of \(w\)
+in \(A(a)\) is nonzero, since the left ideal \(A(a)h\) is proper
+by Laurent degrees, and the embedding above sends a nonzero
+annihilator to a nonzero Laurent polynomial. Its extreme coefficients
+are invertible over the field. Applying all powers of \(X\) to the
+relation and solving at both ends proves finite rank. A matrix
+for \(X\) is obtained by Lemma~\ref{l:fractions} and its inverse
+semilinear map is Borel. Once again Corollary~\ref{c:inside}
+applies to \(E=V\).
+
+For \(A_1\) put \(h=x\partial\), \(X=x,\ Y=\partial\) and
+\(a(h)=h+1\). For \(\sli_2\) write its standard generators as
+\(e,f,H\) with \([e,f]=H\), and put
+\[
+ h=H/2,\qquad X=e,\qquad Y=f,\qquad
+               \Omega=fe+h(h+1).
+\]
+The element \(\Omega\) is central and acts by a scalar \(c\).
+The quotient by \(\Omega-c\) has presentation
+\eqref{eq:gwa} with \(a(h)=c-h(h+1)\), as the inverse
+substitution recovers the Lie relations and the prescribed
+Casimir. The scalar is read on any basis vector. Retaining it
+as an equality coordinate proves the assertion for all simple
+\(\sli_2\)-modules.
+\end{proof}
+
+\section{Type \texorpdfstring{\(D\)}{D} Kleinian singularities}
+\label{sec:klein}
+For a monic \(q\in\C[t]\) of degree at least four define
+\[
+  \rho=2q(-1/2),\qquad
+  p_0(t^2)+t p_1(t^2)=
+           \frac{-4q(t)q(-t-1)+\rho^2}{(1+2t)^2}.
+\]
+The numerator is even in \(t+1/2\) and vanishes there at zero,
+so the right side is polynomial. Use the presentation of
+\cite[Definition~2.1]{HW} for \(D(q)\), with generators \(u,v,w\)
+and relations
+\begin{align*}
+ [u,v]&=2w+v,& [u,w]&=2vu+w+\rho,\\
+ [v,w]&=-v^2-p_1(u),& w^2&=v^2u+vw+\rho v+p_0(u).
+\end{align*}
+Let \(k=\C(x^2)\), \(K=\K\), and put
+\[
+   B=K[T,T^{-1}],\qquad Tf(x)=f(x-1)T,\qquad Q=B^\#,
+\]
+where the involution \(\#\) sends \(x\) to \(-x\) and \(T\)
+to \(T^{-1}\). We use Hartwig's realization
+\cite[Theorem~1.1 and (3.15)--(3.16)]{HW}, in the normalization
+of \cite[Proposition~5.1]{GHN}. The algebra \(D(q)\) embeds
+in \(Q\) by
+\begin{equation}\label{eq:hartwig}
+\begin{gathered}
+  u=x^2,\qquad v=a(x)T+b(x)T^{-1}+c(x),\qquad
+           w=\tfrac12([u,v]-v),\\
+ a(x)=\frac{q(-x)}{x(2x-1)},\qquad
+ b(x)=\frac{q(x)}{x(2x+1)},\qquad
+ c(x)=\frac{2\rho}{1-4x^2}.
+\end{gathered}
+\end{equation}
+In particular we compute \(w\) from the commutator. The coefficient
+of \(T\) is \((x-1)a(x)\), since
+\([x^2,T]=(2x-1)T\). The factor \(x+1\) printed in the
+\(\delta\)-term of \cite[(3.17)]{HW} is inconsistent with
+that relation. We use the formula above throughout.
+Moreover \(Q=kD(q)=D(q)k\) is its Ore localization at
+\(\C[u]\setminus\{0\}\), and
+\begin{equation}\label{eq:rightbasis}
+        1,\quad v^d,\quad v^{d-1}w\quad(d\ge1)
+\end{equation}
+form a right \(\C[u]\)-basis of \(D(q)\)
+\cite[Proposition~2.5(i)]{HW}.
+
+\subsection*{The torsion branch}
+Hartwig's dichotomy \cite[Corollary~5.5]{HW} separates the
+\(\C[u]\)-torsion-free modules from those locally finite over
+\(\C[u]\). In the simple Gelfand--Tsetlin case for \(\sli_3\),
+the multiplicity bound of two is already in
+\cite[Theorem~5.10(i)]{FGR}, since on a fixed weight space
+\(u\) differs from \(E_{12}E_{21}\) by a scalar. Here is a
+direct bound for a cyclic quotient at every degree of \(q\).
+
+\begin{prop}\label{p:two}
+Let a \(D(q)\)-module be generated by a vector with \(u\)-eigenvalue
+\(\alpha^2\). Then \(u\) is locally finite, its spectrum is contained
+in \(\{(\alpha+j)^2:j\in\Z\}\), and each generalized eigenspace
+has dimension at most two.
+\end{prop}
+\begin{proof}
+Filter \(D(q)\) by the largest absolute Laurent degree in \(T\).
+In \eqref{eq:rightbasis} the two terms indexed by \(d\) have
+degree at most \(d\). The positive leading coefficient of \(w\)
+at \(T\) is \((x-1)a(x)\), by \eqref{eq:hartwig}. Consequently
+the coefficient at \(T^d\) of
+\(v^d P(u)+v^{d-1}w R(u)\) is
+\begin{equation}\label{eq:leading}
+ \left(\prod_{i=0}^{d-1}a(x-i)\right)
+       \bigl(P((x-d)^2)+(x-d)R((x-d)^2)\bigr).
+\end{equation}
+By parity in \(y=x-d\) this vanishes only if \(P=R=0\).
+Thus the filtration up to \(d\) is exactly the right span of the
+basis elements up to \(d\), and is stable under left multiplication
+by \(u\). For \(d\ge1\) identify its \(d\)-th graded piece with
+\(\C[y]\) by dividing \eqref{eq:leading} by the first factor.
+Right multiplication by \(u\) becomes multiplication by \(y^2\)
+and left multiplication by \(u\) becomes multiplication by
+\((y+d)^2\).
+
+Pass to the cyclic quotient \(D(q)/D(q)(u-\alpha^2)\).
+Since the filtration is split on the right by \eqref{eq:rightbasis},
+the piece at \(d\ge1\) becomes
+\(\C[y]/(y^2-\alpha^2)\) and the piece at zero is one dimensional.
+The eigenvalues with algebraic multiplicity on the former are
+\((d+\alpha)^2,(d-\alpha)^2\), also when \(\alpha=0\).
+Up to level \(l\) the full list is therefore
+\((\alpha+j)^2\), \(-l\le j\le l\), with any given value
+occurring at most twice. Every finite filtration step is
+\(u\)-stable. The bounds pass to its image in any quotient,
+and then to the union, as any finite set of generalized
+eigenvectors lies in one step.
+\end{proof}
+
+In a simple module any nonzero torsion vector yields an eigenvector
+by applying polynomials in \(u\). The proposition supplies a
+nonzero finite-dimensional eigenspace at the least eigenvalue
+in the order by modulus and lexicographic tie-break. Indeed the
+displayed spectrum is locally finite in the plane. The same Borel
+kernel tests as in Section~\ref{sec:gwa} and Lemma~\ref{l:ann}
+give smoothness on this branch.
+
+\subsection*{The torsion-free branch}
+Let \(E\) be a simple \(D(q)\)-module without \(u\)-torsion.
+By localization \(E\) embeds in the simple \(Q\)-module
+\[
+                        N=k\otimes_{\C[u]} E,\qquad u=x^2 .
+\]
+A nonzero \(Q\)-submodule meets \(E\) by clearing a denominator,
+which proves simplicity. By \cite[Theorem~5.2]{GHN} the rank
+\(\dim_k N\) is finite. For completeness, \(Q\) is not a division
+ring, since \(T+T^{-1}\) cannot be a unit by the extreme Laurent
+degrees in \(B\). Thus a cyclic vector in \(N\) is killed by some
+\(0\ne b_0\in Q\). Every \(b\in B\) has a unique decomposition
+\[
+       b=\tfrac12(b+b^\#)+x\bigl(\tfrac1{2x}(b-b^\#)\bigr)
+                            \in Q\oplus xQ .
+\]
+This right \(Q\)-module splitting embeds \(Q/Qb_0\) in \(B/Bb_0\).
+The latter is finite dimensional over \(K\) by solving at both
+extreme degrees, hence also over \(k\). The claim follows.
+
+The same splitting gives an identification
+\[
+          M=B\otimes_Q N=K\otimes_k N
+\]
+via the natural map from the right side to the left. The operator
+\(T\) on \(M\) is a bijective negative shift. Each module
+isomorphism extends to a \(K\)-linear isomorphism commuting with
+\(T\), so the systems with \(S=T^{-1}\) have the required covariance.
+This is the scalar extension underlying the reflected systems of
+\cite[Proposition~6.1]{GHN}.
+
+We give the extraction of \(T\) explicitly. By
+Lemma~\ref{l:fractions} choose a \(k\)-basis of \(N\) from \(E\).
+It is a \(K\)-basis of \(M\). On any vector \(e\) of this basis
+put
+\[
+       A_e=ve-c(x)e,\qquad B_e=v(ue)-c(x)x^2e .
+\]
+These are computable in \(N\), since \(c(x)\) is even. In \(M\),
+\[
+\begin{aligned}
+ A_e&=a(x)Te+b(x)T^{-1}e,\\
+ B_e&=(x-1)^2 a(x)Te+(x+1)^2 b(x)T^{-1}e .
+\end{aligned}
+\]
+Subtracting \((x+1)^2 A_e\) from \(B_e\) gives
+\(-4x a(x)Te\), with nonzero coefficient in \(K\). This recovers
+the matrix of \(T\) by Borel operations without making a choice
+of orbit representative in \eqref{eq:even}. Inside \(M\) the
+original \(E\) is stable under \(x^2\). Use
+Corollary~\ref{c:inside} for \(V=E\). This completes the proof
+of Theorem~\ref{t:modules}(3). All the formulas use only Borel
+operations in the polynomial coefficients. In particular the
+fixed bases \eqref{eq:rightbasis} can be used throughout the
+family, with products computed in \eqref{eq:hartwig} by descending
+Laurent degree and \eqref{eq:leading}.
+
+\section{All simple weight modules of \texorpdfstring{\(\sli_3\)}{sl3}}
+\label{sec:sl3}
+We explain why one choice of root subalgebra suffices. We use
+the conventions of \cite[(1.1)--(1.4)]{GHN}. Let
+\(d_i=E_{ii}-I/3\), \(e_{ii}=d_i\) and \(e_{ij}=E_{ij}\)
+for \(i\ne j\). Put
+\[
+ \begin{aligned}
+ C_2&=\sum_{i,j}e_{ij}e_{ji},&
+ C_3&=\sum_{i,j,l}e_{ij}e_{jl}e_{li},\\
+ J_{ij}&=e_{ij}e_{ji}
+       +\tfrac14\bigl((d_i-d_j)^2-2(d_i-d_j)\bigr)
+                   &&(i<j).
+ \end{aligned}
+\]
+Write \(U=U(\sli_3)\) and \(U_0\) for the centralizer of the
+diagonal Cartan. A nonzero weight space \(E=V_\lambda\) of a
+simple weight module is simple over \(U_0\). Indeed, for nonzero
+\(e\in E\) every \(e'\in E\) is obtained by applying the weight-zero
+part of an element of \(U\) sending \(e\) to \(e'\).
+
+Use a weight basis in the coding. Equivalently one can first
+choose such a basis Borelly from arbitrary action tables admitting
+weight decompositions. Joint eigenvalues are enumerated by
+Luzin--Novikov, since they have countable sections and the common
+kernel tests are Borel. Compute bases of the joint eigenspaces by
+finite elimination, and test that their union spans by membership
+of each basis vector in finite spans. These tests also show that
+the class is Borel. All weights are in a coset of the root lattice
+by cyclicity. Choose the one of smallest Euclidean norm, breaking
+ties lexicographically in fixed real coordinates. This gives a
+Borel choice \(\lambda\) intrinsic to the module.
+
+Let \(\lambda_i=\lambda(d_i)\) and let \(c_2,c_3\) be the scalars
+of the central elements \(C_2,C_3\). The quotient of \(U_0\)
+by the relations \(H=\lambda(H)\), \(H\in\h\), and
+\(C_i=c_i\), \(i=2,3\), is \(D(q)\) by
+\cite[Proposition~2.3]{GHN}, where
+\[
+ \begin{aligned}
+ f(z)&=z^3-\frac{c_2+2}{2}z-\frac{c_3}{3}+\frac{c_2}{2},\\
+ q(t)&=\left(t+\frac{\lambda_1-\lambda_2+1}{2}\right)
+                  f\left(t+\frac{1-\lambda_3}{2}\right).
+ \end{aligned}
+\]
+In these conventions \(u=J_{12}+1/4\), \(v=J_{13}-J_{23}\)
+and \(w=([u,v]-v)/2\). Thus the simple \(D(q)\)-table on
+\(E\) is obtained Borelly. The two branches of
+Section~\ref{sec:klein} give an intrinsic nonzero finite-dimensional
+subspace of \(E\), also intrinsic in \(V\). Apply
+Lemma~\ref{l:ann} to this subspace with \(A=U\).
+This proves Theorem~\ref{t:modules}(4).
+
+In particular we need no choice of a Gelfand--Tsetlin tableau.
+If \(J_{12}\) has torsion on \(E\), Proposition~\ref{p:two}
+applies even when \(E\) is infinite dimensional. Otherwise the
+positive shift is extracted from two evaluations of \(v\).
+For the residual parameters of \cite[Theorems~1.3 and~1.4]{GHN},
+Theorem~\ref{t:rational} applies directly to their matrix
+equivalence. Neither argument requires two different root Casimirs
+to commute.
+
+\subsection*{The exact degree at a fixed central character}
+Recall from \cite[Definition~1.2]{GHN} that a simple weight
+module is residual if none of the three subalgebras generated
+by the Cartan, the center and one \(J_{ij}\) acts locally finitely.
+For equivalence relations \(E,F\), a Borel reduction from \(E\)
+to \(F\) is a Borel map preserving and reflecting equivalence.
+
+\begin{cor}\label{c:exact}
+For every fixed root-lattice coset and every fixed central character,
+isomorphism of the residual simple weight \(\sli_3\)-modules with
+that support and character is Borel bireducible with equality on
+\(2^\N\). All weight multiplicities on this class are countably
+infinite. The same Borel degree holds on the entire simple weight
+class and for each fixed algebra in Theorem~\ref{t:modules}(1)--(3),
+including the unrestricted simple module class for \(\sli_2\).
+\end{cor}
+\begin{proof}
+The residual restriction is Borel, since local finiteness of
+\(J_{ij}\) is tested on each basis vector by ranks of successive
+powers. On a weight module with scalar center, local finiteness
+of the indicated subalgebra is equivalent to local finiteness of
+\(J_{ij}\). The prescribed coset and character are Borel tests.
+
+Fix a representative \(\lambda\) of the coset and the corresponding
+quartic \(q\). For \(0<\Re a<1\) with \(\Im a\) fixed and positive,
+take the rank-one matrices
+\[
+                           f_a(x)=\frac{x-a}{x-1+a}.
+\]
+They satisfy \(f_a(x)f_a(1-x)=1\). For distinct \(a,b\) in this
+family the functions are inequivalent under \eqref{eq:even}.
+In fact the sum of orders of \(G(x-1)/G(x)\) on \(a+\Z\) is zero
+for every nonzero rational \(G\). The same sum for \(f_a/f_b\)
+is one. This is the divisor test in \cite[Proposition~7.1]{GHN}.
+By \cite[Proposition~7.2]{GHN} at most sixteen classes of
+rank-one parameters for this \(q\) are excluded by the other
+two Gelfand--Tsetlin conditions. Theorems~1.3 and~1.4 there
+give uncountably many residual classes with the required support,
+character and multiplicities.
+
+We explain why this existence argument suffices. The graph of
+the smooth classifier on the restricted standard Borel space is
+the continuous image of Baire space, after choosing compatible
+Polish topologies, by \cite[Proposition~13.2]{Tse}. Compose this
+parametrization with projection to the classifier value. In a
+basic open cylinder with uncountable image there exist two
+subcylinders with uncountable images in disjoint open sets.
+Indeed remove the union of the basic open sets meeting the
+image in at most countably many points. Two distinct remaining points
+have disjoint neighborhoods with uncountable intersections, and
+continuity and countable bases give the subcylinders. Iteration
+with increasing prefix lengths gives a Cantor set of branches with
+distinct classifier values. Projecting the parametrization there
+to the input gives the reverse reduction. This avoids requiring a
+Borel inverse for the abstract classification in \cite{GHN}.
+
+It remains to check uncountability in the other cases.
+For a point \(p\) on the curve and a local uniformizer \(t\)
+chosen in \(\m_p\), the space of principal parts
+\(\C((t))/\C[[t]]\) is a simple \(\D(X)\)-module. Indeed regular
+functions and derivations act on the completed local ring and
+on its field of fractions. In the parameter \(t\) the derivations
+have the form \(g(t)d/dt\) with \(g(t)\in\C[[t]]\). The resulting
+actions respect all operator identities on \(X\), since an operator
+in this normal form vanishing on all powers of \(t\) has all
+coefficients zero. Multiplication by a power of \(t\) takes any
+nonzero principal part to a multiple of \(t^{-1}\), and a
+derivation nonzero at \(p\) generates all higher pole orders from
+it. The character on \(t^{-1}\) distinguishes \(p\).
+
+For \(A(a)\) take \(h e_j=(\alpha+j)e_j,\ X e_j=e_{j+1}\) and
+\(Y=a(h)X^{-1}\) on a basis indexed by \(\Z\). Choose
+\(0<\Re\alpha<1\) at a fixed positive imaginary height larger
+than the absolute imaginary parts of the roots of \(a\).
+The two shifts are nonvanishing and the eigenvalues separate
+the basis, giving pairwise nonisomorphic simples. For \(D(q)\)
+take the same family with \(x e_j=(\alpha+j)e_j,\ T e_j=e_{j+1}\)
+and the height chosen for \(q\). In \eqref{eq:hartwig} every
+coefficient is regular on this orbit, so the skew Laurent
+subalgebra with coefficients regular on it acts by evaluation
+and shifts. The eigenvalues \((\alpha+j)^2\) separate the basis,
+and \(v\) has both neighboring coefficients nonzero. Interpolation
+in \(u\) proves simplicity and the spectra are pairwise disjoint.
+For a related realization on local distributions compare
+\cite[\S5.2]{HW}.
+
+For \(\sli_2\) the simple highest weight modules of highest weights
+\(0<c<1\) have bases \(v_j\), \(j\ge0\), with
+\[
+     f v_j=v_{j+1},\qquad H v_j=(c-2j)v_j,\qquad
+               e v_j=j(c-j+1)v_{j-1},
+\]
+where \(v_{-1}=0\). The weights separate the basis vectors and
+all raising coefficients for \(j>0\) are nonzero. Thus every
+indicated class has uncountably many isomorphism types. All upper
+bounds follow from
+Theorem~\ref{t:modules}.
+\end{proof}
+
+\subsection*{Scope}
+The invariants use formal existence theorems and analytic
+separation. They need not yield finite algorithms for complex
+matrix tables. The difference argument uses additive translations
+and the prescribed reflection in \eqref{eq:even}. No assertion
+is made here for multiplicative difference equations, arbitrary
+simple \(\sli_3\)-modules without a weight hypothesis, or simple
+modules over higher-dimensional rings of differential operators.
+
+\begin{thebibliography}{GHN}
+\raggedright
+\bibitem[Ber]{Ber} Y. Berest,
+\emph{Calogero--Moser spaces over algebraic curves},
+\href{https://arxiv.org/abs/0809.4521v1}{arXiv:0809.4521v1}, p.~3.
+\bibitem[Blo]{Block} R. E. Block,
+\emph{The irreducible representations of the Lie algebra
+\(\sli(2)\) and of the Weyl algebra}, Adv. Math. \textbf{39} (1981),
+\href{https://doi.org/10.1016/0001-8708(81)90058-X}{69--110}.
+\bibitem[FGR]{FGR} V. Futorny, D. Grantcharov and L. E. Ramirez,
+\emph{Classification of simple Gelfand--Tsetlin modules of \(\sli(3)\)},
+\href{https://arxiv.org/abs/1812.07137v2}{arXiv:1812.07137v2},
+pp.~18, 21.
+\bibitem[GL]{GL} R. Garc\'ia L\'opez,
+\emph{On the Mellin transform of a \(D\)-module},
+\href{https://arxiv.org/abs/1804.09776v3}{arXiv:1804.09776v3},
+pp.~3--5.
+\bibitem[GS]{GS} A. Graham-Squire,
+\emph{Calculation of local formal Mellin transforms},
+Pacific J. Math. \textbf{283} (2016),
+\href{https://doi.org/10.2140/pjm.2016.283.115}{115--137},
+especially pp.~117--119.
+\bibitem[GHN]{GHN} D. Grantcharov, J. T. Hartwig and K. Nguyen,
+\emph{Simple weight modules of \(\sli_3\)},
+\href{https://arxiv.org/abs/2612.00426v2}{arXiv:2612.00426v2},
+pp.~3--5, 8, 15--21.
+\bibitem[HW]{HW} J. T. Hartwig,
+\emph{Galois order realization of noncommutative type \(D\)
+Kleinian singularities},
+\href{https://arxiv.org/abs/2406.20012v1}{arXiv:2406.20012v1},
+pp.~3--5, 9, 13--16.
+\bibitem[HC]{Local} M. Herrad\'on Cueto,
+\emph{The local information of difference equations},
+\href{https://arxiv.org/abs/1803.08611v3}{arXiv:1803.08611v3},
+pp.~2--3, 9--10.
+\bibitem[Ked]{Ked} K. S. Kedlaya,
+\emph{Good formal structures for flat meromorphic connections,
+I: Surfaces},
+\href{https://arxiv.org/abs/0811.0190v4}{arXiv:0811.0190v4},
+pp.~19--24.
+\bibitem[LN]{LN} S. A. Lopes and J. Nilsson,
+\emph{Lifting free modules to generalized Weyl algebras},
+\href{https://arxiv.org/abs/2512.01520v1}{arXiv:2512.01520v1},
+pp.~4--5.
+\bibitem[Pra]{Pra} C. Praagman,
+\emph{The formal classification of linear difference operators},
+Indag. Math. \textbf{45} (1983),
+\href{https://doi.org/10.1016/1385-7258(83)90061-6}{249--261}.
+\bibitem[Tse]{Tse} A. Tserunyan,
+\emph{Introduction to descriptive set theory},
+\href{https://www.math.mcgill.ca/atserunyan/Teaching_notes/dst_lectures.pdf}
+{lecture notes}, 25 October 2026, pp.~48--49, 54.
+\end{thebibliography}
+\end{document}

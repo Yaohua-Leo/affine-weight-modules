@@ -1,0 +1,1013 @@
+% !TeX program = xelatex
+% Independent LaTeX source with bibliography.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Commuting shifts and isomorphism on a prescribed affine support},
+pdfsubject={Periodic supports, finite multiplicities, primitive ideals and classification by countable structures}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\Sf}{S_{\mathrm{fin}}}
+\newcommand{\Weyl}{\mathcal W_\infty}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\lcm}{lcm}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Commuting shifts on a prescribed support]{Commuting shifts and isomorphism\\on a prescribed affine support}
+\date{18 December 2026}
+\subjclass[2020]{17B67,17B10,03E15}
+\keywords{Affine weight module, support, finite multiplicity, shift, classification by countable structures}
+\begin{document}
+\begin{abstract}
+Fix the support, the set of weights of finite multiplicity and
+the degrees of the homogeneous automorphisms commuting with
+the derived algebra of a simple affine weight module.
+We determine when these data can occur. On every nonempty
+class so obtained, isomorphism is classifiable by countable
+structures exactly when some multiplicity is finite or the
+support has no nonzero null-root period. In the complementary
+case the class contains an invariant Borel subclass of degree
+\(E_1\), even with a fixed central annihilator and no finite
+presentation over the primitive quotient. At level zero, for
+the same data with a positive shift, the part with a larger
+annihilator has degree exactly \(E_0\). The proof distinguishes
+periods of the support from degrees of commuting shifts.
+\end{abstract}
+\maketitle
+
+\section{A criterion on the three invariants}
+Fix an ordinary indecomposable affine Kac--Moody algebra
+\(\g\) over \(\C\), with Cartan \(\h\), central element \(c\)
+and degree derivation \(d\). Use the loop normalization
+\(c=K'\), \(d=d'\) in a diagram twist, so \(\delta(d)=1\)
+for the primitive positive null root \(\delta\)
+\cite[\S\S7.2, 8.2--8.3]{Kac}. Put \(\g'=[\g,\g]\).
+All modules are algebraic, and isomorphisms respect \(d\).
+For a simple weight module \(V\) record
+\[
+ \begin{aligned}
+ S&=\Supp V,\qquad
+ F=\Sf(V)=\{\nu\in S:\dim V_\nu<\infty\},\\
+ D(V)&=\{j\in\Z:\text{some }\g'\text{-linear bijection }P
+                                  \text{ satisfies }[d,P]=jP\}.
+ \end{aligned}
+\]
+Write \(D(V)=s\Z\) with \(s\in\NN\).
+Call a support \emph{periodic} if \(S+t\delta=S\) for some
+positive integer \(t\), and in that case let \(t\) be the
+least such integer. Clearly \(t\mid s\) if \(s>0\).
+Divisibility alone need not suffice, as Example~\ref{x:example} shows.
+
+At level zero write \(L=\g'/\C c\) for the centreless currents,
+with loop variable \(t_0\) and diagram order \(r\). For a shift
+\(P\) of positive degree, compression means the \(L\)-module
+\(V/(P-1)V\), omitting \(d\). It has finite jets when it is
+annihilated by \(A(t_0^r)L\) for some nonzero polynomial \(A\).
+For the general compression and rotation conventions see
+\cite[\S\S4--5]{J}.
+
+Denote by \(R(S,F,s)\) the isomorphism relation for these exact
+data. The conventional coding by column-finite matrices with
+diagonal Cartan, and the tests of \cite[Lemma~2.1]{B}, make
+these Borel classes. Every simple module has countable algebraic
+dimension. Thus \(F=\varnothing\) fixes every occupied
+multiplicity at \(\aleph_0\).
+The notation \(\le_B\) means Borel reducibility and \(\sim_B\)
+means mutual Borel reducibility. We use \(E_0\) for eventual
+equality of binary sequences and \(E_1\) for eventual equality
+of sequences of reals. A problem is smooth when a complete
+Borel invariant can be compared by equality of reals.
+Classification by countable structures means a Borel
+reduction to isomorphism of countable structures in a fixed
+countable language.
+
+\begin{thm}\label{t:divide}
+Suppose \(R=R(S,F,s)\) has nonempty domain. The following
+conditions are equivalent.
+\begin{enumerate}
+\item \(F\ne\varnothing\) or \(S\) is nonperiodic.
+\item \(R\le_B E_0\).
+\item \(R\) is classifiable by countable structures.
+\item \(R\) Borel reduces to the orbit relation of a Borel action
+of a Polish group on a standard Borel space.
+\end{enumerate}
+Otherwise \(E_1\le_B R\). More precisely, for the level \(k\)
+of \(S\), there is an invariant Borel subclass of degree exactly
+\(E_1\) with
+\[
+       \Ann_{U(\g)} V=(c-k),\qquad
+       V\ \text{not finitely presented over }U(\g)/(c-k).
+\]
+At level zero when (1) fails, the part of the ambient class
+\(R(S,F,s)\) with
+\(\Ann_{U(\g)} V\supsetneq(c)\) is empty for \(s=0\)
+and has degree exactly \(E_0\) for \(s>0\). The lower bound for
+\(s>0\) can use a fixed square-free coefficient polynomial
+for the chosen compressions and one fixed primitive ideal
+strictly containing \((c)\).
+\end{thm}
+
+The theorem uses the companion results on supports, rank-one
+modules and Borel comparisons. It identifies an obstruction on
+each prescribed support, including proper projections.
+No upper bound \(R\le_B E_1\) is asserted in the obstructed
+case. By \cite[Corollary~1.2]{G} even there the orbit relation
+of the free group on two generators on its binary shift space
+does not reduce to \(R\).
+
+\subsection*{The prior constructions}
+The support and finite-locus classification is in
+\cite[Theorems~12.1 and~18.1]{A}, with the two short support
+arguments in \cite[\S\S3--5]{One}. A commuting shift can
+have degree strictly greater than the least period of the
+support. See \cite[Proposition~16.3]{A} and
+\cite[Theorem~4.1]{B} at nonzero level.
+At level zero, for the untwisted rank-one algebra, Liu and Zhao
+\cite[(1), p.~356, Theorems~1--2]{LZ} induce the isomorphism
+problem for infinite-dimensional simple modules of the
+two-dimensional nonabelian Lie algebra. In their formula the
+second lattice coordinate can be translated by one without
+changing the current action, so \(D=\Z\). The constructions
+used below allow arbitrary simple modules of the countable
+Weyl algebra and specify the shift group.
+
+For twisted rank one, explicit free fields include the three
+oscillator pairs and two scalar fields of Ding, Gould and Zhang
+\cite[\S3, (3.12)--(3.14)]{DGZ}. Their integral and half-integral
+indices correspond to the two parities in integral loop degrees.
+For an earlier use of isolated imaginary character values to
+select PBW factors at level zero see Shen and Xia
+\cite[Lemma~4.1 and p.~470]{SX}. This comparison concerns their
+selection argument, also relevant to the separated modes in
+\cite{T,S,ZF}. We do not invoke condition \((C^-)\) as printed:
+its vanishing interval includes the distinguished index.
+Our inputs from \cite{S,ZF,Tw} are ordinary
+simple weight modules with diagonal \(d\). In particular
+one cannot use the localized modules of \cite{T} directly
+as ordinary simple inputs.
+
+\section{The support data and the numerical tests}\label{sec:tests}
+Assume \(S\) is a support in \cite[Theorem~12.1]{A}, including
+the full coset case. Write \(\pi\) for projection modulo
+\(\Z\delta\) on a weight coset. For a nonperiodic \(S\)
+one must have \(s=0\). For that value the occurrence and exact
+degrees for \(F\) are given by \cite[Theorems~1.1--1.2]{N}.
+In particular the class with \(F\ne\varnothing\), if nonempty,
+has a single possible finite locus. We now assume \(S\) periodic.
+
+Choose once for \(S\) a horizontal presentation as in
+\cite[Theorem~8.1]{One}. In that notation replace the set of
+integrable nodes \(D\) by \(I\) to avoid confusion with shifts.
+For a horizontal simple system \(\Pi\) and a horizontal label
+\(\lambda\) we have
+\[
+        \Pi=H\sqcup I\sqcup O,\qquad H\perp I,\qquad
+        Y=S\cap\pi^{-1}(\lambda+\Z H).
+\]
+For full projection take \(H=\Pi\). The functional zero on
+\(H,\delta\) and one on the other simple roots is maximized
+exactly on \(Y\). It is convenient to use the coordinates
+\[
+           q=\lambda+z-\sum_{i\notin H}d_i(q)\alpha_i,\qquad
+               z\in\Z H,\quad d_i(q)\in\NN
+                         \qquad(q\in\pi S).
+\]
+For \(B_0\subseteq O\) define
+\begin{equation}\label{eq:face}
+        F_{B_0}=\{\nu\in S:d_i(\pi\nu)=0\text{ for }i\in B_0\}.
+\end{equation}
+Each of these sets is nonempty since it contains \(Y\).
+
+The maximal part \(T\) is a simple module of the neutral
+Levi \(L(H)\), consisting of the Cartan, the imaginary spaces
+and all real spaces of gradients in \(\Z H\).
+Its support is
+\begin{equation}\label{eq:top}
+             Y=(\lambda+\Z H)\times\{k\}\times(\tau+t\Z)
+\end{equation}
+in horizontal, central and degree coordinates.
+Indeed a null period preserves \(Y\), and the degree-fibre
+formula \cite[(8.2)]{One} gives the converse.
+Now use \cite[Lemma~6.1 and Theorem~7.1]{One}.
+Both restriction and the unique simple quotient of induction
+preserve the group of commuting shifts: restriction preserves
+the maximizing labels as a set, and on induction extend a shift
+by the identity on negative PBW words. The maximal proper
+submodule is preserved by uniqueness, also for the inverse.
+
+At nonzero level \(I=\varnothing,\ t=1\), and the degree
+formula gives \(S=\xi+\Z H-\NN O+\Z\delta\) for \(\xi\)
+above \(\lambda\); here \(\NN O\) denotes the monoid generated
+by those roots. Only \(F=\varnothing\) is possible by
+\cite[Proposition~7.3 and Theorem~8.1]{One}.
+Every \(s\ge0\) occurs by \cite[Theorem~4.1]{B}. For the
+remaining tests take \(k=0\).
+
+Let \(r\) be the diagram order, \(1,2\) or \(3\).
+Use the node constants \(m_i,b_i\) of \cite[\S6]{One}:
+\(m_i\) is the spacing of modes for the simple gradient, equal
+to \(r\) for a fixed node and one for a moved node. The
+coroot in the parent is \(b_i\) times the orbit sum, with
+\(b_i=2\) for an adjacent orbit and one otherwise. For each
+component \(H_j\) of \(H\) put \(e_j=\gcd_{i\in H_j}m_i\).
+If \(H\ne\varnothing\) set
+\[
+              e=\gcd_j e_j.
+\]
+Then \(t\mid e\), and \(e/t\) is one or a prime. A component
+may be twisted in its own loop unit \(e_j\), as described in
+\cite[\S6]{One}.
+
+For \(i\perp H,\ i\notin H\) write \(\lambda_i=\lambda(h_i)\).
+For \(i\in I\) put \(\mu_i=\lambda_i/b_i\), and set
+\[
+        J=O\ \cup\ \{i\in I:\mu_i>0\}.
+\]
+The labels on \(I\) are dominant integral. For \(s>0\) set
+\[
+         l_i(s)=\lcm(m_i,s),\qquad
+         a_i(s)=l_i(s)/m_i=s/\gcd(s,m_i).
+\]
+The following positive-shift conditions will be used:
+\begin{equation}\label{eq:positive}
+ \begin{gathered}
+       t\mid s,\qquad \mu_i\in a_i(s)\NN\quad(i\in I),\\
+       \gcd\bigl(\{e_j\}_j\cup\{l_i(s):i\in J\}\bigr)=t .
+ \end{gathered}
+\end{equation}
+An empty greatest common divisor is zero. For \(s=0\) use
+\begin{equation}\label{eq:zero}
+       H\ne\varnothing,\quad t=e,\quad
+       \lambda_i=0\ (i\in I),\quad
+       \lambda_i\ne0\ (i\in O,\ i\perp H).
+\end{equation}
+
+\begin{thm}\label{t:shifts}
+For a periodic \(S\) at level zero:
+\begin{enumerate}
+\item The class with \(F=\varnothing\) is nonempty exactly
+when \(H\ne\varnothing\) and the applicable numerical test holds.
+Use \eqref{eq:positive} for \(s>0\) and \eqref{eq:zero} for \(s=0\).
+\item For \(F\ne\varnothing\) one needs \(s=t\),
+\eqref{eq:positive}, and \(F=F_{B_0}\) for some \(B_0\subseteq O\).
+In addition, each component over \(H\) must be untwisted in
+its own unit, and the finite system on \(H\) through
+\(\lambda\) must pass the following test:
+\begin{equation}\label{eq:AC}
+ \begin{gathered}
+    \text{all components are of type \(A\) or \(C\), and on
+    each \(C_l\), \(l\ge2\),}\\
+    \lambda(h_{2\varepsilon_i})\notin\tfrac12+\Z
+                                      \qquad(1\le i\le l).
+ \end{gathered}
+\end{equation}
+These conditions suffice. Count \(C_1\) as \(A_1\) and
+\(B_2\) as \(C_2\).
+\end{enumerate}
+\end{thm}
+
+\begin{thm}\label{t:count}
+For each nonempty periodic class with \(F\ne\varnothing\)
+the isomorphism degree is equality of reals, with one exception.
+If \(H=O=\varnothing\) and
+\[
+                       \sum_{i\in I}\frac{\mu_i}{a_i(t)}=1 ,
+\]
+there is exactly one isomorphism class.
+In every continuum case one family of continuum many distinct
+classes can even be taken with identical multiplicities at
+every weight.
+\end{thm}
+Thus the tables of \cite{N} and these tests also give exact
+counts in all smooth cases on fixed supports.
+
+\section{Complementary modes and necessity}\label{sec:necessary}
+Use the orthogonal complement \(\mathfrak z_H\) of the lifted
+\(H\)-coroots in the parent Cartan. The projected Fourier
+coroots \(Z_i[n]\), \(i\notin H,\ m_i\mid n\), of
+\cite[\S9]{One} form a basis in each eigenspace. The normalization
+uses \(b_i\). Put \(\zeta_i=\lambda(Z_i[0])\).
+For \(i\perp H\) we have \(\zeta_i=\lambda_i\).
+The modes \(Z_i[n](n)\) commute with the other Levi currents
+at level zero.
+
+\begin{lem}\label{l:necessary}
+If \(s>0\), \eqref{eq:positive} is necessary. For \(s=0\)
+one must have \eqref{eq:zero}. If \(H=\varnothing\),
+the maximal part has one-dimensional weight spaces and \(s=t\).
+\end{lem}
+\begin{proof}
+Each nonzero complementary operator on \(T\) is bijective,
+since its kernel and image are submodules also for the action
+of \(d\). When \(s>0\) choose a degree-\(s\) shift \(P\) on
+\(T\). The countable-dimensional Schur lemma gives
+\begin{equation}\label{eq:chi}
+     Z_i[n](n)=\chi_i(n)P^{n/s}\quad(l_i(s)\mid n),
+       \qquad \chi_i(0)=\zeta_i .
+\end{equation}
+Use zero action and zero sequence off these progressions.
+When \(s=0\) only the value at zero can act.
+
+For \(i\perp H,\ i\notin H\), the integrability criterion of
+\cite[Theorem~10.1 and Remark~10.3]{One} is
+\begin{equation}\label{eq:power}
+     \chi_i(m_i n)= b_i \sum_{\nu=1}^{\mu_i} z_\nu^n
+                  \quad(n\in\Z),\qquad z_\nu\in\C^\times .
+\end{equation}
+In this test the upper limit is first required to be a
+nonnegative integer, given by \(\lambda_i/b_i\) also for a
+node being tested in \(O\). An empty multiset gives zero.
+The proof there uses the homogeneous words returning to
+the top, and applies to infinite multiplicities. If a smaller
+collection of active modes is used to choose a shift for
+that node, its positive generator is a multiple of \(s\).
+The corresponding shift differs from the same power of \(P\)
+by a scalar. Such a change only rescales the points in
+\eqref{eq:power}, after choosing a root of the scalar.
+For a sequence supported at zero the test holds exactly
+for the zero sequence. Nodes touching \(H\) have injective
+lowerings by \cite[Lemma~8.2]{One}.
+
+For positive \(s\) a multiset in \eqref{eq:power} is invariant
+under the \(a_i(s)\)-th roots of unity. Indeed all its power
+sums with index outside \(a_i(s)\Z\) vanish, so rotation by
+such a root gives the same power sums. The multiplicities are
+recovered by an ordinary Vandermonde matrix. Thus each orbit
+has length \(a_i(s)\), proving the divisibility condition.
+Nodes of \(I\) with \(\mu_i=0\) contribute no modes.
+
+All degree changes on \(T\) lie in the group generated by
+the \(e_j\)'s and the \(l_i(s)\)'s for \(i\in J\). Since the
+differences of degrees in \eqref{eq:top} generate \(t\Z\),
+their greatest common divisor divides \(t\). Conversely
+\(t\mid e_j\) and \(t\mid s\), proving \eqref{eq:positive}.
+When \(s=0\) the same argument leaves only the \(e_j\)'s and
+\eqref{eq:power} gives the remaining tests in \eqref{eq:zero}.
+Finally if \(H=\varnothing\), \cite[Lemma~6.1]{One}
+gives the one-dimensional spaces. Products of active modes
+and their inverses supply the shift of degree \(t\).
+\end{proof}
+
+Call a sequence recurrent if its bilateral translates span a
+finite-dimensional space, as in \cite[\S9]{One}.
+\begin{lem}\label{l:characters}
+Suppose \(s>0\) satisfies \eqref{eq:positive}. There are scalar
+sequences in \eqref{eq:chi} realizing precisely \(I\) in
+\eqref{eq:power}, with active values at \(l_i(s)\) and
+\(-l_i(s)\) for every \(i\in J\). They can be chosen as sums of
+pure exponentials on each progression. Alternatively one may
+make the sequences on any specified \(B_0\subseteq O\)
+nonrecurrent, keeping the others recurrent.
+\end{lem}
+\begin{proof}
+Write \(l_i=l_i(s)\). For \(i\in I\) take the constant
+\(\lambda_i\) on \(l_i\Z\) and zero elsewhere. The multiset
+consisting of each \(a_i(s)\)-th root of unity with multiplicity
+\(\mu_i/a_i(s)\) gives exactly this sequence.
+For \(i\in O\), on the progression take
+\begin{equation}\label{eq:two}
+               \chi_i(l_i n)=A_i+(\zeta_i-A_i)2^n .
+\end{equation}
+Choose both coefficients nonzero, avoid zero values at
+\(\pm1\) in this formula, and take
+\(A_i\notin b_i a_i(s)\NN\). For \(i\perp H\) this excludes
+\eqref{eq:power}: grouping the root-of-unity orbits on the
+progression would give coefficients in \(b_i a_i(s)\NN\),
+uniquely by Vandermonde independence. Extending by zero outside
+the progression still gives a sum of pure exponentials on
+\(\Z\), by taking roots and using the root-of-unity filter.
+For a nonrecurrent choice take only the prescribed value at
+zero and nonzero values at \(\pm l_i\). A nonzero finitely
+supported sequence has linearly independent translates,
+so cannot pass \eqref{eq:power}. This is the finite-face
+variation of \cite[Corollary~15.5]{A} with the shift degree
+kept separate from the support period.
+\end{proof}
+
+\begin{cor}\label{c:gcd}
+For a realizable periodic support at level zero put \(e=0\)
+when \(H=\varnothing\). Define
+\[
+              M=\gcd\{m_i\mu_i:i\in I\},\qquad \gcd\varnothing=0 .
+\]
+The possible shift parameters on that support, with \(F\)
+left free, are precisely
+\begin{equation}\label{eq:gcd}
+      \gcd(e,s)=t,\qquad s\mid M,\qquad
+      s=0\ \Longrightarrow\
+             \lambda_i\ne0\quad(i\in O,\ i\perp H).
+\end{equation}
+Here divisibility means \(M\in s\Z\), also for \(s=0\).
+In particular \(s=t\) always occurs. If \(H\ne\varnothing\)
+every value in \eqref{eq:gcd} occurs with \(F=\varnothing\).
+\end{cor}
+\begin{proof}
+Apply Lemma~\ref{l:necessary} to any realization. In particular
+every \(\mu_i\) is a nonnegative integer and
+\(\gcd(\{e\}\cup\{m_i:i\in J\})\) divides \(t\).
+For positive \(s\) the conditions on \(\mu_i\) in
+\eqref{eq:positive} say exactly \(s\mid M\).
+The greatest common divisor there equals
+\[
+  \lcm\bigl(\gcd(e,s),\ \gcd(\{e\}\cup\{m_i:i\in J\})\bigr),
+\]
+by distributivity of the divisibility lattice, with zero
+allowed. Together with \(t\mid s\) and \(t\mid e\), this
+gives precisely \(\gcd(e,s)=t\). For \(s=0\) the assertion
+is \eqref{eq:zero}. Theorem~\ref{t:shifts} now gives sufficiency.
+In the imaginary case \(H=\varnothing\) it suffices to keep
+the given realization, since \(\gcd(0,s)=s\). Every realization
+has \(t\mid M\), so \(s=t\) always passes the test.
+\end{proof}
+
+\section{The finite-multiplicity branch}
+\begin{proof}[Proof of Theorem~\ref{t:shifts}(2)]
+Use Lemma~\ref{l:necessary} and the classification in
+\cite[Theorems~9.5, 11.1 and~12.3]{One}.
+A finite multiplicity forces \(s=t\), untwisted component
+loops in their own units, and one infinite-dimensional
+finite-multiplicity evaluation factor on each component.
+The coset test \eqref{eq:AC} is \cite[Lemma~8.3]{One}.
+The other evaluation factors are finite dimensional, so their
+integral weights do not change the half-integrality test.
+The nonrecurrent exterior nodes give exactly \eqref{eq:face}.
+
+Conversely choose one full-coset simple module with weight
+lines on each allowed finite component by that lemma. Evaluate
+at one nonzero point. Use Lemma~\ref{l:characters} with \(s=t\)
+and the prescribed \(B_0\). The degree monoid condition in
+\cite[(11.1)]{One} holds because both signs of each \(l_i(t)\)
+with \(i\in J\) are active, and \eqref{eq:positive} gives
+the greatest common divisor. This argument includes the
+imaginary case \(H=\varnothing\). The parameter construction
+and the finite-locus formula there now give exactly the
+specified \(S,F,s\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:count}]
+The trace criterion of \cite[Theorem~13.2]{One} gives a smooth
+upper bound. We use the parameter identifications of
+\cite[Theorem~11.1]{One}. All scalar and evaluation families
+below give Borel tables: evaluation and repetition use
+monomial coefficients, and the simple quotient uses the
+finite-minor test of \cite[\S4]{B}.
+
+Suppose first that \(H\ne\varnothing\). Use the preceding
+construction with a single infinite factor in each component
+at point one. Add the finite-dimensional adjoint module at
+a varying real point in \((2,3)\) in one fixed component.
+Its weights are in the root lattice and include zero,
+so the coset and all support data are unchanged.
+The finite face still depends only on \(B_0\).
+In a comparison the common scaling must fix the point of the
+unique infinite factor in this component. It therefore fixes
+every point in that component. The varying points distinguish
+a continuum of classes.
+
+If \(H=\varnothing\) and \(O\ne\varnothing\), fix one
+\(i\in O\). For \(i\in B_0\) vary the nonzero product
+\(\chi_i(l_i)\chi_i(-l_i)\) using the finite-support choice.
+Otherwise the same product in \eqref{eq:two} is a nonconstant
+quadratic in \(A_i\). Restrict to a real interval of injectivity
+and omit the countable exclusions. The product is unchanged
+by common scaling, giving the required family in either case.
+
+Finally let \(H=O=\varnothing\). By \eqref{eq:power} the
+parameters are multisets of \(\mu_i/a_i(t)\) nonzero points
+for each \(i\), obtained by raising the orbits to the power
+\(a_i(t)\). The common scaling sends each of these points
+to its multiple by \(c^{-l_i(t)/t}\), \(c\in\C^\times\).
+The total size is positive by \eqref{eq:positive}.
+For size one the scaling is transitive. For size at least two
+take all the points equal to one except for one varying real
+point in \((2,3)\). The values at both first steps stay nonzero.
+In each nonempty multiset the minimum modulus is one, except
+possibly in the singleton multiset of the varying point.
+At least one multiset has minimum modulus one in both tuples
+being compared, so \(|c|=1\). The largest modulus now distinguishes
+the parameters.
+
+In each family just constructed take the matrices of the
+generating top before induction, in fixed bases.
+Their entries are Laurent polynomials in the one varying
+parameter, using \eqref{eq:two}, the finite-support choice
+or the orbit powers on \(l_i\Z\). For evaluation this follows
+from the powers of the evaluation point. At each target weight
+form the PBW columns in the induced module and all return
+rows to top coordinates as in \cite[\S12]{One}. Their pairing
+has rank equal to the dimension in the simple quotient:
+the kernel consists exactly of the vectors generating a
+submodule disjoint from the top. This uses the whole pairing,
+with no choice of a parameter-dependent quotient basis.
+Every finite minor is a Laurent polynomial. There are only
+countably many weights and minors. Omitting the zeros of
+all minors not identically zero removes at most countably
+many parameters. All ranks are then constant simultaneously,
+including infinite ranks. The family still has continuum
+many distinct classes.
+\end{proof}
+
+\begin{cor}\label{c:finiteann}
+At level zero on a periodic support with \(F\ne\varnothing\),
+\(\Ann_{U(\g)} V\supsetneq(c)\) holds exactly when \(F=S\).
+\end{cor}
+\begin{proof}
+Use the degree-\(t\) shift and compress. If \(F=S\), for a
+proper projection use \cite[Theorem~12.4]{One} with all nodes
+retained, and for a full projection use \cite[Theorem~9.5]{One}.
+The compressed current image is finite dimensional.
+Conversely, a finite-dimensional image supplies a common
+nonzero coefficient polynomial along step \(\lcm(t,r)\)
+by Lemma~\ref{l:transport} below. Restrict to the top to get
+a recurrence along every residue class for each \(\chi_i\).
+Thus all exterior nodes are recurrent and
+\cite[Theorem~12.3]{One} gives \(F=S\) for a proper projection.
+For full projection use \cite[Proposition~7.3]{One}.
+The current action is nonzero by periodicity and simplicity.
+We conclude by \cite[Theorem~1.1]{Pr}.
+\end{proof}
+
+\section{Constructing the real part of the top}\label{sec:anchor}
+Let \(H\ne\varnothing\) and keep the level zero assumption.
+Write \(L_H^{\rm ss}\) for the sum of the component current
+algebras over \(H\). For this step use only these currents
+and the common \(d\). Horizontal weights are the restrictions
+to the component Cartan. This restriction is injective on the
+chosen horizontal coset by nonsingularity of its finite Cartan
+matrix. For \(s=0\) set \(w=0\). Otherwise put
+\[
+                 w=\lcm(e,s),\qquad L_*=\lcm(r,s).
+\]
+The degrees on this real part alone will lie in \(\tau+e\Z\).
+
+\begin{prop}\label{p:anchor}
+There is a Borel family of simple modules of
+\(L_H^{\rm ss}\rtimes\C d\) on
+\[
+              (\lambda+\Z H)\times(\tau+e\Z),
+\]
+all multiplicities infinite, with shift group \(w\Z\).
+Its isomorphism problem on the saturation is of degree \(E_1\).
+For \(s>0\), with a specified degree-\(w\) shift \(R\),
+the compression has infinite-dimensional Lie image.
+Alternatively for \(s>0\) one can realize an \(E_0\) lower
+bound on the same support and with the same shift group and
+multiplicity condition, with a fixed square-free polynomial
+in the loop variable to the power \(L_*\) killing the compression.
+\end{prop}
+\begin{proof}
+Choose \(i_0\in H\) with \(m_{i_0}=e\), possible since the
+spacings are one or \(r\). The currents of this one gradient
+and its multiples and their Cartan modes form an untwisted
+rank-one algebra in unit \(e\), or \(A_2^{(2)}\) in unit one
+for an adjacent orbit. This follows by taking Fourier sums
+of the commuting parent triples in the orthogonal case.
+The adjacent case uses the whole rank-two parent with its
+involution, as in \cite[\S2]{Tw}.
+
+First work over this rank-one algebra. Use \(d/e\), initial
+degree \(\tau/e\) and least shift parameter \(w/e\), with
+zero understood in the zero-shift case. The full-coset results of
+\cite[Theorem~1.1]{S}, \cite[Theorem~1.1]{ZF}
+and \cite[Theorem~1.1]{Tw}, with \cite[Theorem~1.1]{W},
+give the \(E_1\) families,
+including Borel recovery on their saturations. Their positive
+shift compressions have infinite-dimensional Lie image by
+\cite[Theorem~1.1]{Pr}. For the finite-image alternative use
+\cite[Theorem~6.1]{Z}, which gives a family distinguishing
+the translates modulo \(\Z+\sqrt2\,\Z\), with an \(E_0\)
+reduction as in \cite[\S5]{Z}. Its annihilating polynomial
+uses, in rank-one units, the least common multiple of \(w/e\)
+and that diagram order. This divides \(L_*/e\).
+Passing from a polynomial with distinct nonzero roots in
+one power of the variable to a higher multiple of that power
+preserves the possibility of a square-free annihilator:
+take the product over the distinct corresponding powers of
+the roots.
+
+We explain the extension to \(H\) since it can be disconnected.
+Order the remaining nodes and choose twist parameters \(x_i\)
+in reverse order with
+\[
+      b'_i=\lambda(h_i)-\sum_{j>i}x_j\alpha_j(h_i),
+            \qquad x_i,\ b'_i-2x_i,\ b'_i-x_i\notin\Z .
+\]
+At each choice only countably many values are forbidden. Start
+the rank-one input at
+\(\lambda-\sum_{i\ne i_0}x_i\alpha_i\), summing here over \(H\).
+For the adjacent orbit evaluate this starting weight on
+\(h_{i_0}/2\) in the coordinates of \cite{Tw}.
+Use the horizontal cut zero on the chosen node and positive
+on the remaining nodes of \(H\).
+
+In the neutral part of this cut the additional Cartan modes
+commute with the rank-one currents. At degree zero give them
+the prescribed starting character. For \(s=0\) let all other
+additional modes act by zero. For \(s>0\) use the following
+choice to keep the finite-image alternative available.
+On every complementary Fourier basis vector of index \(i\)
+give the degree-\(n\) mode its degree-zero scalar times
+\(R^{n/w}\) if \(\lcm(m_i,w)\mid n\), and zero otherwise.
+Such a Fourier basis is obtained by projection inside the
+lifted \(H\)-Cartan, just as in \cite[\S9]{One}.
+The same rule at \(n=0\) gives the specified character.
+The shift \(R\) is the standard one in the respective rank-one
+construction. These actions respect all brackets. Any two
+isomorphic inputs in the chosen families admit an isomorphism
+respecting \(R\). In \cite[pp.~6--8]{S} and \cite[\S\S7--8]{Tw}
+use the maps from Weyl input isomorphisms, and in
+\cite[Lemma~6.2 and pp.~8--10]{Z} use the coefficient maps on
+the repetitions. The resulting neutral modules are simple and
+have precisely the old shift group, by restriction and extension.
+
+Induce and take the simple quotient. Localize successively at
+the horizontal simple lowerings \(f_i\) of the remaining nodes,
+in the chosen order, pulling back by
+\begin{equation}\label{eq:twist}
+   \Theta_{x_i}(u)=\sum_{j\ge0}\binom{x_i}{j}
+                              (\ad f_i)^j(u) f_i^{-j}.
+\end{equation}
+This is the construction of \cite[Lemma~6.4]{Z} and
+\cite[Proposition~7.1]{S}. Its string proof uses only local
+nilpotence of the raising, the adjoint relations and the
+nonintegral labels. The unused raisings kill the initial top
+and remain locally nilpotent since they commute with the
+previous lowerings. Before step \(i\), the labels lie in
+\(b'_i-2x_i+\Z\). Hence each step gives an ordinary simple
+module, adds the required translates, and preserves commuting
+shifts. This also works for a node in another component.
+No step changes the degree lattice, since every available
+degree is a multiple of \(e\). The top already has every such
+degree, and the new invertible strings from its infinite spaces
+give all required infinite multiplicities.
+
+The maximal part of an induced simple quotient is recovered by
+its labels. Undo each twist by \(\Theta_{-x_i}\) and keep the
+locally nilpotent part for the corresponding raising. These
+operations, the PBW column construction of the quotient and
+the forward twists are Borel by \cite[\S4]{B}.
+For the \(E_1\) families reconstruct the Weyl input following
+this recovery, rebuild the output from it and test isomorphism.
+The tests recognize the saturation. Thus we have reductions
+both ways on that saturation. For either alternative a chosen
+isomorphism intertwining the specified shifts extends as
+indicated and an isomorphism
+of outputs recovers isomorphic inputs.
+
+The assertion about Lie images follows from the next lemma
+applied with step \(L_*\). For the forward finite-image direction
+the added characters are constant along its progressions,
+so one takes the least common multiple with \(X-1\). In the reverse
+direction any finite image at the end would force finite image
+on the initial rank-one compression.
+\end{proof}
+
+\begin{lem}\label{l:transport}
+At level zero take a shift \(P\) of degree \(p>0\) and a common
+mode step \(L_*\) divisible by \(r,p\). For a polynomial
+\(A(X)=\sum_j c_j X^j\ne0\) the relations
+\begin{equation}\label{eq:R}
+              \sum_j c_j (x t_0^{n+L_*j}) P^{-L_*j/p}=0
+\end{equation}
+on the graded module are equivalent to annihilation of its
+compression by \(A(t_0^{L_*})\) times the corresponding
+current algebra. Here \(t_0\) denotes the loop variable.
+These relations, using the same shift by extension and restriction,
+pass from a neutral part to the simple
+quotient of induction and back, and through the invertible
+steps \eqref{eq:twist} and their recovery. For any of the
+semisimple current algebras in use, a polynomial of this form
+exists if the corresponding Lie image is finite dimensional.
+\end{lem}
+\begin{proof}
+This is the homogeneous relation in \cite[proof of Theorem~6.1]{Z}.
+Every term has the same degree and compression is injective on
+each degree space by the direct sum along \(P\). For the
+induction assertion, the left sides, denoted by \(R(x,n)\),
+satisfy
+\[
+          [y t_0^m,R(x,n)]=R([y,x],m+n).
+\]
+Positive and neutral relations kill the top. Inducting on
+the height of a negative relation, its image of a top vector
+is killed by all strictly positive currents, by this bracket.
+Such a vector strictly below the top is zero by simplicity
+and PBW. Commuting past arbitrary words proves the relations
+on the quotient. The reverse implication is restriction.
+Each \(\ad f_i\) preserves the space of relations. Clearing a
+common power of \(f_i\) on the left therefore carries their
+vanishing through ordinary localization and \eqref{eq:twist}.
+For recovery use the same formula with \(-x_i\), then restrict.
+
+Finally each component of a finite-dimensional Lie image has
+a nonzero annihilating polynomial in its own loop coefficient
+variable by \cite[Theorem~1.2 and Lemma~5.1]{J}, or by
+the ideal description of \cite[Lemma~8.6]{Kac}. Its coefficient
+step divides \(r\) in ambient units. Multiplication by
+\(t_0^{L_*}\) on each resulting finite-dimensional current
+quotient has a characteristic polynomial. Take a common
+multiple over the finitely many components. Conversely such
+a nonzero relation gives finite-dimensional Lie image since
+each current algebra is finite free over its coefficient ring.
+\end{proof}
+
+\section{Recovering the period of the top}\label{sec:lift}
+The module in Proposition~\ref{p:anchor} has degree lattice
+\(e\Z\) and shift group \(w\Z\). The target lattices for the
+top are \(t\Z\) and \(s\Z\). We now account for the difference.
+
+\begin{prop}\label{p:lift}
+Assume \(H\ne\varnothing\) and the relevant test
+\eqref{eq:positive} or \eqref{eq:zero}. On the prescribed
+support with \(F=\varnothing\) and these shifts there is an
+invariant Borel subclass of degree \(E_1\) with
+\(\Ann_{U(\g)} V=(c)\). When \(s>0\) there is also an
+\(E_0\) lower bound with finite jets after compression,
+using a fixed square-free polynomial.
+\end{prop}
+\begin{proof}
+Let \(U\) denote one of the real-part modules of
+Proposition~\ref{p:anchor}. For \(s=0\), \(t=e\). Use \(U\)
+as it stands, extending by the complementary Cartan scalars in
+degree zero and by zero in other degrees. The new module is
+simple, its shift group stays zero, and the node test is exactly
+\eqref{eq:zero}.
+
+Now let \(s>0\) and put \(q=e/t\). From \eqref{eq:positive}
+we have
+\[
+                         \gcd(e,s)=t,\qquad w=qs.
+\]
+Indeed \(\gcd(e,s)\) divides every integer in the greatest
+common divisor in \eqref{eq:positive}, and \(t\) divides both
+\(e\) and \(s\). Take \(q\) copies of \(U\) with \(d\) replaced
+on the \(j\)-th copy by \(d+js\), \(0\le j<q\).
+The degree cosets modulo \(e\) are pairwise disjoint and together
+give \(\tau+t\Z\). Define \(P\) from one copy to the next by
+the identity, using the shift \(R\) of degree \(w\) when passing
+from the last copy to the first. Then
+\[
+                      [d,P]=sP,\qquad P^q=R
+\]
+with \(R\) acting on each copy. This includes \(q=1\).
+Let the complementary modes act by \eqref{eq:chi} using
+Lemma~\ref{l:characters} with the pure exponential choice.
+All brackets hold because these modes commute with the
+semisimple part at level zero and have the required degrees.
+Their degree-zero action combines with the component weights
+to give the specified horizontal labels.
+
+This is a simple \(L(H)\)-module \(T\). Indeed any submodule
+splits among the copies by degree. Each intersection is zero
+or the whole copy by simplicity of \(U\). On the residues
+modulo \(e\), the shifts by \(\pm l_i(s)\), \(i\in J\), are
+transitive on the indicated cosets by \eqref{eq:positive}.
+These shifts are supplied by the nonzero complementary actions.
+When \(J\) is empty the test forces \(q=1\).
+
+For an arbitrary commuting shift of degree \(m\) of \(T\),
+the first copy goes onto the \(j\)-th for
+\(m\equiv js\bmod e\). Compose with \(P^{-j}\).
+Restriction to the first copy is a shift of \(U\), so
+\(w\mid(m-js)\) and \(s\mid m\). Thus \(D(T)=s\Z\).
+A degree-preserving isomorphism restricts to one on the first
+copy. Conversely, in the families chosen above isomorphic inputs
+give maps respecting \(R\) and hence \(P\), so extend across
+all complementary actions.
+
+In either case induce to the full affine algebra and take the
+unique simple quotient. The passing nodes in \eqref{eq:power}
+are precisely \(I\). As in \cite[Theorem~8.1, Theorem~10.1 and
+Remark~10.3]{One} this gives the required support. Every occupied
+weight receives an injection from a top weight space in the
+proof of \cite[Theorem~8.1]{One}, so its dimension is infinite.
+The shift and isomorphism statements follow by restriction to
+the top and extension from it. The forward construction and
+the inverse tests are Borel. In particular the first copy is
+selected by a fixed degree coset. In the Weyl family one again
+tests the reconstructed table against the proposed table, as
+in Proposition~\ref{p:anchor}. This proves the assertion on
+the saturation.
+
+For the annihilator when \(s>0\) use
+Lemma~\ref{l:transport} with \(L_*=\lcm(r,s)\), a multiple
+of \(w\). Any polynomial relation from the compression of
+the affine module by \(P\) would restrict to one on the first
+copy with \(P^{-L_*j/s}=R^{-L_*j/w}\), which excludes finite
+image in the Weyl family. Conversely the fixed square-free
+relation in the other family holds on each copy. On the
+complementary Cartan, each sequence along step \(L_*\) is a
+sum of pure exponentials, since \(l_i(s)\mid L_*\).
+There are finitely many progressions. Taking the least common
+multiple of the square-free polynomials keeps it square-free.
+The lemma carries it to the final compression.
+In fact the polynomial can be chosen using only \(r,s\).
+Put \(u=t_0^r\) and take
+\[
+    \prod_{\beta\in B_*}(u^{L_*/r}-\beta),\quad
+    B_*=\{1,2,2^{L_*/s}\}\cup
+       \{a^{L_*/h}:a\in\{2,3,5,7\},\ h\in\{1,r\}\}.
+\]
+The set removes duplicates. The rank-one polynomial in
+\cite[Theorem~6.1]{Z} supplies the powers with \(h=e\),
+the internal characters give one, and \eqref{eq:two} gives
+one and \(2^{L_*/l_i(s)}\), where \(l_i(s)\) is \(s\) or \(L_*\).
+All roots are nonzero. This is a polynomial for the specified
+shift, since changing its scalar can rotate the roots.
+Apply \cite[Theorem~1.1]{Pr} for \(s>0\) and
+\cite[Corollary~5.3]{Pr} for \(s=0\). The current action
+is nonzero since \(H\ne\varnothing\).
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{t:shifts}]
+Lemma~\ref{l:necessary} excludes \(H=\varnothing\) in part (1)
+because then the top already has weight lines. It gives the
+numerical necessities for the other cases.
+Proposition~\ref{p:lift} proves sufficiency.
+\end{proof}
+
+\section{The isomorphism obstruction}\label{sec:conclude}
+\begin{proof}[Proof of Theorem~\ref{t:divide}]
+If \(F\ne\varnothing\), traces on any fixed weight in \(F\)
+give a smooth comparison by \cite[Theorem~13.2]{One}.
+For a nonperiodic support with no finite weights use
+\cite[Theorem~1.1]{N}. This proves (1) implies (2).
+For (2) implies (3), enumerate the countable set of finite
+modifications of a binary sequence. On this countable set
+record its bits by countably many named unary predicates.
+Two such structures are isomorphic exactly for sequences in
+the same \(E_0\)-class. A smooth coordinate alone can also be
+encoded by repeating each bit infinitely often. The structure comparison
+is an orbit relation of the group of permutations of the
+natural numbers, giving (4).
+
+If (1) fails, the level-zero case of
+Proposition~\ref{p:lift} and the nonzero-level comparison of
+\cite[Corollary~4.3]{B} give invariant Borel subclasses
+of degree \(E_1\). In the nonzero-level case the annihilator
+is \((c-k)\) by Biswal and Sierra
+\cite[Theorems~1.1(1) and~6.4(1)]{BS}.
+The result of Kechris and Louveau \cite[Theorem~4.2]{KL}
+rules out (4). Moreover the condition of finite presentation
+over the primitive quotient is Borel and the reduction from
+\(E_1\) persists on its complement by
+\cite[Theorem~1.1 and Corollary~1.2]{FP}. Intersect the
+constructed invariant subclass with this complement. The
+annihilator is already fixed throughout, and the reverse
+reduction to \(E_1\) is retained.
+
+At level zero, still with \(F=\varnothing\) and periodic
+support, \cite[Theorem~1.1]{Pr} identifies the strictly
+larger annihilators with positive shifts and finite Lie
+image after compression. This is Borel and has upper bound
+\(E_0\) by \cite[Corollary~6.2]{J} and \cite[Theorem~1.1]{W}.
+The second family in Proposition~\ref{p:lift} supplies the
+reverse reduction for \(s>0\). Corollary~\ref{c:fibre} below
+allows one primitive ideal to be fixed as well.
+\end{proof}
+
+\begin{ex}\label{x:example}
+Take horizontal type \(A_3\) in the untwisted affine algebra
+at level zero. Use \(H=\{\alpha_1\}\), \(I=\{\alpha_3\}\)
+and \(O=\{\alpha_2\}\), with \(\lambda(h_3)=6\) and a
+full top of step one. Such a support occurs: on the rank-one
+top take a module on the full coset with shift one, prescribe
+the constant six on the third node, and induce by the indicated
+cut. The second node touches \(H\) and the third passes
+\eqref{eq:power}. The support formula of \cite[Theorem~8.1]{One}
+fixes \(S\) independently of the remaining characters.
+Here \(t=1\), but with \(F=\varnothing\) the possible \(s\)'s
+are precisely \(1,2,3,6\). At each of these values both the
+\(E_0\) and \(E_1\) conclusions of Theorem~\ref{t:divide}
+occur on the same support. A finite weight is possible only
+for \(s=1\). In that case the finite locus can be \(S\)
+or the part with \(d_2=0\), and each choice gives a smooth
+continuum of isomorphism classes.
+\end{ex}
+
+\begin{cor}\label{c:fibre}
+On either the exact \(E_1\) subclass of Theorem~\ref{t:divide}
+or its level-zero \(E_0\) class with larger annihilator,
+one can prescribe suitable simultaneous values of any countable
+list of Borel isomorphism invariants in standard Borel spaces
+without lowering the indicated degree. In particular the
+\(E_0\) lower bound is realized at a single primitive ideal
+strictly containing \((c)\), still by a family with a common
+square-free coefficient polynomial after compression.
+\end{cor}
+\begin{proof}
+Compose a lower-bound reduction with the listed invariants.
+For the second class take the reduction of
+Proposition~\ref{p:lift}. Use the fair product measure on a
+binary array for \(E_1\) and on a binary sequence for \(E_0\).
+Each composite is unchanged by changing finitely many bits.
+Its preimages of a countable separating family of Borel sets
+are tail events and hence have measure zero or one. Intersecting
+their conull choices gives a common fibre of full measure.
+For \(E_1\) apply \cite[Lemma~6.1]{FP} to embed the whole
+relation into this fibre. For \(E_0\) use its one-row proof:
+starting with a compact subset of positive measure, choose
+successive unused bits so that intersecting the current compact
+set with its flip in that bit preserves positive measure.
+Approximation by a finite union of cylinders gives such a bit.
+A point in the nested intersection can be changed in any subset
+of the selected bits while staying in the initial compact set,
+by closedness. Writing the input bits in these places is
+the required reduction. The upper bounds pass to the fibres.
+Finally the annihilator is a Borel invariant: on a finite PBW
+span take the kernel of evaluation on every basis vector by
+countably many linear equations. These subspaces over all spans
+determine the ideal.
+\end{proof}
+
+\begin{cor}\label{c:generic}
+For any Borel reduction from \(E_1\) on binary arrays to a
+class \(R(S,F,s)\) in Theorem~\ref{t:divide}, the preimage
+of the modules with larger than central annihilator or finite
+presentation over their primitive quotient is both meagre and
+null for fair product probability.
+\end{cor}
+\begin{proof}
+For finite presentation use \cite[Corollary~1.2]{FP}.
+For the other part the comparison has upper bound \(E_0\),
+or the class is empty. A positive-measure or nonmeagre
+preimage would contain a copy of \(E_1\) by
+\cite[Lemma~6.1]{FP}, contrary to \cite[Theorem~4.2]{KL}.
+This assertion concerns the domain of the reduction.
+\end{proof}
+
+\begin{thebibliography}{DGZ}
+\bibitem[A]{A} \emph{Supports of simple weight modules over affine
+Kac--Moody algebras}, manuscript, 17 Dec.\ 2026.
+\bibitem[B]{B} \emph{The Borel complexity of isomorphism for simple
+affine weight modules}, manuscript, 18 Dec.\ 2026.
+\bibitem[BS]{BS} R. Biswal and S. J. Sierra,
+\emph{Ideals in enveloping algebras of affine Kac--Moody algebras},
+Algebra Number Theory \textbf{19} (2025),
+\href{https://doi.org/10.2140/ant.2025.19.1199}{1199--1230}.
+\bibitem[DGZ]{DGZ} X.-M. Ding, M. D. Gould and Y.-Z. Zhang,
+\emph{Twisted \(\mathfrak{sl}(3)^{(2)}_k\) current algebras:
+free field representation and screening currents},
+\href{https://arxiv.org/abs/hep-th/0109009v1}{arXiv:hep-th/0109009v1}.
+\bibitem[FP]{FP} \emph{Borel classification of finitely presented
+simple modules}, manuscript, 18 Dec.\ 2026.
+\bibitem[G]{G} \emph{Strong ergodicity and simple modules of
+subexponential growth}, manuscript, 18 Dec.\ 2026.
+\bibitem[J]{J} \emph{Essential countability for finitely presented
+modules and affine jets}, manuscript, 18 Dec.\ 2026.
+\bibitem[Kac]{Kac} V. G. Kac, \emph{Infinite-Dimensional Lie Algebras},
+3rd ed., Cambridge University Press, 1990.
+\bibitem[KL]{KL} A. S. Kechris and A. Louveau,
+\emph{The classification of hypersmooth Borel equivalence relations},
+J. Amer. Math. Soc. \textbf{10} (1997),
+\href{https://doi.org/10.1090/S0894-0347-97-00221-X}{215--242}.
+\bibitem[LZ]{LZ} G. Liu and Y. Zhao,
+\emph{Irreducible \(A_1^{(1)}\)-modules from modules over
+two-dimensional non-abelian Lie algebra}, Front. Math. China
+\textbf{11} (2016), \href{https://doi.org/10.1007/s11464-016-0503-5}{353--363}.
+\bibitem[N]{N} \emph{Isomorphism on a nonperiodic affine support},
+manuscript, 18 Dec.\ 2026.
+\bibitem[One]{One} \emph{Simple affine weight modules with one finite
+weight space}, manuscript, 18 Dec.\ 2026.
+\bibitem[Pr]{Pr} \emph{Nonfaithful simple modules for loop algebras
+and their degree extensions}, manuscript, 18 Dec.\ 2026.
+\bibitem[S]{S} \emph{An \(E_1\) lower bound for ordinary simple modules
+at level zero}, manuscript, 18 Dec.\ 2026.
+\bibitem[SX]{SX} C. Shen and L. Xia, \emph{The imaginary Whittaker
+modules of level zero for affine Lie algebras}, Chin. Ann. Math.
+Ser. A \textbf{41} (2020),
+\href{https://doi.org/10.16205/j.cnki.cama.2020.0032}{465--472}
+(in Chinese).
+\bibitem[T]{T} \emph{Tail Hankel determinants and localization for
+the loop algebra of \(\mathfrak{sl}_2\)}, manuscript, 18 Dec.\ 2026.
+\bibitem[Tw]{Tw} \emph{Simple weight modules of twisted affine rank
+one at level zero}, manuscript, 18 Dec.\ 2026.
+\bibitem[W]{W} \emph{Isomorphism of simple modules over the countable
+Weyl algebra}, manuscript, 18 Dec.\ 2026.
+\bibitem[Z]{Z} \emph{Nonsmooth isomorphism at level zero with
+prescribed commuting shifts}, manuscript, 18 Dec.\ 2026.
+\bibitem[ZF]{ZF} \emph{Simple modules at level zero without commuting
+shifts}, manuscript, 18 Dec.\ 2026.
+\end{thebibliography}
+\end{document}

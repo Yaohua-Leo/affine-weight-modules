@@ -1,0 +1,1087 @@
+% !TeX program = xelatex
+% Independent source. No external images or bibliography files.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Nonsmooth isomorphism at level zero with prescribed commuting shifts},
+  pdfsubject={Prescribed commuting shifts and infinite weight multiplicities}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\glie}{\mathfrak{gl}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Specp}{Spec_{\rm p}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Nonsmooth isomorphism at level zero]{Nonsmooth isomorphism at level zero\\
+with prescribed commuting shifts}
+\date{18 December 2026}
+\subjclass[2020]{17B67, 17B10, 16S32, 03E15}
+\begin{document}
+\begin{abstract}
+For every ordinary complex affine Lie algebra with degree derivation,
+on every full root-lattice coset of level zero, we construct simple
+weight modules with all weight spaces countably infinite dimensional.
+We prescribe the least positive degree of an invertible shift
+commuting with the derived algebra. Setting this shift equal to
+one gives a simple module for a fixed finite direct sum of copies
+of the parent Lie algebra. Two real parameters give
+isomorphic modules precisely when their difference is in
+\(\Z+\sqrt2\,\Z\). Thus eventual equality of binary sequences
+reduces to isomorphism for each of these choices. In type \(A\)
+and its diagram twists we first give examples with a unit shift
+using four fixed evaluation points. Their coefficients do not split
+as external tensor products. The construction starts with a
+differential operator in two variables. A pole forces simplicity
+while leaving an irrational group of spectral translations.
+\end{abstract}
+\maketitle
+
+\section{The result}\label{sec:main}
+Theorem~\ref{t:periods} treats all ordinary affine types and all
+positive commuting periods. The first step, Theorem~\ref{t:main},
+treats a unit shift with an explicit description of the coefficient
+module. Its separate statement will also fix notation.
+
+All vector spaces are algebraic over \(\C\).
+Use the loop realization at level zero with the degree derivation \(d\)
+as in \cite[\S\S7.2, 8.2 and Theorems~7.4, 8.3]{Kac}.
+Our \(d\) is Kac's \(d'\) in the twisted realization.
+Write \(\s=\slie_N\), \(N\ge2\), and take either the identity
+automorphism of order \(r=1\), or, for \(N\ge3\), the involution
+\[
+ \sigma(X)=-JX^{\mathsf T}J^{-1},\qquad J_{ij}=(-1)^{i-1}\delta_{i,N+1-j},
+ \qquad r=2.
+\]
+Let \(\s_p\) be the eigenspace of \(\sigma\) with eigenvalue
+\(\exp(2\pi i p/r)\), indexing \(p\) modulo \(r\).
+Our algebra modulo the centre is
+\[
+ L\rtimes\C d,\qquad L=\bigoplus_{m\in\Z}\s_{\bar m}u^m,\qquad
+ [d,Xu^m]=mXu^m .
+\]
+Use the fixed diagonal Cartan \(\h_0\) in \(\s_0\) and
+\(\delta(d)=1\), with \(\delta\) zero on \(\h_0\) and the centre.
+At level zero write a weight as \((\nu,\tau)\) on \(\h_0\oplus\C d\).
+The root lattice is \(Q_0\oplus\Z\delta\), with \(Q_0\) the restriction
+of the root lattice of \(\s\) to \(\h_0\). In the untwisted case this follows directly. In the twisted case the involution
+permutes the simple positive root vectors in reverse order. Their
+orbit sums realize all restricted simple roots in \(\s_0\), and
+\(\s_1\) contains a nonzero diagonal element, giving \(\delta\).
+For \(A_2^{(2)}\) the generator \(\operatorname{diag}(1,0,-1)\) of
+\(\h_0\) has horizontal root lattice values \(\Z\).
+
+\begin{thm}\label{t:main}
+Fix any coset \(\Lambda=(\nu+Q_0)\times(\tau+\Z)\) of level zero.
+There is a Borel family \((V_\lambda)_{\lambda\in\R}\) of simple
+weight modules with support \(\Lambda\) and all multiplicities
+\(\aleph_0\), such that
+\begin{equation}\label{eq:criterion}
+ V_\lambda\simeq V_\mu
+ \quad\Longleftrightarrow\quad
+ \lambda-\mu\in\Gamma,\qquad \Gamma=\Z+\sqrt2\,\Z .
+\end{equation}
+All modules have an invertible \(L\)-commuting shift of degree \(1\).
+The \(L\)-module quotient by the shift minus the identity is the pullback of a
+simple \(\s^4\)-module along evaluation at four fixed points. This
+coefficient module is not an external tensor product.
+Consequently isomorphism on this class is nonsmooth.
+\end{thm}
+
+Here a family is Borel if all action matrix entries on a fixed
+countable basis are Borel functions of the parameter. A Borel
+reduction between equivalence relations is a Borel map preserving
+and reflecting equivalence. Smoothness means reducibility to equality
+on a standard Borel space. We give the reduction from eventual
+equality \(E_0\) on \(\{0,1\}^{\N}\) explicitly in
+Section~\ref{sec:borel}.
+
+Chari and Pressley \cite[\S1, pp.~89--91]{CP} construct loop
+modules from tensor products of highest weight modules and use
+Vandermonde inversion on highest vectors. Here we start with a
+simple module for \(\s^4\) on which only the diagonal copy of
+\(\h_0\) is required to act by weights.
+To recover an individual row action on the entire coefficient
+space we separate products of two modes at fixed total degree.
+For untwisted current algebras, Britten, Lau and Lemire
+\cite[\S3 and Theorems~4.5--4.6]{BLL} use the term evaluation
+module for a pullback of a tensor product. Their factorization
+theorem \cite[Theorem~3.2]{BLL} assumes finite-dimensional weight
+spaces. Our coefficients have infinite diagonal multiplicities,
+and the tensor product conclusion fails.
+
+\section{A differential operator with irrational spectral translations}
+\label{sec:pole}
+The proof uses the minimal transverse order argument for principal
+left ideals of differential operators. Compare Coutinho
+\cite[Theorem~3.6 and (3.7)]{Cou} and Lequain, Levcovitz and
+Souza Junior \cite[Theorem~4.1 and (11)--(12)]{LLS} for polynomial
+derivations. We work on a principal open subset of a torus.
+The Euler derivation is diagonal there on Laurent monomials.
+The pole of the added function will obstruct the differential
+equation for the next coefficient.
+
+Put \(\alpha=\sqrt2\), \(D=ts(1+t+s)\), and define
+\[
+ R=\C[t,s,D^{-1}],\qquad T=t\partial_t,\quad S=s\partial_s,\quad
+ Z=T+\alpha S,\qquad f=D^{-2},\qquad P=Z+f .
+\]
+Both \(t\) and \(s\) are units in \(R\).
+Let \(\D\) be the algebra of differential operators generated by
+\(R,T,S\), with their usual commutators. For \(\lambda\in\C\) put
+\[
+ M_\lambda=\D/\D(P-\lambda),\qquad v_\lambda=1+\D(P-\lambda).
+\]
+Write \(v=v_\lambda\) when the parameter is understood.
+Moving \(Z\) to the right and dividing by the monic operator
+\(Z+f-\lambda\) gives a unique normal form
+\begin{equation}\label{eq:normal}
+ M_\lambda=\bigoplus_{j\ge0}R S^jv .
+\end{equation}
+Indeed the ordered monomials \(S^i Z^j\) form an \(R\)-basis,
+as one sees from their principal symbols, and right multiplication
+by \(P-\lambda\) increases the \(Z\)-degree by one.
+
+\begin{lem}\label{l:pole}
+The module \(M_\lambda\) is simple and the point spectrum of \(P\)
+on \(M_\lambda\) is \(\lambda+\Gamma\). For \(a,b\in\Z\) the rule
+\[
+ v_{\lambda+a+\alpha b}\longmapsto t^a s^b v_\lambda
+\]
+gives an isomorphism of \(\D\)-modules.
+\end{lem}
+\begin{proof}
+Every nonzero \(Z\)-stable ideal of \(R\) contains a nonzero
+polynomial in \(t,s\), by clearing denominators. On its distinct
+monomials \(Z\) has distinct eigenvalues. Interpolation isolates
+a monomial, which is a unit. The same observation shows that
+a nonzero eigenvector of \(Z\) in \(R\) is a unit, by applying
+the ideal assertion to the principal ideal it generates.
+The units of \(R\) are scalar multiples of
+\(t^a s^b(1+t+s)^c\) for integers \(a,b,c\). The logarithmic
+derivative under \(Z\) is constant only if \(c=0\).
+
+Let \(W\) be a nonzero submodule and \(j\) its least nonzero
+vector degree in \eqref{eq:normal}. The possible leading
+coefficients in degree \(j\), together with zero, form a nonzero
+ideal stable under \(Z\). Indeed \(P-\lambda\) acts on the leading
+coefficient by \(Z\), since \([f,S^j]\) lowers degree.
+Thus \(W\) contains a monic vector \(w\) of degree \(j\).
+By minimality \((P-\lambda)w=0\). If \(j>0\) and \(g\) is the
+coefficient of \(S^{j-1}v\) in \(w\), comparison gives
+\begin{equation}\label{eq:pole}
+ Zg=jSf .
+\end{equation}
+Write \(h=1+t+s\). Since \(Zh=t+\alpha s\) is nonzero modulo
+\(h\), the derivative under \(Z\) of a function with pole order
+\(b>0\) along \(h=0\) has pole order \(b+1\).
+The right side of \eqref{eq:pole} has pole order three.
+It follows that \(g=h^{-2}g_0\), with
+\(g_0\in\C[t^{\pm1},s^{\pm1}]\). Multiplying by \(h^3\)
+and reducing modulo \(h\) in this Laurent polynomial ring gives
+\[
+ (t+\alpha s)g_0=j(ts)^{-2}s \pmod h .
+\]
+At \(s=1/(\alpha-1)\), \(t=-\alpha s\), the left side vanishes
+and the right side does not. Hence \(j=0\), so \(v\in W\).
+
+If \(Pw=\mu w\), its leading coefficient is a \(Z\)-eigenvector
+of eigenvalue \(\mu-\lambda\), necessarily in \(\Gamma\).
+Each indicated monomial gives such an eigenvector in degree zero
+and therefore a nonzero map from the displayed cyclic quotient.
+Simplicity makes it an isomorphism.
+\end{proof}
+
+\section{Embedding the two variables in four rows}\label{sec:rows}
+Use the Weyl algebra \(\A\) on \(4N\) variables \(z_{ij}\),
+\(1\le i\le4,\ 1\le j\le N\), and write \(E_{ij}=z_{ij}\partial_{ij}\).
+Put
+\[
+ a=(1,\ldots,1,1-N)\in\Z^N,\qquad
+ \epsilon_{ij}=(-1)^{i+1}\operatorname{sgn}(a_j).
+\]
+Identify the variables of Section~\ref{sec:pole} with the monomials
+\begin{equation}\label{eq:mon}
+ t=\prod_{j=1}^N(z_{1j}z_{2j})^{|a_j|},\qquad
+ s=\prod_{j=1}^N(z_{3j}z_{4j})^{|a_j|}.
+\end{equation}
+The signed exponent sum of each monomial vanishes in every row
+and every column. Let \(w=(w_1,\ldots,w_l)\), \(l=4N-2\),
+be the remaining coordinates after omitting \(z_{11},z_{31}\).
+Every \(z_{ij}\) divides \(D\). The exponents of the omitted
+variables in their respective monomials are one, so
+\[
+ \C[z_{ij},D^{-1}]=R[w_1^{\pm1},\ldots,w_l^{\pm1}],
+ \qquad E_{11}=T,\qquad E_{31}=S .
+\]
+The Euler operators in the two coordinate systems are related by
+an invertible integral matrix. An Euler operator for one of the
+retained coordinates is its new Euler operator plus the exponents
+of that coordinate in \(t,s\) times \(T,S\), respectively.
+
+For any \(\beta\in\C^l\) extend \(M_\lambda\) to the module
+\[
+ B_\lambda=\bigoplus_{m\in\Z^l} M_\lambda\, w^m ,
+ \qquad w_j\partial_{w_j}\big|_{M_\lambda w^m}=\beta_j+m_j ,
+\]
+where multiplication by \(w_j\) shifts the exponent. This defines
+an action of the algebra generated by \(\A,D^{-1}\). In particular
+\(P=E_{11}+\alpha E_{31}+D^{-2}\) acts as in each copy of
+Lemma~\ref{l:pole}.
+
+\begin{lem}\label{l:weyl}
+The restriction of \(B_\lambda\) to \(\A\) is simple.
+\end{lem}
+\begin{proof}
+After inverting \(D\), simplicity follows by separating any finite
+list of \(w\)-exponents with the commuting new Euler operators,
+using Lemma~\ref{l:pole} and translating by Laurent monomials.
+If \(W\subset B_\lambda\) is a nonzero \(\A\)-submodule, then
+\(\bigcup_{k\ge0}D^{-k}W\) is a module after inversion. This
+follows from the product rule for differentiation.
+Consequently \(D^k v\in W\) for some \(k\ge0\), where
+\(v=v_\lambda w^0\). For every integral \(k\) one has
+\begin{equation}\label{eq:clear}
+ (Z-\lambda)D^k v=D^{k-2}\bigl(kD\,Z(D)-1\bigr)v .
+\end{equation}
+The two polynomials \(D^2\) and \(kD\,Z(D)-1\) generate the unit
+ideal, since \(1-kD\,Z(D)\) is invertible modulo \(D^2\).
+Thus \(D^k v\in W\) implies \(D^{k-2}v\in W\).
+It follows that \(W\) contains \(\C[z_{ij},D^{-1}]v\).
+Applying \(E_{31}=S\) successively and using the product rule
+gives all the summands in \eqref{eq:normal} at every \(w\)-exponent.
+\end{proof}
+
+\begin{cor}\label{c:weyltwo}
+The restrictions of \(M_\lambda\) to the second Weyl algebra
+\(\C[t,s]\langle\partial_t,\partial_s\rangle\) are simple, with
+the same isomorphism criterion \(\lambda-\mu\in\Gamma\).
+\end{cor}
+\begin{proof}
+Apply the proof of Lemma~\ref{l:weyl} with the original coordinates
+\(t,s\) and no external variables. An isomorphism intertwines \(D\)
+and hence its inverse, so it also intertwines \(P\).
+Lemma~\ref{l:pole} gives both implications.
+\end{proof}
+
+Use the partial Fourier transform of the Weyl algebra in the
+negative coordinates, with the convention of \cite[\S2.3]{GN}.
+Thus in each coordinate we take a Weyl pair \((X_{ij},Y_{ij})\), equal to
+\((z_{ij},\partial_{ij})\) for \(\epsilon_{ij}=1\) and
+\((\partial_{ij},-z_{ij})\) for \(\epsilon_{ij}=-1\).
+Then
+\[
+ F^{(i)}_{ab}=X_{ia}Y_{ib},\qquad
+ H_{ij}=F^{(i)}_{jj}=
+ \begin{cases}
+ E_{ij}&\epsilon_{ij}=1,\\
+ -E_{ij}-1&\epsilon_{ij}=-1
+ \end{cases}
+\]
+give four commuting \(\glie_N\)-actions. Write
+\[
+ C_i=\sum_j H_{ij},\qquad L_j=\sum_i H_{ij}.
+\]
+All \(C_i,L_j\) act diagonally on the summands \(M_\lambda w^m\):
+the coefficients of \(T,S\) vanish by \eqref{eq:mon}.
+Choose \(\beta\) so that on \(M_\lambda w^0\)
+\begin{equation}\label{eq:weights}
+ C_i=b_i,\qquad L_j=\ell_j,\qquad
+ b_i\notin\{0,-N,-N/2\},\qquad \ell|_{\h_0}=\nu .
+\end{equation}
+Here \(\ell\) acts on diagonal matrices by the dot product.
+To see existence, first choose the \(b_i\) and extend \(\nu\)
+to such an \(\ell\), adding a common scalar so that
+\(\sum_j\ell_j=\sum_i b_i\). After accounting for the constants
+\(-1\) in \(H_{ij}\), the problem is to specify the row and column
+sums of a matrix supported away from the two omitted entries.
+The bipartite graph of allowed entries is connected, also when
+\(N=2\). On a spanning tree one solves by removing leaves, with
+the last equation following from equality of totals. Signs of
+individual entries can be absorbed into \(\beta\). The same
+argument gives integral solutions for integral changes of the sums.
+
+Set
+\[
+ W_\lambda=\{v\in B_\lambda:C_i v=b_i v\ (1\le i\le4)\}.
+\]
+
+\begin{prop}\label{p:row}
+The space \(W_\lambda\) is a simple \(\s^4\)-module which is not an
+external tensor product of four modules.
+For the diagonal \(\h_0\) its support is \(\nu+Q_0\), with all
+multiplicities \(\aleph_0\). Moreover
+\[
+ W_\lambda\simeq W_\mu\quad\Longleftrightarrow\quad
+ \lambda-\mu\in\Gamma .
+\]
+\end{prop}
+\begin{proof}
+The joint degree-zero subalgebra of \(\A\) under
+\(\operatorname{ad}C_i\) is generated by the \(F^{(i)}_{ab}\).
+Indeed a normally ordered monomial has degree zero exactly when
+the numbers of \(X\)'s and \(Y\)'s balance in each row. Pairing
+them and reordering gives the monomial plus terms with fewer pairs.
+This proves the assertion by induction. Given a nonzero vector in
+\(W_\lambda\), every other vector there is reached by an element
+of \(\A\), by Lemma~\ref{l:weyl}. Taking its degree-zero component
+suffices, since components of other degrees change the joint
+row weight. The traces act by fixed scalars, so \(\s^4\) suffices.
+
+At fixed row sums, the column sums change by all integral vectors
+of total zero, by the integral assertion after \eqref{eq:weights}.
+Every corresponding summand already contains a copy of the
+infinite-dimensional \(M_\lambda\).
+The element \(D\) and the Euler operators \(E_{11},E_{31}\) belong
+to the degree-zero subalgebra. As \(D\) acts invertibly on
+\(W_\lambda\), any isomorphism intertwines \(P\). Its point
+spectrum is \(\lambda+\Gamma\), by Lemma~\ref{l:pole}.
+Conversely, the monomial isomorphisms there extend at every
+\(w\)-exponent and preserve the required row sums.
+
+Put \(H=\operatorname{diag}(1,0,\ldots,0,-1)\in\h_0\).
+In an external tensor product, local finiteness of the diagonal
+action of \(H\) implies local finiteness on each factor. Indeed,
+fix nonzero vectors in the other factors and linear functionals
+taking value one on them. Contracting powers of the diagonal
+action on the resulting pure tensor gives the successive powers
+of \(H\) on the first vector plus lower powers. These span a
+finite-dimensional space. Here the first row acts on
+\(M_\lambda w^0\) by
+\[
+ H_{11}-H_{1N}=E_{11}+E_{1N}+1=NT+\text{a scalar}.
+\]
+The coefficient of \(S^k v_\lambda\) in \(T^k v_\lambda\) is
+\((-\alpha)^k\), since \(T=Z-\alpha S\) and \(Z\) preserves
+the filtration by \(S\)-degree. Hence the first row action of
+\(H\) is not locally finite, a contradiction.
+\end{proof}
+
+\section{Separating the evaluation points}\label{sec:loop}
+Let \(a_1',a_2',a_3',a_4'\) be distinct nonzero complex numbers
+such that all twelve ordered ratios
+\((a_i'/a_j')^r\), \(i\ne j\), are distinct from one another
+and from \(1\). The four numbers \(2,3,5,7\) suffice.
+For \(X\in\s\), write \(X^{(i)}\) for the action in row \(i\).
+On the space
+\[
+ V_\lambda=\bigoplus_{m\in\Z}W_\lambda\,v^m
+\]
+define the level-zero loop action with \(d\) acting by \(\tau+m\)
+on the \(m\)-th summand and
+\begin{equation}\label{eq:loop}
+ (Xu^n)(w v^m)=
+ \sum_{i=1}^4(a_i')^n X^{(i)}w\,v^{m+n},\qquad X\in\s_{\bar n}.
+\end{equation}
+The brackets follow from commutativity between distinct rows.
+This is the loop construction of \cite[Definition~3.1]{EK} for
+the trivial quotient of the grading group \(\Z\). Graded simplicity
+requires a separate argument, as illustrated in
+\cite[Proposition~3.9 and Example~3.10]{EK}.
+Write \([A]_n\) for the operator applying \(A\) to each coefficient
+and shifting its exponent by \(n\).
+
+\begin{lem}\label{l:sep}
+For every \(X\in\s\), every \(i\), and every integer \(n\),
+\([X^{(i)}]_n\) and \([1]_n\) are realized by elements of
+\(U(L)\) independent of \(\lambda\).
+\end{lem}
+\begin{proof}
+First take \(X\in\s_p,\ Y\in\s_q\), and \(n\equiv p+q\pmod r\).
+In the product \((Xu^k)(Yu^{n-k})\) with \(k=p+rh\) the
+coefficient of \([X^{(i)}Y^{(j)}]_n\) is
+\[
+ (a_i')^p(a_j')^{n-p}\big((a_i'/a_j')^r\big)^h .
+\]
+The diagonal terms have common base \(1\). Varying \(h=0,\ldots,12\)
+and inverting the Vandermonde matrix isolates every off-diagonal
+pair \(i\ne j\).
+
+We record the row Casimir and one quadratic identity.
+In a row of trace \(\kappa\), suppress the row superscript, let
+\(T_{ab}=F_{ab}-\delta_{ab}\kappa/N\), and use matrix multiplication
+for \(T=(T_{ab})\). From
+\(\sum_k X_aY_kX_kY_b=(N+\kappa-1)F_{ab}\) one obtains
+\begin{equation}\label{eq:square}
+ T^2=\left(N-1+(1-2/N)\kappa\right)T+
+ \frac{(N-1)\kappa(\kappa+N)}{N^2}I .
+\end{equation}
+Thus the trace-form Casimir
+\(\sum_{ab}T_{ab}T_{ba}\) acts by
+\(c(\kappa)=(N-1)\kappa(\kappa+N)/N\ne0\).
+
+Use trace-dual homogeneous bases \(Y_l,Y^l\) in a second row
+\(j\ne i\). Their degrees are opposite modulo \(r\), by invariance
+of the form. For \(X\in\s_p,\ X'\in\s_q\), and \(n\equiv p+q\),
+choose integers \(k_l\equiv p+\deg Y_l\pmod r\).
+Products of the isolated pairs give
+\[
+ \sum_l[X^{(i)}Y_l^{(j)}]_{k_l}
+ [(X')^{(i)}(Y^l)^{(j)}]_{n-k_l}
+ =c(b_j)[X^{(i)}(X')^{(i)}]_n .
+\]
+Interchanging \(X,X'\) and adjusting the shifts accordingly
+gives the commutator. Since \([\s,\s]=\s\), its homogeneous
+components are spanned by homogeneous brackets of the indicated
+total degree. We have obtained every \([X^{(i)}]_n\) with
+\(X\in\s_{\bar n}\).
+
+Only the opposite parity in the twisted case remains. In the
+abstract enveloping algebra let \(T_{ab}\) now denote traceless
+matrix units, represented as above, and put
+\[
+ B_{ab}=\frac12\sum_k(T_{ak}T_{kb}+T_{kb}T_{ak})
+       -\frac{\delta_{ab}}{N}\sum_{kl}T_{kl}T_{lk}.
+\]
+The assignment \(T_{ab}\mapsto B_{ab}\) is linear on \(\s\),
+since \(\sum_a B_{aa}=0\). It reverses parity under \(\sigma\).
+Indeed, writing \(a'=N+1-a\), we have
+\[
+ \sigma(T_{ab})=-(-1)^{a+b}T_{b'a'},\qquad
+ \sigma(B_{ab})= (-1)^{a+b}B_{b'a'} .
+\]
+As \(\sum_k[T_{ak},T_{kb}]=NT_{ab}\), \eqref{eq:square}
+shows that
+\[
+ B_{ab}=(N-2)(1/2+\kappa/N)T_{ab}
+\]
+on this row. This scalar is nonzero by \(N\ge3\) and
+\eqref{eq:weights}. For \(X\) homogeneous, its quadratic image
+can be written as a sum of products of opposite total parity to
+\(X\), by projecting products onto that parity. Splitting any
+integer of that parity into the two required shifts realizes the
+image and hence \(X\) itself. Finally, taking products for a
+row Casimir at shifts \(0,n\) and dividing by its nonzero scalar
+gives \([1]_n\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}, algebraic part]
+A nonzero submodule contains a nonzero vector in a single degree,
+by interpolation in \(d\). Lemma~\ref{l:sep} at degree zero and
+Proposition~\ref{p:row} give that entire degree, and the shifts
+give all degrees. The support and multiplicities follow from
+Proposition~\ref{p:row}. Isomorphisms preserve each degree and
+intertwine the four individual row actions by the same lemma.
+Conversely a row-module isomorphism extends degree by degree.
+This proves \eqref{eq:criterion}. The unit shift \([1]_1\)
+commutes with \(L\), and the quotient by \([1]_1-1\) identifies
+all coefficients in \eqref{eq:loop}. It is \(W_\lambda\) with
+its evaluation action. The latter is simple, as the degree-zero
+row operators in Lemma~\ref{l:sep} still act on the quotient.
+\end{proof}
+
+\begin{cor}\label{c:fewer}
+Theorem~\ref{t:main} also holds with three evaluation points for
+\(N=2\) and two evaluation points for \(N\ge3\).
+\end{cor}
+\begin{proof}
+For \(N=2\) keep the first three rows with their original signs.
+Use
+\[
+ t=\prod_{j=1}^2 z_{1j}z_{2j},\qquad
+ s=\prod_{j=1}^2 z_{3j}z_{2j}.
+\]
+For \(N\ge3\) keep the first two rows with their original signs.
+Put \(p_j=z_{1j}z_{2j}\) and use
+\[
+ t=p_1 p_N,\qquad s=p_2\cdots p_{N-1}p_N^{N-2}.
+\]
+In both cases \(ts\) is divisible by every coordinate, and both
+monomials have signed degree zero in each row and column.
+Omit \(z_{11},z_{31}\) in the first case and \(z_{11},z_{12}\)
+in the second. The exponents in these positions give the identity
+matrix for \(t,s\), and the graph of retained entries is connected.
+Thus the two omitted Euler operators again realize \(T,S\), and
+the proofs of Lemma~\ref{l:weyl} and Proposition~\ref{p:row}
+apply with the stated number of rows. Use the corresponding subset
+of the four evaluation points. For the tensor product obstruction,
+the first row action of \(H\) in the two-row case becomes
+\(2T+(N-2)S\) plus a scalar, whose leading coefficient
+\(N-2-2\alpha\) is still nonzero. In Lemma~\ref{l:sep} we need only
+one auxiliary row distinct from a given row, and Vandermonde
+inversion uses one more exponent than the number of ordered
+off-diagonal pairs. All other steps are unchanged.
+\end{proof}
+
+\section{The Borel lower bound}\label{sec:borel}
+Choose a countable vector-space basis of \(R\) from its Laurent
+monomials in \(t,s,1+t+s\). The bases from \eqref{eq:normal}
+and the \(w\)-exponents satisfying the fixed row equations are
+independent of \(\lambda\). Commuting derivatives to the right
+and applying \(Zv=(\lambda-f)v\) shows that every action column
+has fixed finite support bounds and polynomial entries in
+\(\lambda\). All changes of coordinates, restrictions and
+repetitions used above preserve this property.
+
+For the general setting of cosets and actions of groups of
+polynomial growth compare \cite[p.~220, examples 4 and 5]{KL}.
+For completeness, enumerate \(\Gamma=\{\gamma_1,\gamma_2,\ldots\}\).
+Choose positive \(u_k\in\Gamma\) recursively, starting with \(u_1=1\).
+After \(u_1,\ldots,u_k\) have been chosen, set
+\[
+ F_k=\left\{\sum_{i=1}^k d_i u_i:d_i\in\{-1,0,1\}\right\}.
+\]
+Choose \(u_{k+1}<u_k/4\) so small that \(2u_{k+1}\) is smaller
+than all positive distances \(|a-\gamma_j|\) with \(a\in F_k\)
+and \(j\le k\). This is possible because irrationality gives
+arbitrarily small positive elements of \(\Gamma\).
+The continuous map \(b\mapsto\lambda(b)=\sum_{i\ge1} b_i u_i\)
+on binary sequences has
+\[
+ \lambda(b)-\lambda(b')\in\Gamma
+ \quad\Longleftrightarrow\quad b\,E_0\,b' .
+\]
+Indeed if the difference is \(\gamma_j\), its first \(j\) terms
+must already sum to \(\gamma_j\) since the remaining tail is
+smaller than \(2u_{j+1}\). A nonzero signed term in the tail
+would dominate all later terms. The converse follows from
+closure under finite sums.
+
+Finally \(E_0\) is nonsmooth. Every invariant Borel set is a
+tail event for independent fair binary digits and has probability
+zero or one. For example, invariance under changes in the first
+\(k\) digits makes it independent of every cylinder in those
+digits, hence by the monotone class theorem of itself. A countable
+Borel separating family would therefore be constant on a common
+conull set, whereas each \(E_0\)-class is countable and null.
+This proves the last assertion of Theorem~\ref{t:main}.
+
+\begin{rem}
+The same lower bound applies to the second Weyl algebra by
+Corollary~\ref{c:weyltwo}, hence also to unrestricted simple
+modules for the five-dimensional Heisenberg Lie algebra with
+fixed nonzero central scalar. Indeed a basis of two Weyl pairs
+with central commutator realizes this central quotient, after
+rescaling. Proposition~\ref{p:row} gives the lower bound for
+unrestricted simple modules over the finite-dimensional semisimple
+algebra \(\s^4\). None of those row modules is a weight module for
+the product of the four standard Cartan subalgebras.
+
+On the displayed real parameter space the equivalence classes are
+countable. Thus this particular family cannot realize eventual
+equality of sequences of reals under Borel reduction, by
+\cite[Proposition~1.4]{KL}. The theorem leaves the complexity of
+the unrestricted level-zero problem open.
+\end{rem}
+
+\section{Every positive shift period}\label{sec:periods}
+For a graded simple module \(V\), write \(D(V)\subseteq\Z\) for
+the degrees of homogeneous bijections commuting with the derived
+algebra. This group need not be determined by the support. We
+first establish the following result in the two rank-one types.
+
+\begin{thm}\label{t:periods}
+For every ordinary affine type, every level-zero full coset and
+every \(p\ge1\), there is a Borel family of simple weight modules
+on that coset with all multiplicities \(\aleph_0\), with
+\(D(V)=p\Z\), and with the equivalence \eqref{eq:criterion}.
+Let \(r\) denote the diagram order, \(l=\operatorname{lcm}(p,r)\)
+and \(L\) the centreless loop algebra with variable \(u\).
+For the distinguished degree-\(p\) shift \(P\) the quotient
+\(V/(P-1)V\) is simple over \(L\) and is annihilated by
+\[
+           \prod_{a\in\{2,3,5,7\}}(u^l-a^l)L .
+\]
+In particular it factors through a fixed finite set of evaluations.
+\end{thm}
+
+The repetition used below is a loop module in the sense of
+\cite[Definition~3.1 and Proposition~3.9]{EK}. For cyclic
+permutations of highest-weight tensor factors in the untwisted
+case compare \cite[\S4, pp.~99--101]{CP}. We check
+simplicity and the precise period directly. The difficulty in
+type \(A_2^{(2)}\) is that multiplication of a point by \(-1\)
+also acts on the coefficient algebra by the diagram involution.
+
+\subsection*{A coefficient module invariant under the involution}
+For \(N=3\), use \(\bar j=4-j\) and put
+\(d_1=d_3=1,\ d_2=-1\) so that
+\(\sigma(T_{ab})=-d_a d_b T_{\bar b,\bar a}\).
+We need a variant of the four-row construction.
+
+\begin{lem}\label{l:equivariant}
+For any fixed weight \(\nu_0\) on the horizontal Cartan of
+\(A_2^{(2)}\), there is a Borel family \(W_\lambda\) of simple
+\(\slie_3^4\)-modules with the conclusions of
+Proposition~\ref{p:row} on that coset, now with all row
+traces \(-3/2\). Each has an
+involution \(J_0\) implementing \(\sigma\) in all four factors.
+Both eigenspaces have infinite dimension at every horizontal
+weight. The isomorphisms for \(\lambda-\mu\in\Gamma\)
+may be chosen to intertwine \(J_0\).
+\end{lem}
+\begin{proof}
+Use only columns \(1,3\) in the monomials \(t,s\), with
+exponents one, and choose signs
+\(\epsilon_{i1}=(-1)^{i+1}=-\epsilon_{i3}\),
+\(\epsilon_{i2}=1\). Omit \(z_{11},z_{31}\) as before.
+For the middle columns take the Laurent modules on which
+\(E_{i2}\) has eigenvalues \(-1/2+\Z\), with value \(-1/2\)
+at exponent zero. In the outside columns use parameters
+\(\beta_{13}=\beta_{33}=0\),
+\(\beta_{21}=\beta_{23}=b\),
+\(\beta_{41}=\beta_{43}=b'\).
+Thus on \(v=v_\lambda w^0\) the two outside Euler operators
+in each row agree. Each signed row trace is \(-3/2\).
+The horizontal label on \(\operatorname{diag}(1,0,-1)\)
+is \(-2(b+b')\), so it can be chosen arbitrarily.
+
+The two-variable proof applies unchanged to the outside columns,
+since each outside variable divides \(D\). The four extra Laurent
+modules are ordinary simple Weyl modules, by interpolation of
+Euler labels and the nonvanishing of all differentiation
+coefficients. Simplicity of their tensor product with the
+outside module follows by the same interpolation. Hence the
+row argument gives a simple module on the fixed row space.
+The operators \(P,D\) and the monomial isomorphisms still give
+exactly \eqref{eq:criterion}. The horizontal support is full:
+in any row change the exponent in column \(3\) by one and
+compensate the signed row change in column \(2\). This changes
+the horizontal value by one up to sign. The first row horizontal
+operator acts on \(M_\lambda w^0\) by \(2T+1\), which again
+excludes an external tensor product.
+
+On the Weyl algebra put
+\[
+   \theta(X_{ij})=d_jY_{i\bar j},\qquad
+   \theta(Y_{ij})=-d_jX_{i\bar j}.
+\]
+This is an automorphism. On the outside coordinates it
+interchanges \(z_{i1},z_{i3}\) up to opposite signs, leaving
+\(t,s,D\) fixed because two rows occur in each monomial.
+It interchanges their Euler operators and sends \(E_{i2}\)
+to \(-E_{i2}-1\). On traceless row operators it induces
+\(\sigma\), and \(C_i\) goes to \(-C_i-3\).
+
+We check that \(\theta\) is implemented by the operator sending
+\(av\) to \(\theta(a)v\). In the outside columns work first with
+\(D\) inverted. The defining relations on \(v\) are the Euler
+relations in the retained coordinates and \((P-\lambda)v=0\).
+They suffice by the normal form \eqref{eq:normal} at each Laurent
+exponent. The retained Euler relations say that \(E_{13}-E_{11}\)
+and \(E_{33}-E_{31}\) kill \(v\), and that both Euler operators
+in row \(2\), less \(E_{11}\), have value \(b\), with the
+corresponding statement in row \(4\) for \(E_{31},b'\).
+These relations are preserved, and the change of \(P\) kills
+\(v\) by the two differences. In a middle column the cyclic
+Weyl relation on the vector is \(E_{i2}+1/2=0\). It suffices
+since mixed words reduce to pure powers of either generator,
+with distinct weights and nonzero images. This relation is
+preserved up to sign. Thus the operator exists, and its fourth
+power is the identity because \(\theta^4=1\). It restricts to
+the row space, where its square is the identity since it fixes
+\(v\), commutes after squaring with every row action, and
+\(v\) generates. This gives \(J_0\). The isomorphisms defined by
+\(t^a s^b\) commute with these operators since both monomials
+are fixed.
+
+At any required horizontal weight choose exponents with the
+middle exponent in row \(2\) nonzero. Indeed one can add
+\((1,2,-1)\) to the three exponents in that row, leaving both
+the signed trace and the horizontal label unchanged. The
+corresponding copy of \(M_\lambda\) and its \(J_0\)-image have
+different middle Euler labels. Taking the sum and the difference
+with the image gives two infinite-dimensional eigenspaces.
+All choices are Borel: the operator on a basis vector is obtained
+by expressing it in the cyclic span by finite elimination and
+applying the indicated fixed substitution.
+\end{proof}
+
+\subsection*{Cyclic repetitions and their least shifts}
+Use \(N=2,r=1\) or \(N=3,r=2\). Write
+\[
+ \xi=\exp(2\pi\mathrm i/p),\qquad q=p/\gcd(p,r),\qquad
+ l=\operatorname{lcm}(p,r).
+\]
+Start with horizontal coset \(\nu/q+Q_0\) for one block of four
+rows. When \(r=2\) and \(p\) is even use
+Lemma~\ref{l:equivariant}. Otherwise use Proposition~\ref{p:row},
+choosing every \(b_i=1\). Keep \(a_i'=2,3,5,7\), in this order.
+Form
+\[
+ C_\lambda=\bigotimes_{j=0}^{q-1} W_\lambda,\qquad
+ x_n=Xu^n\longmapsto
+ \sum_{i,j}(a_i'\xi^j)^n X^{(i,j)},\qquad X\in\s_{\bar n}.
+\]
+Here \(X^{(i,j)}\) acts in row \(i\) of block \(j\).
+The \(r\)-th powers of the points are distinct. Polynomial
+interpolation in \(u^r\) therefore maps \(L\) onto the
+direct sum of all \(4q\) copies of \(\s\). A finite external tensor
+product of simple modules is simple here. Indeed each commutant is
+scalar by the countable-dimensional Schur lemma. On a finite
+independent tuple the simultaneous evaluation of the enveloping
+algebra is onto the corresponding finite direct sum of copies of the
+simple module, since a proper image would be killed by a nonzero
+map to the simple module. This separates summands of a tensor of
+minimal length, one factor at a time. The scalar-commutant assertion
+follows by applying all resolvents of a nonscalar endomorphism to a
+nonzero vector and clearing denominators in a putative dependence.
+Consequently
+\[
+ C_\lambda\simeq_L C_\mu \quad\Longleftrightarrow\quad
+ \lambda-\mu\in\Gamma .
+\]
+For necessity restrict to the four rows of one block, where the
+restrictions are direct sums of copies of the corresponding simple.
+
+Let \(J\) move block \(j\) to \(j-1\) cyclically, applying \(J_0\)
+on passage from \(0\) to \(q-1\) in the even twisted case only.
+Then \(J^p=1\) and \(Jx_nJ^{-1}=\xi^n x_n\), since
+\(\xi^q=-1\) in that case. Write \(C_{\lambda,m}\) for its
+\(\xi^m\)-eigenspace. Set
+\[
+   V_\lambda=\bigoplus_{m\in\Z} C_{\lambda,m}v^m,\qquad
+   x_n(wv^m)=(x_nw)v^{m+n},\qquad d(wv^m)=(\tau+m)wv^m .
+\]
+Multiplication by \(v^p\) is a commuting shift, and specialization
+at \(v=1\) identifies its quotient with \(C_\lambda\).
+Each point \(a_i'\xi^j\) has \(l\)-th power \((a_i')^l\), giving
+the required annihilator.
+
+Every eigenspace has infinite dimension at each required horizontal
+weight. For \(q=1\) this follows from the choice of block. Otherwise
+choose \(q\) weight vectors whose weights add to the prescribed one,
+using distinct basis vectors at repeated weights. In the even twisted
+case use \(J_0\)-eigenbases and make the product of signs whichever
+of \(1,-1\) is required. Their first \(q\) cyclic translates are
+independent, and \(J^q\) has the chosen sign, or is the identity
+in the other cases. Their span therefore supplies each of the \(q\)
+permitted eigenvalues once. Disjoint choices give infinite
+multiplicities.
+
+\begin{lem}\label{l:shiftword}
+Multiplication by \(v^{\pm l}\) is realized by fixed elements
+of \(U(L)\), independent of the parameter.
+\end{lem}
+\begin{proof}
+For \(n=\pm l\) use a trace-dual pair of homogeneous bases of
+\(\s\). For each pair of dual elements take the product of their
+modes of total degree \(n\), varying the first mode by multiples
+of \(r\). As in Lemma~\ref{l:sep}, the off-diagonal terms have
+bases different from one, while all diagonal terms have base one.
+A Vandermonde projection onto the latter works even if several
+off-diagonal bases coincide. Summing the projected products over
+the dual bases gives a scalar times the desired shift, namely
+\[
+       q\sum_i (a_i')^n c(b_i).
+\]
+In each construction all \(c(b_i)\) are the same nonzero number
+by \eqref{eq:square}. The remaining real sum is positive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:periods} in rank one]
+Any submodule is graded and is stable under both shifts of
+Lemma~\ref{l:shiftword}. It is determined by its image modulo
+\(v^l-1\), since that image is the direct sum in representative
+degrees, recorded by \(K(wv^m)=\exp(2\pi\mathrm i m/l)wv^m\).
+If \(l=p\), this image is a submodule of the simple \(C_\lambda\).
+If \(l=2p\) then \(p\) is odd and \(r=2\). Evaluation at \(1,-1\)
+identifies the compression as an \(L\)-module with
+\[
+                      C_\lambda\oplus C_\lambda^{(-1)},
+\]
+where the second action is multiplied by \((-1)^n\) on \(x_n\).
+Indeed each eigenspace is repeated twice with opposite signs
+under the second evaluation. The two constituents are
+nonisomorphic, even on changing the parameter in one of them.
+The second action applies \(\sigma\) to every row, so the
+nonzero proportionality constant in the quadratic identity
+for \(B_{ab}\) in Lemma~\ref{l:sep} changes sign. The operator
+\(K^p\) interchanges the two constituents. Thus there is no proper
+nonzero invariant image in either case. This proves simplicity.
+
+Every homogeneous \(L\)-commuting bijection descends to this
+compression by Lemma~\ref{l:shiftword}. Its conjugate under \(K\)
+is itself times \(\exp(2\pi\mathrm i m/l)\) for a shift of degree
+\(m\). In the first case the commutant is scalar. In the second
+it is diagonal on the two inequivalent summands, and \(K^2\)
+preserves each summand. It follows that \(p\mid m\) in both cases.
+Likewise an affine isomorphism descends, and comparison of the
+constituents forces \(\lambda-\mu\in\Gamma\). Conversely the
+chosen block isomorphisms commute with \(J\) on taking tensor
+products, and extend degree by degree. Selecting independent
+columns of the finite cyclic character projections on horizontal
+weight bases gives Borel tables throughout.
+\end{proof}
+
+\subsection*{From rank one to every affine type}
+For convenience we give the localization argument with the degree
+derivation included. We use ordinary Ore inversion and the
+generalized conjugation of \cite[\S1.6]{DG}. For reflection
+of isomorphisms under ordinary localization see
+\cite[Proposition~3.36]{DG}. Compare the rank-one applications
+and the suggestion of higher-rank induction in
+\cite[\S\S3.4 and 6, Remark~6.6]{FGM}, and the transport
+argument in \cite[\S4]{Iso}.
+
+\begin{lem}\label{l:transfer}
+Suppose \(M\) is a simple weight module for an ordinary affine algebra
+and \(e,h,f\) is a horizontal simple triple of root \(\beta\).
+Suppose \(e\) acts locally nilpotently and all \(h\)-labels lie
+in \(a+\Z\), with \(a\notin\Z\). Localize at \(f\) and pull back by
+\[
+        \Theta_x(u)=\sum_{j\ge0}\binom{x}{j}(\operatorname{ad} f)^j(u)f^{-j}.
+\]
+If \(x,a+x\notin\Z\), the result is simple over the original algebra,
+has support \(\Supp M+(x+\Z)\beta\), and has the same shift group.
+This construction on matrix tables is Borel for fixed \(x\),
+and preserves and reflects isomorphism.
+\end{lem}
+\begin{proof}
+The adjoint action is locally nilpotent, giving the Ore equations
+by commuting sufficiently high powers past any word on either
+side. The sum is finite and the automorphism law follows from
+integer conjugations by polynomial continuation. On Cartan
+elements it adds \(x\beta\) to the weights. There is a direct sum of
+strings \(f^j w\), \(j\ge0\), for a homogeneous basis of \(\ker e\).
+Indeed, for \(e^{j+1}v=0\), subtract a multiple of \(f^je^jv\)
+to lower the exponent, working on a weight vector. All the
+coefficients of \(e^jf^j\) on highest vectors are nonzero by
+nonintegrality. The same argument at the largest exponent gives
+independence. In particular \(f\) is injective.
+Localization extends each string to \(j\in\Z\). For a top label
+\(b\) the new action is
+\[
+         e\cdot f^j w=(j-x)(b-j+x+1)f^{j-1}w .
+\]
+Thus \(fe\) is diagonal with nonzero eigenvalues. Polynomial
+interpolation on the finite list in any vector shows that every
+submodule is stable under \((fe)^{-1}\), hence under
+\(f^{-1}=e(fe)^{-1}\). The localized action is simple since
+a power of \(f\) takes any nonzero vector nontrivially into
+\(M\) before twisting. This proves ordinary simplicity.
+Inverse twisting and taking the \(e\)-locally nilpotent vectors
+recovers \(M\), exactly the nonnegative exponents. Commuting
+homogeneous shifts extend and restrict in these operations since
+\(e,f\) have degree zero.
+
+To compute matrices, enumerate \(f^{-j}v_i\) for basis vectors
+\(v_i\) and \(j\ge0\). Clear all left denominators in any finite
+test by a common power of \(f\). For products this is valid since
+\[
+       f^R\Theta_x(u)f^{-j}
+       =\sum_{b\ge0}\binom{R+x}{b}(\operatorname{ad} f)^b(u)f^{R-j-b}
+\]
+belongs to the unlocalized algebra for \(R\) sufficiently large.
+First independent columns and coordinates are selected by finite
+minors, which gives the Borel assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{t:periods}]
+Let the horizontal rank be \(l_0\ge2\) and take the loop realization
+from \cite[Chapters~7--8]{Kac}. Choose a simple horizontal root
+\(\alpha_1\) over which there are \(r\) mutually orthogonal simple
+nodes of the parent, where \(r\) is the diagram order. In the
+untwisted case any node works. In the reflection of type \(A\)
+take the two ends. In type \(D\) take the permuted leaves, including
+the three leaves in triality. In \(E_6\) take the interchanged ends.
+These choices have no doubled gradient.
+
+Cut by the linear function zero on \(\alpha_1,\delta\), one on the
+other horizontal simple roots. The neutral part contains an
+untwisted rank-one loop algebra with every integral degree.
+Indeed a parent root restricting into \(\Z\alpha_1\) is supported
+on the selected nodes, by the common sign of its simple coefficients.
+The parent rank-one copies commute. Number them cyclically and take
+the Fourier sums with coefficients \(\exp(-2\pi\mathrm i j n/r)\)
+in degree \(n\). Their brackets add the degrees and give exactly
+the rank-one current relations at level zero. The remaining
+neutral Cartan modes come from the orthogonal Cartan complement
+in the parent and commute with these currents. The derivation is
+shared.
+
+Write \(\Lambda=\omega+Q\) for the desired full coset. Choose
+\(x_{l_0},\ldots,x_2\) in this order so that, for the coroots \(h_i\),
+\[
+ b_i'=\omega(h_i)-\sum_{j>i}x_j\alpha_j(h_i),
+ \qquad x_i,\ b_i'-2x_i,\ b_i'-x_i\notin\Z .
+\]
+At each step only countably many values are excluded. Put
+\(\eta=\omega-\sum_{i\ge2}x_i\alpha_i\). Use the untwisted
+rank-one family above on \(\eta+\Z\alpha_1+\Z\delta\).
+Write \(P\) for the distinguished degree-\(p\) shift of that
+rank-one family and put \(l=\operatorname{lcm}(p,r)\), with
+\(r\) now the diagram order of the full algebra. For a complementary
+Cartan mode \(h u^n\) prescribe the action
+\[
+ \begin{cases}
+ (a_1')^n\eta(h)P^{n/p}, & l\mid n,\\
+ 0, & l\nmid n .
+ \end{cases}
+\]
+When \(l\mid n\), \(h\) belongs to the fixed Cartan, so that
+\(\eta(h)\) is defined. This action extends the required zero-mode
+character. These modes commute with each other and with the
+rank-one currents at level zero, and have the required degrees.
+They commute with \(P\), so the shift group remains \(p\Z\) by
+restriction to the rank-one currents.
+The positive part of the cut acts by zero.
+The resulting neutral module \(T_\lambda\) is simple.
+
+Induce and take the unique simple quotient \(M_\lambda'\).
+By the Poincaré--Birkhoff--Witt theorem the maximal part is precisely
+\(T_\lambda\). Every proper submodule misses that part, by weight
+decomposition and simplicity of the generating top. Their sum
+is proper. This proves existence and uniqueness, and recovers
+\(T_\lambda\) by restricting to the indicated weights.
+A commuting shift extends on the induced module and preserves
+the maximal proper submodule by uniqueness. Conversely it
+preserves the top. The quotient is Borel in the input tables:
+use the columns \((\operatorname{pr}_{T_\lambda}(u w))_u\)
+for a countable enveloping algebra basis \(u\) and the induced
+basis \(w\). The joint kernel is exactly the maximal proper
+submodule, since the cyclic span of a kernel vector misses the
+top. Use finite minors as in Lemma~\ref{l:transfer}.
+
+The choice of the complementary character ensures finite evaluation
+after compression. Define
+\[
+ A(v)=\prod_{i=1}^4\big(v-(a_i')^l\big)=\sum_{j=0}^4 c_jv^j,
+ \qquad
+ R(X,n)=\sum_{j=0}^4 c_j (Xu^{n+lj})P^{-lj/p}
+\]
+for a loop mode \(Xu^n\). All summands have the same degree and
+horizontal weight when \(X\) is a weight vector. The shifts by
+\(lj\) preserve the diagram eigenspace. At level zero we have
+\[
+ [Yu^m,R(X,n)]=R([Y,X],m+n).
+\]
+The operators \(R(X,n)\) from the positive and neutral parts kill
+the top. For the rank-one currents this follows because the Fourier
+coefficients repeat modulo \(r\) and each point \(a_i'\xi^b\)
+has \(l\)-th power \((a_i')^l\). In the repeated rank-one module
+the factor \(P^{-lj/p}\) cancels the extra degree \(lj\), so
+the assertion holds before taking the shift quotient. For the
+complementary Cartan it follows from the displayed character.
+
+In the simple quotient consider the span of all \(R(X,n)w\)
+for modes in the negative part of the cut and top vectors \(w\).
+It lies strictly below
+the top for the cut grading. It is stable under the neutral and
+positive parts by the commutator identity and the preceding
+vanishing, with \(d\) acting by degree. By PBW the submodule
+generated by this span still lies strictly below the top, so
+it is zero. Thus all \(R(X,n)\) kill the top. Commuting past
+arbitrary words shows that they kill the entire quotient.
+
+Apply Lemma~\ref{l:transfer} for \(i=2,\ldots,l_0\) in order.
+The unused raisings kill the initial top and act locally
+nilpotently by adjoint local nilpotence. This property persists
+because \([e_i,f_j]=0\) for \(i\ne j\). Just before step \(i\)
+the \(h_i\)-labels lie in \(b_i'-2x_i+\Z\). Thus all hypotheses
+hold. The infinite-dimensional top spaces, moved along each
+of the new invertible strings, supply every weight in
+\(\Lambda\) with infinite multiplicity. Countability follows
+from cyclicity. Reversing the steps recovers the initial top,
+and the shift group is preserved throughout.
+
+The same relations \(R(X,n)=0\) persist through every step.
+Indeed \(P\) commutes with the horizontal lowering \(f_i\).
+After clearing a sufficiently high power of \(f_i\) on the left,
+the action of \(\Theta_{x_i}(R(X,n))\) on any \(f_i^{-j}w\)
+is a finite sum of terms involving
+\((\operatorname{ad}f_i)^b R(X,n)\) applied to nonnegative
+powers of \(f_i\) on \(w\), as in Lemma~\ref{l:transfer}.
+Each such iterated commutator is again a relation of the
+indicated form. Thus the localized and twisted actions satisfy
+the same vanishing. On passing to the quotient by \(P-1\),
+this says that \(A(u^l)L\) annihilates the coefficient module.
+As a polynomial in \(u^r\) this has distinct nonzero roots.
+Evaluation at one chosen \(r\)-th root of each gives the desired
+factorization, by polynomial interpolation in \(u^r\) on each
+diagram eigenspace.
+
+Ordinary simplicity after compression at the least shift
+is the cyclic case of \cite[Definitions~4.1, 4.6 and
+Theorem~4.7(i),(v)]{EK}. Indeed the homogeneous commutant is
+generated by \(P^{\pm1}\), since degree-zero endomorphisms are
+scalar and nonzero homogeneous ones are invertible. We include a
+direct proof. For a simple graded module
+\(V\) with least positive shift degree \(p\), write
+\(N=V/(P-1)V\), with its residual grading modulo \(p\). A
+graded submodule of \(N\) repeats to a submodule of \(V\),
+so \(N\) is graded simple. Here the degree-\(j\) space of \(V\)
+maps isomorphically to the corresponding residue space of \(N\)
+by the direct sum along powers of \(P\). In particular \(N\)
+is generated over \(L\) by any nonzero homogeneous vector.
+A maximal proper ordinary submodule exists, since \(N\) is cyclic.
+Its translates under the finite cyclic grading operator have
+intersection zero by graded simplicity. Hence \(N\) embeds into
+a finite sum of ordinary simples and is semisimple.
+
+Every endomorphism over \(L\) splits into finitely many residue
+degrees. Each nonzero homogeneous endomorphism is bijective by
+graded simplicity. It repeats to an invertible shift of \(V\)
+in any integral degree lifting its residue. Minimality of \(p\)
+forces that residue to be zero. In degree zero the lift is a scalar
+by the countable-dimensional Schur lemma. Thus the semisimple
+module \(N\) has scalar commutant and is simple.
+\end{proof}
+
+The result concerns every positive commuting period.
+It does not determine the complexity on the stratum \(D(V)=0\).
+
+\Needspace{21\baselineskip}
+\begin{thebibliography}{BLL}
+\raggedright
+\bibitem[BLL]{BLL} D. Britten, M. Lau and F. Lemire,
+\emph{Weight modules for current algebras}, J. Algebra
+\textbf{440} (2015), 245--263. Numbering as in
+\href{https://arxiv.org/abs/1411.3788v1}{arXiv:1411.3788v1}.
+\bibitem[CP]{CP} V. Chari and A. Pressley,
+\emph{New unitary representations of loop groups}, Math. Ann.
+\textbf{275} (1986), \href{https://doi.org/10.1007/BF01458586}{87--104}.
+\bibitem[Cou]{Cou} S. C. Coutinho,
+\emph{\(d\)-Simple rings and simple \(\mathcal D\)-modules},
+Math. Proc. Cambridge Philos. Soc. \textbf{125} (1999),
+\href{https://doi.org/10.1017/S0305004198002965}{405--415}.
+\bibitem[DG]{DG} I. Dimitrov and D. Grantcharov,
+\emph{Classification of simple weight modules over affine Lie algebras},
+\href{https://arxiv.org/abs/0910.0688v1}{arXiv:0910.0688v1}.
+\bibitem[EK]{EK} A. Elduque and M. Kochetov,
+\emph{Graded simple modules and loop modules},
+\href{https://arxiv.org/abs/1601.03008v2}{arXiv:1601.03008v2}.
+\bibitem[FGM]{FGM} V. Futorny, D. Grantcharov and R. A. Martins,
+\emph{Localization of free field realizations of affine Lie algebras},
+Lett. Math. Phys. \textbf{105} (2015),
+\href{https://doi.org/10.1007/s11005-015-0752-3}{483--502}.
+\bibitem[GN]{GN} D. Grantcharov and K. Nguyen,
+\emph{Exponentiation and Fourier transform of tensor modules of
+\(\slie(n+1)\)},
+\href{https://arxiv.org/abs/2011.09975v1}{arXiv:2011.09975v1}.
+\bibitem[I]{Iso} \emph{From support to isomorphism for simple affine
+weight modules}, companion manuscript, 17 December 2026.
+\bibitem[Kac]{Kac} V. G. Kac, \emph{Infinite-Dimensional Lie Algebras},
+3rd ed., Cambridge University Press, 1990.
+\bibitem[KL]{KL} A. S. Kechris and A. Louveau,
+\emph{The classification of hypersmooth Borel equivalence relations},
+J. Amer. Math. Soc. \textbf{10} (1997),
+\href{https://doi.org/10.1090/S0894-0347-97-00221-X}{215--242}.
+\bibitem[LLS]{LLS} Y. Lequain, D. Levcovitz and J. C. de Souza Junior,
+\emph{\(D\)-simple rings and principal maximal ideals of the Weyl algebra},
+Glasgow Math. J. \textbf{47} (2005),
+\href{https://doi.org/10.1017/S001708950500248X}{269--285}.
+\end{thebibliography}
+\end{document}

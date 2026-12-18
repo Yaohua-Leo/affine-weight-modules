@@ -1,0 +1,1202 @@
+% !TeX program = xelatex
+% Standalone source. Compile with latexmk -xelatex.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Loop modules with finite jet support},
+  pdfsubject={Homogeneous images, rotation stabilizers and simple graded modules}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\ak}{\mathfrak k}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ot}{\otimes}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\ad}{ad}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Loop modules with finite jet support]{Loop modules with finite jet support}
+\date{18 December 2026}
+\subjclass[2020]{17B67, 17B10, 16W50}
+\keywords{Loop algebra, jet module, affinization, graded simplicity, cyclic grading}
+\begin{document}
+\begin{abstract}
+Let a twisted or untwisted loop algebra act nontrivially on a
+simple module through a finite-dimensional Lie quotient. We
+determine the simple graded summands of its loop module from its
+finite rotation stabilizer. Neither the module nor its weight spaces
+need be finite dimensional, and the coefficients need not split as
+a tensor product over the points. The proof identifies an ideal
+in the enveloping algebra of the jet quotient whose cyclic
+homogeneous pieces lift at every prescribed integral degree.
+This gives parameters and an isomorphism test for all simple
+level-zero weight modules admitting a positive commuting shift
+with finite-dimensional loop image after compression.
+We give a three-point counterexample to a twisted irreducibility
+criterion of Chari and Pressley. For multiloops we determine the
+number of summands and their multiplicities from a finite
+projective action.
+\end{abstract}
+\maketitle
+\section{The statement}
+Let \(\s\) be a finite-dimensional simple complex Lie algebra and
+\(\sigma\) an automorphism of finite order \(r\). Put
+\(\s_{\bar m}=\ker(\sigma-\exp(2\pi\mathrm i m/r))\) and
+\[
+  L=\bigoplus_{m\in\Z}\s_{\bar m}t^m,\qquad
+  \g=L\rtimes\C d,\qquad [d,Xt^m]=mXt^m.
+\]
+These are ordinary loop brackets, without a central term. When
+\(\sigma\) is a diagram automorphism, \(\g\) is the corresponding
+ordinary affine algebra modulo the centre, with \(d\) the loop
+derivation and \(\delta(d)=1\). In the twisted realization
+this is \(d'\) of \cite[Chapters~7--8]{Kac}.
+Write \(L_j=\s_{\bar j}t^j\) and use \(U_j\) for degree \(j\)
+in the enveloping algebra \(U(L)\).
+An \(L\)-module \(W\) has \emph{finite jet support} if
+\(p(t^r)L\) kills \(W\) for some nonzero Laurent polynomial \(p\).
+This is equivalent to finite dimensionality of the image of \(L\)
+in \(\End_\C W\), as recalled in Section~\ref{sec:jets}.
+
+We use the rotation \(\phi_z(Xt^m)=z^m Xt^m\) and the pullback
+\(W^{(z)}\), for \(z\in\C^\times\). Its stabilizer is
+\[
+    H(W)=\{z\in\C^\times:W^{(z)}\simeq_L W\}.
+\]
+For \(\tau\in\C\), set
+\[
+   \mathcal L_\tau(W)=\bigoplus_{m\in\Z}W v^m,\qquad
+   x_j(w v^m)=(x_jw)v^{m+j},\qquad d(w v^m)=(\tau+m)wv^m
+   \quad (x_j\in L_j).
+\]
+A commuting shift of degree \(j\) on a module graded by \(d\)
+is an invertible \(L\)-linear map taking degree \(m\) to degree
+\(m+j\). We write \(D(V)\subseteq\Z\) for the group of such
+degrees. All spaces are algebraic.
+
+\begin{thm}\label{t:main}
+Let \(W\) be simple over \(L\), of finite jet support, with
+\(LW\ne0\). Then \(H(W)=\mu_s\) for some \(s\ge1\), where
+\(\mu_s\) is the group of \(s\)-th roots of unity. Write
+\(\xi=\exp(2\pi\mathrm i/s)\) and choose an operator \(J\) on \(W\)
+with
+\[
+          J^s=1,\qquad Jx_jJ^{-1}=\xi^j x_j
+                       \quad(x_j\in L_j).
+\]
+Such operators exist. Put \(W_i=\ker(J-\xi^i)\) for \(i\in\Z/s\Z\).
+For every \(j\in\Z\) and \(0\ne w\in W_i\),
+\begin{equation}\label{eq:onto}
+                         U_j w=W_{i+j}.
+\end{equation}
+The loop module has a decomposition
+\[
+  \mathcal L_\tau(W)=\bigoplus_{c\in\Z/s\Z}V_c,\qquad
+  V_c=\bigoplus_{m\in\Z} W_{m+c}v^m .
+\]
+Its summands are simple over \(\g\), pairwise nonisomorphic with
+\(d\) included, and \(D(V_c)=s\Z\). Evaluation at \(v=1\)
+identifies \(V_c/(v^s-1)V_c\) with \(W\) over \(L\).
+\end{thm}
+
+Here and below a reference to a residue subscript on \(W\) means
+reduction modulo \(s\). We place no integrability, highest weight
+or weight condition on \(W\). Even if \(W\) is a weight module
+for the horizontal Cartan, it can fail to be an external tensor
+product for the individual points \cite[Proposition~3.3]{Z}.
+The nontriviality condition excludes the one-dimensional module
+with zero current action. Its loop module is a sum of individual
+degree lines.
+
+For a comparison with earlier constructions, the use of rotations,
+Vandermonde matrices and cyclic permutations already occurs for
+highest weight tensor products in \cite[\S\S1,4]{CP}.
+The general theory of thin coverings and loop modules is developed
+in \cite[Lemma~1.2 and Theorem~1.3]{BL} and \cite{EK}.
+In that terminology \eqref{eq:onto} supplies
+thinness, the extra condition in \cite[Proposition~3.9]{EK}.
+Simplicity of the ordinary coefficient alone does not supply
+thinness for an arbitrary graded algebra.
+The question treated here is what finite jet support implies for
+the homogeneous operators of a loop algebra. We prove
+\eqref{eq:onto} by isolating prescribed products of the highest
+jet spaces of all points, even when their orders are unequal.
+Section~\ref{sec:param} gives the converse and the exact
+identifications for the parameters. In Section~\ref{sec:cp}
+we correct the period criterion for twisted evaluation modules
+by keeping the weights attached to the rotated points.
+Section~\ref{sec:multi} gives the multiloop version, including
+the multiplicities coming from projective rotation operators.
+
+\subsection*{Prior results}
+For the module before adjoining \(d\), the polynomial condition
+defines category \(\mathcal E\) in the untwisted case
+\cite[Definition~3.1]{Li} and in the diagram-twisted case
+\cite[Definition~2]{GF}, after conversion of the fractional
+loop parameter to integer degrees.
+See also \cite[Propositions~3.6--3.7]{Li} and
+\cite[Propositions~3--4]{GF} for evaluation tensor products.
+For one point of order one without a diagram twist, the
+augmentation-ideal part of the universal evaluation image is
+already explicit in \cite[proof of Theorem~3.7]{PS}.
+The fixed-degree image at a specified system of jets is our
+concern here.
+
+For decompositions with \(d\), see Rao
+\cite[p.~655 and Theorem~2.15]{Rao}, including the reference
+there to earlier work on the untwisted case. His Theorem~2.15
+uses a finite-dimensional weight space and conditions on
+both signs of the Cartan modes. In the highest weight setting
+compare \cite[Theorem~4.4 and Proposition~6.1]{Wil},
+\cite[Lemma~3.7 and Theorem~4.2]{ERF}, and
+\cite[\S\S6--7, in particular Proposition~7.4]{CHZ} for
+exponential-polynomial data and truncated current algebras.
+The abstract shift and isomorphism tests once thinness is
+known are related to \cite[Lemmas~19, 32--33]{MZ} and
+\cite[Corollary~4.13 and Theorem~4.14]{EK}. We supply a
+direct proof for the present class. It does not assume
+that the action of a full product of Cartan subalgebras is
+diagonal or that a prescribed nonzero homogeneous scalar
+operator occurs on every vector.
+
+\section{Finite jets and homogeneous images}\label{sec:jets}
+Put \(u=t^r\), \(R=\C[u,u^{-1}]\).
+Every Lie ideal of \(L\) is an \(R\)-submodule
+\cite[Lemma~5.1]{Jets}. In diagram type compare the stronger
+ideal description in \cite[Lemma~8.6]{Kac}.
+Indeed choose a basis \(X_i\) of
+\(\s\) in the eigenspaces, \(X_i\in\s_{\bar a_i}\), and
+Killing-dual basis \(X^i\in\s_{-\bar a_i}\). The adjoint
+Casimir acts by one, since it commutes with the simple adjoint
+action and its trace is \(\dim\s\). For \(f\in R,\ x\in L\) this
+gives
+\[
+       \sum_i [f X_i t^{a_i},[X^i t^{-a_i},x]]=fx.
+\]
+In particular, when the Lie image is finite dimensional, the
+invertible operator of multiplication by \(u\) on the image
+has a nonzero annihilating polynomial. Conversely \(L\) is
+finite free over \(R\).
+
+Take the monic generator of \(\{p\in R:pL\text{ kills }W\}\)
+with nonzero constant coefficient and write
+\[
+                p(u)=\prod_{a\in A}(u-a)^{q_a},
+       \qquad A\subset\C^\times,\qquad q_a\ge1 .
+\]
+For nonzero action \(A\) is nonempty. Choose \(b_a^r=a\).
+Let \(z_a\) be a truncated parameter with \(z_a^{q_a}=0\). Then
+\begin{equation}\label{eq:jet}
+\begin{split}
+   \pi:L&\longrightarrow
+       \ak=\bigoplus_{a\in A}\s\otimes\C[z_a]/(z_a^{q_a}),\\
+   \pi(Xt^m)&=\sum_{a\in A} b_a^m
+          \sum_{k=0}^{q_a-1}\frac{m^k}{k!}X^{[a,k]},
+               \qquad X\in\s_{\bar m},
+\end{split}
+\end{equation}
+where \(X^{[a,k]}\) denotes the inclusion of \(X\otimes z_a^k\).
+Indeed this is substitution \(t=b_a\exp(z_a)\) in each factor.
+The substitution \(u=a\exp(rz_a)\) has invertible linear term
+after subtracting \(a\). The Chinese remainder theorem applied
+in each residue class of modes gives surjectivity with kernel
+\(p(u)L\). We also write \(\pi\) for the map of enveloping algebras.
+Every last jet space
+\[
+                     K_a=\s\otimes z_a^{q_a-1}
+\]
+acts nontrivially, by minimality of \(p\). Conversely, nonzero
+action of all these spaces implies minimality, by multiplying
+in one local factor and killing the others.
+
+Let
+\[
+ G=\{\gamma\in\C^\times:\gamma^r A=A,\quad
+                         q_{\gamma^r a}=q_a\ \text{for all }a\}.
+\]
+This finite cyclic group contains \(\mu_r\). Each
+\(\phi_\gamma\), \(\gamma\in G\), induces an automorphism
+\(\theta_\gamma\) on \(B=U(\ak)\).
+For \(a'=\gamma^r a\), \(X\in\s_{\bar m}\), one has
+\begin{equation}\label{eq:action}
+           \theta_\gamma(X^{[a',k]})
+              =(\gamma b_a/b_{a'})^m X^{[a,k]} .
+\end{equation}
+The factor uses only \(m\bmod r\), and the formula follows from
+\(\theta_\gamma\pi=\pi\phi_\gamma\). Write
+\[
+    B[d]=\{b\in B:\theta_\gamma b=\gamma^d b\text{ for all }\gamma\in G\},
+    \qquad
+    \Pi_d(b)=\frac{1}{|G|}\sum_{\gamma\in G}\gamma^{-d}\theta_\gamma b.
+\]
+Clearly \(\pi(U_d)\subseteq B[d]\).
+
+We use the same exponent two at every point. The product
+\[
+              I=\prod_{a\in A}(B K_a)^2
+\]
+is a two-sided \(G\)-stable ideal, since the \(K_a\) are Lie
+ideals in commuting factors. In particular \(B K_a=K_a B\).
+This ideal is independent of the requested degree.
+
+\begin{thm}[Homogeneous image]\label{t:image}
+For every integer \(d\),
+\begin{equation}\label{eq:image}
+                  I\cap B[d]\ \subseteq\ \pi(U_d)\ \subseteq\ B[d].
+\end{equation}
+\end{thm}
+
+\begin{proof}
+The left side equals \(\Pi_d(I)\). It is spanned by the projections
+of words of the following form. Use the first \(l=2|A|\) positions
+for a pair of letters from \(K_a\) at each point \(a\). The remaining
+positions are arbitrary single jet letters. Thus it suffices to
+lift \(\Pi_d(M)\) for
+\[
+       M=X_1^{[a_1,k_1]}\cdots X_N^{[a_N,k_N]},
+       \qquad X_i\in\s_{\bar c_i},
+\]
+where \(k_i=q_{a_i}-1\) for \(i\le l\). Repetition of an index
+\(a_i\) is allowed. For \(\gamma\in\mu_r\) the word has character
+\(\gamma^{\sum c_i}\), so we may suppose
+\(\sum c_i\equiv d\bmod r\).
+
+\smallskip\noindent
+\emph{Separating points at fixed total degree.}
+Use integers \(m_i\equiv c_i\bmod r\) with \(\sum_i m_i=d\).
+For each such tuple,
+\[
+        \pi\big((X_1t^{m_1})\cdots(X_Nt^{m_N})\big)
+                                        \in\pi(U_d).
+\]
+Expand by \eqref{eq:jet}. An assignment of points
+\(A'=(a'_1,\ldots,a'_N)\in A^N\) contributes the exponential
+factor \(\prod_i b_{a'_i}^{m_i}\) times a vector-valued polynomial
+in the \(m_i\). On this lattice two exponential factors are
+proportional exactly when
+\[
+              a'_i=c\,a_i\quad\text{for all }i
+\]
+for some common \(c\in\C^\times\), relative to the chosen assignment
+\((a_i)\). Indeed varying a pair of modes by \(r,-r\) tests every
+ratio of two points. All of \(A\) occurs among the first \(l\)
+positions, so necessarily \(cA=A\).
+
+Terms with the chosen exponential factor, up to proportionality,
+can be considered separately in \(\pi(U_d)\). Compare
+\cite[Lemma~2.1 and Corollaries~2.2--2.4]{BZ}. To justify this,
+pass to the quotient vector space \(B/\pi(U_d)\) and identify
+the affine lattice with \(\Z^{N-1}\). Distinct characters there
+are linearly independent even with polynomial coefficients:
+to remove one other character choose a translation on which
+it differs from the desired one. Subtract its scalar from the
+translation operator and raise to a power larger than the
+polynomial degree. This kills the other term and is invertible
+on the desired polynomial space after factoring out its character,
+by triangularity in polynomial degree. Repeat for every other
+character. A polynomial vanishing on the whole lattice is zero
+by univariate interpolation. All expansions involve only finitely
+many coefficient vectors. Thus, after division by the chosen
+character, every coefficient of the selected group of terms
+belongs to \(\pi(U_d)\).
+
+\smallskip\noindent
+\emph{Separating jet orders.}
+Leave \(m_{l+1},\ldots,m_N\) as independent variables and choose
+the sum of the two modes at each \(a\) so that the total is \(d\).
+One pair can absorb all changes of the last \(N-l\) modes.
+Within the pair for \(a\) add \(y_a\) to the first mode and
+subtract it from the second. This is a polynomial substitution on
+the total-degree hyperplane after removing the exponential factor.
+For the assignment \(c a_i\), the degree in \(y_a\) is at most
+\(2(q_{ca}-1)\). Take the coefficient of
+\[
+                 \prod_{a\in A} y_a^{\,2(q_a-1)} .
+\]
+Survival requires \(q_{ca}\ge q_a\) at every point. Since \(c\)
+permutes \(A\), all inequalities are equalities. Moreover both
+letters of every pair must be last jet letters. Their contribution
+to the coefficient is
+\(\prod_a(-1)^{q_a-1}/((q_a-1)!)^2\), independent of the
+remaining modes. Now take the coefficient of
+\(\prod_{i>l}m_i^{k_i}\), with the additional nonzero factor
+\(\prod_{i>l}1/k_i!\). For \(c=\gamma^r\)
+the ratio between the two exponential factors is
+\[
+        \prod_i (b_{ca_i}/b_{a_i})^{m_i}
+        =\gamma^d\prod_i (b_{ca_i}/(\gamma b_{a_i}))^{c_i}.
+\]
+By \eqref{eq:action}, the selected contribution is therefore a
+common nonzero scalar times \(\gamma^d\theta_{\gamma^{-1}}(M)\).
+This expression is independent of the chosen lift of \(c\)
+because \(\sum c_i\equiv d\bmod r\). Summing over the surviving
+\(c\)'s gives \((|G|/r)\Pi_d(M)\) times the common scalar.
+This proves \eqref{eq:image}.
+\end{proof}
+
+\begin{rem}
+If \(q_a=1\), then \(K_a\) is perfect, so \((BK_a)^2=BK_a\).
+For genuine jets the uniform exponent two cannot be replaced
+by one. In the untwisted case of a single point \(a=1\) of order
+two, \(G\) is trivial. By the PBW description below,
+\(\pi(U_d)\cap\ak=\{X^{[1,0]}+d X^{[1,1]}:X\in\s\}\).
+It contains no nonzero last jet letter. No condition on the
+eigenvalue of a Casimir operator is needed in \eqref{eq:image}.
+\end{rem}
+
+\subsection*{An exact linear test in each PBW degree}
+In fact the full homogeneous image has a finite description at
+every filtration bound. This also explains how large the mode
+indices in the preceding argument need to be.
+Write \(C=R/(p)\). In \(C^{\otimes N}\) let \(u_i\) be the
+copy of \(u\) at position \(i\). For all ratios \(\rho\in A/A\) put
+\[
+ e_\rho=\max_{a/b=\rho}\{q_a+q_b-1\},\qquad
+ B_p(X)=\prod_{\rho\in A/A}(X-\rho)^{e_\rho},\qquad
+ b_p=\deg B_p .
+\]
+The maximum is over \(a,b\in A\).
+For \(N\ge1\) let \(C_N^0\) be the subalgebra
+generated by \(u_i/u_N\) and their inverses for \(i<N\), with
+\(C_1^0=\C\). Use the identification
+\[
+         L/pL=\bigoplus_{c=0}^{r-1}\s_{\bar c}t^c C .
+\]
+Let \(F_N B\) denote the PBW filtration and let
+\(\operatorname{SymWord}(y_1\otimes\cdots\otimes y_N)\)
+be the average of all ordered products of the \(N\) letters.
+
+\begin{prop}\label{p:window}
+Under PBW symmetrization the length \(N\ge1\) summand of
+\(\pi(U_d)\) is the image under \(\operatorname{SymWord}\) of
+the sum of the spaces
+\[
+   \left(\bigotimes_{i=1}^N \s_{\bar c_i}t^{c_i}\right)
+        \otimes u_N^{(d-\sum_i c_i)/r} C_N^0
+       \qquad(0\le c_i<r,\quad \textstyle\sum_i c_i\equiv d\bmod r).
+\]
+Length zero contributes the scalars only when \(d=0\).
+These summands through length \(N\) give
+\(\pi(U_d)\cap F_N B\) exactly. In each word it suffices to take
+\[
+         m_i=c_i+r a_i,\quad 0\le a_i<b_p\quad(i<N),
+         \qquad m_N=d-\sum_{i<N}m_i .
+\]
+The same window spans all images of ordered words at the specified
+length and total degree if products are used without symmetrizing.
+For two independent positions \(B_p(X)\) is the minimal polynomial
+of multiplication by \(u_1/u_2\) on \(C\otimes C\).
+\end{prop}
+\begin{proof}
+On ordered tensor powers the scalar part of a word with these
+residues is
+\[
+                u_N^{(d-\sum_i c_i)/r}
+                            \prod_{i<N}(u_i/u_N)^{a_i}.
+\]
+Allowing all integer \(a_i\) gives the formula for the tensor
+image. Passing to symmetrized products gives exactly the requested
+summand because PBW symmetrization is a graded vector-space
+isomorphism from the symmetric algebra and is natural for Lie
+homomorphisms. In particular different lengths cannot cancel one
+another in this decomposition, even though the target retains
+only the finite cyclic grading.
+
+In the local tensor factor for \(a,a'\in A\), the ratio is
+\((a/a')\exp(r(z_1-z_2))\) by \eqref{eq:jet}. Its difference
+from \(a/a'\) is \(z_1-z_2\) times a unit. The nilpotence order
+is \(q_a+q_{a'}-1\): the power one lower has the nonzero top
+binomial term in two independent truncated variables.
+The Chinese remainder theorem gives the stated minimal polynomial.
+It has nonzero constant term, so all integral powers of every
+ratio reduce to powers from zero through \(b_p-1\), independently
+in each variable. Multiplication of ordered tensors preserves
+this spanning assertion. Minimality here concerns the ratio
+operator before multiplication or restriction to a representation.
+\end{proof}
+
+\section{Simple summands and the shift group}
+The representation of \(B\) on \(W\) need not be faithful.
+What matters is that each \(K_aW\) is a nonzero \(B\)-submodule,
+hence equals \(W\), so \(IW=W\). The same conclusion holds
+on all the \(G\)-twists. Compare \cite[Theorems~3.28(i) and
+4.4(i)]{BL} for density on coset twists in finite-dimensional
+and quasifinite settings. Here we prescribe images of finitely
+many vectors and lift to a fixed integral degree.
+
+\begin{lem}\label{l:simultaneous}
+Suppose \(W\) is as in Theorem~\ref{t:main}. With the notation
+there, let \(w_1,\ldots,w_m\) be linearly independent vectors,
+each \(w_i\) belonging to some \(W_{h_i}\). For any integer
+\(d\) and \(w_i'\in W_{h_i+d}\) there is a single \(a\in U_d\)
+such that \(aw_i=w_i'\) for all \(i\).
+\end{lem}
+\begin{proof}
+The monic annihilator polynomial is carried by rotation to the
+polynomial with point multiset multiplied by the corresponding
+\(r\)-th power. Thus \(H(W)\subseteq G\). The group \(H(W)\)
+is therefore cyclic of finite order \(s\). A simple module over
+a countable-dimensional complex algebra has scalar commutant:
+otherwise for a nonscalar endomorphism \(T\) all \(T-z\),
+\(z\in\C\), are invertible, and the vectors \((T-z)^{-1}w\)
+at a fixed \(w\ne0\) are linearly independent by clearing
+denominators. This contradicts cyclicity and countable dimension.
+An intertwiner implementing \(\xi\) has scalar \(s\)-th power,
+and rescaling gives \(J\) as required.
+
+Choose one representative of each coset of \(H(W)\) in \(G\),
+including \(1\). The corresponding twists are pairwise
+nonisomorphic simple \(B\)-modules. On each copy, the tuple
+\((w_i)_i\) generates the direct sum of \(m\) copies. Indeed,
+a proper submodule of that finite semisimple sum is annihilated
+by a nonzero map to a summand, which would give a linear dependence
+by the scalar commutant. For the same reason the combined tuples
+generate the sum for all representatives, since the simple types
+are distinct. The ideal \(I\) maps this sum onto itself. Hence
+one can take \(b\in I\) such that
+\[
+       b w_i=w_i',\qquad
+       \theta_\gamma(b)w_i=0
+             \quad(\gamma\text{ a representative other than }1).
+\]
+The vanishing extends to the corresponding cosets, since \(J\)
+implements \(\theta_\xi\) and the \(w_i\) are eigenvectors.
+For \(\gamma\in H(W)\), the value is \(\gamma^d w_i'\).
+Consequently \(\Pi_d(b)w_i=(s/|G|)w_i'\). Apply
+Theorem~\ref{t:image} and rescale.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+The preceding lemma gives \eqref{eq:onto}. The operator \(d\)
+splits every submodule into degrees by interpolation on the
+finitely many components of each vector. Every nonzero homogeneous
+vector in \(V_c\) generates it by \eqref{eq:onto}, proving
+simplicity. At each exponent the \(s\) spaces form a direct sum
+equal to \(W\), so the displayed decomposition follows.
+Multiplication by \(v^s\) is a commuting shift. The evaluation
+kernel is \((v^s-1)V_c\) by taking differences within each
+residue class, and evaluation is onto.
+
+Any two commuting shifts of the same degree differ by a scalar,
+by the scalar commutant for \(\g\). If the least positive degree
+were \(h<s\), then \(h\mid s\) and \(v^s\) would be a scalar
+multiple of \(P^{s/h}\) for an invertible shift \(P\) of degree
+\(h\). The space \(V_c\) is free over \(\C[P,P^{-1}]\) on
+bases in representative degrees. Factoring \(v^s-1\) as a
+polynomial in \(P\) therefore exhibits the quotient as a direct
+sum of \(s/h\) nonzero \(L\)-modules, by the Chinese remainder
+theorem. This contradicts simplicity of \(W\). Thus \(D(V_c)=s\Z\).
+Multiplication by \(v^{c-c'}\) identifies \(V_c\) with \(V_{c'}\)
+over \(L\), with degree \(c-c'\). A degree-preserving
+isomorphism would produce a commuting shift by this difference.
+It follows that \(c=c'\) in \(\Z/s\Z\).
+\end{proof}
+
+In particular the full loop module is simple exactly when \(H(W)\)
+is trivial. This test uses the actual isomorphism types under
+rotation. The point multiset alone gives the possibly larger
+group \(G\).
+
+\section{Parameters at level zero}\label{sec:param}
+Now assume \(\sigma\) is a diagram automorphism. Use the horizontal
+Cartan \(\h_0\subset\s_{\bar0}\) and include \(d\) in the affine
+Cartan. Consider all simple \(\g\)-weight modules \(V\) with an
+invertible commuting shift of some positive degree, such that
+compression at the least such degree has finite jet support.
+This property does not depend on the scalar choice of that shift.
+It is also equivalent to the same condition at any positive
+commuting degree \cite[Theorem~1.2]{Jets}, as will follow below.
+
+\begin{thm}\label{t:params}
+Parameters for this class are the following data.
+\begin{enumerate}
+\item A degree offset \(\tau\) with \(0\le\Re\tau<1\).
+\item A nonempty finite multiset in \(\C^\times\), specified by
+      \((A,(q_a)_{a\in A})\), and a simple module \(W\) over
+      the direct sum \(\ak\) in \eqref{eq:jet}, with each
+      \(K_aW\ne0\). Require a weight decomposition for the
+      diagonal \(\h_0\) only. View it as an \(L\)-module by
+      \eqref{eq:jet}. Use fixed choices of \(r\)-th roots there.
+\item An implementer \(J\) of the generator of \(H(W)\) as in
+      Theorem~\ref{t:main}, with \(J^s=1\).
+\end{enumerate}
+Take \(V_0\) of that theorem. Two data give isomorphic modules
+exactly when the offsets agree and for some \(z\in\C^\times\)
+there is a linear isomorphism \(T:W\to W'\) with
+\begin{equation}\label{eq:iso}
+       T x_n = z^n x_n' T\quad (x_n\in L_n),\qquad
+       TJ=J'T .
+\end{equation}
+Here \(x_n,x_n'\) mean the respective actions. In particular
+the same rotation is used at all points. For fixed \(W\) the
+\(s\) choices of \(J\) give exactly \(s\) different classes.
+The multiplicity at horizontal weight \(\lambda\) and degree
+\(\tau+m\) is
+\[
+                  \dim\big(W_\lambda\cap\ker(J-\xi^m)\big),
+\]
+where \(W_\lambda\) denotes the horizontal weight space.
+\end{thm}
+
+\begin{proof}
+We give details of the specialization step, which also follows
+from \cite[Definitions~4.1, 4.6 and Theorem~4.7]{EK}.
+For a simple module in the class the degrees lie in a single
+coset \(\tau+\Z\), since modes have integral degree. Write
+\(p>0\) for the least commuting shift degree, choose \(P\)
+in that degree and set \(W=V/(P-1)V\). There is no case with
+zero \(L\)-action: the repetition would then be a direct sum of
+trivial current lines and would fail simplicity.
+The quotient is graded modulo \(p\), with the natural maps
+\(V_{\tau+j}\to W_{\bar j}\) isomorphisms. Here the subscripts
+on \(V\) specify the degree alone. The claim follows by writing
+each residue subspace as a direct sum of translates by powers of
+\(P\). Thus \(V\) is a repetition of \(W\). If a shift \(aP^k\),
+\(k>0\), gives finite jet support on compression, so does
+\(bP\) for \(b^k=a\), since \(bP-1\) divides \(aP^k-1\).
+For any nonzero scalar choice the quotients differ by rotation,
+as seen by evaluation on the repetition. It follows that
+\(W\) is graded simple, for any proper graded submodule could
+be repeated.
+
+To see ordinary simplicity, choose a maximal proper
+\(L\)-submodule of \(W\). Such a submodule exists since a
+nonzero homogeneous vector generates. The intersection of its
+translates by the finite cyclic grading operator is a proper
+graded submodule and is zero. Hence \(W\) embeds into a finite
+direct sum of simple modules and is semisimple. Every
+\(L\)-endomorphism of \(W\) is a sum of homogeneous ones,
+by the finite grading. A nonzero homogeneous endomorphism
+is bijective, and repeating it in any integral degree lifting
+its residue gives a commuting shift of \(V\). Minimality of \(p\)
+forces degree zero modulo \(p\). Its degree-zero lift is scalar.
+Thus \(W\) has scalar commutant and is simple.
+
+The grading operator \(J_p\) on \(W\) implements rotation by
+\(\exp(2\pi\mathrm i/p)\), so \(p\mid s=|H(W)|\).
+Take the operator \(J\) of Theorem~\ref{t:main}. Its power
+\(J^{s/p}\) is a scalar multiple of \(J_p\), and this scalar
+is a \(p\)-th root of unity. Change \(J\) by an \(s\)-th root
+so that \(J^{s/p}=J_p\). If \(p<s\), then \(V\) is the direct
+sum of the \(V_c\) for \(c=0,p,\ldots,s-p\), all nonzero by
+Theorem~\ref{t:main}. This is impossible, so \(p=s\).
+
+Replacing \(P\) by a scalar multiple replaces \(W\) by one
+rotation. Explicitly, for \(V_0\) evaluation at \(v=z\ne0\)
+has kernel \((v^s-z^s)V_0\), and the target is \(W^{(z)}\)
+with the same grading operator. Every commuting shift in
+positive degree is a scalar multiple of a positive power of
+\(P\). Factoring the corresponding polynomial as in the proof
+of Theorem~\ref{t:main} gives a finite sum of those rotated
+quotients. Finite jet support is thus independent of the
+chosen step, in both directions.
+
+An affine isomorphism must preserve the normalized degree coset
+and take the distinguished shift to a scalar multiple of the
+other one. The evaluation just described gives \eqref{eq:iso}
+by using the appropriate \(s\)-th root of the reciprocal scalar.
+Conversely \(w v^m\mapsto z^{-m}(Tw)v^m\) is a degree-preserving
+isomorphism by \eqref{eq:iso}. The sign in this formula follows
+by comparing the two sides after a mode of degree \(n\).
+Changing \(J\) by an \(s\)-th root merely selects another one of
+the summands already distinguished in Theorem~\ref{t:main}.
+The formula for dimensions follows directly from the repetition.
+\end{proof}
+
+For example, to prescribe a full coset with all multiplicities
+infinite, require the displayed intersection to have dimension
+\(\aleph_0\) at each horizontal weight of the coset and in
+every residue modulo \(s\), and zero outside the horizontal
+coset. Such examples exist at every \(s\) by
+\cite[Theorem~6.1]{Z}.
+
+The remaining input is an ordinary simple module for a
+finite-dimensional direct sum of truncated current algebras,
+with weights required only for a diagonal subalgebra. Even when
+all orders are one, choosing simple modules independently at
+the individual points would discard examples. The classification
+above specifies the reduction and all its identifications.
+
+\begin{cor}\label{c:test}
+The choice of compressed data from a given table, and the
+construction in the other direction, can be made Borel. For any
+fixed offset and data of the second kind in Theorem~\ref{t:params},
+only finitely many ordinary isomorphism tests are needed to find
+the possible rotations preserving the coefficient type.
+\end{cor}
+\begin{proof}
+We recall the tests in \cite[\S\S3--6]{Jets}. For a countable
+algebra basis an isomorphism of simple tables is detected by the
+existence of a common nonzero kernel vector in one module for
+the annihilator of the first vector in the other. Give the
+annihilator a basis by elimination on successive finite spans,
+and test its stacked rows on each finite initial vector space.
+The kernel line is unique by the scalar commutant. Normalization
+recovers the map on every basis vector by finite elimination.
+Applying this to \(d\) and \(d-j\) detects shifts and selects
+\(P\) at the least positive step. The residue representatives
+give the compressed matrices by applying powers of \(P^{-1}\).
+
+The finite Lie image is detected by finite rank of the matrix
+whose columns are the actions of the loop basis, with all
+entries listed. Multiplication by \(u\) on the image is computed
+in a first independent set of columns, by the Casimir argument
+of Section~\ref{sec:jets}. Its minimal polynomial is precisely
+\(p\). Roots, their multiplicities and fixed choices of
+\(r\)-th roots can be obtained Borelly, for example by sorting
+the finite multisets of roots. The group \(G\) is obtained by
+testing the finitely many possibilities for the image of one
+point and the corresponding \(r\)-th roots. The preceding kernel
+test finds \(H(W)\) and a normalized implementer, after taking
+one scalar root. When recovering a specific module use the
+implementer from its residue grading. Jet coordinates use only
+the finite interpolation in \eqref{eq:jet}. Conversely the
+eigenspaces are computed by the finite cyclic projections,
+and repeating homogeneous bases gives Borel tables.
+\end{proof}
+
+Finiteness here refers to the number of isomorphism comparisons
+for candidate rotations. Each comparison can itself require
+countably many rank tests.
+
+\section{Twisted evaluation modules}\label{sec:cp}
+We spell out the consequence for dominant integral weights.
+It gives a replacement for the irreducibility criterion of
+\cite[Proposition~4.2(a) and Theorem~4.3, pp.~456--458]{CPtw}
+under the hypotheses printed there. We give a counterexample in
+which the full untwisted loop module is itself irreducible.
+
+Use a diagram automorphism \(\sigma\) of order \(r\) preserving
+the chosen pinning. Write \(\epsilon=\exp(2\pi\mathrm i/r)\).
+With our sign convention the primitive root on p.~442 of
+\cite{CPtw} is \(\epsilon^{-1}\).
+For a finite nonempty list of points \(b_i\in\C^\times\)
+with the \(b_i^r\) distinct
+and nonzero dominant integral parent weights \(\lambda_i\),
+take \(W=\bigotimes_i V(\lambda_i)\), evaluated at the \(b_i\).
+This is simple over \(L\) by interpolation and the usual tensor
+product theorem. Write \(\sigma\lambda=\lambda\circ\sigma^{-1}\).
+Define the finitely supported function
+\[
+    \Lambda(\epsilon^j b_i)=\sigma^j\lambda_i,\qquad
+    \Lambda(z)=0\quad\text{off these orbits}.
+\]
+The convention agrees with the change of representative at one
+point. Evaluating \(V(\sigma\lambda)\) at \(\epsilon b\) gives
+the same twisted representation as evaluating \(V(\lambda)\)
+at \(b\). This is the orbit change in \cite[Proposition~4.1(b)]{CPtw}.
+For the equivariant labelling of finite-dimensional ordinary
+coefficients see also \cite[Theorem~5.4 and Corollary~5.9]{Lau}.
+
+\begin{cor}[Rotation criterion]\label{c:cp}
+The number of simple summands of the full loop module equals
+\[
+        s=\#\{\gamma\in\C^\times:
+                     \Lambda(\gamma z)=\Lambda(z)\text{ for all }z\}.
+\]
+The graded character of the highest Cartan line has image
+\(\C[v^s,v^{-s}]\). Normalize \(J\) to fix a highest tensor.
+With this convention two summands of the form \(V_c\) and
+\(V'_{c'}\), using arbitrary offsets \(\tau,\tau'\), are
+isomorphic if and only if their functions agree up to one
+rotation and
+\[
+                       \tau-c\equiv\tau'-c'\pmod{s\Z}.
+\]
+In particular the full twisted loop module is simple exactly
+when the function has trivial rotation stabilizer.
+\end{cor}
+\begin{proof}
+Rotation multiplies all the \(b_i\) by the same scalar.
+Equality of the annihilator point sets is necessary for an
+isomorphism. After choosing the same representatives,
+interpolation recovers each separate parent action. The
+highest weights at the corresponding points must be equal,
+and equality suffices. Thus the displayed group is \(H(W)\).
+
+Let \(\widetilde{\h}\) be the parent Cartan and
+\(\widetilde{\h}_{\bar m}\) its eigenspace of index \(m\).
+For \(h\in\widetilde{\h}_{\bar m}\), the coefficient of the
+action of \(h t^m\) on the highest line is
+\(\sum_i b_i^m\lambda_i(h)\). Extended by zero to the other
+Cartan eigenspaces it is the functional
+\[
+                         F_m=\frac1r\sum_z z^m\Lambda(z).
+\]
+This follows by summing a geometric progression over each orbit.
+By Vandermonde independence the rotation stabilizer of
+\(\Lambda\) consists exactly of the \(\gamma\) with
+\(\gamma^m=1\) whenever \(F_m\ne0\).
+The sequence has nonzero entries arbitrarily far in both
+directions, again by Vandermonde independence. The monoid
+generated by those indices is the subgroup they generate:
+for a positive and a negative generator their monoid already
+contains their inverses by a positive integral relation.
+Thus the monoid is \(s\Z\), giving the character assertion.
+
+The maximal horizontal weight is the sum of the restricted
+highest weights. Its coefficient space is a single line,
+since every positive parent root restricts to a nonzero
+nonnegative combination of horizontal simple roots.
+Normalize \(J\) to fix this line pointwise. In \(V_c\) that
+weight occurs precisely in degrees \(\tau-c+s\Z\).
+An isomorphism therefore implies the stated congruence. Its
+effect on the coefficient module was determined in
+Theorem~\ref{t:params}, after reindexing the offset by an integer.
+Conversely an intertwiner implementing the common rotation
+preserves highest lines and intertwines the normalized grading
+operators, since they implement the same generator and their
+ratio is scalar. Translation of exponents using the congruence
+and the rescaling in \eqref{eq:iso} give the desired isomorphism.
+\end{proof}
+
+\begin{prop}[Case I of the twisted criterion]\label{p:counter}
+For every nontrivial diagram order \(r=2\) or \(3\), the possible
+integers \(s\) when at least one weight is not fixed by
+\(\sigma\) are exactly the positive integers coprime to \(r\).
+If all the weights are fixed, the possible \(s\) are exactly
+the positive multiples of \(r\). The number of points may vary.
+\end{prop}
+\begin{proof}
+Since \(r\) is prime, a nontrivial intersection of \(H(W)\)
+with \(\mu_r\) is equivalent to invariance of every label
+under \(\sigma\). This gives necessity.
+For \(s\) coprime to \(r\), take all \(s\)-th roots of unity
+as points with one common nonfixed fundamental weight.
+Their \(r\)-th powers are distinct. The set carrying that
+particular weight is exactly \(\mu_s\), and every rotation
+by \(\mu_s\) preserves all the labels. In the fixed case take
+a common nonzero invariant dominant weight and representatives
+of \(\mu_s/\mu_r\). The function is constant on \(\mu_s\)
+and zero elsewhere.
+\end{proof}
+
+\begin{rem}[A three-point counterexample]\label{r:three}
+For \(\s=\mathfrak{sl}_3\) and \(r=2\) let \(\omega\) be a
+primitive cube root of unity. With fundamental weights
+\(\varpi_1,\varpi_2\) choose
+\[
+       (b_1,b_2,b_3)=(1,\omega,-\omega^2),\qquad
+       (\lambda_1,\lambda_2,\lambda_3)
+                            =(\varpi_1,\varpi_1,\varpi_2).
+\]
+The three squares are distinct. The unique \(\varpi_2\)-labelled
+point has to be fixed by an untwisted rotation, so the
+untwisted loop is simple. For the twist replace the last point
+and weight by \((\omega^2,\varpi_1)\) as above.
+The Cartan coefficient at mode \(m\) is now
+\[
+        (1+\omega^m+\omega^{2m})\,
+                  \varpi_1|_{\widetilde{\h}_{\bar m}} .
+\]
+Both restrictions of \(\varpi_1\) to the two Cartan eigenspaces
+are nonzero. Thus the character has image
+\(\C[v^3,v^{-3}]\), even though the weights are not fixed.
+One can already see reducibility without the general theorem:
+the cyclic permutation of the three equal factors, moving
+position \(j\) to \(j-1\) modulo three, times
+\(\omega^{-m}\) in degree \(m\), commutes with the twisted
+currents and with \(d\). All three eigenvalues occur.
+Corollary~\ref{c:cp} gives exactly three simple summands.
+
+For comparison with the character and degree-offset criterion
+see \cite[Proposition~3.9]{Cha} and
+\cite[Theorems~2.1 and~4.6]{CPtw}. The reasoning above does
+not use the Case I argument in the proof of Theorem~4.6 there.
+The full loop space is the one defined on p.~446 of
+\cite{CPtw}, with the assumptions of pp.~455--456. Thus the
+example contradicts the asserted surjectivity in Proposition~4.2(a)
+and irreducibility in Theorem~4.3 there. In the argument following
+equation (4) on p.~457, with an odd proposed period \(s>1\),
+the vanished Fourier coefficients are those indexed by \(n\)
+with \(2n+1\not\equiv0\bmod s\). The omitted frequency is
+\((s-1)/2\), whereas constancy of the entries would require
+the omitted frequency to be zero. The vanishing at zero therefore
+does not force the entries themselves to vanish.
+\end{rem}
+
+\section{Several loop variables}\label{sec:multi}
+Two changes occur for several loop variables. A point can have
+a nonprincipal defining ideal, and the rotation operators need
+not commute. We treat the first by using a single generic
+direction in the last homogeneous jet space. The second gives
+a finite twisted group algebra. For its finite matrix block
+calculation compare \cite[Proposition~5.3(ii) and Theorem~5.7]{EK}.
+For finite-dimensional
+coefficients see \cite[Theorems~4.5 and 5.4]{Lau}. Compare
+the finite covering calculation in \cite[Theorems~3.17 and
+3.28]{BL} and \cite[Theorem~6.4]{Pal} for the level-zero
+integrable graded Lie torus setting. Here we prove the required
+integral-degree density for arbitrary nonzero finite Lie image.
+
+Let \(\Gamma=\Z^k\), and use commuting finite-order automorphisms
+\(\sigma_1,\ldots,\sigma_k\) of the same simple algebra, of orders
+\(r_1,\ldots,r_k\). With joint eigenspaces indexed as in the
+one-variable case set
+\[
+     L=\bigoplus_{m\in\Gamma}\s_{\bar m}t^m,\quad
+     u_i=t_i^{r_i},\quad R=\C[u_1^{\pm1},\ldots,u_k^{\pm1}],
+     \qquad \mathbb T=(\C^\times)^k .
+\]
+We use all \(k\) degree derivations. Denote componentwise
+powering by \(\gamma^r=(\gamma_i^{r_i})_i\) and evaluation of
+a character by \(\gamma^m=\prod_i\gamma_i^{m_i}\).
+Thus \(a^r\) is a point, whereas \(a^m\) is a scalar when
+\(m\) denotes a degree. The definition of the full loop module
+is unchanged with vector indices and an offset \(\tau\in\C^k\).
+
+\subsection*{Simultaneous density in several variables}
+Let \(W\) be an ordinary simple \(L\)-module with nonzero
+finite-dimensional Lie image. The dual-basis argument in
+Section~\ref{sec:jets} applies to joint eigenspaces.
+Consequently the ideal
+\[
+                     \mathfrak a=\{f\in R:fLW=0\}
+\]
+has finite codimension. Indeed the ring acts on the finite
+Lie image, with this kernel. Let \(A\) be its nonempty set of
+points and write \(\mathfrak m_a\) for the maximal ideal of
+\(a\). In the local factor at \(a\) of the Artinian ring
+\(R/\mathfrak a\) let \(q_a\) be the least positive power
+of the maximal ideal which is zero. Then
+\(\bigcap_{a\in A}\mathfrak m_a^{q_a}\subseteq\mathfrak a\),
+with no assumption that this inclusion is equality.
+
+Fix \(b_a^r=a\). The substitution \(t_i=b_{a,i}\exp(z_i)\)
+at \(a\) and truncation at total degree \(q_a\) now give a
+surjection
+\[
+        \pi:L\longrightarrow \ak=
+          \bigoplus_{a\in A}
+          \s\otimes\C[z_1,\ldots,z_k]/(z_1,\ldots,z_k)^{q_a}.
+\]
+This follows by the Chinese remainder theorem and the invertible
+linear part of the coordinate substitution. The induced action
+on \(W\) is nonzero on the space of forms of degree \(q_a-1\)
+tensored with \(\s\) at every point. Otherwise the corresponding
+local power of the maximal ideal would already act by zero on
+the Lie image. Choose a linear form \(\ell(z)\) so that all
+\[
+                   K_a=\s\otimes\ell(z)^{q_a-1}
+\]
+in the respective factors act nontrivially. This is possible
+since powers of linear forms span the homogeneous polynomials
+by polarization, the bad choices form proper closed subsets,
+and the set of points is finite.
+
+Define \(G\) by preservation of the points with their orders
+under \(\gamma^r\), as before. It is finite since the image of
+any one point leaves finitely many choices of \(\gamma\).
+It contains the rotation stabilizer \(H=H(W)\). Put \(B=U(\ak)\).
+The action \(\theta_\gamma\) on \(B\) moves points according to
+\eqref{eq:action} with the character notation just specified.
+It acts on the parent factor by the indicated root-of-unity
+scalars on joint eigenspaces, leaving the local coordinates
+unchanged. It therefore permutes the \(K_a\)'s, which are Lie
+ideals. Use the corresponding eigenspace \(B[d]\) for \(d\in\Gamma\).
+
+\begin{lem}\label{l:multiimage}
+The inclusion
+\[
+       \left(\prod_a (B K_a)^2\right)\cap B[d]\subseteq\pi(U_d)
+\]
+holds for every \(d\in\Gamma\).
+\end{lem}
+\begin{proof}
+Use the two positions at each point in the proof of
+Theorem~\ref{t:image}. The exponential factors are now products
+of characters of \(\Gamma\). Varying one coordinate in two
+positions by \(r_i,-r_i\) detects the ratio in that coordinate.
+Thus the same separation argument on the fixed-total-degree
+lattice leaves exactly the assignments obtained by common
+componentwise scaling. In a pair for \(a\) vary the two mode
+vectors by \(y_a h,-y_a h\), where \(\ell(z)=\sum_i h_i z_i\).
+Complex values of \(h\) are permitted after polynomial
+separation on the lattice. The highest coefficient from
+\(\exp(\sum_i m_i z_i)\) is now
+\(\ell(z)^{q_a-1}/(q_a-1)!\), with the corresponding sign in
+the second position. As before taking the powers \(2(q_a-1)\)
+forces all orders to be preserved. The other mode vectors
+remain independent. Extract their multivariate coefficients
+to give arbitrary jet monomials in the remaining positions.
+The averaging calculation is identical with \(r\) in the
+normalizing factor replaced by \(\prod_i r_i\), the size of the
+kernel of componentwise powering. This proves the inclusion.
+\end{proof}
+
+\subsection*{The finite projective action}
+For \(h\in H\) choose \(J_h\) implementing the rotation, with
+\(J_1=1\). By Schur's lemma
+\[
+ J_hJ_g=\alpha(h,g)J_{hg},\qquad
+ J_hx_mJ_h^{-1}=h^m x_m.
+\]
+Here \(\alpha\) is a scalar cocycle. Let \(F=\C^\alpha H\)
+be the algebra with basis \(e_h\) and multiplication
+\(e_h e_g=\alpha(h,g)e_{hg}\). It acts on the loop module by
+\[
+        e_h(w v^m)=h^{-m}(J_h w)v^m .
+\]
+This commutes with every current and derivation. Put
+\[
+        H_0=\{h\in H:\alpha(h,g)=\alpha(g,h)
+                                  \text{ for every }g\in H\}.
+\]
+The commutator ratio is a bicharacter, by conjugation on the
+basis units. In particular \(H_0\) is a subgroup and is
+independent of the scalar choices of \(J_h\).
+
+\begin{thm}\label{t:multi}
+The full loop module has the decomposition
+\[
+           \mathcal L_\tau(W)\simeq
+            \bigoplus_{D\in\operatorname{Irr}(F)}
+                 D\otimes M_D,\qquad
+           M_D=\operatorname{Hom}_F(D,\mathcal L_\tau(W)).
+\]
+The multiplicity modules \(M_D\) are nonzero, simple for the
+multiloop algebra with derivations, and pairwise nonisomorphic.
+There are \(|H_0|\) distinct types, each occurring
+\(\sqrt{|H|/|H_0|}\) times. The group of degrees of invertible
+homogeneous current intertwiners on each \(M_D\) is
+\[
+        H_0^\perp=\{m\in\Gamma:h^m=1\text{ for all }h\in H_0\}.
+\]
+\end{thm}
+\begin{proof}
+The algebra \(F\) is semisimple: average any projection onto
+a submodule over conjugation by the \(e_h\). The scalar cocycle
+cancels in conjugation. Its centre is spanned by the \(e_h\)
+with \(h\in H_0\), by the commutator formula. Thus there are
+\(|H_0|\) simple types. Character twisting permutes them
+transitively. Indeed the central scalars in two such representations
+differ by a character on \(H_0\), and every character there is
+the restriction of some \(h\mapsto h^m\). For the latter claim
+the restrictions of Laurent monomials span all functions on the
+finite point set by interpolation, while distinct characters
+are independent. Simple types are determined by the action of
+the centre. Transitivity and the dimension of \(F\) give the
+common multiplicity stated in the theorem, namely the dimension
+of each simple \(F\)-module. Every type occurs since the degree
+spaces of the loop module are precisely all character twists
+of \(W\) with repetitions. These facts give the displayed
+vector-space decomposition with the indicated commuting actions.
+
+We need the following consequence of Lemma~\ref{l:multiimage}.
+Let \(T:W\to W\) satisfy \(J_h T J_h^{-1}=h^d T\) for \(h\in H\).
+On any prescribed finite-dimensional subspace \(E\) of \(W\)
+the action of \(T\) agrees with some element of \(U_d\).
+Indeed enlarge \(E\) by its finitely many translates under \(J_h\).
+Use the ideal of Lemma~\ref{l:multiimage}, which acts onto
+each twist, to prescribe \(T\) on a basis of the enlarged space
+and zero on the same basis in all other coset representatives.
+The argument of Lemma~\ref{l:simultaneous} gives such an element
+of the ideal. Its \(d\)-th character projection over \(G\)
+agrees with \((|H|/|G|)T\) on \(E\), as required.
+
+Now a nonzero homogeneous vector in \(M_D\) is an \(F\)-linear
+embedding \(D\to Wv^m\). For any target \(D\to Wv^{m+d}\),
+the map on the image extends to an \(F\)-map
+\(Wv^m\to Wv^{m+d}\) by semisimplicity. On coefficients this
+is a map \(T\) of the preceding kind. Hence \(U_d\) carries
+the vector to the prescribed target. Graded simplicity follows,
+and the derivations split any submodule into degrees.
+If two different multiplicity modules were isomorphic, take
+corresponding nonzero vectors of the same degree. The two
+images in \(Wv^m\) are nonisomorphic simples for \(F\).
+An \(F\)-linear projection can fix one and kill the other.
+The degree-zero density just proved realizes this prescription
+on their sum, contradicting the isomorphism.
+
+Finally multiplication by \(v^a\) changes the projective type
+by the character \(h^{-a}\). It gives a homogeneous isomorphism
+between the corresponding multiplicity modules, after identifying
+the twisted source type. A shift by \(a\) within a type exists
+exactly when this twist fixes the type, by the degree-preserving
+nonisomorphism already proved. This is equivalent to triviality
+of the character on \(H_0\).
+\end{proof}
+
+\begin{rem}
+For the quantum torus calculation compare
+\cite[Example~3.27]{BL}. Take \(\s=\mathfrak{sl}_2\), \(k=2\),
+and use the
+automorphisms given by conjugation by
+\(\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)\)
+and \(\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\).
+They are commuting involutions. Evaluate the natural two-dimensional
+module at \((1,1)\). Here \(G=H=\mu_2^2\) since the two
+conjugating matrices implement the sign rotations. The matrices
+anticommute, so \(H_0=1\). Thus the full loop is two copies
+of a single simple module with invertible current intertwiners
+in every degree.
+\end{rem}
+
+\begin{cor}\label{c:multirot}
+Two full loop modules as in Theorem~\ref{t:multi}, with the same
+offset, have isomorphic simple summands if and only if their
+ordinary coefficients agree up to one common rotation in
+\(\mathbb T\). In that case the full loops are isomorphic, with
+the correspondence of their simple types given by transport
+of the projective action.
+\end{cor}
+\begin{proof}
+A rotation and its intertwiner give an isomorphism of full
+loops by the multivariate version of \eqref{eq:iso} and
+rescaling in each degree. Transport the implementers along
+the intertwiner. New scalar choices merely change the basis
+of the twisted group algebra by scalar factors.
+
+Conversely realize a common simple summand as a graded
+submodule in each full loop. Take \(q>0\) divisible by the
+orders of both finite stabilizers. In both realizations
+multiplications by \(v_i^{\pm q}\) preserve the chosen simple
+copy. Indeed the copy corresponds to a line in its multiplicity
+factor \(D\) in the displayed decomposition, and multiplication
+commutes with \(F\), hence acts on the other factor.
+Two invertible shifts of the same degree on a simple copy
+differ by a scalar. The isomorphism therefore sends
+multiplications by \(v_i^q\) on the first copy to nonzero
+scalar multiples of the corresponding shifts on the second.
+
+Factor the first copy by all \(v_i^q-1\) and the second by the
+corresponding \(v_i^q-c_i\), \(c_i\ne0\), so the quotients are
+isomorphic. Each embeds into the same specialization of its
+full loop, since an \(F\)-block decomposition and a choice of
+basis in \(D\) give complementary submodules stable under all
+these shifts. Evaluation at \((1,\ldots,1)\) maps the first
+quotient onto \(W\): any nonzero homogeneous vector has nonzero
+evaluation, and \(W\) is simple. The second full specialization
+is the direct sum of the rotations \(W'^{(z)}\) with
+\(z_i^q=c_i\), by the Chinese remainder theorem. Its simple
+constituents give the assertion.
+\end{proof}
+
+There is also a converse description of the class covered by
+this construction. Suppose a simple module graded by the
+derivations admits pairwise commuting invertible \(L\)-linear
+shifts \(P_i\) of degrees
+\(q e_i\), with \(e_i\) the coordinate vectors, for some \(q>0\).
+Assume the quotient by all \(P_i-1\) has nonzero finite
+Lie image. Its residue grading modulo \(q\Gamma\) makes it
+graded simple, and it is cyclic on any nonzero homogeneous
+vector. Choose an ordinary simple quotient \(W\) of it. The
+\(L\)-action on \(W\) is nontrivial: the quotient map cannot
+kill an entire nonzero homogeneous vector, and if \(LW=0\)
+it would kill every homogeneous current image. Each original
+degree space maps isomorphically to its residue space by the
+commuting shifts. Mapping a vector of degree \(m\) to its
+successive images times \(v^m\) gives a graded embedding in
+\(\mathcal L_\tau(W)\). Thus the module is one of the \(M_D\)
+above. Conversely each such simple copy admits these shifts
+for a common multiple of the stabilizer orders, and the
+specialization argument just given shows its compressed Lie
+image is finite dimensional and nonzero.
+
+
+\begin{rem}[A question on graded Lie tori]\label{r:pal}
+The question at the end of \cite[\S8, p.~24]{Pal} asks, in
+particular, whether isomorphism of components forces the two
+finite-dimensional ordinary coefficients to be isomorphic.
+With the algebra fixed, the answer to this question as stated
+in that version is negative. In the untwisted multiloop algebra
+evaluate the same nontrivial finite-dimensional simple
+\(\s\)-module at \((1,\ldots,1)\) and at \((2,1,\ldots,1)\).
+The Lie kernels differ: for example \((t_1-1)\s\) kills only
+the first module. Both full loops are simple. In fact the
+constant currents generate the whole coefficient space from
+any nonzero homogeneous vector, and \(\s W=W\) reaches every
+degree. With identical degree offsets the formula
+\[
+                          w v^m\longmapsto 2^{m_1}w v^m
+\]
+gives an isomorphism from the first loop to the second.
+The central extension acts trivially, and these are integrable
+weight modules with finite weight spaces. This example is the
+character twist of \cite[Lemma~32]{MZ} with a nontrivial change
+of evaluation point. Corollary~\ref{c:multirot} gives the
+corresponding statement up to rotation for arbitrary simple
+coefficients with nonzero finite Lie image.
+\end{rem}
+
+\Needspace{31\baselineskip}
+\begin{thebibliography}{CHZ}
+\raggedright
+\bibitem[BL]{BL} Y. Billig and M. Lau,
+\emph{Thin coverings of modules},
+\href{https://arxiv.org/abs/math/0605680v1}{arXiv:math/0605680v1}.
+\bibitem[BZ]{BZ} Y. Billig and K. Zhao,
+\emph{Weight modules over exp-polynomial Lie algebras},
+\href{https://arxiv.org/abs/math/0305293v1}{arXiv:math/0305293v1}.
+\bibitem[Cha]{Cha} V. Chari, \emph{Integrable representations
+of affine Lie-algebras}, Invent. Math. \textbf{85} (1986),
+\href{https://doi.org/10.1007/BF01389093}{317--335}.
+\bibitem[CHZ]{CHZ} F. Chen, X. Huang and R. Zhou,
+\emph{Parabolic induction for Takiff algebras and character
+formulas in Chari's category \(\widetilde{\mathcal O}\)},
+\href{https://arxiv.org/abs/2610.02787v1}{arXiv:2610.02787v1}.
+\bibitem[CP86]{CP} V. Chari and A. Pressley,
+\emph{New unitary representations of loop groups}, Math. Ann.
+\textbf{275} (1986), \href{https://doi.org/10.1007/BF01458586}{87--104}.
+\bibitem[CP88]{CPtw} V. Chari and A. Pressley,
+\emph{Integrable representations of twisted affine Lie algebras},
+J. Algebra \textbf{113} (1988),
+\href{https://doi.org/10.1016/0021-8693(88)90171-8}{438--464}.
+\bibitem[EK]{EK} A. Elduque and M. Kochetov,
+\emph{Graded simple modules and loop modules},
+\href{https://arxiv.org/abs/1601.03008v2}{arXiv:1601.03008v2}.
+\bibitem[ERF]{ERF} S. Eswara Rao and V. Futorny,
+\emph{Representations of loop Kac--Moody Lie algebras},
+\href{https://arxiv.org/abs/1006.5663v2}{arXiv:1006.5663v2}.
+\bibitem[GF]{GF} Y. Gao and J. Fu,
+\emph{Certain categories of modules for twisted affine Lie algebras},
+Front. Math. China \textbf{7} (2012),
+\href{https://doi.org/10.1007/s11464-012-0203-8}{1073--1093}.
+\bibitem[J]{Jets} \emph{Essential countability for finitely presented
+modules and affine jets}, companion manuscript, 18 December 2026.
+\bibitem[Kac]{Kac} V. G. Kac, \emph{Infinite-Dimensional Lie Algebras},
+3rd ed., Cambridge University Press, 1990.
+\bibitem[Lau]{Lau} M. Lau, \emph{Representations of multiloop
+algebras}, Pacific J. Math. \textbf{245} (2010),
+\href{https://doi.org/10.2140/pjm.2010.245.167}{167--184}.
+\bibitem[Li]{Li} H. Li, \emph{On certain categories of modules
+for affine Lie algebras}, Math. Z. \textbf{248} (2004),
+\href{https://doi.org/10.1007/s00209-004-0674-8}{635--664}.
+\bibitem[MZ]{MZ} V. Mazorchuk and K. Zhao, \emph{Graded simple
+Lie algebras and graded simple representations},
+\href{https://arxiv.org/abs/1504.05114v5}{arXiv:1504.05114v5}.
+\bibitem[P]{Pal} S. Pal, \emph{Integrable modules for graded
+Lie tori with finite-dimensional weight spaces},
+\href{https://arxiv.org/abs/2005.07381v2}{arXiv:2005.07381v2}.
+\bibitem[PS]{PS} A. V. Petukhov and S. J. Sierra,
+\emph{Ideals in enveloping algebras of loop algebras},
+\href{https://arxiv.org/abs/2610.22040v1}{arXiv:2610.22040v1}.
+\bibitem[Rao]{Rao} S. Eswara Rao, \emph{Classification of loop
+modules with finite dimensional weight spaces}, Math. Ann.
+\textbf{305} (1996), \href{https://doi.org/10.1007/BF01444242}{651--663}.
+\bibitem[Wil]{Wil} B. J. Wilson, \emph{A character formula for
+the category \(\widetilde{\mathcal O}\)},
+\href{https://arxiv.org/abs/0711.0727v3}{arXiv:0711.0727v3}.
+\bibitem[Z]{Z} \emph{Nonsmooth isomorphism at level zero with
+prescribed commuting shifts}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

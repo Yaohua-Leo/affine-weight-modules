@@ -1,0 +1,1770 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=29mm,top=28mm,bottom=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,xcolor}
+\definecolor{deep}{HTML}{194E67}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Which sets occur as supports of simple affine weight modules?}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\lieL}{\mathfrak l}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\de}{\delta_*}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ovG}{\overline\Gamma}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\Di}{\mathcal D}
+\newcommand{\Ot}{\mathcal A}
+\newcommand{\ba}{\mathfrak a}
+\newcommand{\bz}{\mathfrak z}
+\newcommand{\wt}{\operatorname{wt}}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\numberwithin{equation}{section}
+\title[Realization of affine supports]{Which sets occur as supports of\\ simple affine weight modules?}
+\date{Research draft, 16 December 2026}
+\begin{document}
+\begin{abstract}
+We give a list of the supports of simple weight modules for ordinary
+affine Lie algebras, with a construction for each entry. The twisted
+list records the folding of the finite diagram and the allowed
+degree residues. At every weight of every ordinary affine type we
+construct continuum many nonisomorphic simple modules with the full
+root-lattice coset as support. No finiteness condition on weight spaces
+is imposed. The results use the direct support theorem of the
+companion paper.
+\end{abstract}
+\maketitle
+
+\section{What is being classified}
+
+We work over \(\C\) with ordinary indecomposable affine Kac--Moody
+algebras, including the central element and degree derivation.
+A weight module is a direct sum of simultaneous Cartan eigenspaces.
+Our objects are the sets \(\Supp V=\{\lambda:V_\lambda\ne0\}\)
+for nonzero simple weight modules, without multiplicities.
+All weights in one such set lie in a single translate of the
+root lattice. The list describes actual subsets of the weight
+space. Different data can give the same set and a single set
+can support many nonisomorphic modules.
+
+Use the loop coordinates of \cite[Section~2]{Short}. Write
+\(Q=Q_0\oplus\Z\delta\), with \(\delta\) primitive of degree one
+and \(Q_0\) the root lattice in the horizontal simple algebra.
+The level is \(k=(\lambda,\delta)\) on the whole coset. Write
+\(\pi\) for restriction to the finite Cartan at fixed level,
+on the coset with fixed degree modulo \(\Z\). A fibre is specified
+by a finite weight and a set of relative integer degrees.
+Unless stated otherwise, a common additive offset of the degree
+is arbitrary. We evaluate real forms on weight differences.
+
+\subsection*{Guide to the list}
+For a full projection distinguish a full affine coset, the nonintegrable
+polyhedra, and integrable highest or lowest weight supports. For a
+proper projection the finite data and the degrees over the maximal
+face determine every other fibre. The remaining data come from
+one smaller Levi with full projection. Its components
+share a single degree. In particular, giving a separate bound to
+each component without identifying their imaginary directions
+would not describe the required set.
+
+\begin{itemize}
+\item Sections~\ref{sec:realize} and~\ref{sec:fold} give the
+level-zero projections. Corollary~\ref{c:nonzero} treats nonzero level.
+\item Sections~\ref{sec:affine} and~\ref{sec:dense} give a
+nonneutral inverse criterion and construct full cosets in all types.
+\item Theorems~\ref{t:joint} and~\ref{t:list} give the untwisted
+classification. Theorems~\ref{t:jointtw} and~\ref{t:listtw} give
+the corresponding lists for twisted types.
+\end{itemize}
+The starting results on reflections, the two projection cases,
+integral inequalities and parabolic tops are proved in
+\cite[Sections~2--7]{Short}. We use a positive radical with
+trivial action on the inducing module. We always take the simple
+quotient of parabolic induction \cite[Proposition~1.9]{DFG}.
+For earlier constructions of dense modules in \(A_1^{(1)}\)
+at zero and nonzero levels see \cite[Theorems~6.3 and 6.5]{FGM}.
+For nondense modules in that rank see \cite[Proposition~6.9 and
+Corollary~6.10]{Fut}. The historical reference to Penkov in
+\cite[p.~361]{Maz} mentions work on general affine supports
+without specifying its conclusions.
+
+\section{Realizing projected supports in every untwisted type}\label{sec:realize}
+
+Let \(\ba\) be a complex finite-dimensional simple Lie algebra
+with simple roots \(\Pi\) and root lattice \(Q_0\).
+Fix a partition \(\Pi=\Ht\sqcup\Di\sqcup\Ot\) with
+\(\Ht\perp\Di\), and a finite weight \(p\) such that
+\(p(h_\alpha)\in\NN\) for all \(\alpha\in\Di\). Put
+\begin{equation}\label{e:shape}
+ X(p;\Ht,\Di)=(p+Q_0)\cap
+   \bigcap_{w\in W_{\Di}} w\bigl(p+\R\Ht-\R_{\ge0}(\Pi\setminus\Ht)\bigr).
+\end{equation}
+Here \(W_{\Di}\) is generated by the simple reflections of \(\Di\).
+These are precisely the candidates given by the projected row of
+\cite[Theorem~5.1]{Short}, including full projection by taking
+\(\Ht=\Pi\). The dominant label condition follows there because
+one cannot raise the maximizing weight in an integrable simple
+direction of \(\Di\). This is a description of sets, with no
+claim of unique parameters. For finite-dimensional antecedents
+on shadows and supports see \cite[Theorem~4 and Lemma~4]{DP}.
+
+\begin{thm}\label{t:projected-realization}
+Every set \eqref{e:shape} occurs as the finite projection of a
+simple weight module for the untwisted affine algebra of \(\ba\)
+at level zero. Except for the singleton \(\{0\}\), one can realize
+the entire integer fibre over each point, with arbitrary common
+degree offset. If \(\Ht\cup\Ot\ne\varnothing\), there are continuum
+many pairwise nonisomorphic such simple modules with exactly the
+same support.
+\end{thm}
+
+\begin{proof}
+First suppose \(\Ht\cup\Ot\ne\varnothing\). Choose \(\eta\) to be
+the sum of the fundamental weights at these nodes, let \(w_H\) be
+the longest element of \(W_{\Ht}\), and let \(s\in\C\).
+Use the two simple highest weight \(\ba\)-modules
+\[
+         M_1=L_{\Pi}(s\eta),\qquad M_2=L_{w_H\Pi}(p-s\eta).
+\]
+For \(\alpha\in\Ht\cup\Ot\) require \(s\eta(h_\alpha)\notin\Z\),
+and for \(\alpha\in\Ht\) also require
+\((p-s\eta)(h_\alpha)\notin\Z\). This excludes only countably
+many \(s\). Each indicated simple lowering operator on \(M_1\)
+is injective. Otherwise an integrable pair on the simple module
+would force an integral label. The second base contains
+\(-\alpha\) for every \(\alpha\in\Ht\), so the raisings on \(\Ht\)
+in the original base are injective on \(M_2\). On both factors
+all simple roots in \(\Di\) are integrable. Indeed \(w_H\) fixes
+these roots and coroots, and the corresponding highest labels
+are nonnegative integers. In a simple highest weight module
+the lowering power one past such a label kills the highest vector,
+by the singular-vector calculation.
+
+Under the diagonal Cartan, \(M=M_1\otimes M_2\) has support
+contained in \(p+\Z\Ht-\NN(\Pi\setminus\Ht)\) by PBW, since
+\(w_H\) changes each simple root only by elements of \(\Z\Ht\).
+The support contains \(p+\Z\Ht-\NN\Ot\) by the injective moves
+on the two factors. It is \(W_{\Di}\)-invariant by integrability
+of the diagonal \(\Di\)-action. To see that it is precisely
+\eqref{e:shape}, move any candidate to a \(\Di\)-dominant \(y\).
+Then \(y=x-d\), where \(x\in p+\Z\Ht-\NN\Ot\) and \(d\in\NN\Di\).
+Whenever \(d\ne0\), the inequality
+\((x,d)=(y,d)+(d,d)>0\) permits a simple lowering along a node
+occurring in \(d\). Repetition and the inverse Weyl move give the
+candidate.
+
+It remains to produce a \emph{simple} module carrying all degrees.
+Let \(\zeta\) be a primitive cube root of unity. On
+\(M\otimes\C[z,z^{-1}]\) let \(Z\) denote multiplication by \(z\).
+Take \(c=0\), \(d=z\,d/dz+\tau\) with \(\tau\in\C\), and
+\begin{equation}\label{e:twoeval}
+         x(n)=(x^{(1)}+\zeta^n x^{(2)})Z^n .
+\end{equation}
+The superscript indicates the tensor factor. The current brackets
+follow directly. For dual bases \(u_j,u^j\) of \(\ba\) for a
+normalized invariant form, use the operator
+\[
+ \Omega_m=\tfrac13\sum_{r=0}^2\sum_j u_j(r)u^j(m-r).
+\]
+The cross terms cancel by \(1+\zeta+\zeta^2=0\), leaving
+\(\Omega_m=(c_1+\zeta^m c_2)Z^m\). Here \(c_1,c_2\) are the
+quadratic Casimir eigenvalues on the two factors. With
+\(\rho\) the half-sum of the positive roots for \(\Pi\), they are
+\[
+   c_1=(s\eta,s\eta+2\rho),\qquad
+   c_2=(p-s\eta,p-s\eta+2w_H\rho).
+\]
+Thus \((c_1+\zeta c_2)(c_1+\zeta^{-1}c_2)\) is a polynomial of
+degree four with leading coefficient \((\eta,\eta)^2>0\).
+Discard its finitely many zeroes. Both \(Z\) and \(Z^{-1}\)
+now preserve every submodule.
+
+By diagonalizability of \(d\), a submodule must therefore have
+the same coefficient subspace of \(M\) in each degree. The two
+actions at modes zero and one recover the separate actions of the
+two copies of \(\ba\), since \(\zeta\ne1\). The tensor product
+is simple for \(\ba\oplus\ba\). To see this, in any nonzero
+submodule take a joint weight of least total depth from the
+two highest weights. Its vectors are killed by both positive
+parts, so they lie on the tensor of the two highest lines. This
+line generates \(M\). Hence the affine module is simple. Finally
+\(\Omega_1\Omega_{-1}\) acts by the indicated nonconstant scalar
+polynomial in \(s\). Distinct values distinguish continuum many
+modules while \(p\) and \(\tau\) stay fixed.
+
+If \(\Di=\Pi\), use the finite-dimensional simple module \(L(p)\).
+Its weights are \eqref{e:shape} by the same descent. If \(p\ne0\),
+one evaluation at \(1\) with all integer degrees gives a simple
+loop module. Each homogeneous component is horizontally simple,
+and every other component is reached by some mode since the
+action is nontrivial. If \(p=0\), take a one-dimensional module.
+In fact singleton projection forces every real root operator to
+vanish. Brackets kill the derived algebra, and simplicity leaves
+just one degree.
+\end{proof}
+
+\section{An inverse criterion for affine polyhedra}\label{sec:affine}
+
+Now take an ordinary indecomposable affine algebra, including
+twisted type. Let \(\Pi\) be an affine simple system with oriented
+null root \(\de\) positive, and let \(Q=\Z\Pi\). Choose
+\(\Pi=\Ht\sqcup\Di\sqcup\Ot\) with \(\Ht\perp\Di\) and
+\(\Ot\ne\varnothing\). Both \(\Ht\) and \(\Di\) are of finite type.
+Take an affine weight \(p\), including its level and degree, with
+\(p(h_i)\in\NN\) for \(i\in\Di\). In the following formula
+we identify each node with its simple root.
+\begin{equation}\label{e:affinecandidate}
+ X_{\rm aff}=(p+Q)\cap
+     \bigcap_{w\in W_{\Di}}w\bigl(p+\R\Ht-\R_{\ge0}(\Pi\setminus\Ht)\bigr).
+\end{equation}
+This set contains \(p\) and projects onto the whole finite coset,
+because subtracting a large multiple of \(\de\) satisfies every
+one of the finitely many cone inequalities. It is proper by the
+identity inequality at any exterior node.
+
+\begin{thm}\label{t:criterion}
+The set \eqref{e:affinecandidate} is the support of a simple
+affine weight module if and only if
+\begin{equation}\label{e:avoid}
+     p(h_i)\notin\NN
+     \qquad\text{for every }i\in\Ot\text{ orthogonal to }\Ht .
+\end{equation}
+Whenever \(\Ht\ne\varnothing\) and \eqref{e:avoid} holds, there
+are continuum many pairwise nonisomorphic simple modules with
+this support.
+\end{thm}
+
+For the construction we give the finite-dimensional input with
+the weight coset prescribed. Compare \cite[Lemma~1]{DP}, where
+a central character is prescribed and the weight coset may vary.
+We use the Harish--Chandra isomorphism in its standard formulation
+\cite{Hum}.
+
+\begin{lem}\label{l:generic}
+For a complex semisimple Lie algebra \(\ba\) of positive rank
+and any \(\lambda\in\h^*\), there are simple weight modules with
+support \(\lambda+Q_{\ba}\) for every central character outside
+a countable union of proper algebraic subsets of the space of
+central characters. Every simple weight module with one of these
+characters and containing \(\lambda\) has that full support.
+\end{lem}
+\begin{proof}
+Let \(z_1,\ldots,z_l\) freely generate the enveloping centre,
+\(l=\operatorname{rank}\ba\). For
+\(t=(t_1,\ldots,t_l)\in\C^l\), consider the left ideal generated by
+\(h_j-\lambda(h_j)\) for a Cartan basis and \(z_i-t_i\).
+The parameters for which the identity lies in this ideal with
+all left coefficients of PBW degree at most \(d\) form a
+constructible set \(E_d\). Indeed the coefficients belong to
+finite-dimensional filtered pieces, and solvability is equality
+of two matrix ranks with polynomial entries.
+
+For every \(\beta\) in the positive simple-root monoid, the Verma
+module of highest weight \(\lambda+\beta\) contains a nonzero
+weight-\(\lambda\) vector by PBW. Its central character thus
+avoids every \(E_d\). These characters are Zariski dense by
+Harish--Chandra, since the nonnegative integral grid is dense in
+the Zariski topology and the shifted Weyl quotient map is dominant.
+Consequently each \(E_d\) has proper closure. A dense constructible
+set would contain a nonempty open subset. Outside the union of
+the closures the left ideal is proper. Its cyclic quotient has
+a simple quotient retaining the weight-\(\lambda\) generator.
+These are weight modules by the root grading.
+
+We exclude one more countable collection of loci. If a simple
+weight module has proper support in its coset, it has a primitive
+weight vector \(v\) for a proper parabolic of \(\ba\). This follows
+from the finite-root version of \cite[Section~3]{Short}, taking
+one root space per direction and omitting the null direction.
+Equivalently, put the root directions not preserving support
+on the right in PBW. They act locally nilpotently, hence produce
+a finite span there. If the preserving directions had full cone,
+their monoid would be a group of full rank. Translating and using
+one integrable string outside that group would give all root
+directions. A separating form therefore takes a maximum.
+
+Write \(\nu=\wt v\in\lambda+Q_{\ba}\) and let
+\(\lieL\) be this parabolic's Levi. PBW projection along the
+two strict parts takes each \(z_i\) to \(b_i\in Z(U(\lieL))\).
+Indeed the projection is Levi-equivariant, and on \(v\) the
+discarded terms vanish since they have total grade zero and
+must have a positive right factor. Choose \(0\ne H\in\bz(\lieL)\).
+The quotient of \(Z(U(\lieL))\) by \(H-\nu(H)\) is a polynomial
+algebra in \(l-1\) variables by the reductive Harish--Chandra
+isomorphism. The images of the \(l\) elements \(b_i\) thus satisfy
+a nonzero polynomial relation. Since \(b_iv=z_iv=t_iv\) and
+\((H-\nu(H))v=0\), the same relation holds on \(t\).
+There are finitely many parabolics
+containing the chosen Cartan and countably many \(\nu\).
+This gives the required exclusions. Their complement has cardinality
+continuum, for example by taking coordinates algebraically independent
+over the countable field generated by the coefficients of the
+excluded polynomials.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:criterion}]
+\emph{Necessity.} Suppose the support equals \eqref{e:affinecandidate}.
+Fix \(0\ne u\in V_p\) and the form \(g\) zero on \(\Ht\) and
+one on every other simple root, evaluated on differences from \(p\).
+Then \(g\) is maximal at \(p\).
+Let \(i\in\Ot\) be orthogonal to \(\Ht\), and suppose
+\(m=p(h_i)\in\NN\). For simple generators \(e_j,f_j\), the vector
+\(f_i^{m+1}u\) is killed by the whole positive \(g\)-part.
+Here are details of this last assertion. In any word of positive
+simple generators with some letter outside \(\Ht\), write the
+word as \(A e_j B\), where \(j\notin\Ht\) and \(B\) uses only
+\(\Ht\)-letters. Those letters commute with \(f_i\) and preserve the
+\(h_i\)-value \(m\). Each \(e_j\), \(j\notin\Ht\), kills the
+suffix applied to \(u\) by maximality. For \(j\ne i\) it commutes
+with \(f_i\), and for \(j=i\) the usual
+\(\slie_2\) formula kills \(f_i^{m+1}\) on this suffix.
+All positive \(g\)-root spaces are spanned by brackets of
+these positive simple generators with at least one outside
+\(\Ht\), including the positive imaginary spaces.
+
+If nonzero, \(f_i^{m+1}u\) would therefore generate a module
+bounded strictly below \(g(p)\), contrary to simplicity.
+Thus \(f_i\) is locally nilpotent on \(V\), as is \(e_i\).
+But \eqref{e:affinecandidate} contains \(p-n\alpha_i\) for
+all \(n\ge0\). Indeed for \(w\in W_{\Di}\), \(p-wp\in\NN\Di\)
+by dominance, and \(w\alpha_i\) is positive since it retains
+coefficient one at \(i\). Reflection in \(\alpha_i\) would put
+\(p+(n-m)\alpha_i\) in the support for \(n>m\), impossible.
+
+\emph{Sufficiency.} Take the parabolic with zero nodes
+\(\Ht\cup\Di\). Its Levi is finite dimensional and reductive.
+On the \(\Ht\)-part take a simple module with full coset through
+\(p|_{\Ht}\) by Lemma~\ref{l:generic}, using a trivial factor
+if \(\Ht=\varnothing\). On the \(\Di\)-part take the finite
+simple module of highest weight \(p|_{\Di}\). Here restrictions
+are to the corresponding coroot spans. Let the centre of the
+Levi act by \(p\). The tensor product is simple. For instance,
+the finite simple factor admits all matrix operators from its
+enveloping algebra, isolating any one coefficient, and the other
+factor is simple. Induce with trivial positive radical and take
+the unique simple quotient \(V\). The Levi top survives.
+
+The upper PBW bound is \(p+\Z\Ht-\NN(\Pi\setminus\Ht)\).
+The \(\Di\)-simple pairs are integrable on \(V\) since each
+sign has a nonzero kernel on the top. This gives the Weyl
+translates of the bound. For \(i\in\Ot\), \(e_i\) kills the
+top. Were \(f_i\) locally nilpotent, every top weight would
+have a nonnegative integral \(h_i\)-value. If \(i\) is orthogonal
+to \(\Ht\), this contradicts \eqref{e:avoid}. Otherwise the
+top weights \(p+\Z\Ht\) include values outside \(\NN\) on \(h_i\).
+Thus all \(f_i\), \(i\in\Ot\), are injective. Starting from the
+top this gives \(p+\Z\Ht-\NN\Ot\) inside the support.
+The \(\Di\)-dominant descent in the proof of
+Theorem~\ref{t:projected-realization} applies unchanged, since
+the form on \(\R\Di\) is positive definite. This fills
+\eqref{e:affinecandidate}. Distinct central characters of the
+\(\Ht\)-part distinguish the Levi tops, recovered as the maximal
+part for the sum of the exterior coordinates. Hence the resulting
+simple modules are pairwise nonisomorphic.
+\end{proof}
+
+\begin{rem}
+Together with \cite[Theorem~5.1]{Short}, this settles the inverse
+problem for proper supports with full projection in the branch
+with an injective real root. The all-integrable branch uses the
+highest or lowest weight formula of \cite[Proposition~6.2]{Short}.
+Theorem~\ref{t:projected-realization} prescribes a projection
+and constructs a level-zero realization. We consider the
+individual fibres of neutral tops in Sections~\ref{sec:joint}--\ref{sec:twlist}.
+\end{rem}
+
+\section{Dense modules at a prescribed affine weight}\label{sec:dense}
+
+Let \(L\) denote either an ordinary indecomposable affine Lie algebra
+or a Levi cut out by a neutral functional on it. Choose the finite
+base so that this functional is nonnegative on its simple roots.
+The zero gradients form the horizontal Levi subsystem, with
+possible doubled short roots already in its lattice. Use loop degree
+\(L=\bigoplus_{j\in\Z}L_j\), including \(c,d\) in degree zero.
+Let \(\ba\) be the semisimple part of \(L_0\), with rank \(l\).
+The other directions in \(L_0\) consist of \(d\) and elements
+central in \(L\). Write \(Q_L=Q_{\ba}\oplus\Z\delta\) for the
+Levi root lattice, including when \(\ba=0\). We retain all
+imaginary root spaces. For a weight \(\lambda\) we prescribe
+all of its entries, in particular the level and the degree.
+
+\begin{thm}\label{t:dense}
+For every \(\lambda\), there are continuum many pairwise
+nonisomorphic simple \(L\)-weight modules with support
+\(\lambda+Q_L\).
+\end{thm}
+
+We use ordinary algebraic induced modules only. The idea is to
+prescribe \(l+1\) eigenvalues at a single vector. The first \(l\)
+force a full horizontal coset within one degree. A degree bound in
+either direction would impose a polynomial relation on the entire
+tuple. The additional eigenvalue is chosen to avoid all those
+relations.
+
+Choose polynomial generators \(z_1,\ldots,z_l\) of \(Z(U(\ba))\)
+and dual bases \(u_j\in L_{-1},u^j\in L_1\) for the invariant
+pairing. This pairing is nondegenerate on the Levi spaces since we
+retain opposite real pairs together and the full imaginary spaces.
+In particular both spaces are nonzero. Put
+\[
+                          B=\sum_j u_j u^j\in U(L).
+\]
+All of \(z_1,\ldots,z_l,B\) commute with the Cartan and with each
+other. Indeed the contraction defining \(B\) is \(\ba\)-invariant
+and has degree zero.
+
+\begin{lem}\label{l:slice}
+For each sign \(\epsilon=\pm1\) and integer \(m\ge0\), there is a
+nonzero polynomial \(P_{\epsilon,m}\) in \(l+1\) variables with the
+following property. On the \(\lambda(d)\)-degree of a simple
+weight module containing \(\lambda\), with the same central data
+and with maximal \(\epsilon\)-oriented degree at
+\(d=\lambda(d)+\epsilon m\), one has
+\[
+                     P_{\epsilon,m}(z_1,\ldots,z_l,B)=0 .
+\]
+Here the ordering is on the relative integer degrees.
+\end{lem}
+\begin{proof}
+Use the parabolic by oriented degree. Its positive part kills the
+top \(T\), so the module is a quotient of the module induced from
+\(T\) by PBW. Let \(E_m\) be the piece of degree \(-\epsilon m\)
+in the enveloping algebra of the strictly negative part for this
+orientation. It is finite dimensional by PBW and finite dimension
+of each \(L_j\). The induced slice is \(E_m\otimes T\).
+All central directions in \(L_0\) other than \(d\) have their
+prescribed scalar values, and \(d\) has the indicated value on
+the top.
+
+First induce from the left regular \(\ba\)-module \(U(\ba)\)
+with these scalars. This construction is also right \(U(\ba)\)-linear.
+The relevant slice \(E_m\otimes U(\ba)\) is free on the right.
+The \(l+1\) operators on it thus belong to
+\[
+      \mathcal R_m=(\operatorname{End}_{\C}(E_m)\otimes U(\ba))^{\ba}.
+\]
+Invariance follows from commutation with the diagonal action
+of \(\ba\), by the adjoint action on the PBW factor and left
+multiplication on the second factor. Tensoring on the right with
+\(T\) recovers the operators on \(E_m\otimes T\).
+
+Filter \(\mathcal R_m\) by the PBW degree on \(U(\ba)\).
+The associated graded embeds into the equivariant polynomials
+on \(\ba^*\) with values in \(\operatorname{End}(E_m)\). Such
+polynomials are determined on a Cartan subspace. After identifying
+\(\ba^*\) with \(\ba\) by the invariant form, the conjugates of
+regular Cartan elements are dense and equivariance determines the
+values on them. Infinitesimal equivariance suffices here, since
+the finite-dimensional pieces integrate to the connected simply
+connected semisimple group. Consequently the filtered dimension
+through degree \(D\) is at most
+\[
+                        (\dim E_m)^2\binom{D+l}{l}.
+\]
+This also holds for \(\ba=0\). Products of total exponent at
+most \(n\) in the \(l+1\) fixed operators have filtered degree
+at most \(C_m n\) for some constant \(C_m\). There are
+\(\binom{n+l+1}{l+1}\) monomials. For sufficiently large \(n\)
+we obtain a nonzero polynomial relation on the universal slice.
+It persists under tensoring with \(T\) and taking the quotient.
+\end{proof}
+
+\begin{lem}\label{l:gencoeffs}
+Outside a countable union of proper algebraic subsets of
+\(\C^{l+1}\), one can realize a prescribed tuple as the joint
+eigenvalues of \(z_1,\ldots,z_l,B\) on a weight-\(\lambda\)
+vector generating a simple \(L\)-weight module.
+\end{lem}
+\begin{proof}
+Consider the universal weight module
+\[
+     M=U(L)\otimes_{U(\h)}\C_\lambda,\qquad v=1\otimes1 .
+\]
+The listed elements act on the right by multiplication, since
+they commute with \(\h\) and thus preserve the defining left ideal
+under right multiplication. This right action commutes with the
+left action of \(L\). We claim that no nonzero polynomial in
+these right variables kills \(v\).
+
+First, the analogous horizontal assertion for \(z_1,\ldots,z_l\)
+alone follows from the Verma grid in Lemma~\ref{l:generic}.
+If a polynomial killed the universal horizontal generator, it
+would kill the weight-\(\lambda|_{\h\cap\ba}\) vector in every
+one of those Verma modules. The central characters there are
+Zariski dense. When \(l=0\) the assertion just concerns scalars.
+
+Order PBW with all nonzero modes first, then the horizontal
+root vectors, finally the Cartan. Filter by the number of
+nonzero-mode factors. In the corresponding graded vector space
+the nonzero modes give a symmetric algebra tensored with the
+universal horizontal weight module. For a putative relation
+\(\sum_{j=0}^s B^j R_j(z)\), \(R_s\ne0\), the leading count
+\(2s\) has component
+\[
+              \left(\sum_j u_j u^j\right)^s\otimes R_s(z)v_{\rm hor}.
+\]
+Here the first factor is in the symmetric algebra and is
+nonzero by the dual basis choice. The second is nonzero by
+the horizontal assertion. Ordering nonzero-mode factors can
+only lower the count in commutator terms. The horizontal
+polynomials already stand on the right. This proves the claim.
+
+For clarity, generic specialization needs no finite generation
+of \(M\) as a right module. Let \(a_1,\ldots,a_{l+1}\) denote
+the right variables. For a parameter tuple \(t\) we require
+\[
+               v\notin\sum_i M(a_i-t_i).
+\]
+Exhaust \(M\) by countably many finite-dimensional increasing
+subspaces \(M_n\), possible by PBW. For fixed \(n\), containment
+with \(M_n\) in place of \(M\) is a matrix rank test in the
+finite-dimensional space \(\C v+M_n+\sum_i M_n a_i\).
+It cannot hold on a dense set of parameters. Otherwise the ranks
+of the coefficient and augmented matrices would agree at the
+generic point, where the system would be solvable over
+\(\C(t_1,\ldots,t_{l+1})\). Map that solution from
+\(M\otimes_{\C}\C(t)\) to \(M\otimes_{\C[a]}\C(t)\) by
+identifying \(a_i\) with \(t_i\). Every difference on the right
+vanishes, whereas \(v\otimes1\ne0\) since the cyclic right
+submodule \(v\C[a]\) is free and localization is exact.
+The exceptional sets thus have proper closures. Off their union,
+the specialization is nonzero and cyclic. On the cyclic vector
+the left and right variables agree, so any simple quotient retains
+the required eigenvector. The weight grading descends throughout.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:dense}]
+Avoid the exceptional sets of Lemma~\ref{l:gencoeffs}, the
+exceptional horizontal central characters of Lemma~\ref{l:generic}
+if \(l>0\), the zeroes of every \(P_{\epsilon,m}\), and the
+hyperplane where the last coordinate vanishes. These are countably
+many proper algebraic subsets. Let \(v\) be the resulting joint
+eigenvector in a simple module \(V\). The cyclic horizontal
+submodule \(U(\ba)v\) has a simple quotient retaining \(v\) and
+its central character. By Lemma~\ref{l:generic} it follows that
+\begin{equation}\label{e:horizontal}
+                      \lambda+Q_{\ba}\ \subseteq\ \Supp V
+\end{equation}
+at the single degree \(\lambda(d)\). For \(l=0\) this is immediate.
+
+For the whole affine algebra, a missing weight would give a
+supporting form by \cite[Theorem~1.1]{Short}. It must vanish on
+\(Q_{\ba}\) by \eqref{e:horizontal}. A largest oriented degree
+would contradict Lemma~\ref{l:slice} evaluated on \(v\).
+
+For a neutral Levi the same conclusion uses the full-projection
+step of \cite[Theorem~7.2 and Proposition~7.3]{Short}. More
+explicitly, with nonempty finite components and a missing weight,
+the component tail argument there gives a supporting form nonzero
+on \(\delta\), unless all components use only long roots in a
+reduced twist and all imaginary modes outside the twist period
+vanish. The component argument uses just the full projection in
+the Levi coset, simplicity and the loop root lists. In this
+exception the degree-one spaces of \(L\) act by zero, contradicting
+the nonzero eigenvalue of \(B\). With no finite components, the
+imaginary Levi either has a degree endpoint, is full, or at level
+zero has a proper periodic support on which the unit modes vanish.
+Again \eqref{e:horizontal} and the two exclusions rule out the
+nondense cases.
+
+There are continuum many allowed tuples. In one simple module
+at most countably many joint eigenvalue tuples can occur, since
+the module is cyclic over a countable-dimensional algebra and
+eigenvectors for distinct tuples are linearly independent.
+This gives continuum many nonisomorphic modules. The same
+cardinality is an upper bound since a left ideal of \(U(L)\)
+has a countable basis.
+\end{proof}
+
+\begin{cor}[Prescribed nonzero level]\label{c:nonzero}
+At a fixed nonzero level, for every ordinary affine type the
+possible finite projections are exactly
+\[
+                   p+\Z\Ht-\NN\Ot,\qquad
+                   \Pi=\Ht\sqcup\Ot,
+\]
+with \(\Pi\) a finite simple system and \(p\) arbitrary.
+Each admits a realization with all fibres full and continuum
+many nonisomorphic modules of this same support.
+\end{cor}
+\begin{proof}
+Necessity follows from \cite[Theorems~5.1 and 6.3]{Short}.
+The nodes \(\Di\) are absent at nonzero level, and the full
+projection corresponds to \(\Ht=\Pi\). For sufficiency choose
+the neutral Levi with zero nodes \(\Ht\), and a full-support
+simple top through the specified weight by Theorem~\ref{t:dense}.
+If \(\Ot=\varnothing\) this is already the desired module.
+Otherwise take the unique simple quotient of the induction.
+
+For each \(i\in\Ot\), every positive lift of \(\alpha_i\)
+in the sense of this neutral cut kills the top. At least one
+opposite lift must act injectively on the simple quotient.
+Otherwise every pair is integrable and the coroot values on a
+fixed top weight must be nonnegative integers for every allowed
+mode. These values form a nonconstant arithmetic progression
+extending in both directions, an impossibility. One injective
+lift per exterior simple root suffices because the starting top
+has every degree. PBW gives the opposite inclusion. The top is
+the maximal part for the cut, so the different tops give
+nonisomorphic quotients.
+\end{proof}
+
+\section{Projected supports at level zero in twisted type}\label{sec:fold}
+
+Let the twist have order \(r=2\) or \(3\). Write
+\(\widetilde{\ba}\) for the simply laced finite parent and
+\(\sigma\) for its diagram automorphism. Use the loop coordinates
+of \cite[Section~2]{Short}, with the fixed algebra denoted by
+\(\ba\). For a simple node \(i\) of \(\ba\) let \(O_i\) be the
+corresponding orbit of nodes in the parent. Call the node
+\emph{moved} when \(|O_i|>1\). We use the standard folding facts
+\cite[Chapter~8]{Kac}
+\begin{equation}\label{e:folding}
+ \widetilde\alpha_j|_{\h_0}=\alpha_i\quad(j\in O_i),\qquad
+ h_i=b_i\sum_{j\in O_i}\widetilde h_j .
+\end{equation}
+Here \(\h_0\) is the fixed finite Cartan. The factor \(b_i\)
+is one, except that it is two for the adjacent pair giving
+the short end node of \(A_{2l}^{(2)}\). Indeed for orthogonal
+orbit nodes the sum of coroots pairs to two with the restricted
+root, whereas the adjacent pair gives one. The orbit reflection
+lifts by the product of the commuting simple reflections, or
+the longest element of the adjacent \(A_2\) pair. Thus the
+coordinates apply to any chosen finite simple base.
+In reduced twists the moved nodes are the short ones.
+
+\begin{thm}\label{t:fold}
+At level zero the possible projections in twisted type are exactly
+the sets \eqref{e:shape} with \(p(h_i)\in b_i\NN\) for
+\(i\in\Di\). For such data the projection can be realized with
+all degree fibres full if and only if some moved node \(i\)
+lies outside \(\Di\) or has \(p(h_i)>0\) in \(\Di\).
+If \(\Ht\cup\Ot\ne\varnothing\), continuum many pairwise
+nonisomorphic simple modules realize the indicated projection.
+\end{thm}
+
+\begin{proof}
+\emph{Necessary conditions.} The projected formula and the
+integral dominant labels are given by \cite[Theorem~5.1]{Short}.
+For the exceptional short node \(i\in\Di\) the points
+\(p+2\alpha_i\) and \(s_i p-2\alpha_i\) are absent by the
+identity and reflected inequalities. Their respective predecessors
+\(p,s_i p\) are supported. Both signs of each odd doubled lift
+are therefore locally nilpotent, by the root operator dichotomy.
+Its coroot value at level zero is \(p(h_i)/2\), proving parity.
+
+Suppose every moved node belongs to \(\Di\) with label zero.
+At each \(p+z\), \(z\in\Z\Ht\), both neighbours
+\(p+z\pm\alpha_i\) are absent for such a node, since
+\(s_i(p+z)=p+z\). All those real lifts kill the maximal part
+over \(p+\Z\Ht\). Hence the imaginary modes outside \(r\Z\)
+kill it as well. Indeed, for \(r\nmid m\), bracket the mode-zero
+sum of the simple positive generators on each moved orbit with
+the mode-\(m\) Fourier combination of the corresponding negative
+generators. This gives the same Fourier combination of coroots
+in degree \(m\), without a central term. As the moved orbits
+vary these span the nontrivial Cartan eigenspace of that degree.
+All nodes in \(\Ht\) are fixed, hence all its real root modes
+are divisible by \(r\) in a reduced twist. In the nonreduced case
+every node is moved and \(\Ht\) is empty. The maximal part is a
+simple Levi module by \cite[Proposition~7.1]{Short}, so it occupies
+only one degree residue. Full fibres are impossible.
+
+\emph{Lifting the data.} Take the inverse images
+\(\widetilde\Ht,\widetilde\Di,\widetilde\Ot\) of the three sets
+of nodes. The first two are orthogonal. By \eqref{e:folding}
+choose a lift \(\widetilde p\) with nonnegative integral labels
+on \(\widetilde\Di\). If a moved \(\Di\)-node has positive label,
+we can put the required parent label on just one node of that orbit.
+If \(\widetilde\Ht\cup\widetilde\Ot\ne\varnothing\), use the
+two parent modules of Theorem~\ref{t:projected-realization}, now
+with any real \(\widetilde\eta\) strictly positive on these nodes
+and zero on \(\widetilde\Di\). On a moved orbit outside
+\(\widetilde\Di\) choose unequal positive labels.
+Make the same countable exclusions on the scalar \(s\).
+Otherwise take the one finite simple parent module of highest
+weight \(\widetilde p\). The zero highest weight in this last
+case just gives the trivial module, handled separately.
+
+The tensor product \(M\), or single factor, has fixed-Cartan
+projection exactly \eqref{e:shape}. The parent PBW upper bound
+restricts to the identity inequality by \eqref{e:folding}.
+The parent moves give \(p+\Z\Ht-\NN\Ot\). The folded
+\(\Di\)-directions are integrable, since on either factor the
+finite parent subalgebra on \(\widetilde\Di\) acts locally
+finitely. Indeed all its simple pairs are integrable, hence
+all its roots are integrable by Weyl conjugation, and PBW in
+this finite root system gives the assertion. This also treats
+the adjacent pair. Invariance and dominant descent on \(\Di\)
+give equality.
+
+\emph{Periodic shifts.}
+Let \(\omega\) be a primitive \(r\)-th root of unity and let
+\(\zeta\) be a primitive fifth root. For
+\(x\in\widetilde\ba_j\), the \(\omega^j\)-eigenspace of \(\sigma\),
+use \eqref{e:twoeval} for \(n\equiv j\bmod r\) on
+\(M\otimes\C[z,z^{-1}]\), omitting the second term for one
+evaluation. The five-term average below replaces the three-term
+average of the untwisted proof. Choose a homogeneous basis \(u_a\)
+with eigenindices \(j_a\) and invariant dual \(u^a\) of opposite
+eigenindices. For \(m=\pm r\) the modes in
+\[
+ \Omega_m=\tfrac15\sum_{b=0}^{4}\sum_a
+          u_a(j_a+rb)\,u^a(m-j_a-rb)
+          =(c_1+\zeta^m c_2)Z^m
+\]
+are allowed. Mixed terms vanish because \(\zeta^r\) has order
+five. The product of the two coefficients is a quartic with
+nonzero leading coefficient
+\((1+\zeta^r)(1+\zeta^{-r})(\widetilde\eta,\widetilde\eta)^2\)
+in the two-factor case. Exclude its zeroes. For a single
+nontrivial finite simple factor, \(c_2=0\) and \(c_1\ne0\).
+
+Every affine submodule is graded by \(d\), and its coefficient
+spaces repeat modulo \(r\) because \(Z^{\pm r}\) preserve it.
+Forget \(d\) and reduce modulo \(z^r-1\). A submodule with
+coefficient spaces \(U_{n+r}=U_n\) has image
+\(\bigoplus_{j=0}^{r-1} U_j z^j\), recording all those spaces.
+The ambient quotient is a direct sum of \(r\) simple twisted
+loop modules, obtained at the pairs
+\((\omega^a,\omega^a\zeta)\), or at the single points \(\omega^a\).
+Indeed the two modes \(j,j+r\) on each eigenspace separate the
+two factors since \(\zeta^r\ne1\), so the evaluation Lie algebra
+maps onto the two parent copies. The one-point map is also onto.
+Thus a strictly descending chain of affine submodules terminates,
+since its images descend strictly in a finite-length module.
+Take a minimal nonzero submodule. Evaluation at \(z=1\)
+maps it onto \(M\), since a nonzero homogeneous vector survives
+and the image is a submodule for the evaluation action. It therefore
+retains precisely the specified finite projection. In the two-factor
+case the quartic eigenvalue again distinguishes continuum many
+such simple modules.
+
+\emph{When all fibres can be full.}
+Under the stated moved-node condition, the choices of lifts make
+some highest weight noninvariant under each nontrivial power of
+\(\sigma\). This uses the primality of \(r\) and, if necessary,
+excludes \(s=0\). The two parent bases are \(\sigma\)-stable,
+since the longest element for an invariant subset commutes with
+\(\sigma\). The \(r\) evaluation modules above are pairwise
+nonisomorphic. Indeed changing \(a\) twists the common surjective
+evaluation map by the corresponding diagram automorphism on
+each factor, and the labeled highest weights then differ.
+Every submodule of this multiplicity-free sum is a sum of
+a subset of its summands. The reduced image of a graded affine
+submodule is stable under \(z\mapsto\omega z\), which permutes
+the summands transitively. Hence the whole loop module is simple
+and every fibre of its projection is full.
+\end{proof}
+
+\begin{cor}[Identical multiplicities]\label{c:multiplicities}
+In every ordinary affine type and at any prescribed level-zero
+coset, there are continuum many pairwise nonisomorphic simple
+modules with exactly that support and countably infinite dimension
+at every one of its weights.
+\end{cor}
+\begin{proof}
+Set \(\Ht=\Pi\) in Theorem~\ref{t:projected-realization} or
+Theorem~\ref{t:fold}. In the twisted case take asymmetric parent
+labels as in the full-fibre construction, so the entire loop
+module is simple. In either construction use the finite algebra
+before restriction, including the parent in the folded case.
+The two factors have all downward and all upward simple moves,
+respectively. Every finite displacement is \(b-a\) for two
+nonnegative simple sums \(a,b\), taking any parent lift in the
+folded case. Adding \(n\alpha\) to both for \(n\ge0\) and a
+fixed simple root produces infinitely many independent tensor
+vectors of the same total weight, since their first-factor
+weights differ. This holds in every degree. Cyclicity gives
+the countable upper bound, and the quartic invariant used
+above distinguishes continuum many modules.
+\end{proof}
+
+\section{Full projection inside a neutral Levi}\label{sec:joint}
+
+In this section and the next, the ambient affine algebra is
+\emph{untwisted}. Take a nonempty set \(H\) of finite simple
+nodes. It may be the entire base. Let \(L\) be the sum of the full
+Cartan, all imaginary spaces and all modes of the root subsystem
+on \(H\). We give the possible supports of its simple modules
+whose projection is a full coset of \(\Z H\).
+There is one degree and one central charge. In particular the
+imaginary roots from different components are identified.
+
+\subsection*{Data for a bounded fibre}
+Choose a common orientation \(\de=\pm\delta\) and an affine
+weight \(\xi\). For each connected component \(H_j\) of \(H\),
+choose an affine simple system \(\Sigma_j\) in
+\(Q_j=\Z H_j\oplus\Z\delta\) with positive null root \(\de\).
+Partition this base as \(U_j\sqcup D_j\sqcup A_j\) in one of the
+following two ways.
+\begin{enumerate}
+\item \(D_j=\Sigma_j\), \((\xi,\de)>0\), and
+\(\xi(h_i)\in\NN\) on all of \(D_j\).
+\item \(A_j\ne\varnothing,\ U_j\perp D_j\).
+Require \(\xi(h_i)\in\NN\) on \(D_j\) and
+\(\xi(h_i)\notin\NN\) for \(i\in A_j\) orthogonal to \(U_j\).
+\end{enumerate}
+All tests use the actual affine coroots in the ambient algebra.
+No separate normalization of a short-root component's central
+element is implicit. Form the integral sets and groups
+\[
+ K_j=\Z U_j-\NN(\Sigma_j\setminus U_j),\qquad
+ W_j=W_{D_j},\qquad W=\prod_j W_j .
+\]
+An empty \(U_j\) contributes the zero group. The sum below is
+taken inside \(\Z H\oplus\Z\delta\).
+
+\begin{thm}\label{t:joint}
+The possible supports with full projection in \(L\) are the
+full coset and exactly the sets
+\begin{equation}\label{e:joint}
+                     Y=\bigcap_{w\in W}w\left(\xi+\sum_j K_j\right)
+\end{equation}
+with the displayed data. Every fibre of \eqref{e:joint} is a
+downward integer ray in oriented degree. Moreover
+\[
+               Y=(\xi+\Z H+\Z\delta)\cap\conv Y .
+\]
+\end{thm}
+
+\begin{proof}
+\emph{Obtaining the data.}
+The full coset is covered by Theorem~\ref{t:dense}. Take a
+simple module with full projection and a missing weight.
+By the component argument in \cite[Theorem~7.2]{Short} there is
+a common orientation in which all fibres are bounded above.
+On a component with every real root integrable we have positive
+oriented level, as level zero would fill the missing fibre.
+Use any compatible affine simple system and take the first case.
+
+On every other component the injective roots have a nonzero
+polar, with no nonzero neutral functional. Here one may fix the
+other finite coordinates at those of the missing weight in the
+arguments of \cite[Lemmas~4.1--4.3]{Short}. Use the invariant
+relative interior polar and chamber construction in
+\cite[Theorem~5.1]{Short} on that component, taking \(U_j\) to be
+the simple roots in the lineality of its injective cone,
+\(D_j\) the remaining zero nodes and \(A_j\) the strictly
+positive nodes. In particular \(U_j\perp D_j\). The argument
+uses the operator dichotomy on the whole simple module, the
+reflections and the cone, without requiring simplicity on
+restriction. It gives three facts on the whole support. The
+\(U_j\)-lattice acts by periods, the \(D_j\)-roots are integrable
+and the negative \(A_j\)-simple roots act injectively.
+
+Choose linear forms \(g_j\) zero on \(U_j\), constant positive
+on \(\Sigma_j\setminus U_j\), normalized by \(g_j(\de)=1\).
+They agree on the common imaginary line and define one form \(g\).
+No injective real root has positive \(g\)-value, since in the
+second case it is either in the lineality or negative in the
+chosen base. The bounded fibres give local nilpotence for the
+positive imaginary spaces. The finite PBW orbit argument
+of \cite[Proposition~4.4]{Short} now gives a maximizing weight
+\(\xi\). It is dominant integral on all \(D_j\) by integrability.
+For \(i\in A_j\) orthogonal to \(U_j\) a nonnegative integral label
+would make the singular power \(f_i^{\xi(h_i)+1}\) vanish on a
+highest vector, as in Theorem~\ref{t:criterion}, contradicting
+injectivity. Indeed the other components commute with this
+simple triple, as do the remaining imaginary currents from
+the orthogonal Cartan complement.
+
+\emph{Filling the bounds.}
+PBW gives the identity bound in \eqref{e:joint}, since each
+\(K_j\) contains \(-\de\) and thus accounts for every negative
+imaginary degree. Invariance gives all its \(W\)-translates.
+Conversely, move a point of \eqref{e:joint} to a \(D_j\)-dominant
+point \(y\) for all components simultaneously. The finite groups
+pose no restriction, and a full affine \(W_j\) occurs only at
+positive oriented level, where the closed fundamental alcove
+meets every orbit. Choose any integral expression
+\[
+  y=x-d',\qquad
+  x=\xi+\sum_j z_j-\sum_j a_j,\qquad
+  z_j\in\Z U_j,\quad a_j\in\NN A_j,\quad d'\in\sum_j\NN D_j .
+\]
+There is no uniqueness assertion for this expression.
+The top periods and exterior moves put \(x\) in the support.
+If \(d'\ne0\), then \((x,d')=(y,d')+(d',d')>0\).
+The only possible isotropic nonzero remainder is a positive
+multiple of \(\de\). Such a remainder needs a full \(D_j\),
+since a proper subset of an affine base has positive definite
+span, and distinct finite components are orthogonal modulo
+\(\delta\). In that case \((y,\de)>0\).
+Thus at least one of the remaining simple steps is allowed by
+an integrable string. Repeating and undoing the Weyl move proves
+\eqref{e:joint}.
+
+\emph{Realization.}
+Conversely take any of the data. Use the parabolic in \(L\)
+defined by the glued form \(g\). Its zero roots are a finite
+root system with base \(\bigcup_j U_j\). Take a dense simple
+module for this finite Levi through \(\xi\) by
+Lemma~\ref{l:generic}, with the prescribed central scalars,
+using the one-dimensional Cartan module if all \(U_j\) are empty.
+Form the simple quotient. For each \(i\in D_j\) the singular-power
+argument of Theorem~\ref{t:criterion} applies since
+\(i\perp U_j\). It gives an integrable simple pair. To spell out
+the imaginary case, the positive component imaginary spaces
+come from brackets of positive affine simple generators, and the
+orthogonal positive Cartan currents commute with the lowering
+operator and kill the top. For each \(i\in A_j\) the failure
+of a nonnegative integral label somewhere on the top implies
+that the lowering is injective. The entire argument filling the
+bounds thus applies, using the free moves on the initial top only.
+
+The constructed module has full projection. In each full
+\(D_j\)-component all real roots are integrable by Weyl conjugacy.
+Reach desired finite displacements there by large-mode string
+steps at positive oriented level, as in \cite[Section~4]{Short}.
+For every remaining component \(j\) the group \(W_j\) is finite,
+and any finite displacement \(q_j\in\Z H_j\) satisfies
+\[
+ w_j^{-1}(\xi+q_j-M_j\de)-\xi\in K_j
+       \qquad(w_j\in W_j,\ M_j\gg0)
+\]
+because all null-root marks are positive and all the differences
+have integral coordinates. Add these displacements with their
+degree decreases to the point reached in the full components.
+Each component fixes all other finite displacements and the
+null root, so the resulting point satisfies every joint bound.
+It is supported by the proved equality. Subtraction of \(\de\)
+preserves the bounds, and \(g\) bounds each fibre above.
+
+\emph{The shared degree and saturation.}
+Write \(\de=\sum_{i\in\Sigma_j}a_{ji}\alpha_i\) in each base.
+For a finite displacement \(q=\sum_j q_j\) and \(w_j\in W_j\)
+let \(c_{ji}\) be the simple coordinates of
+\(w_j^{-1}(\xi+q_j)-\xi\). They are integers by the \(D_j\)-labels.
+For a fixed tuple \(w\), membership of \(\xi+q+t\de\) in its
+translate of the joint bound is equivalent to
+\begin{equation}\label{e:floor}
+    t\le \sum_j
+       \left\lfloor\min_{i\in\Sigma_j\setminus U_j}
+                    \frac{-c_{ji}}{a_{ji}}\right\rfloor .
+\end{equation}
+Indeed each \(w_j\) fixes the other component lattices pointwise,
+so \(w^{-1}(\xi+q)-\xi=\sum_j(w_j^{-1}(\xi+q_j)-\xi)\).
+The kernel of addition on \(\bigoplus_j Q_j\) consists of tuples
+\((s_j\de)_j\) with integral \(s_j\) summing to zero.
+Splitting \(t=\sum_j t_j\) in integers therefore gives the inequalities
+\(c_{ji}+a_{ji}t_j\le0\) for the indicated nodes. These are just
+upper bounds, so a splitting exists exactly under \eqref{e:floor}.
+Thus the fibre endpoint is obtained by minimizing the displayed
+right-hand side over \(w\). The minimum exists since the fibre
+has just been shown to be nonempty and the bounds are integers.
+
+A subdiagram of an irreducible finite Dynkin diagram has at most
+one component not of type \(A\). This follows by inspection of
+the finite diagrams, which have at most one branch point or
+one multiple edge. In an untwisted affine \(A\)-component every
+\(a_{ji}=1\). Therefore at most one summand in \eqref{e:floor}
+before rounding can be fractional. On integral \(t\) the same
+inequality results if one uses real degree splittings. Thus
+\eqref{e:joint} consists exactly of the lattice points of the
+intersection obtained by replacing each \(K_j\) by its real
+cone. This proves saturation.
+\end{proof}
+
+\section{The list of supports in untwisted type}\label{sec:list}
+
+We now state both necessity and sufficiency. The finite weight
+coordinates are over \(\C\). All references to an inequality
+in a weight space mean a real inequality on the differences in
+the indicated root coset. There is a fixed level \(k\), and the
+degrees all lie in a fixed \(\tau+\Z\). In the notation of
+Section~\ref{sec:realize}, write \(p_i=p(h_i)\).
+
+\begin{thm}\label{t:list}
+Let the ambient ordinary affine algebra be untwisted and
+indecomposable. The following list gives all and only the
+supports of its simple weight modules.
+\begin{enumerate}
+\item For full finite projection use Theorem~\ref{t:joint} with
+\(H=\Pi\), including the full affine coset.
+\item For proper projection choose data \((\Pi,\Ht,\Di,\Ot,p)\)
+as in \eqref{e:shape}, with \(\Ht\ne\Pi\). At \(k\ne0\)
+require \(\Di=\varnothing\). Put \(X=X(p;\Ht,\Di)\).
+All degrees occur over each point of \(X\) outside
+\[
+          \bigcup_{w\in W_{\Di}} w(p+\Z\Ht).
+\]
+Over \(p+\Z\Ht\) choose a set \(Y\) according to the cases below,
+with that projection, level and degree offset. Repeat it over the
+displayed union by mode-zero \(W_{\Di}\)-translates. In particular
+no degree changes are made in this repetition.
+
+\smallskip
+\noindent\emph{(a) Nonempty \(\Ht\).} The full Levi coset is
+always allowed. Alternatively use \eqref{e:joint} for \(H=\Ht\)
+with \(\pi\xi\in p+\Z\Ht\). At level zero this latter choice
+requires
+\begin{equation}\label{e:outer}
+ p_i=0\quad(i\in\Di),\qquad
+ p_i\ne0\quad(i\in\Ot,\ i\perp\Ht).
+\end{equation}
+
+\smallskip
+\noindent\emph{(b) Empty \(\Ht\), nonzero level.}
+Over \(p\) choose all degrees or any integer half-ray with an
+included endpoint, in either orientation.
+
+\smallskip
+\noindent\emph{(c) Empty \(\Ht\), zero level.}
+Over \(p\) choose the degrees \(t_0+r\Z\), with
+\(t_0\in\tau+\Z\) and \(r\in\NN\).
+For \(r=0\) require \eqref{e:outer}.
+For \(r>0\) require \(r\mid p_i\) for every \(i\in\Di\), and
+exclude \(\Di=\Pi,\ p=0\).
+\end{enumerate}
+\end{thm}
+
+When \(\Ht\ne\varnothing\), connectedness of the finite diagram
+and orthogonality imply that a proper choice has some exterior
+node. In all cases the union in the theorem is unambiguous.
+The group \(W_{\Di}\) fixes \(\Z\Ht\) pointwise and the difference
+\(wp-p\) is in \(\Z\Di\), so any overlap of the translated faces
+identifies the same weights without shifting degree.
+
+\subsection*{A boundary calculation}
+Let \(T\) be the top for the neutral cut \(g\) with simple values
+zero on \(\Ht\) and one elsewhere. Assume that the projection of
+\(T\) is the whole \(p+\Z\Ht\). Write \(e_i(n),h_i(n),f_i(n)\)
+for a simple current triple in the ambient algebra.
+
+\begin{lem}\label{l:boundary}
+For \(i\notin\Ht\) orthogonal to \(\Ht\), suppose \(k=0\) and
+the support of \(T\) is bounded in one degree direction over each
+of its finite points. Then all \(f_i(s)\) kill \(T\) if \(p_i=0\),
+and every \(f_i(s)\) acts injectively on the ambient module if
+\(p_i\ne0\).
+
+Independently, for a node \(i\) touching
+\(\Ht\) but outside it, every \(f_i(s)\) is injective at any level.
+At nonzero level the same holds for every exterior node
+regardless of adjacency.
+\end{lem}
+\begin{proof}
+For \(i\perp\Ht\), the nonzero \(h_i(n)\) modes commute on
+\(T\) with the Levi currents at level zero. Their kernels and
+images are stable under the derivation as well. They must act
+by zero since a bijection would give degrees unbounded both
+ways in a fibre. Also \(h_i(0)\) acts by \(p_i\).
+
+If \(p_i=0\), take \(u\in T\). Every positive root space for
+\(g\) kills \(f_i(s)u\). Indeed each positive finite root
+involving a node outside \(\Ht\) has every mode spanned by
+brackets of simple positive currents with at least one such node.
+In a monomial use the rightmost outside generator. The
+\(\Ht\)-suffix commutes with \(f_i(s)\) and keeps \(u\) in \(T\).
+The outside generator kills \(T\), and its bracket with \(f_i(s)\)
+is zero or an \(h_i\)-mode plus a possible central term, all
+zero on \(T\). A nonzero resulting vector would be primitive
+strictly below the maximum of \(g\), contrary to simplicity.
+
+If \(p_i\ne0\), abbreviate the triple by \(e,h,f\).
+For any \(j\ge1\) and \(0\ne u\in T\) one has
+\begin{equation}\label{e:merge}
+ e(1-s)^{j-1}f(s)^j u
+        =(-1)^{j-1}j!(j-1)!\, f(s+j-1)u.
+\end{equation}
+Indeed applying \(e(1-s)\) to a product of \(n\) factors
+\(f(s+b_a)\), \(b_a\ge0\), produces a Cartan term
+\(h(1+b_a)\) from each factor. On moving this term to the right
+it kills \(u\). The commutators give \(-2\) times the sum over
+unordered pairs, merging \(b_a,b_b\) into \(1+b_a+b_b\).
+After \(j-1\) steps all final indices agree, with coefficient
+\(\prod_{n=2}^j[-2\binom n2]\). Applying
+\(e(1-s-j)\) to \eqref{e:merge} gives that coefficient times
+\(p_i u\ne0\). This excludes local nilpotence of \(f(s)\).
+
+For an adjacent node, the top weights vary in both directions
+along a neighbouring \(\Ht\)-root, ruling out nonnegative
+integral values throughout the top on the coroot of any fixed
+lift. The opposite raising kills \(T\), so the lowering must
+be injective. At nonzero level one first gets one injective
+mode by varying the mode as in Corollary~\ref{c:nonzero}.
+If another mode were locally nilpotent, its integrable reflection
+would send that injective root to a positive lift, impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:list}]
+\emph{Necessity.}
+For full projection use Theorem~\ref{t:joint}.
+Otherwise the projected shape, the free top \(p+\Z\Ht\), the
+level condition and all fibres outside its translates follow
+from \cite[Theorems~5.1 and 6.3]{Short}. In this presentation the
+roots of \(\Di\) have all their modes integrable, and the opposite
+modes on \(\Ot\) are injective. The simple top \(T\) is taken for
+the neutral cut in Lemma~\ref{l:boundary}.
+
+For nonempty \(\Ht\) apply Theorem~\ref{t:joint} to \(T\).
+At zero level, in the bounded case Lemma~\ref{l:boundary}
+gives precisely \eqref{e:outer}. For \(\Ht=\varnothing\) the
+imaginary Levi argument of \cite[Theorem~7.2]{Short} gives all
+degrees or a half-ray at nonzero level, and one coset \(t_0+r\Z\)
+at zero level. If \(r=0\), Lemma~\ref{l:boundary} applies again.
+For \(r>0\) and \(i\in\Di\), both real reflections in
+\(\alpha_i,\alpha_i+\delta\) preserve support. At level zero
+their product translates the degree over \(p\) by \(-p_i\),
+so \(r\mid p_i\). The zero singleton projection has only one
+degree as seen in Theorem~\ref{t:projected-realization}.
+
+\emph{Sufficiency for full fibres.}
+Use Theorem~\ref{t:projected-realization} at level zero and
+Corollary~\ref{c:nonzero} at nonzero level whenever the prescribed
+maximal part has all fibres full. The zero singleton exception
+has already been excluded in that case.
+
+\emph{One-sided fibres and singletons.}
+For \(\Ht\ne\varnothing\) take the simple Levi top with support
+\eqref{e:joint} constructed in Theorem~\ref{t:joint}. For
+\(\Ht=\varnothing,\ k\ne0\) take the simple highest or lowest
+quotient for the imaginary Levi, at the prescribed endpoint.
+The opposite unit mode of a pair with nonzero scalar commutator
+produces a nonzero vector in each successive degree into the
+ray, by applying the other mode repeatedly. For a single degree
+at level zero take a one-dimensional Levi module with zero action
+of all nonzero modes. In these cases induce to the ambient
+algebra with the neutral cut \(g\) just used, taking the simple
+quotient. The maximal part is exactly \(T\).
+
+Lemma~\ref{l:boundary} now gives injectivity of all negative
+exterior modes. On \(\Di\) both signs of every simple mode
+are locally nilpotent since they kill \(T\). Thus PBW gives
+the desired upper bound and its \(W_{\Di}\)-translates.
+The initial finite parts \(p+\Z\Ht\) are present. An exterior
+lowering in every mode gives the full fibre at each point
+obtained with a nonempty sum of exterior moves. The dominant
+descent of Theorem~\ref{t:projected-realization} then fills the
+remaining prescribed points. With no exterior move and
+\(k=0\), \eqref{e:outer} makes \(p+\Z\Ht\) fixed by \(W_{\Di}\),
+so the only \(\Di\)-dominant point below a given member of
+this face in its \(\Z\Di\)-coset is that member itself.
+Indeed if \(x\) on the face and \(y=x-d'\) were dominant with
+\(0\ne d'\in\NN\Di\), one would have
+\(0=(x,d')=(y,d')+(d',d')>0\).
+This proves that precisely the listed degrees remain on the face.
+
+\emph{Periodic top at level zero.}
+It remains to realize \(r>0,\ \Ht=\varnothing,\ k=0\) in case (c).
+First work in the neutral Levi with zero nodes \(\Di\).
+The semisimple horizontal subalgebra \(\ba_D\) has a finite
+simple highest weight module \(M\) with labels \(p_i/r\),
+\(i\in\Di\). Take a tensor product of \(r\) copies at all
+\(r\)-th roots of unity. Affinize by multiplying the action of
+mode \(n\) by \(Z^n\) on the Laurent factor, as in
+\eqref{e:twoeval}. Write \(u\) for the tensor of highest vectors
+in degree \(t_0\). On this highest line the horizontal Cartan
+modes from \(\ba_D\) act by \(p(h)Z^n\) for \(r\mid n\) and
+zero otherwise, by the sum of roots of unity.
+
+We specify the remaining Cartan currents. For \(i\in\Ot\)
+write \(h_i=s_i+z_i\) in the Cartan of \(\ba_D\) and its
+orthogonal complement \(\bz\). The \(z_i\) form a basis
+of \(\bz\), since the simple coroots form a basis. At level
+zero we can let \(z(n)\), \(z\in\bz\), act by
+\(\chi_n(z)Z^n\) for arbitrary linear forms \(\chi_n\).
+Take \(\chi_0=p|_{\bz}\), set \(\chi_n=0\) for \(r\nmid n\),
+and when \(\Ot\ne\varnothing\) choose
+\[
+ \chi_r(z_i)\notin\{0,-p(s_i)\},\qquad
+ \chi_{jr}(z_i)=-p(s_i)\quad(j\ge2),\qquad
+ \chi_{-r}\ne0 .
+\]
+Other negative modes may be zero. In particular
+\begin{equation}\label{e:cartan}
+          h_i(r)u=b_i Z^r u,\quad b_i\ne0,\qquad
+          h_i(jr)u=0\quad(j\ge2,\ i\in\Ot).
+\end{equation}
+
+Take the cyclic submodule generated by \(u\) for this Levi.
+Its highest horizontal weight occurs exactly in degrees
+\(t_0+r\Z\). Indeed PBW at that weight leaves only Cartan
+currents, and nonzero shifts by both \(r\) and \(-r\) exist,
+using \(p\ne0\) if \(\Ot=\varnothing\).
+The cyclic module is simple. From a nonzero homogeneous weight
+vector of any submodule one can reach the highest tensor line
+by a homogeneous word. To see this, ignore degree first.
+Vandermonde interpolation of modes at the \(r\) distinct
+points gives the separate actions of all \(r\) copies of
+\(\ba_D\), for which the external tensor is simple.
+Thus some word reaches the highest tensor line
+after projecting to that weight. Expanding in homogeneous
+root modes gives at least one term reaching this line
+nontrivially at a single degree. The zero-algebra case is
+immediate. Use the shifts on the line to return to \(u\).
+All \(\Di\) simple modes act locally nilpotently on this
+module, since they are sums of commuting nilpotents on the
+finite tensor factors, times a shift.
+
+If there are exterior nodes, induce from this Levi and take
+the simple quotient. For \(i\in\Ot\), abbreviate
+\(E=e_i(r-s)\), \(F=f_i(s)\), with \(s\) arbitrary. Then
+\begin{equation}\label{e:pair}
+                     E^j F^j u=j!\,b_i^j Z^{jr}u\ne0
+                     \qquad(j\ge1).
+\end{equation}
+To verify this, order the word with all negative simple currents
+first, then Cartan modes, then positive simple currents.
+Any surviving term on \(u\) has only Cartan factors, by the
+finite-root balance and annihilation by the positive part.
+In the expansion each resulting factor is a bracket of a
+disjoint group of original letters. A Cartan factor uses equal
+numbers \(a\) of each kind and hence has mode \(ar\), \(a\ge1\).
+Central terms act by zero. Fewer than \(j\) Cartan factors
+therefore give zero by \eqref{e:cartan}. The terms with \(j\)
+factors use only pair brackets. Their coefficient is \(j!\),
+one for each matching, equivalently by the recurrence obtained
+by moving the last \(E\) past the \(j\) copies of \(F\).
+Equation~\eqref{e:cartan} holds on every shift of the highest
+line, proving \eqref{e:pair}. The powers of \(Z\) in these
+equations describe vectors in the Levi top and require no
+extension of the shift operator to the induced quotient.
+
+It follows that all exterior lowerings are injective. The
+\(\Di\)-modes remain locally nilpotent on the simple quotient
+by the real-root dichotomy applied to their action on the top.
+PBW and the \(\Di\)-strings give precisely the projection
+\eqref{e:shape}. As before an exterior step supplies every degree.
+Without an exterior step, any nonempty \(\Di\)-descent supplies
+every degree by varying one mode at level zero. The vertices
+\(W_{\Di}p\) retain exactly the prescribed periods by the
+horizontal highest-line argument and degree-preserving
+reflections. This also proves the assertion when there is no
+exterior node and the cyclic module itself is the answer.
+\end{proof}
+
+\begin{cor}[The saturation exception]\label{c:convexity}
+For an indecomposable untwisted affine algebra the support \(S\)
+of a simple weight module satisfies
+\[
+                  S=(\lambda+Q)\cap\conv S,\qquad \lambda\in S,
+\]
+except exactly in case \emph{(c)} with \(r\ge2\).
+Here the convex hull is taken without closure.
+\end{cor}
+\begin{proof}
+Use Theorem~\ref{t:joint} in the full-projection case.
+Otherwise a lattice point of \(\conv S\) projects into \(X\)
+by \eqref{e:shape}. Off the indicated faces it is supported.
+Over any of those faces a convex combination must use only
+weights on the same face, by the supporting functional obtained
+as a Weyl translate of \(g\). We therefore need only saturation
+of \(Y\). It follows from Theorem~\ref{t:joint} for nonempty
+\(\Ht\). For empty \(\Ht\) the full line, half-ray and singleton
+are saturated. A progression of step \(r\ge2\) misses a lattice
+point between consecutive members.
+\end{proof}
+
+\begin{ex}[Rank one at level zero]
+For \(A_1^{(1)}\) a proper projection, after choosing a positive
+finite root \(\alpha\), is either a finite string from \(p\)
+to \(p-m\alpha\), \(m=p(h_\alpha)\in\NN\), or the half-line
+\(p-\NN\alpha\). If \(m>0\) the string endpoints have the same
+period dividing \(m\), and every interior fibre is full. If \(m=0\)
+in the finite-string case only a single weight occurs.
+For the half-line all lower fibres are full. At \(p\) every
+positive period is allowed, and a single degree is also possible
+exactly when \(p(h_\alpha)\ne0\).
+\end{ex}
+
+\section{The twisted list and the degree residues}\label{sec:twlist}
+
+We return to a twist of order \(r=2\) or \(3\), with the orbit
+notation of Section~\ref{sec:fold}. Fix the ambient degree coset
+\(\tau+\Z\) and take \(t_0\) in this coset. We call a node fixed if it is
+not moved. In a reduced twist these are the long simple roots.
+For \(A_{2l}^{(2)}\) every node is moved, including any long node
+of the horizontal \(B_l\). We distinguish the twist order \(r\)
+from the period \(t\) of a top. Degrees refer to the ambient loop
+grading.
+
+\subsection*{The neutral Levi with full projection}
+For nonempty \(H\) form the neutral Levi \(L\) on \(H\) as in
+Section~\ref{sec:joint}, now using the allowed modes and including
+doubled gradients when present. For a connected component \(H_j\)
+of \(H\) put
+\[
+ e_j=\begin{cases}
+   1,& H_j\text{ contains a moved node},\\
+   r,& H_j\text{ consists of fixed nodes}.
+ \end{cases}
+\]
+Use the actual affine root system of this component in
+\(\Z H_j\oplus\Z e_j\delta\). Its oriented primitive imaginary root
+is \(e_j\de\).
+
+Here is the decomposition justifying this convention. Lift the
+finite Levi to the parent diagram. A positive parent root
+restricts into \(\Z H\) exactly when its support is contained in
+the lifted nodes, since all simple coefficients have one sign.
+The diagram automorphism permutes the simple components of the
+lift. A component orbit is of one of the following forms.
+\begin{itemize}
+\item A fixed component with trivial diagram action has only modes
+in \(r\Z\). It is untwisted in this degree unit.
+\item A cycle of \(r\) components contributes the Fourier diagonal
+copy in each eigenspace. Identifying the copies via the automorphism,
+the bracket of the modes is the current bracket of one component
+in unit steps, with the central term given by the restricted form.
+\item A connected component with nontrivial diagram action gives
+the ordinary diagram twist of that component in unit steps.
+\end{itemize}
+This follows by restricting the loop construction to the indicated
+parent summands. The remaining imaginary currents are the
+eigenspaces of the parent Cartan complement orthogonal to the
+lifted roots. They commute with the component currents. We retain
+the common derivation and central element, and always test labels
+using the ambient coroots.
+
+\begin{thm}\label{t:jointtw}
+With full projection in \(L\) the list consists of the following
+supports.
+\begin{enumerate}
+\item The full coset \(\xi+\Z H+\Z\delta\).
+\item If \(k=0\) and all nodes of \(H\) are fixed, also
+\(\xi+\Z H+r\Z\delta\).
+\item The bounded-fibre sets obtained as follows. Use the same two
+options for \(\Sigma_j=U_j\sqcup D_j\sqcup A_j\) as in
+Theorem~\ref{t:joint}, with the component systems just specified.
+Put \(W=\prod_j W_{D_j}\), \(K_j=\Z U_j-\NN(\Sigma_j\setminus U_j)\).
+Then take
+\begin{equation}\label{e:jointtw}
+ Y=\bigcap_{w\in W}w\left(\xi+\sum_j K_j+K_{\rm im}\right),
+ \qquad
+ K_{\rm im}=\begin{cases}
+     -\NN\de,& k\ne0,\\
+     \{0\},&k=0.
+ \end{cases}
+\end{equation}
+\end{enumerate}
+The third case gives downward rays with unit steps, except for
+\(k=0\) and all nodes fixed, when the steps are \(r\) and the
+whole set lies in one degree residue.
+\end{thm}
+
+\begin{proof}
+The first case is Theorem~\ref{t:dense}. For the second, take a
+simple full-coset module for the untwisted Levi of the horizontal
+algebra on these nodes, with its full horizontal Cartan and all
+its Cartan modes, at level zero. Express its modes at multiples
+of \(r\) in ambient degree, replacing the derivation by \(r d\)
+plus a scalar. The other spaces in \(L\) have purely imaginary
+degrees outside \(r\Z\) and act by zero. They commute with the
+real components and their imaginary brackets are zero at this
+level, so this gives the claimed simple module.
+
+For any other proper support with full projection, the argument
+of \cite[Proposition~7.3]{Short} gives a common orientation with
+fibres bounded above. In detail, a unit component forces a tail
+in unit steps and allows any starting residue over a fixed finite
+point. With fixed nodes only, an active mode outside \(r\Z\) at
+level zero is bijective and allows every residue. At nonzero
+level a pair in degrees \(1,-1\) gives an injective unit step
+in one direction. If no such modes act at level zero, there is
+just one residue, and we work there. After excluding the first
+two cases there is a missing point in the retained lattice.
+Each component slice in its residue at that point has full
+projection. Consequently the sign, tail and integrability
+arguments in the component degree unit apply.
+
+For the bounded case repeat the proof of Theorem~\ref{t:joint},
+normalizing \(g_j(e_j\de)=e_j\) so that the forms glue.
+The finite positive orbit, lineality periods, simple-node
+integrability and singular-power arguments are unchanged since
+they apply in the actual component affine systems. We detail
+the additional imaginary directions. At level zero all nonzero
+complementary Cartan modes are zero on such a simple module.
+Their kernels and images are stable and bijectivity contradicts
+the fibre bound. In the converse construction first obtain
+the coarse upper bound from \(g\) by PBW, which gives bounded
+fibres before discarding these modes. At nonzero level the
+extra downward step in \eqref{e:jointtw} already lies in a
+\(K_j\) when some \(e_j=1\). Otherwise choose opposite
+complementary modes \(Y_+,X_-\) of degrees \(\de,-\de\) with
+nonzero scalar commutator. The positive mode acts locally
+nilpotently by the bound, and the negative mode is injective.
+Indeed if \(X_-v=0\) for \(v\ne0\), apply \(X_-\) to the first
+vanishing positive power of \(Y_+\) on \(v\). The commutator
+gives a contradiction.
+
+These observations give precisely the imaginary steps in
+\eqref{e:jointtw} for both the upper bound and its realization.
+Apply any required extra downward step before the integrable
+descent. All coroot values are unaffected by it.
+The dominance and isotropic-remainder arguments work with
+\(e_j\de\) in each component. For fullness of projection, the
+all-integrable components use their all-mode generators in units
+of \(e_j\), and on the other components the displacements in
+the proof of Theorem~\ref{t:joint} use \(-M_j e_j\de\).
+Thus the intersection is exact and every finite point occurs.
+Each \(K_j\) contains \(-e_j\de\), which proves the last assertion.
+\end{proof}
+
+\subsection*{Proper projection}
+Use the finite simple base \(\Pi\) and data \(\Ht,\Di,\Ot,p\)
+in \eqref{e:shape}, with \(\Ht\ne\Pi\). Require
+\(\Di=\varnothing\) at nonzero level and
+\(p_i\in b_i\NN\) on \(\Di\) at level zero, with the factors
+from \eqref{e:folding}. The chosen set \(Y\) lies above
+\(p+\Z\Ht\), at the given level and degree offset.
+
+\begin{thm}\label{t:listtw}
+For full projection take Theorem~\ref{t:jointtw} with \(H=\Pi\).
+For proper projection the following choices of \(Y\) and the
+subsequent degree rule give all and only the supports in twisted type.
+\begin{enumerate}
+\item If \(\Ht\ne\varnothing\), take any of the sets in
+Theorem~\ref{t:jointtw} with \(H=\Ht\). For the bounded-fibre
+choice at level zero require \eqref{e:outer}.
+For the full coset at level zero use the period conditions below
+with \(t=1\). For the second case of Theorem~\ref{t:jointtw}
+use them with \(t=r\).
+\item If \(\Ht=\varnothing\) and \(k\ne0\), take all degrees
+or a half-ray with an included endpoint in either orientation.
+\item If \(\Ht=\varnothing\) and \(k=0\), take one degree subject
+to \eqref{e:outer}, or a progression \(t_0+t\Z\) with integer
+\(t>0\) subject to the period conditions. A positive period is
+excluded for \(\Di=\Pi,\ p=0\).
+\end{enumerate}
+
+\emph{Period conditions.} They apply at level zero when
+\(Y\) has the same two-sided progression over every point of its
+projection. They are
+\begin{equation}\label{e:periods}
+ \begin{aligned}
+  t&\mid r p_i &&(i\in\Di\text{ fixed}),\\
+  t&\mid p_i/b_i &&(i\in\Di\text{ moved}),\\
+  r&\mid t &&\text{if every moved node lies in \(\Di\) with label zero.}
+ \end{aligned}
+\end{equation}
+
+\emph{Degree rule.} For \(q\in X(p;\Ht,\Di)\), let \(y\) be
+its \(W_{\Di}\)-dominant translate, and write
+\[
+     y=p+z-\sum_{i\notin\Ht} n_i\alpha_i,\qquad
+     z\in\Z\Ht,\quad n_i\in\NN .
+\]
+Let \(D_Y(p+z)\) be the set of degrees there in \(Y\).
+Over \(q\) take
+\begin{equation}\label{e:degrees}
+ \begin{cases}
+ D_Y(p+z),&\text{if all \(n_i=0\)},\\
+ \tau+\Z,&\text{if \(n_i>0\) for some moved node},\\
+ D_Y(p+z)+r\Z,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+\end{thm}
+
+\begin{proof}
+\emph{Necessary data.}
+The projection and its simple top over \(p+\Z\Ht\) follow
+from \cite[Theorem~5.1]{Short} as before. The possible supports
+of that top are given by Theorem~\ref{t:jointtw} and the imaginary
+Levi argument in \cite[Theorem~7.2]{Short}.
+When the top has period \(t\), translations obtained from two
+integrable reflections preserve this period class. For a fixed
+node in \(\Di\) use the lifts at modes \(0,r\), shifting the
+degree by \(-r p_i\). For a moved node in \(\Di\) use \(0,1\),
+giving \(-p_i\). If \(b_i=2\), combine the mode-zero reflection
+with that of \(2\alpha_i+\delta\) to obtain shift \(-p_i/2\).
+Both signs of these doubled lifts are integrable by the same
+absences as in Theorem~\ref{t:fold}. The last condition of
+\eqref{e:periods} follows from the vanishing of the nontrivial
+Fourier Cartan modes proved there.
+
+\emph{Bounded top.}
+We justify the analogue of Lemma~\ref{l:boundary}. For \(i\)
+orthogonal to \(\Ht\), every parent node of \(O_i\) is
+orthogonal to the lifted \(\Ht\) diagram. The corresponding
+Fourier Cartan modes of nonzero degree therefore vanish on the
+bounded top at level zero by the central-complement argument.
+For \(p_i\ne0\) use in \eqref{e:merge} the horizontal triple
+at modes divisible by \(r\), replacing \(s\) by zero, \(1\) by
+\(r\), and the last mode by \(-(j-1)r\). It proves injectivity
+of \(f_i(0)\).
+
+For \(p_i=0\) every positive folded root current involving an
+outside node kills \(f_i(0)T\). Indeed, the parent positive
+root spaces are spanned by brackets of positive simple generators.
+Expand each generator in its diagram eigencomponents, retaining
+the required total eigenindex. Assign to the factors integer
+modes with those residues and the prescribed total mode.
+They span the required positive currents, including doubled
+gradients. In each product the rightmost outside factor has
+bracket with \(f_i(0)\) either zero or a Fourier Cartan mode
+from \(O_i\), which kills the top. The suffix commutes with
+\(f_i(0)\) as before. Hence \(f_i(0)T=0\) by maximality and
+simplicity. For a node touching \(\Ht\), variation of the
+top weights again rules out integrability of any lift. At
+nonzero level variation of the mode gives an injective lowering
+in each exterior simple direction. In every case one injective
+lowering implies all lowerings in that same simple gradient
+are injective. An integrable lift would reflect the injective
+root into a positive lift. Likewise an integrable lift rules
+out every injective lowering in that gradient.
+
+This proves necessity of \eqref{e:outer} in the stated bounded
+cases. For sufficiency induce from the indicated simple top in
+Theorem~\ref{t:jointtw}, or from the imaginary top for empty
+\(\Ht\), exactly as in the untwisted proof. The modified
+argument just given yields the required integrable \(\Di\)-pairs
+and injective reverse exterior steps. A full \(Y\) with all
+degrees is already realized by Corollary~\ref{c:nonzero} or
+Theorem~\ref{t:fold}.
+
+\emph{Realizing the periods.}
+The remaining cases have \(k=0\) and either \(\Ht=\varnothing\)
+or \(\Ht\) fixed only with \(t=r\). Work first in the Levi
+with zero nodes \(\Ht\cup\Di\). Put
+\[
+            u=t/\gcd(t,r),\qquad L_0'=\operatorname{lcm}(t,r).
+\]
+Use \(u\) identical finite-dimensional highest weight modules
+for the lifted \(\Di\)-subalgebra of the parent. The restriction
+of each highest weight has labels \(p_i/u\) for \(i\in\Di\).
+The following two choices are possible by \eqref{e:periods}.
+\begin{itemize}
+\item If \(r\nmid t\), then \(u=t\). On each moved orbit place
+the label \(p_i/(t b_i)\) at one node and zero at the others,
+and use \(p_i/t\) at each fixed node. Evaluate at all \(t\)-th
+roots of unity.
+\item If \(r\mid t\), then \(u=t/r\). Choose invariant labels,
+\(p_i/u\) at fixed nodes and \(p_i/(t b_i)\) at each member
+of a moved orbit. Choose evaluation points whose \(r\)-th powers
+are exactly the \(u\)-th roots of unity, one point for each power.
+\end{itemize}
+In either case these are integral dominant labels. The \(r\)-th
+powers of the points are distinct and every point raised to
+\(L_0'\) is one. If \(\Ht\ne\varnothing\), take also a simple
+full-coset module \(E\) through \(p|_{\Ht}\) for the fixed
+horizontal \(\Ht\)-algebra by Lemma~\ref{l:generic}, evaluated at
+one in the modes divisible by \(r=t\). Otherwise \(E=\C\).
+
+Affinize this tensor product by shifting the degree by the mode.
+Start at a vector \(v\) of finite weight \(p\), with all the
+\(\Di\)-factors highest and a chosen nonzero \(\Ht\)-vector,
+in degree \(t_0\). We specify the Cartan complement below.
+On the highest tensor line of the \(\Di\)-factors, their Cartan
+modes vanish outside \(t\Z\). In the first case this follows
+from summing over all \(t\)-th roots. In the second, invariant
+labels kill the nontrivial Fourier Cartans and the remaining
+sums are over \(u\)-th roots in units of \(r\).
+If \(r\mid t\), a nonzero \(\Di\)-label supplies nonzero shifts
+of that line in degrees \(\pm t\). If \(r\nmid t\), a positive
+label on a moved \(\Di\)-node does so, by the asymmetric choice
+and the nonzero Fourier coefficients of a single node.
+
+The centre of the lifted finite Levi has a basis consisting of the
+orthogonal projections of the exterior parent coroots. This basis
+is permuted by \(\sigma\). Its fixed part has basis \(z_i\)
+for \(i\in\Ot\), where \(h_i=s_i+z_i\) decomposes the folded
+coroot into the semisimple and central parts. Choose scalar
+shift characters on the corresponding central eigenspaces,
+zero outside \(t\Z\) and with value \(p\) on the degree-zero
+centre. Ensure that both degree shifts \(\pm t\) are available
+on the chosen line. If the previous paragraph did not supply them,
+there is either an exterior node at \(r\mid t\) or a moved
+exterior node at \(r\nmid t\), by \eqref{e:periods} and the
+singleton exclusion. Thus the required central eigenspaces exist.
+
+For exterior nodes also arrange
+\[
+ h_i(L_0')v=a_i Z^{L_0'}v,\quad a_i\ne0,\qquad
+ h_i(j L_0')v=0\quad(j\ge2).
+\]
+Indeed the semisimple contribution at each indicated mode is
+\(p(s_i)\), since all evaluation points have \(L_0'\)-th power
+one. Use the independent central values on \(z_i\) to cancel
+it for \(j\ge2\), and choose the value at \(L_0'\) different
+from both \(0\) and \(-p(s_i)\). These choices are compatible
+with the required shifts. The extra Cartan modes commute with
+the semisimple Levi currents and with one another at level zero.
+
+The cyclic Levi submodule through \(v\) is simple and its part
+of highest folded \(\Di\)-weight is \(E\) tensored with the
+highest tensor line exactly in degrees \(t_0+t\Z\). For the degree assertion
+apply PBW at the highest folded \(\Di\)-weight. A positive parent
+root restricts to a nonzero positive combination of finite
+simple roots, so no lower tensor weight restricts to the highest
+one. Only Cartan modes, the \(\Ht\)-part and the centre can
+contribute there. They preserve the one residue, and the
+available shifts and the degree-zero \(\Ht\)-action give all
+of the asserted part. For simplicity take a nonzero homogeneous
+weight vector in a submodule. For each eigenindex \(j\)
+interpolate the modes \(j+rn\) at the distinct \(r\)-th powers.
+Ignoring degrees, we recover the individual actions of the
+parent \(\Di\)-algebras. The highest restricted weight of the
+finite tensor has a one-dimensional space. Expand a raising
+operator reaching it into homogeneous words and retain the
+required restricted weight. One such word already reaches that
+line nontrivially. With several
+\(E\)-coefficients, first take them linearly independent and
+raise one nonzero tensor coefficient. No cancellation occurs.
+The horizontal \(\Ht\)-action and the shifts \(\pm t\) recover
+\(v\).
+
+If \(\Ot\ne\varnothing\), induce from this simple Levi module
+and take the simple quotient. In the ordinary horizontal triple
+at modes divisible by \(r\), equation~\eqref{e:pair} now gives
+\[
+                   e_i(L_0')^j f_i(0)^j v
+                       =j!\,a_i^j Z^{j L_0'}v\ne0 .
+\]
+If \(\Ot=\varnothing\), the cyclic Levi module itself is the
+required module. Otherwise all allowed opposite exterior simple
+modes are injective by
+reflection. The simple \(\Di\)-pairs are integrable since on
+the Levi top the positive or negative root modes act by
+nilpotent operators on the finite tensor factors times shifts.
+They are therefore locally nilpotent on the whole quotient.
+
+\emph{Exact fibres.}
+For both the necessary and constructed modules the projected
+PBW bound and the dominant descent now give \eqref{e:shape}.
+Over \(p+\Z\Ht\) the top is unchanged, since a strict exterior
+lowering cannot return to the highest exterior grade, and
+a nonzero sum of positive \(\Di\)-roots cannot return to the
+highest \(\Di\)-weight. The mode-zero \(W_{\Di}\)-operators
+preserve degree. If a moved node is used in the descent, choose
+any integer mode there. The \(\Di\)-moves occur only at level
+zero, so their coroot values are unchanged. If only fixed nodes
+are used, vary one of their modes in \(r\Z\). This proves all
+the stated lower inclusions.
+
+For the reverse inclusion in the last line of \eqref{e:degrees},
+only a missing residue of \(D_Y(p+z)\) matters. In the
+two-sided periodic case this forces \(r\mid t\), since \(r\)
+is prime, even when \(t>r\).
+By Theorem~\ref{t:jointtw} and the imaginary alternatives,
+\(\Ht\) then consists of fixed nodes only or is empty, and the
+whole top lies in a single residue modulo \(r\). In PBW from this
+top no negative gradient can use a moved node, since the simple
+coefficients outside \(\Ht\) add without cancellation. A gradient
+supported entirely on fixed nodes has only modes in \(r\Z\).
+This proves \eqref{e:degrees} and completes the list.
+\end{proof}
+
+\begin{cor}[Saturation in twisted type]\label{c:twconvex}
+In the twisted list, \(S=(\lambda+Q)\cap\conv S\) except in
+exactly the following situations, all at level zero with proper
+projection.
+\begin{enumerate}
+\item \(\Ht\ne\varnothing\) consists of fixed nodes only and
+the top is confined to one residue modulo \(r\).
+\item \(\Ht=\varnothing\) and the top is a progression of period
+\(t\ge2\).
+\item \(\Ht=\varnothing\) and the top is a singleton, with at
+least one fixed exterior node.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+For the first two cases take consecutive members of a top fibre
+of step greater than one. In the third, for a fixed exterior
+node \(i\) the point \(p-\alpha_i\) is \(\Di\)-dominant since
+all \(\Di\)-labels at \(p\) vanish. Its fibre is one residue by
+\eqref{e:degrees}, hence again misses an intermediate lattice point.
+
+We justify saturation of all the other tops in
+Theorem~\ref{t:jointtw}. For a bounded top write
+\(e_j\de=\sum_i a_{ji}\alpha_i\). With the coordinates of
+\eqref{e:floor} in the component lattice, the local integer
+upper endpoints in ambient degrees are
+\[
+       e_j\left\lfloor\min_{i\notin U_j}
+                          \frac{-c_{ji}}{a_{ji}}\right\rfloor .
+\]
+Here \(i\) ranges in \(\Sigma_j\), and \(q_j\in\Z H_j\)
+has a degree-zero lift in the component lattice.
+One unit component or the extra imaginary step absorbs every
+integer slack. If neither exists the first exception applies.
+Every fixed-only component is of type \(A\) in its rescaled unit,
+so its marks are all one. Among the unit components at most one
+can have a mark greater than one. Indeed, for the reduced folds
+the two sides of the single multiple bond are chains of a single
+length, and only the component containing the bond can be mixed.
+For the nonreduced fold only the component containing the adjacent
+parent pair can have a nontrivial internal fold. The other unit
+components come from permuted chains. Thus only one unrounded
+endpoint can be fractional and its multiplier \(e_j\) is one.
+Exactly as in \eqref{e:floor}, the real cones therefore give
+the same lattice points. The bounded top is saturated in these
+cases. For full projection one can also use
+\cite[Theorem~5.1 and Proposition~6.2]{Short} directly.
+
+With proper projection any remaining top meets every residue
+in each fibre, apart from a singleton with no fixed exterior
+node. For that singleton a nonempty dominant descent has to
+use an exterior node, since \(p_i=0\) on \(\Di\), so it uses
+a moved node. All off-face fibres are therefore full by
+\eqref{e:degrees}. The exposed-face argument of
+Corollary~\ref{c:convexity} finishes the proof.
+\end{proof}
+
+\begin{ex}
+In \(A_3^{(2)}\) the finite system is \(C_2\). Choose
+\(\Ht=\Di=\varnothing\), \(p_1=p_2=1\), level zero and a
+single top degree zero. The long simple root is fixed, so its
+first downward neighbour occurs precisely in degrees \(2\Z\).
+The short simple root is moved and its first downward neighbour
+occurs at every degree. Thus a saturated top alone is insufficient
+in a reduced twist.
+\end{ex}
+
+
+\begin{thebibliography}{Short}
+\raggedright
+\bibitem[DFG]{DFG}
+I. Dimitrov, V. Futorny and D. Grantcharov, \emph{Parabolic sets of
+roots}, Contemp. Math. \textbf{499} (2009), 61--73.
+\href{https://arxiv.org/abs/0904.0041v2}{arXiv:0904.0041v2}.
+\bibitem[DP]{DP}
+I. Dimitrov and I. Penkov, \emph{Weight modules of direct limit Lie algebras},
+Int. Math. Res. Not. (1999), no.~5,
+\href{https://doi.org/10.1155/S1073792899000124}{223--249}.
+Numbering follows the published version.
+\bibitem[FGM]{FGM}
+V. Futorny, D. Grantcharov and R. A. Martins,
+\emph{Localization of free field realizations of affine Lie algebras},
+Lett. Math. Phys. \textbf{105} (2015),
+\href{https://doi.org/10.1007/s11005-015-0752-3}{483--502}.
+\bibitem[Fut]{Fut}
+V. M. Futorny, \emph{Irreducible non-dense \(A_1^{(1)}\)-modules},
+Pacific J. Math. \textbf{172} (1996),
+\href{https://doi.org/10.2140/pjm.1996.172.83}{83--99}.
+\bibitem[Hum]{Hum}
+J. E. Humphreys,
+\emph{Representations of Semisimple Lie Algebras in the BGG Category \(\mathcal O\)},
+Graduate Studies in Mathematics, vol.~94,
+\href{https://doi.org/10.1090/gsm/094}{American Mathematical Society, 2008}.
+\bibitem[Kac]{Kac}
+V. G. Kac, \emph{Infinite-Dimensional Lie Algebras}, 3rd ed.,
+Cambridge University Press, 1990.
+\bibitem[Maz]{Maz}
+V. Mazorchuk, \emph{The supports of simple modules over toroidal algebras},
+J. Lie Theory \textbf{9} (1999),
+\href{https://doi.org/10.5802/jolt.177}{361--367}.
+\bibitem[Short]{Short}
+\emph{Support and parabolic reduction for simple affine weight modules},
+companion research draft, 16 December 2026.
+\end{thebibliography}
+\end{document}

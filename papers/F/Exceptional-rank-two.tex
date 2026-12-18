@@ -1,0 +1,708 @@
+% !TeX program = xelatex
+% Companion to Rank-two-symplectic.tex
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=29mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Simple weight modules of type G2 on every full coset}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\GKdim}{GKdim}
+\DeclareMathOperator{\ad}{ad}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Simple weight modules of type \(G_2\)]{Simple weight modules of type \(G_2\)\\
+on every full coset}
+\date{18 December 2026}
+\subjclass[2020]{17B10, 17B35, 16S32, 03E15}
+\begin{document}
+\begin{abstract}
+We give a rational difference action of the complex simple Lie
+algebra of type \(G_2\) in four variables. The kernel on its
+enveloping algebra is a primitive ideal independent of the
+support. At this ideal and
+on any full root-lattice coset we construct a Borel family of
+simple weight modules with injective root vectors, countably
+infinite multiplicities and Gelfand--Kirillov dimension five.
+Isomorphism in the family realizes eventual equality of binary
+sequences. The two-variable differential module and the
+interpolation argument come from the companion paper on type
+\(C_2\). Here one reflection carries a rational factor, which
+also controls the poles of the difference operators.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Use two commuting triples \(e_i,f_i,h_i\), \(i=1,2\), for
+orthogonal roots in the complex Lie algebra \(\g\) of type
+\(G_2\), the first long and the second short. In the coordinates
+of \(\h=\C h_1+\C h_2\) the roots are
+\[
+ (\pm2,0),\quad (0,\pm2),\quad (\pm1,\pm3),\quad(\pm1,\pm1).
+\]
+Set \(Q=\{(k,l)\in\Z^2:k\equiv l\pmod2\}\),
+\(\Gamma=\Z+\sqrt2\,\Z\), and \(U=U(\g)\).
+
+\begin{thm}\label{t:main}
+There is a primitive ideal \(I\subset U\) such that for every
+\(\nu\in\C^2\) there is a Borel family of simple weight modules
+\((V_z)_{z\in\R}\) with
+\[
+ \Supp V_z=\nu+Q,\qquad \Ann_U V_z=I,\qquad \GKdim_U V_z=5.
+\]
+All weight multiplicities are \(\aleph_0\). Each root vector
+and every nonzero polynomial in the two Casimirs
+\(4f_i e_i+(h_i+1)^2\) act injectively. Moreover
+\[
+                 V_z\simeq V_{z'}\iff z-z'\in\Gamma.
+\]
+In particular \(E_0\), eventual equality on binary sequences,
+Borel reduces to isomorphism with all these data fixed.
+\end{thm}
+
+The ideal here is the kernel of the explicit action below.
+Its quotient is a domain of Gelfand--Kirillov dimension eight.
+We obtain one central character. We do not prescribe an
+arbitrary one in type \(G_2\).
+Compare the rank-two families of An{\dj}eli\'c, da Fonseca,
+Futorny and Tsylke \cite[\S6.2, Theorems~6.4--6.5]{AFFT},
+where a commutative subalgebra containing a rank-one Casimir
+acts with a separating spectrum.
+In our construction the two rank-one Casimirs are independent
+variables in a rational difference algebra. The family uses the
+method of \cite[\S\S3--8]{C}. We spell out the changes needed
+for the exceptional root system. All modules are algebraic,
+and the Borel codes use column-finite matrices over \(\C\).
+
+\section{The eight-term operator}\label{s:lie}
+Let \(m,n,X,Y\) be independent formal variables and put
+\(H=(X,Y)\). A shift with coefficient \(q\) on its right has
+value \(q(p)\) at input label \(p\). Thus along a two-step
+path the second coefficient is evaluated at the output of
+the first. We work in the rational skew group algebra of
+integral translations of the four variables.
+
+Use the two commuting triples of \cite[\S2]{C}.
+In the first, \(h_1=m\), \(e_1\) shifts \(m\) by two with
+coefficient one, and \(f_1\) shifts it by minus two with coefficient
+\[
+                   A(X,m)=\frac{X^2-(m-1)^2}{4}.
+\]
+Use \(n,Y\) for the other triple. The highest mixed root
+operator \(u\) shifts \((m,n)\) by \((1,3)\). Its increments
+on \(H\) are the eight pairs
+\[
+ \Delta=\{(\sigma,d):\sigma=\pm1,\ d=\pm1,\pm3\}.
+\]
+For such an increment the coefficient is
+\begin{equation}\label{eq:c}
+ c_{\sigma,d}=\frac{P_{\sigma,d}(X,Y)}{X D_d(Y)},\qquad
+ D_3(Y)=Y(Y+1)(Y+2),\qquad D_1(Y)=Y(Y-1)(Y+2).
+\end{equation}
+Use \(D_{-d}(Y)=D_d(-Y)\) and
+\(P_{\sigma,-d}(X,Y)=P_{\sigma,d}(X,-Y)\). With
+\(L=X+Y+1,\ M=3X-Y,\ N=3X+Y\), the numerators are
+\begin{equation}\label{eq:num}
+\begin{array}{c|cc}
+        & d=3 & d=1\\ \hline
+ \sigma=1 & L(L+2)&-L(M+1)\\
+ \sigma=-1&-L(M-1)(M-3)(M-5)&(N-1)^2(M-1)(M-3).
+\end{array}
+\end{equation}
+Write \(u_{ij}=(\ad f_1)^i(\ad f_2)^j u\).
+
+\begin{lem}\label{l:lie}
+The two triples and the operators \(u_{ij}\), \(0\le i\le1\),
+\(0\le j\le3\), span a simple Lie algebra of type \(G_2\).
+They define a homomorphism \(\rho:U\to\) the rational shift
+algebra.
+\end{lem}
+\begin{proof}
+The two raising brackets with \(u\) vanish. Taking a lowering
+bracket changes the corresponding weight increment by minus
+two. The coefficient for \(u_{ij}\) at \((\sigma,d)\) equals
+\(c_{\sigma,d}B_{ij}^{\sigma,d}\), where
+\[
+ B_{ij}^{\sigma,d}(m,n,X,Y)=
+ \left(\frac{\sigma X-m+1}{2}\right)^i b_j^d(Y,n)
+\]
+and
+\[
+ b_0^d=1,\qquad
+ b_{j+1}^d=A(Y+d,n+3-2j)b_j^d(Y,n)
+                   -A(Y,n)b_j^d(Y,n-2).
+\]
+For \(d=3,1\) the three nonconstant factors are given here,
+with \(p=Y-n+1,\ q=Y+n-1\).
+\[
+\begin{array}{c|ccc}
+ d& b_1^d&b_2^d&b_3^d\\ \hline
+3&3p/2&3p(p+2)/2&3p(p+2)(p+4)/4\\
+1&(Y-3n-1)/2&-p(Y+3n-1)/2&-3p(p+2)q/4 .
+\end{array}
+\]
+The negative indices replace \(Y\) by \(-Y\).
+The recursion gives \(b_4^d=0\), and a second lowering in the
+first triple vanishes by the rank-one calculation of
+\cite[Lemma~2.1]{C}. These eight operators thus form the
+irreducible module of highest weight \((1,3)\) for the two
+triples, since the cyclic module is a nonzero quotient of
+that tensor product.
+
+Here is the remaining bracket calculation. For
+\(\eta=(r,k)\in\Delta+\Delta\), the coefficient of
+\([u,u_{ij}]\) at increment \(\eta\) on \(H\) is
+\begin{equation}\label{eq:bracket}
+\begin{split}
+ \sum_{\xi=(\sigma,d),\ \xi'=\eta-\xi\in\Delta}
+ &c_\xi(H)c_{\xi'}(H+\xi)\\[-2pt]
+ &{}\cdot\bigl(B_{ij}^{\xi}(m,n,H)
+              -B_{ij}^{\xi'}(m+1,n+3,H+\xi)\bigr),
+\end{split}
+\end{equation}
+where \(\xi\) ranges over \(\Delta\). Expansion gives
+\[
+\begin{array}{c|rrrr}
+ \eta\ \backslash\ (i,j)&(1,0)&(0,1)&(0,3)&(1,2)\\ \hline
+ (0,0)&0&0&-1536&-512\\
+ (r,k)\ne(0,0)&0&0&0&0 .
+\end{array}
+\]
+For an explicit polynomial verification of the table, the
+following algorithm uses only multiplication, addition and
+exact polynomial division. All inputs are given in
+\eqref{eq:c}--\eqref{eq:num} and the preceding recursion.
+Each column uses precisely the 64 ordered paths, including
+all cancellations at repeated endpoints. Use
+\[
+  E=X(X^2-1)\prod_{h=-5}^{5}(Y+h)^2 .
+\]
+For each of the four columns initialize a zero polynomial
+\(R_{r,k}\in\Q[X,Y,m,n]\) for \(r=-2,0,2\) and
+\(k=-6,-4,\ldots,6\). The following is polynomial pseudocode
+with simultaneous shifts in the arguments.
+\[
+\begin{array}{l}
+ \text{For }\sigma,\sigma'\in\{-1,1\}\text{ and } d,d'\in\{-3,-1,1,3\}\\
+ \quad (r,k)\gets(\sigma+\sigma',d+d'),\quad (x,y)\gets(X+\sigma,Y+d)\\
+ \quad W\gets \bigl(E/(XxD_d(Y)D_{d'}(y))\bigr)
+               P_{\sigma,d}(X,Y)P_{\sigma',d'}(x,y)\\
+ \quad R_{r,k}\gets R_{r,k}+
+     W\bigl(B_{ij}^{\sigma,d}(m,n,X,Y)-
+        B_{ij}^{\sigma',d'}(m+1,n+3,x,y)\bigr).
+\end{array}
+\]
+Collecting like powers leaves \(R_{0,0}\) equal respectively
+to \(0,0,-1536E,-512E\), and all other \(R_{r,k}\) zero.
+The multiplier \(E\) is nonzero in the fraction field.
+The same check can use the least common multiple at each
+endpoint instead of \(E\).
+
+Denote an irreducible module of the two triples by its highest
+weight. The exterior square of \((1,3)\) decomposes as
+\[
+             (0,6)\oplus(2,4)\oplus(2,0)\oplus(0,2)
+\]
+by the rank-one tensor product rule. The first two summands
+have highest vectors \(u\wedge u_{10}\) and \(u\wedge u_{01}\).
+The bracket kills these by the table. Modulo them, the two
+remaining highest weight spaces have nonzero images because
+\([u,u_{03}]=-1536e_1\) and \([u,u_{12}]=-512e_2\).
+By equivariance the mixed brackets therefore span exactly the
+two triples. These relations close the fourteen-dimensional
+space under brackets. It is simple, since the two adjoint
+modules and \((1,3)\) are pairwise nonisomorphic, either
+adjoint summand generates \((1,3)\) under brackets, and the
+latter generates both triples. The zero weight space is the
+span of \(h_1,h_2\), so this is a rank-two simple Lie algebra
+with twelve roots, of type \(G_2\).
+\end{proof}
+
+\section{The reflection factor}\label{s:reflection}
+For \(v\in Q\) let \(S_v\) denote the bare shift of \(H\)
+by \(v\). If \(j\in\Z\), let
+\[
+    [z]_j=\prod_{k=0}^{j-1}(z+1+2k),
+\]
+with the reciprocal product over \(j\le k<0\) if \(j<0\).
+For an integral linear form \(L_0\) write \(L_0(v)\) for
+its evaluation on the increment. Put
+\begin{equation}\label{eq:psi}
+ \psi_v(H)=
+ \frac{\prod_{L_0=X\pm Y}[L_0(H)]_{L_0(v)/2}}
+      {\prod_{L_0=3X\pm Y}[L_0(H)]_{L_0(v)/2}} .
+\end{equation}
+The two products each use the two indicated signs, and all
+indices are integral. The total rational degree is \(-2v_1\).
+Concatenating products gives
+\[
+              \psi_{v+w}(H)=\psi_v(H)\psi_w(H+v).
+\]
+
+\begin{lem}\label{l:refl}
+There is an action of \(G=\{1,-1\}^2\) by algebra automorphisms
+on the skew algebra with Casimir increments in \(Q\). On
+coefficients \(g=(g_1,g_2)\) sends \(H\) to \(gH\), fixing
+\(m,n\). It fixes the pure weight shifts, and
+\[
+       g(S_v)= S_{gv}\,\psi_{gv}^{(1-g_1)/2}.
+\]
+The image of \(U\) is fixed by this action.
+\end{lem}
+\begin{proof}
+The cocycle identity gives multiplicativity. The \(Y\)-reflection
+interchanges the factors of like type. For the \(X\)-reflection,
+use \([-z]_{-j}=(-1)^j/[z]_j\). The total sign is one since
+the degree \(-2v_1\) is even. Thus the extra factors cancel on
+squaring that reflection and the two involutions commute.
+The long and short triples are fixed. For \(u\), invariance
+under the second reflection is built into \eqref{eq:c}.
+For the first, the needed identity is
+\[
+          c_{\sigma,d}(X,Y)=
+             \psi_{(\sigma,d)}(X,Y)c_{-\sigma,d}(-X,Y).
+\]
+For \((1,3)\) and \((1,1)\) the two ratios from
+\eqref{eq:num} are
+\begin{align*}
+ \frac{c_{1,3}(X,Y)}{c_{-1,3}(-X,Y)}
+   &=\frac{(X+Y+1)(X+Y+3)}
+ {(X-Y-1)(3X+Y+1)(3X+Y+3)(3X+Y+5)},\\
+ \frac{c_{1,1}(X,Y)}{c_{-1,1}(-X,Y)}
+   &=\frac{X+Y+1}{(3X-Y+1)(3X+Y+1)(3X+Y+3)} ,
+\end{align*}
+which agree with \eqref{eq:psi}. The two reflections give the
+remaining signs.
+\end{proof}
+
+\section{Positive translations and descent}\label{s:descent}
+For \(\nu=(m,n)\) fix the specialized image \(B\) of the
+Cartan centralizer \(U_0\), filtered by PBW degree.
+There are no denominators involving the fixed weight.
+Every increment of \(H\) in \(B\) is even in both entries,
+since an even number of mixed steps is required. Set
+\[
+ R=\C[X,Y],\quad K=\C(X,Y),\quad T_\gamma=S_{2\gamma},
+ \qquad \A=\bigoplus_{\gamma\in\Z^2}T_\gamma K .
+\]
+Then \(R^G=\C[X^2,Y^2]\subset B\subset\A^G\), with
+the action just proved. Let \(\OO(P)=\sum_{g\in G}g(P)\).
+
+\begin{prop}\label{p:steps}
+There exist commuting translations \(t=\tau_A,\ s=\tau_{B'}\)
+in \(\A\), with \(A=(1,2), B'=(2,5)\),
+\(\tau_\gamma=T_\gamma\phi_\gamma\), and
+\(\tau_\gamma\tau_\eta=\tau_{\gamma+\eta}\), such that
+\begin{equation}\label{eq:steps}
+          \OO(t^i s^j q)\in B_{C(i+j+\deg q+1)}
+       \qquad (i,j\ge0,\ i+j>0,\ 0\ne q\in R).
+\end{equation}
+Each \(\phi_\gamma\) is a rational product of affine linear
+factors of rational direction and has total rational degree
+\(\ell(\gamma)=d_1\gamma_1+d_2\gamma_2\) for fixed positive
+\(d_1,d_2\).
+\end{prop}
+\begin{proof}
+Consider \(u^2 f_1 f_2^3\). The lowering part gives a
+common nonzero product of affine factors in \(X,Y\) separately.
+In the raw square \(u^2\) the coefficients of increments
+\((2,4)\) and \((2,6)\) of \(H\) are
+\begin{align*}
+ &\frac{-2(X+Y+1)(X+Y+3)(X+Y+5)(3X-Y+1)}
+          {X Y (X+1)(Y-1)(Y+1)(Y+2)(Y+3)(Y+5)},\\
+ &\frac{(X+Y+1)(X+Y+3)(X+Y+5)(X+Y+7)}
+          {X Y (X+1)(Y+1)(Y+2)(Y+3)(Y+4)(Y+5)} .
+\end{align*}
+The first comes from the two orders of \(1,3\) in the second
+coordinate, and the second from \(3,3\).
+
+For each desired absolute increment in each coordinate,
+eliminate all competing absolute increments \(c\) by insertion of
+\[
+     ((H_i')^2-H_i^2-c^2)^2-4c^2 H_i^2,
+\]
+with \(H'\) the output label. This uses only polynomial left
+and right multiplication in \(R^G\). The surviving four shifts
+are related by Lemma~\ref{l:refl}, since the element belongs to
+\(\A^G\). Clear the positive coefficient's denominator by the
+product of its sign translates on the right. Thus for
+\(v=(1,2),(1,3)\) we have \(\OO(T_v p_v q)\in B\) for some
+nonzero factored polynomial \(p_v\) and arbitrary \(q\in R\).
+Indeed \(((H_i')^2-H_i^2-4v_i^2)/(4v_i)\) inserts \(H_i\)
+on the positive shift and its signed value on the others.
+All factors have directions among
+\[
+              X,\ Y,\ X+Y,\ Y-X,\ 3X+Y,\ 3X-Y .
+\]
+Multiply the two elements for \(q=1\) and select the largest
+absolute increment in each coordinate by the same filter.
+Only matching signs survive, so this supplies the corresponding
+element for \(B'=(2,5)\) with a nonzero factored polynomial.
+The insertion of \(q\) costs \(O(1+\deg q)\) for either
+\(A\) or \(B'\).
+
+These two steps form a lattice basis and all six displayed
+linear forms are strictly positive on both. Apply the proof
+of \cite[Proposition~3.3]{C}. Explicitly, between consecutive
+steps of sizes \(c,d\) in one coordinate insert the preceding
+filter with \(c-d\) as competing increment on their joint
+endpoints. This kills opposite signs and contributes
+\(16cd\,x_1(x_1+d-c)\) on the positive path, with \(x_1\)
+the intermediate coordinate. Products of all such filters
+are inserted by expanding in the squared coordinates at the
+vertices. The degree cost is linear in the number of steps.
+Assign each extra factor to the following step. For each
+direction \(L_0\) choose a finite multiset \(E_{L_0}\) containing
+the roots with their multiplicities in all the required
+coefficient products, and use
+\[
+ \phi_\gamma=\prod_{L_0}\prod_{r\in E_{L_0}}
+                      \prod_{k=0}^{L_0(\gamma)-1}(L_0(H)+2k-r),
+\]
+with reciprocal products for negative lengths. The \(k=0\)
+factors ensure divisibility for each step. Insert the polynomial
+quotients on the positive path and \(q\) at the first step.
+The product is invariant, hence the three other paths have
+exactly the twisted coefficients of \(\OO\).
+The factors concatenate, and increasing the multiplicities
+for \(X,Y\) ensures that both entries of
+\(\ell=\sum_{L_0}|E_{L_0}|L_0\) are positive. This proves
+\eqref{eq:steps}.
+\end{proof}
+
+Define \(T,S,Z\) by \(H=2(AT+B'S)\) and \(Z=T+\sqrt2 S\).
+As in \cite[\S4]{C}, let \(T=t\partial_t\), \(S=s\partial_s\),
+\(D=ts(1+t+s)\), \(R_0=\C[t,s,D^{-1}]\), and
+\(\D=\C\langle R_0,T,S\rangle\) the differential operator
+algebra. Use
+\[
+    M_z=\D/\D(Z+D^{-2}-z),\quad v_z=[1],\quad
+    L_z=K\otimes_R M_z .
+\]
+By \cite[Lemmas~4.1--4.2]{C}, \(M_z\) is simple for
+\(\T_+=\C\langle t,s,T,S\rangle\), with normal form
+\(\bigoplus_{k\ge0}R_0 S^k v_z\). It is \(R\)-torsion free.
+The localized module \(L_z\) is simple over \(\A\). It has
+an integer degree on nonzero vectors, preserved by the
+translations \(t,s\) and changed by \(\deg_S q\) under
+\(q\in K^\times\), with the degree taken over \(\C(Z)\).
+The larger degree prevails in a sum of unequal degrees.
+The hypotheses here use precisely the unimodularity of
+\(A,B'\) and the irrational coefficient in \(Z\).
+
+\begin{prop}\label{p:socle}
+Every nonzero \(B\)-submodule of \(L_z\) contains \(M_z\).
+The simple submodules \(Bv_z,Bv_{z'}\) are isomorphic exactly
+when \(z-z'\in\Gamma\).
+\end{prop}
+\begin{proof}
+First \(L_z\simeq L_{z'}\) exactly for the indicated parameter
+differences by the first part of \cite[Lemma~4.3]{C}, which
+does not involve reflections. For nonidentity \(g\in G\), the
+degree change of \(g(\tau_\gamma)\) is
+\[
+       \ell(\gamma)-\ell(g\gamma)
+                  +4\gamma_1\,{\bf 1}_{g_1=-1}.
+\]
+Indeed \(g(T_\gamma)\) has the extra factor
+\(\psi_{2g\gamma}\) when \(g_1=-1\), and all its linear
+directions have \(S\)-degree one. This change is positive
+on \(A\) and strictly larger on \(B'\). Therefore \(g(D)\)
+strictly raises degree with a unique term of largest degree.
+The operator \(g(Z)-z'\) changes degree by zero or one, so
+\(g(D^2(Z-z')+1)\) acts injectively on \(L_z\).
+The untwisted operator kills \(v_{z'}\). Thus the four twists
+are inequivalent, and two incongruent parameters give eight
+inequivalent simples.
+
+For \(0\ne w\in L_z\), use the tuple with entry \(w\) in each
+twist. It generates their direct sum, by pairwise inequivalence
+and semisimplicity. Thus some \(P\in\A\) sends \(w\) to \(v_z\)
+and every \(g(P)\), \(g\ne1\), kills \(w\). For an incongruent
+parameter one may also require every \(g(P)\) to kill a
+designated nonzero \(w'\in L_{z'}\). Clear denominators on
+the left by a polynomial in \(R\), then multiply on the left
+by a high power of \(ts\) so both exponents in each term are
+positive. The new image of \(w\) is nonzero in \(M_z\).
+By its \(\T_+\)-simplicity a further left multiple \(P_*\)
+sends \(w\) to any prescribed \(y\in M_z\). All vanishings
+persist. Equation~\eqref{eq:steps} gives
+\(\OO(P_*)\in B\), sending \(w\) to \(y\) and killing \(w'\)
+when required. This proves the claims, since for congruent
+parameters the localized isomorphism identifies the two \(M\)'s.
+\end{proof}
+
+\section{The module and its primitive ideal}\label{s:full}
+Use one copy of \(L_z\) at each \(\mu\in\nu+Q\). Set
+\(r_\mu\in\{0,1\}\) equal to the common parity of the two
+entries in \(\mu-\nu\) and write \({\bf 1}=(1,1)\).
+For a transition from \(\mu\) to \(\mu'\) with formal
+increment \(\delta\) on \(H\) and coefficient \(q\), act by
+\[
+       T_{\gamma}q(\mu,H+r_\mu{\bf 1}),\qquad
+       \gamma=(\delta+(r_\mu-r_{\mu'}){\bf 1})/2 .
+\]
+The increments are integral in these units and telescope,
+so this defines a module on the direct sum by
+Lemma~\ref{l:lie}. This is the parity construction of
+\cite[(5.1)]{C}.
+
+The two triples have injective root actions, and the two
+Casimirs act by \((X+r_\mu)^2,(Y+r_\mu)^2\). For the mixed
+root \(u_{ij}\) all eight terms act nontrivially at every
+weight. The degrees of the lowering factors are \(i+j\)
+from the explicit table, independently of \(m,n\).
+The degree change for each term is
+\[
+             i+j-2\,{\bf 1}_{\sigma=1}-\ell(\gamma).
+\]
+It is largest uniquely for \(\delta=(-1,-3)\). This proves
+injectivity and also explains why the unequal numerator
+degrees in \eqref{eq:num} cause no loss of roots.
+
+Let \(V_z=Uv_z\) from the copy at \(\nu\). Its \(\nu\)-space
+equals \(Bv_z\) by the PBW weight grading. A nonzero submodule
+contains a nonzero weight vector by interpolation, and root
+injectivity brings it to the initial weight. Proposition~\ref{p:socle}
+gives simplicity. Transporting \(M_z\) to all weights and
+using cyclicity gives the asserted multiplicities. The same
+proposition separates inequivalent parameters. For equivalent
+ones use the localized isomorphism on all copies.
+
+Finally \(I=\ker\rho\) annihilates \(V_z\). Conversely a
+homogeneous element of \(U\) with nonzero formal image has
+a nonzero action between some two ambient copies as an
+element of \(\A\). Indeed its coefficients are polynomial
+in \(m,n\) over \(K\), and \(\nu+Q\) is Zariski dense.
+Precompose with a root word from \(\nu\) to the chosen
+input weight. The resulting element of the domain \(\A\)
+is nonzero and cannot kill \(Rv_z\subset M_z\), by the
+Vandermonde argument of \cite[Lemma~6.1]{C}. The annihilator
+is homogeneous, giving equality and primitivity.
+In particular the same primitive ideal works for all \(\nu\).
+
+\section{Growth}\label{s:growth}
+We give the pole bounds needed for the upper estimate.
+The \(X\)-reflection in Lemma~\ref{l:refl} has a factor,
+so preservation of the ordinary polynomials even in both
+variables cannot simply be assumed.
+
+\begin{lem}\label{l:poles}
+In PBW degree \(n_0\), all coefficients of the image \(B\)
+admit a common polynomial denominator of degree \(O(n_0+1)\).
+Also \(Y^2\) is not a unit in \(B\).
+\end{lem}
+\begin{proof}
+Each denominator in a path is a product of factors \(X+j\)
+and \(Y+k\) for integers of absolute value at most \(3n_0+2\).
+It suffices to prove that each such divisor has pole order
+at most one in the sum for a fixed endpoint.
+
+For \(Y\), use the right action on functions of the input
+label given by a shift of increment \(v\) and coefficient
+\(q\) sending \(p\) to \(q(H)p(H+v)\).
+Keep the weight variables in the same convention.
+The full formulas preserve \(\C(X)[m,n,Y^2]\).
+For the two triples this follows directly. For \(u\), fix
+\(\sigma\) and add over \(d\). The result is even in \(Y\).
+The residues at zero cancel between opposite \(d\)'s.
+At \(Y=1\) the two possible poles are from \(d=1,-3\);
+the output \(Y\)'s are opposite and
+\[
+      P_{\sigma,1}(X,1)+3P_{\sigma,-3}(X,1)=0.
+\]
+At \(Y=-2\) the two possible poles are from \(d=1,3\), and
+\[
+      P_{\sigma,1}(X,-2)+3P_{\sigma,3}(X,-2)=0.
+\]
+Both identities follow by substitution in \eqref{eq:num}
+and cancel the residues with the indicated denominators.
+Evenness covers the remaining points. Hence \(B\) preserves
+\(\C(X)[Y^2]\), which rules out an inverse to \(Y^2\).
+
+To isolate one coefficient of an element of \(B\), write
+\(x,y\) for the two output variables and let \(a,b\) be the
+desired actual increments. For an integer \(N\ge 3n_0\)
+insert the polynomial in the output label
+\[
+ \prod_{\substack{|j|\le N\\j\ne a}}(x-X-j)
+ \prod_{\substack{|k|\le N\\k\ne b}}\big(y^2-(Y+k)^2\big).
+\]
+Expand in monomials \(x^i y^{2l}\), apply the right action to
+each and combine with the indicated input coefficients.
+The result is polynomial in \(Y\) over \(\C(X)\).
+It equals the desired coefficient times a nonzero constant
+and \(\prod_{k\ne b}(2Y+b+k)\) in the indicated range.
+Every factor occurs just once, as required.
+
+For \(X\), fix a word, a final increment, and a choice of
+the \(Y\)-increments along the word. Sum over paths of
+\(X\)-increments. At \(X=j\) write \(X=j+z\) and work over
+\(\C(Y)\) with uniformizer \(z\). A possible pole occurs
+precisely when a mixed step starts at formal coordinate \(z\).
+It is at most simple for that step. The other steps leave
+the coordinate unchanged. In the walk of the mixed steps mark
+the vertices where the integer part of the current \(X\)
+is zero.
+
+Between two consecutive marked vertices, pair each segment
+with that obtained by flipping every \(X\)-increment in the
+segment. There are no intermediate marked vertices. Include
+in it the mixed step leaving the first vertex and all following
+steps up to the return, together with any intervening unmixed
+steps. Its product \(F(z)\) has at most one simple pole.
+If the reflected product is \(\widetilde F(z)\), the cocycle
+identity and Lemma~\ref{l:refl} give
+\[
+       F(z)=\psi_{(0,k)}(z,Y_0)\,\widetilde F(-z)
+\]
+where \(k\) is the segment's total \(Y\)-increment and
+\(Y_0\) its initial \(Y\)-coordinate. The same rule holds
+for every lowered root by equivariance. At \(z=0\) the
+factor is a unit of value one, since the two pairs of forms
+in \eqref{eq:psi} coincide there and \(k\) is even.
+The two residues cancel. Reflections on all completed
+segments are independent and preserve the marked vertices
+and the endpoint. Summing within each such orbit factors
+into these regular paired sums, times the initial and final
+portions. The initial portion has no pole, and only the
+final departure without return can contribute a simple pole.
+Paths with no marked vertices have none. This proves the claim
+for \(X\) as well.
+\end{proof}
+
+Every element of \(B_{n_0}\) has \(O((n_0+1)^2)\) possible
+shifts. Each coefficient has total rational degree \(O(n_0+1)\)
+by the fixed generator formulas, so Lemma~\ref{l:poles}
+gives \(\dim B_{n_0}=O((n_0+1)^4)\).
+As \(B\) is a domain with a nonzero nonunit and \(Bv_z\)
+is simple, some nonzero element of \(B_d\), \(d\ge1\),
+kills \(v_z\). Right multiplication gives
+\(\dim B_kv_z\le\dim B_k-\dim B_{k-d}\).
+Summing for \(n_0\le k\le2n_0\) proves the cubic upper bound
+on \(\dim B_{n_0}v_z\).
+
+For the matching lower bound, in Proposition~\ref{p:socle}
+take \(w=y=v_z\). Then \(\OO(t^i s^j S^k P_*)v_z\)
+equals \(t^i s^j S^k v_z\) for all nonnegative \(i,j,k\).
+These vectors are independent by the normal form and their
+cost is \(O(i+j+k+1)\) by \eqref{eq:steps}.
+Within PBW degree \(n_0\) there are \(O((n_0+1)^2)\)
+possible weights. A reverse root word of length at most
+\(n_0\) embeds each contribution into \(B_{2n_0}v_z\).
+In the other direction the two raising operators transport
+\(B_{n_0}v_z\) injectively into quadratically many weights
+at cost at most \(n_0\). This proves \(\GKdim V_z=5\).
+
+\begin{prop}\label{p:quotient}
+The primitive quotient \(U/I\) is a domain of
+Gelfand--Kirillov dimension eight.
+\end{prop}
+\begin{proof}
+The formal image is a subalgebra of a rational shift domain,
+as is seen by ordering the shifts lexicographically.
+The pole estimates in Lemma~\ref{l:poles} hold before
+specializing \(m,n\) and without restricting to zero weight
+increment. Indeed, take each homogeneous PBW word separately.
+The weight increments along it are prescribed independently
+of the choices of the Casimir increments. The right action on
+output monomials in \(X,Y^2\) still gives polynomials in
+\(m,n,Y^2\) over \(\C(X)\), so the interpolation in that
+lemma applies also for odd increments. The \(X\)-reflection
+argument uses only the chosen path, including its actual weight
+labels. Thus all coefficients have a common denominator of
+linear degree in PBW degree. Their rational degrees in the
+four variables are bounded linearly by the generator formulas.
+At degree \(k\) there are \(O((k+1)^4)\) shifts, with
+\(O((k+1)^4)\) polynomial coefficients per shift after
+clearing this denominator.
+
+For the reverse bound use the two filtered squares at the start
+of Proposition~\ref{p:steps}, selecting absolute increments
+\((2,4)\) and \((2,6)\) before any specialization.
+Denote them by \(P,Q_0\). Their lexicographically largest
+increments are exactly these two pairs, which are linearly
+independent. Hence the products
+\[
+      e_1^{i_1}e_2^{i_2}P^{j_1} Q_0^{j_2}
+          h_1^{k_1}h_2^{k_2} C_1^{l_1}C_2^{l_2},
+       \qquad C_i=4f_i e_i+(h_i+1)^2 ,
+\]
+have linearly independent images as all eight indices vary
+over nonnegative integers. The first pair fixes the weight
+increment, the next pair is determined by the largest Casimir
+increment, and the remaining monomials are independent in
+\(m,n,X^2,Y^2\). The largest shift has nonzero coefficient
+because the coefficient field is a domain. Each index costs
+bounded PBW degree per unit, giving the asserted growth.
+\end{proof}
+
+\section{Borel parameters}
+The coding in \cite[\S8]{C} applies without change. Explicitly,
+enumerate homogeneous PBW monomials acting on \(v_z\).
+For any finite list, separate output weights and clear all
+rational left denominators on each weight by a common nonzero
+polynomial in \(X,Y\). This is injective and reduces the tests
+to vectors in \(M_z\), because Laurent translations preserve
+\(M_z\). Each such vector has finite support with polynomial
+entries in \(z\) in the normal form over a fixed countable
+basis of \(R_0\). Successively choosing independent columns
+and using a nonsingular minor on the first sufficient finite
+span gives Borel weight bases and action tables.
+The continuous parameter map of \cite[\S8]{C} reduces \(E_0\)
+to difference in \(\Gamma\). This proves Theorem~\ref{t:main}.
+
+\begin{cor}
+With the finite-dimensional Lie algebra bound of
+\cite[Theorem~1.1]{W}, isomorphism on all simple weight-module
+tables satisfying the support, annihilator, growth, multiplicity
+and injectivity conditions of Theorem~\ref{t:main} for fixed
+\(\nu+Q\) and \(I\) is Borel bireducible with \(E_0\).
+The same is true of all simple weight modules of type \(G_2\).
+\end{cor}
+\begin{proof}
+Apply that bound to \(\g\) and use the Borel tests of
+\cite[Corollary~8.1]{C}. The lower bound uses only
+Theorem~\ref{t:main}.
+\end{proof}
+
+\begin{thebibliography}{AFFT}
+\raggedright
+\bibitem[AFFT]{AFFT} M. An{\dj}eli\'c, C. M. da Fonseca,
+V. Futorny and A. Tsylke, \emph{Gelfand--Tsetlin modules for
+Lie algebras of rank \(2\)},
+\href{https://arxiv.org/abs/2402.00483v4}{arXiv:2402.00483v4}.
+\bibitem[C]{C} \emph{Simple weight modules of type \(C_2\) at
+every central character}, companion manuscript, 18 December 2026.
+\bibitem[W]{W} \emph{Isomorphism of simple modules over the
+countable Weyl algebra}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

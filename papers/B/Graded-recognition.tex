@@ -1,0 +1,472 @@
+% !TeX program = xelatex
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=27mm,top=25mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Recognizing simple graded lifts by rotations},
+  pdfsubject={Integer gradings, ordinary simple quotients and Borel recognition}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{ex}[thm]{Example}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\soc}{soc}
+\numberwithin{equation}{section}
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Recognizing simple graded lifts]{Recognizing simple graded lifts by rotations}
+\date{18 December 2026}
+\subjclass[2020]{16W50, 16D60, 17B67, 03E15}
+\keywords{Graded simple module, thin covering, rotation, Clifford theory, Borel map}
+\begin{document}
+\begin{abstract}
+Let \(W\) be an ordinary simple module over a countable-dimensional
+complex algebra graded by the integers. We determine when \(W\) is
+an ordinary quotient of a graded simple module. A grading on \(W\)
+itself exists exactly when uncountably many rotations preserve its
+isomorphism class. Every countable subgroup of the multiplicative
+group occurs as a stabilizer. For a lift of least positive period
+\(s\), the test uses one eigenspace of an intertwiner for a primitive
+\(s\)-th root of unity and the two homogeneous spaces of degrees
+\(s\) and \(-s\). The tests and the construction of a lift are Borel.
+We apply them to restriction from an affine Lie algebra to its
+derived algebra at arbitrary level.
+\end{abstract}
+\maketitle
+
+\section{The recognition problem}
+Fix a unital associative algebra \(A=\bigoplus_{n\in\Z}A_n\)
+of at most countable dimension over \(\C\). All modules are
+unital left modules. For an ordinary simple module \(W\) set
+\[
+ a_n\cdot_{z} w=z^na_nw\quad(a_n\in A_n),\qquad
+ H(W)=\{z\in\C^\times: W\simeq W^{(z)}\},
+\]
+where \(W^{(z)}\) denotes the module with the displayed action.
+Thus \(T\colon W\to W^{(z)}\) means \(Ta_n=z^na_nT\).
+We use \(A_nE\) for the linear span of the indicated products.
+
+A \emph{lift} of \(W\) is a graded simple \(A\)-module
+\(M=\bigoplus_{n\in\Z}M_n\) admitting an ordinary surjection onto
+\(W\). Graded simplicity means that every nonzero homogeneous
+vector generates \(M\). Write \(D(M)\leq\Z\) for the degrees of
+homogeneous \(A\)-linear automorphisms of \(M\). Put
+\(\zeta_s=\exp(2\pi\mathrm i/s)\) and
+\(\mu_s=\langle\zeta_s\rangle\) for \(s\geq1\).
+
+\begin{thm}\label{t:recognize}
+For a simple \(W\), the following tests recognize exactly the
+existence of a lift with \(D(M)=s\Z\).
+\begin{enumerate}
+\item[\(0\).] The group \(H(W)\) is uncountable. Equivalently,
+there is an isomorphism \(T\colon W\to W^{(2)}\) with an eigenvector.
+In this case \(H(W)=\C^\times\) and \(W\) itself is gradable.
+\item[\(s>0\).] There is an isomorphism
+\(T\colon W\to W^{(\zeta_s)}\) with a nonzero eigenspace \(E\)
+simple over \(A_0\) and satisfying
+\begin{equation}\label{eq:return}
+                 A_sE\ne0,\qquad A_{-s}E\ne0 .
+\end{equation}
+In this case \(H(W)=\mu_s\).
+\end{enumerate}
+At most one test succeeds. For a successful test take any nonzero
+eigenspace \(E\) of its intertwiner. A lift is
+\begin{equation}\label{eq:lift}
+  M(E)=\bigoplus_{n\in\Z}(A_nE)y^n,\qquad
+  a_j(vy^n)=(a_jv)y^{j+n}.
+\end{equation}
+Every lift is graded isomorphic to a translate of this one.
+On column-finite matrix tables the domain of success, the index
+\(s\) and a choice of lift are Borel.
+\end{thm}
+
+For finitely generated graded algebras and finite-dimensional
+modules, possibly decomposable, Amiot and Oppermann
+\cite[Theorem~4.2, pp.~7--8]{AO} prove that a module is gradable
+or its rotation stabilizer is finite. Their proof uses generalized
+eigenspaces and a bound on the degrees of generators. In the
+present setting the possible countably infinite stabilizers make
+the cardinality threshold essential. The periodic test addresses
+a different issue. Even a cyclic grading with simple components
+over \(A_0\) can fail to give a graded simple module upon repetition
+\cite[Example~3.10]{EK}.
+
+The construction uses the thin coverings of Billig and Lau
+\cite[Lemma~1.2, Theorems~1.3--1.4, Remark~1.7]{BL} and the loop
+module criterion of \cite[Proposition~3.9]{EK} and
+\cite[Lemma~19]{MZ}. We use \emph{thin} in the sense of
+\cite[Definition~2.3]{EK}. A family \(W_n\) with
+\(\sum W_n=W\) and \(A_jW_n\subseteq W_{j+n}\) is thin if it
+has no proper componentwise refinement. For simple \(W\) this is equivalent to
+\(A_jv=W_{j+n}\) for every \(0\ne v\in W_n\), by considering the
+covering generated by \(v\). Thus its external sum is graded simple.
+Conversely the images of the components of any lift are thin.
+Translations are considered only after testing thinness.
+
+The uniqueness and specialization statements used below are
+instances of graded Clifford theory and central specialization.
+The problem here is to recognize the ordinary inputs directly.
+For related settings see the oscillator test in \cite{H}, the
+one-sided hypothesis on shifts in \cite{C} and the finite jet
+hypothesis in \cite{J}. We need none of these hypotheses.
+
+\section{Rotation stabilizers}
+\begin{lem}\label{l:rotation}
+For simple modules \(W,V\), the set
+\(Z(W,V)=\{z\in\C^\times: W\simeq V^{(z)}\}\)
+is a countable union of Zariski closed subsets of \(\C^\times\).
+If \(H(W)=Z(W,W)\) is uncountable then \(W\) has an integer grading.
+\end{lem}
+\begin{proof}
+We use the scalar endomorphism property throughout. An ordinary
+simple module is cyclic and hence at most countable-dimensional.
+If an endomorphism \(B\) is nonscalar then each \(B-\lambda\)
+is invertible by simplicity. The vectors
+\((B-\lambda)^{-1}w\), for a fixed \(w\ne0\), are linearly
+independent as \(\lambda\) varies. Indeed clearing distinct
+denominators in a nontrivial relation gives a nonzero polynomial
+in \(B\) killing \(w\), impossible by factorization. This proves
+the property, also for simple \(A_0\)-modules.
+
+Fix \(w\ne0\) in \(W\) and exhaust \(V\) by finite-dimensional
+subspaces \(U_j\). A nonzero \(u\in U_j\) is the image of \(w\)
+under an isomorphism \(W\to V^{(z)}\) precisely if
+\begin{equation}\label{eq:kernel}
+    \sum_n z^n a_n u=0
+    \quad\text{whenever}\quad
+    a=\sum_n a_n\in A,\quad aw=0 .
+\end{equation}
+Indeed these relations define a nonzero map on the cyclic module,
+which is an isomorphism by simplicity. In bases, the equations
+have \(\dim U_j\) columns and Laurent polynomial entries.
+Existence of such a vector is the vanishing of all maximal minors
+of this column size. Denote the resulting closed set by \(Z_j\).
+Their union is \(Z(W,V)\).
+
+For \(V=W\) and \(H(W)\) uncountable, some \(Z_j\) is the whole
+torus, since each proper closed subset is finite. Take any
+isomorphism \(T\colon W\to W^{(2)}\). For every \(k\ge0\),
+\(T^k\) intertwines rotation by \(2^k\). All intertwiners at
+that scalar are proportional, so \(T^kw\in U_j\). This gives
+a nonzero finite-dimensional invariant space and an eigenvector.
+If \(Tv=\lambda v\), then
+\[
+      W=\sum_n A_nv,\qquad A_nv\subseteq\ker(T-\lambda 2^n).
+\]
+The nonzero summands have distinct eigenvalues, so the sum is
+direct and gives a grading. Conversely in any grading, scaling
+degree \(n\) by \(z^n\) implements every rotation. The graded
+module is simple and its shift group is zero by the scalar
+endomorphism property.
+\end{proof}
+
+\begin{ex}\label{e:sharp}
+Let \(H\leq\C^\times\) be any countable subgroup. Use the algebra
+generated by an invertible \(Y\) of degree one and a degree-zero
+copy of the group algebra of \(H\), with
+\(YX_h=hX_hY\) for its group elements \(X_h\). It is spanned by
+the \(X_hY^n\). On \(W=\bigoplus_{g\in H}\C e_g\) set
+\[
+           Ye_g=ge_g,\qquad X_he_g=e_{hg}.
+\]
+Polynomial interpolation on finite supports and the transitive
+action of \(H\) give simplicity. Comparing the spectra of \(Y\)
+requires \(H=zH\), and \(e_g\mapsto e_{z^{-1}g}\) implements
+each such rotation. Hence \(H(W)=H\). For \(H=2^\Z\) even a
+finitely generated quantum torus admits this example. For the
+group of all roots of unity the intertwiner for \(\zeta_s\) has
+\(s\)-th power one. Its eigenspaces give a grading modulo every
+\(s>0\), although \(W\) has no integer grading.
+\end{ex}
+
+\section{Ordinary quotients and the two returns}
+We recall the needed specialization in the integer case. See
+\cite[Proposition~2.7.1, Theorems~2.7.2, 4.1.4, 4.2.5,
+Proposition~4.4.1]{NV} for the general graded Clifford theory and
+\cite[Theorem~4.7, Corollary~4.13, Theorem~4.14]{EK} for the loop
+description. We give the argument to make explicit the role of
+the ordinary quotient.
+
+\begin{lem}\label{l:lift}
+Suppose \(M\) is graded simple, \(\pi\colon M\to W\) an ordinary
+simple quotient and \(W_i=\pi(M_i)\). For nonzero components,
+\[
+ W_i\simeq_{A_0} W_j
+ \ \Longleftrightarrow\ j-i\in D(M)
+ \ \Longleftrightarrow\ W_i=W_j .
+\]
+The distinct nonzero \(W_i\) form a multiplicity-free direct sum
+over \(A_0\) exhausting \(W\). If \(D(M)=0\), then \(\pi\) is an
+isomorphism. If \(D(M)=s\Z\), \(s>0\), and \(P\) has degree \(s\)
+and is an \(A\)-linear automorphism, then
+\(\ker\pi=(P-c)M\) for some \(c\in\C^\times\).
+\end{lem}
+\begin{proof}
+For \(0\ne x\in M_i\) we have \(A_jx=M_{i+j}\). Thus \(M_i\)
+is simple over \(A_0\) and maps injectively into \(W\).
+An \(A_0\)-isomorphism \(J\colon M_i\to M'_k\) between nonzero
+components of graded simples extends uniquely to a homogeneous
+isomorphism. In degree \(i+j\) send \(ax\) to \(aJx\), \(a\in A_j\).
+If \(ax=0\), then \(A_{-j}aJx=0\) by \(A_0\)-linearity, forcing
+\(aJx=0\) by graded simplicity. The resulting map is \(A\)-linear
+and the construction for \(J^{-1}\) gives its inverse.
+
+Every element of \(R=\End_A M\) is a finite sum of homogeneous
+maps, by decomposing the image of a homogeneous generator.
+Nonzero homogeneous maps are invertible and degree-zero maps are
+scalar by restriction to \(M_i\). Hence \(R=\C\) or
+\(R=\C[P,P^{-1}]\) according as \(D(M)=0\) or \(D(M)=s\Z\)
+with \(s>0\). In either case \(M\) is free
+over \(R\), using bases of one component per coset of \(D(M)\)
+in the support.
+
+Every ordinary submodule \(L\) of \(M\) equals \(IM\) for the
+ideal \(I=\{f\in R:f(M)\subseteq L\}\). Indeed \(L\) is
+semisimple over \(A_0\) as a submodule of a sum of simples.
+Each of its simple summands \(S\) is isomorphic to some \(M_i\)
+by a nonzero component projection. The inclusion
+\(M_i\simeq S\hookrightarrow M\) has only finitely many nonzero
+components by cyclicity over \(A_0\). Extend these components
+separately as above and add. This gives \(f\in R\) with
+\(f(M_i)=S\) and \(f(M)=AS\subseteq L\), proving the assertion.
+Freeness shows that distinct ideals yield distinct submodules.
+The maximal submodules therefore have the stated form.
+
+In the periodic case \(\pi P=c\pi\), so components a period
+apart have equal images. Isomorphism of components is equivalent
+to a shift by the extension argument. The remaining images are
+pairwise nonisomorphic simple \(A_0\)-modules, hence independent.
+\end{proof}
+
+\begin{proof}[Proof of the algebraic assertions of Theorem~\ref{t:recognize}]
+For a lift with \(D(M)=0\), Lemmas~\ref{l:lift} and
+\ref{l:rotation} give test zero and its converse. In the periodic
+case, scaling \(W_i\) by \(\zeta_s^i\) gives an intertwiner whose
+nonzero eigenspaces are the distinct \(W_i\). They satisfy
+\eqref{eq:return} since \(A_{\pm s}W_i=W_i\).
+Any rotation intertwiner is \(A_0\)-linear, hence acts by a
+nonzero scalar on each summand. Applying it to \(A_sW_i=W_i\)
+forces \(z^s=1\). Thus \(H(W)=\mu_s\).
+
+Conversely, suppose the positive test holds. Then \(T^s\) is a
+nonzero scalar. Write \(E=\ker(T-\lambda)\) and set
+\(E_n=A_nE\). These spaces span \(W\) by simplicity, with
+\(E_n\subseteq\ker(T-\lambda\zeta_s^n)\).
+By simplicity over \(A_0\), \eqref{eq:return} implies
+\(A_sE=A_{-s}E=E\). Hence
+\[
+ E_n=A_nA_sE\subseteq E_{n+s}
+     =A_{n+s}A_{-s}E\subseteq E_n.
+\]
+It follows that \(E_n\) is the entire indicated eigenspace.
+Take \(0\ne v\in E_n\). Since \(Av=W\), projecting onto \(E\)
+shows that some \(A_{-n+ks}v\) meets \(E\) nontrivially.
+It is an \(A_0\)-submodule of \(E\) and therefore equals \(E\).
+Multiplying by \(A_{-ks}\), which sends \(E\) onto itself,
+gives \(A_{-n}v=E\). This proves graded simplicity in
+\eqref{eq:lift}. Evaluation at \(y=1\) maps onto \(W\).
+Translation by \(s\) is a shift, and any shift must preserve
+the component images by Lemma~\ref{l:lift}. Their eigenvalues
+force its degree to lie in \(s\Z\).
+
+In both tests intertwiners differ only by scalars. The eigenspaces
+are precisely the distinct component images, so any nonzero one
+can be used. Every lift has these same simple \(A_0\)-summands
+as component images, by multiplicity-freeness. The extension
+argument identifies the lifts after translating a common
+summand to the same degree.
+\end{proof}
+
+\begin{ex}
+Both returns matter. Take \(A=\C[t]\), \(\deg t=1\), and
+\(W\) the character \(t\mapsto1\). The stabilizer is trivial,
+\(W\) is simple over \(A_0\), and \(A_1W=W\), but
+\(A_{-1}W=0\). There is no lift. In fact every nonempty
+covering has an upward closed set of nonzero components and
+admits a proper componentwise refinement. Reversing the grading
+exchanges the two obstructions. The componentwise convention
+matters here since proper tails can be translates of each other.
+\end{ex}
+
+\section{The degree-zero socle and affine restriction}
+\begin{cor}\label{c:affine}
+Suppose that \(A\) is generated by \(A_{-1},A_0,A_1\).
+If \(A_1w\) and \(A_{-1}w\) are nonzero for every nonzero
+\(w\in W\), then \(W\) has a lift exactly when
+\(\soc_{A_0}W\ne0\). Otherwise only test zero can succeed.
+\end{cor}
+\begin{proof}
+In the first case iteration gives \(A_jw\ne0\) for every \(j\).
+For any simple \(A_0\)-submodule \(E\) and \(0\ne v\in A_nE\)
+we obtain \(0\ne A_{-n}v\subseteq E\), hence equality.
+Thus \eqref{eq:lift} is graded simple. Necessity follows from
+Lemma~\ref{l:lift}.
+
+For \(m>0\), \(A_m\subseteq AA_1\) since a word of degree \(m\)
+in the given generators has a suffix of degree one, read from
+the right. Likewise \(A_{-m}\subseteq AA_{-1}\).
+If a nonzero vector is killed by either degree space of absolute
+degree one, the whole corresponding half of the grading kills it.
+In a periodic lift every nonzero vector in a component image
+generates that image under \(A_s\) and under \(A_{-s}\). These
+spaces preserve the individual summands of Lemma~\ref{l:lift},
+so neither can kill a nonzero vector of their direct sum.
+\end{proof}
+
+For a complex affine Kac--Moody algebra let \(\mathfrak g'\)
+be its derived algebra and put \(A=U(\mathfrak g')/(c-k)\)
+at any central scalar \(k\). Use integral loop degree and the
+corresponding derivation \(d\). The Chevalley generators have
+degrees in \(\{-1,0,1\}\) by the realizations in
+\cite[Theorems~7.4 and~8.3, pp.~100--101, 129--131]{Kac}.
+In the twisted realization we use \(c=K'\), \(d=d'\) in the
+notation of that reference. The exceptional node carrying
+the degrees \(1,-1\) in Case~5 of \S8.3, type \(A_{2\ell}^{(2)}\),
+is \(\ell\). Thus Corollary~\ref{c:affine} applies in every type.
+Here \(A_0\) includes products of currents of opposite degrees.
+
+For any \(\tau\in\C\), assigning \(d=\tau+n\) on \(M_n\)
+turns a lift into a simple affine module. Indeed interpolation in
+\(d\) separates the components of each vector. Conversely a
+simple affine module with diagonalizable \(d\) has spectrum in
+one coset \(\tau+\Z\) by cyclicity of an eigenvector and is graded
+simple on restriction. The resulting ordinary restriction is
+simple when \(D=0\) and has the Laurent ideal lattice of
+Lemma~\ref{l:lift} otherwise. Every graded simple has an ordinary
+simple quotient since it is cyclic. The theorem therefore
+recognizes exactly the possible ordinary simple quotients of
+these restrictions. No finiteness of weight spaces is required.
+
+\section{Borel tests and choices}
+Fix a homogeneous basis of \(A\). Use a fixed algebraic basis in
+each finite or countably infinite dimension and the disjoint union
+of the spaces of column-finite action tables with the Borel
+structure generated by their entries. For graded tables include
+the integer degree of each basis vector. All spans are algebraic.
+
+\begin{proof}[Proof of the Borel assertions of Theorem~\ref{t:recognize}]
+Matrix identities and finite linear dependence are Borel. For
+countably many equations in finitely many unknowns, select the
+first independent rows successively, testing the final rank by
+minors. Kernels on a countable algebraic domain are exhausted by
+such kernels on finite initial spans. Taking successive independent
+vectors from these bases gives a Borel basis. Membership in a
+countable span amounts to membership in some finite initial span,
+where one can choose coordinates by elimination.
+
+Simplicity of a nonzero table \(V\) is equivalent to surjectivity
+of \(a\mapsto(av_1,\ldots,av_r)\) onto \(V^r\) for each initial
+segment of its basis. For a simple module a proper image would
+be killed by a nonzero homomorphism \(V^r\to V\), giving a
+scalar dependence. Conversely the condition makes every nonzero
+vector cyclic. Testing basis targets suffices, so this is Borel,
+also for \(A_0\).
+
+For fixed \(z\), take \(w\) the first basis vector and compute
+a basis of its annihilator. In \eqref{eq:kernel} choose the first
+initial space \(U_j\) with nonzero kernel and a nonzero solution.
+The resulting intertwiner is computed on every basis vector
+by writing it as \(aw\). For test zero check whether the sequence
+\(w,Tw,T^2w,\ldots\) is linearly dependent. This is
+necessary by the grading in Lemma~\ref{l:rotation}, and sufficient
+because its span then contains an eigenvector. For a positive
+test \(T^s\) is scalar, so this span is automatically finite.
+Choose an eigenvalue on it and compute the full eigenspace by
+elimination. The proof above permits testing just this one
+space for simplicity and the two nonvanishings.
+
+For clarity, one can select a complex root of any nonconstant
+polynomial Borelly. On each fixed closed disc the minimum of the
+absolute value depends continuously on the coefficients. Take
+successively the first rational closed disc of radius below
+\(2^{-j}\) meeting the zero set and contained in the interior
+of the preceding disc. At the first step impose no containment
+condition. Choose discs with a zero in their interior by testing
+smaller closed discs. The limiting point is a root. Division
+and repetition list all roots.
+
+There are only countably many tests. On success take bases of
+\(A_nE\) by successive independent columns, use them in
+\eqref{eq:lift}, and evaluate at \(1\). This constructs both
+the graded table and the quotient map Borelly.
+\end{proof}
+
+\begin{cor}
+Isomorphism of ordinary simple modules up to a rotation is Borel.
+One can choose both the rotation and an isomorphism Borelly.
+\end{cor}
+\begin{proof}
+Use the sets \(Z_j\) of Lemma~\ref{l:rotation} for the two input
+tables. Their defining Laurent polynomials can be listed Borelly.
+If all vanish identically, take \(z=1\). Otherwise list the
+nonzero roots of the first nonzero polynomial after clearing
+negative powers and test each root against all the equations.
+Use the first successful \(j\) and construct the intertwiner as
+above.
+\end{proof}
+
+\begin{cor}
+Even without a generation hypothesis on \(A\), the condition
+\(\soc_{A_0}W\ne0\) is Borel, and on this domain one can choose
+a simple \(A_0\)-submodule Borelly.
+\end{cor}
+\begin{proof}
+Let \(K\) be the countable field generated over \(\Q\) by the
+entries of the \(A_0\)-action and its multiplication table. For
+each \(r\ge1\) list a countable set of tuples in \(\C^r\)
+meeting every orbit under automorphisms of \(\C\) fixing \(K\).
+At each step adjoin the coordinates already chosen to \(K\).
+Enumerate all roots of nonzero polynomials over this field and
+add one transcendental choice, obtained by nested rational
+closed discs with diameters tending to zero that avoid the enumerated
+roots successively. These operations are Borel. They meet every
+orbit by induction. After matching a prefix, the algebraic
+possibilities are listed, and any two transcendental elements
+are conjugate over the enlarged field by extending each to a
+transcendence basis and then passing to algebraic closures.
+
+Use these tuples as coordinates of vectors on initial basis
+segments. The condition that \(A_0v\) be simple is invariant
+under the indicated field automorphisms, by applying them
+coordinatewise to the action and its subspaces. Thus testing
+the countable list suffices. Take the first success and form
+a basis of its cyclic submodule by elimination.
+\end{proof}
+
+\begin{thebibliography}{Kac}
+\raggedright
+\bibitem[AO]{AO} C. Amiot and S. Oppermann,
+\emph{The image of the derived category in the cluster category},
+\href{https://arxiv.org/abs/1010.1129v1}{arXiv:1010.1129v1}.
+\bibitem[BL]{BL} Y. Billig and M. Lau, \emph{Thin coverings of modules},
+\href{https://arxiv.org/abs/math/0605680v1}{arXiv:math/0605680v1}.
+\bibitem[C]{C} \emph{A vectorwise dependence test for affine currents},
+companion manuscript, 18 December 2026.
+\bibitem[EK]{EK} A. Elduque and M. Kochetov,
+\emph{Graded simple modules and loop modules},
+\href{https://arxiv.org/abs/1601.03008v2}{arXiv:1601.03008v2}.
+\bibitem[H]{H} \emph{Graded oscillators and unrestricted Weyl modules},
+companion manuscript, 18 December 2026.
+\bibitem[J]{J} \emph{Loop modules with finite jet support},
+companion manuscript, 18 December 2026.
+\bibitem[Kac]{Kac} V. G. Kac, \emph{Infinite-Dimensional Lie Algebras},
+3rd ed., Cambridge University Press, 1990.
+\bibitem[MZ]{MZ} V. Mazorchuk and K. Zhao,
+\emph{Graded simple Lie algebras and graded simple representations},
+\href{https://arxiv.org/abs/1504.05114v5}{arXiv:1504.05114v5}.
+\bibitem[NV]{NV} C. N\u{a}st\u{a}sescu and F. Van Oystaeyen,
+\emph{Methods of Graded Rings}, Lecture Notes in Mathematics 1836,
+Springer, 2004, \href{https://doi.org/10.1007/b94904}{doi:10.1007/b94904}.
+\end{thebibliography}
+\end{document}

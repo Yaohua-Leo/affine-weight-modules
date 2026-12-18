@@ -1,0 +1,409 @@
+% !TeX program = xelatex
+% Draft for independent mathematical review.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\definecolor{ink}{HTML}{174D64}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A critical restricted family with prescribed shifts}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\bfa}{\mathfrak a}
+\newcommand{\bfb}{\mathfrak b}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\del}{\delta}
+\newcommand{\ad}{\operatorname{ad}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\emergencystretch}{1.6em}
+\title[Critical restricted modules with shifts]{A critical restricted family with prescribed shifts}
+\date{18 December 2026}
+\subjclass[2020]{17B10, 17B67, 03E15}
+\begin{document}
+\begin{abstract}
+For affine \(\mathfrak{sl}_2\) at the critical level, every full
+root-lattice coset and every positive period admit a Borel family of
+restricted simple weight modules with infinite multiplicities realizing
+isomorphism of arbitrary simple modules over the second Weyl algebra.
+The modules are simple for the ordinary affine Lie algebra including the
+degree derivation. Two pairs of Heisenberg modes carry the input, and
+commuting quadratic modes implement the prescribed shifts. We give
+an elementary verification of the opposite root brackets and of
+simplicity before any localization.
+\end{abstract}
+\maketitle
+
+\section{A fixed support at critical level}
+Use \(\s=\mathfrak{sl}_2(\C)\), normalized by
+\((e,f)=1,\ (h,h)=2\), with affine currents \(x_j=x\otimes t^j\)
+satisfying
+\[
+ [x_i,y_j]=[x,y]_{i+j}+ki(x,y)\del_{i+j,0},\qquad [d,x_j]=j x_j .
+\]
+Write \(Q\) for the root lattice, and \(D(V)\) for the subgroup of
+degrees of bijective shifts commuting with all currents.
+Restricted means that for each vector, all sufficiently high positive
+currents kill it. We use the usual column-finite matrix codes on
+countable algebraic bases.
+
+\begin{thm}\label{t:critical}
+Fix \(k=-2\), a weight \(\lambda\) of that level, and \(p\ge1\).
+There is a Borel reduction of isomorphism of arbitrary simple modules
+over the second complex Weyl algebra to isomorphism of restricted
+simple affine weight modules with
+\[
+     \operatorname{Supp} V=\lambda+Q,\qquad
+     \dim V_\mu=\aleph_0\quad(\mu\in\lambda+Q),\qquad
+     D(V)=p\Z .
+\]
+Using the second Weyl algebra lower bound in \cite[Corollary~3.2 and
+\S5]{Z}, and the upper bounds in \cite[Theorem~1.1]{R} and
+\cite[Theorem~1.1]{W}, isomorphism in this restricted class is
+Borel bireducible with eventual equality \(E_0\) of binary sequences.
+\end{thm}
+
+The critical free-field realization is classical. See
+Adamovi\'c, L\"u and Zhao \cite[Proposition~11.3]{ALZ}
+and Adamovi\'c \cite[Proposition~3.2]{A}. The extension by \(d\)
+in \cite[Theorem~7.1]{ALZ} uses induction from a module on which
+a nonzero-degree central mode acts as a nonzero scalar.
+We use a diagonal \(d\) with such modes acting by translations.
+We give a mode calculation to
+allow arbitrary algebraic input and to check the ordinary Lie algebra
+action directly. The assertion of simplicity below will use both a
+high positive quadratic mode and its negative inverse. At a noncritical
+level the analogous quadratic modes do not commute with the currents.
+
+\section{Reconstruction from one current}
+We first state the mode calculation at any level. For a pair of
+restricted operator families write
+\begin{align*}
+ C_m(u,v)&=\sum_{i<0}u_i v_{m-i}+\sum_{i\ge0}v_{m-i}u_i,\\
+ P_m(u,v)&=\sum_{i\le0}u_i v_{m-i}+\sum_{i>0}v_{m-i}u_i .
+\end{align*}
+Suppose \(e_i,h_i\) are restricted, with their affine brackets,
+\(e_0\) is bijective, and every \(e_i\), \(i>0\), is locally nilpotent.
+Let \(S_m\) be restricted operators satisfying
+\begin{align}
+ [S_m,x_j]&=-(k+2)j x_{m+j}\qquad (x=e,h),\notag\\
+ [S_m,S_n]&=(k+2)\left((m-n)S_{m+n}
+                  +\frac{k}{4}(m^3-m)\del_{m+n,0}\right).
+ \label{eq:central}
+\end{align}
+At critical level this says that the \(S_m\) commute with the given
+operators and with one another.
+
+\begin{lem}\label{l:reconstruct}
+There is a unique restricted family \(f_j\) satisfying
+\begin{equation}\label{eq:reconstruct}
+    S_m=P_m(e,f)+\tfrac14 C_m(h,h)+\tfrac{m-1}{2}h_m .
+\end{equation}
+It satisfies all affine brackets and \([S_m,f_j]=-(k+2)j f_{m+j}\).
+In particular the prescribed \(S_m\) are the quadratic Sugawara
+modes before division by \(k+2\). If the given operators are homogeneous
+for a derivation \(d\) as indicated by their indices, so is \(f_j\).
+\end{lem}
+\begin{proof}
+For any restricted sequence \(b_m\), the equation \(P_m(e,u)=b_m\)
+has a unique restricted solution. Define the height of a nonzero
+vector \(w\) as the maximum length of a product of positive \(e_i\)
+nonzero on \(w\). This is finite by commutativity, local nilpotence and
+restriction. Induct on this height. The terms \(u_{m-i}e_i w\)
+for \(i>0\) are known by induction, and there are only finitely many
+possible \(i\), independent of \(m\). Subtracting them from \(b_m w\)
+leaves a sequence vanishing for all large \(m\). Solve for \(u_m w\)
+by descending in \(m\), since the remaining terms are \(e_0 u_m w\)
+and \(e_i u_{m-i}w\) with \(m-i>m\). Start with zero above a common
+cutoff. A common height bound and cutoff in this recursion show
+linearity, and uniqueness is immediate. This proves existence in
+\eqref{eq:reconstruct}, and injectivity of \(u\mapsto P(e,u)\).
+It also proves the grading assertion by the same recursion.
+
+Here are details for the commutators. For \(y=e,h,f\), in this order,
+we will obtain
+\begin{equation}\label{eq:errors}
+ [y_l,S_m]=(k+2)l y_{m+l}+P_m(e,b),\qquad
+ b_j=[y_l,f_j]-[y,f]_{l+j}-kl(y,f)\del_{l+j,0}.
+\end{equation}
+For this calculation use the known brackets of \(y_l\) with \(e_i,h_i\).
+For \(y=h,f\) use also the \(e,f\) bracket from the first step.
+In commuting through \(P_m(e,f)\), a shifted first index \(i+l\)
+crosses the cutoff at zero. With \(q=m+l\) the result is
+\begin{align*}
+ &P_q([y,e],f)+P_q(e,[y,f])
+     +kl\big((y,e) f_q+(y,f)e_q\big)+P_m(e,b)\\
+ &\hspace{15mm}{}+l[[y,e],f]_q+
+          k\,l(l+1)([y,e],f)\del_{q,0}/2 .
+\end{align*}
+Here a Lie letter denotes its current family. The last terms use the
+signed sum over \(j=1,\ldots,l\) of the brackets of
+\([y,e]_j\) with \(f_{q-j}\), interpreted for negative \(l\) by
+subtracting the sum from \(l+1\) to \(0\). For \(y=f\) the
+crossing uses only \([h_j,f_i]\), obtained in the second step.
+Similarly the contribution from \(C_m(h,h)\), before its factor
+of \(1/4\), is
+\[
+ C_q([y,h],h)+C_q(h,[y,h])+2kl(y,h)h_q+l[[y,h],h]_q .
+\]
+The central crossing term vanishes by \(([y,h],h)=0\).
+Use \(P_q(a,b)=C_q(a,b)+[a_0,b_q]\) and the finite reordering
+\(C_q(a,b)-C_q(b,a)=-(q+1)[a,b]_q\) for the pairs
+\(e,h\) and \(h,f\). Substitution, including the commutator with
+\((m-1)h_m/2\), gives \eqref{eq:errors}. For \(y=h\) the scalar
+contributions sum to \(kl(l+m)\del_{q,0}=0\). Thus the first two
+steps give \(b=0\) by \eqref{eq:central} and injectivity. At critical
+level \([f_l,S_m]=0\) also follows from the recursion, since \(S_m\)
+commutes with all given operators. This proves the third step there.
+
+For completeness, at \(k\ne-2\) let \(L_m=S_m/(k+2)\). Commute
+\(L_l\) through \eqref{eq:reconstruct}, putting
+\(b_j=[L_l,f_j]+j f_{l+j}\). The \(P_m\) term gives
+\[
+ (l-m)P_q(e,f)+\frac{l(l-1)}2 h_q+
+                  \frac{k(l^3-l)}6\del_{q,0}+P_m(e,b).
+\]
+The crossing terms are the signed sum of
+\((l-j)[e_j,f_{q-j}]\) for \(j=1,\ldots,l\).
+The term \(C_m(h,h)/4\) gives
+\((l-m)C_q(h,h)/4+k(l^3-l)\del_{q,0}/12\);
+here the cutoff uses \(j=0,\ldots,l-1\).
+Finally the linear term gives \(-m(m-1)h_q/2\). Comparing
+with \eqref{eq:central} gives \(P_m(e,b)=0\) and then \(b=0\).
+This justifies the third step of \eqref{eq:errors} at every level.
+
+All error families are restricted, since in a commutator one operator
+is fixed. Only finitely many terms cross any ordering boundary.
+Now the known brackets give
+\[
+ S_m=\tfrac12\left(C_m(e,f)+C_m(f,e)+\tfrac12 C_m(h,h)\right)
+\]
+by finite reordering. In particular all \(S_m\) preserve every ordinary
+current submodule.
+\end{proof}
+
+\section{Two Weyl pairs in low positive modes}
+We now set \(k=-2\). Write \(\Gamma_0=\{p,2p\}\).
+Let \(B\) be an arbitrary simple module over the second Weyl algebra
+on pairs \(u_i,\partial_i\), \(i\in\Gamma_0\), with
+\([\partial_i,u_j]=\del_{ij}\). No weight grading is required on this
+module. Set
+\[
+  W=B\otimes\C[y_i\ (i\ge1),\ z_i\ (i\ge1,\ i\notin\Gamma_0)]
+             \otimes\C[q,q^{-1}].
+\]
+Give \(B,q\) degree zero modulo \(p\), and \(y_i,z_i\) degree
+\(-i\) modulo \(p\). With \(W_{\bar m}\) for these residue spaces, put
+\[
+ V=\bigoplus_{m\in\Z} W_{\bar m} t^m,\qquad
+ d=\lambda(d)+t\,\frac{d}{dt},\qquad
+ h_0=\lambda(h_0)+2q\,\frac{d}{dq},\qquad E=q .
+\]
+Here \(t^m\) are degree labels. Each operator of degree \(a\)
+in the next formulas is accompanied by \(t^a\). For \(i>0\) use
+\[
+ X_{-i}=y_i,\qquad J_i=2i\,\frac{\partial}{\partial y_i},
+ \qquad
+ (X_i,J_{-i})=
+ \begin{cases}
+     (u_i,-2i\partial_i)&i\in\Gamma_0,\\
+     (2i\,\partial/\partial z_i,z_i)&i\notin\Gamma_0 .
+ \end{cases}
+\]
+The indices are their degrees. These operators respect the residues.
+Let \(J_0=0\), \(h_i=X_i+(k/2)J_i\) for \(i\ne0\). They satisfy
+\[
+ [h_i,h_j]=2ki\del_{i+j,0},\qquad
+ [h_i,J_j]=2i\del_{i+j,0},\qquad
+ [J_i,J_j]=0.
+\]
+Define \(e_i\) by
+\begin{equation}\label{eq:e}
+       \sum_i e_i w^{-i}
+           =E\exp\left(-\sum_{j\ne0} J_j w^{-j}/j\right)
+\end{equation}
+with formal variable \(w\). For \(i>0\), each \(e_i\) lowers total
+\(y\)-degree strictly. The coefficient of \(w^0\) in the exponential
+is \(1\) plus an operator also lowering that degree. Thus \(e_0\)
+is invertible and the positive \(e_i\) are locally nilpotent.
+Each coefficient sum is finite on vectors: the total weight of
+positive \(J\)-indices in a surviving term is bounded by the weighted
+\(y\)-degree. This also proves restriction. The commutators of \(h_i\)
+with the series in \eqref{eq:e} are \(2w^i\) times that series,
+including \(i=0\) by \(E=q\), and the \(e_i\) commute.
+
+Take the commuting family
+\begin{equation}\label{eq:S}
+  S_j=
+  \begin{cases}
+      t^j & j\in\{p,-p,5p,-5p\},\\
+      0 &\text{otherwise}.
+  \end{cases}
+\end{equation}
+These translations are well-defined, and commute with the current
+operators already defined. By Lemma~\ref{l:reconstruct} the family
+\eqref{eq:S} determines the remaining modes \(f_j\). This gives a
+restricted affine module with its derivation. All \(f_j\) have
+horizontal weight \(-2\), by the bracket with \(h_0\).
+
+\begin{lem}\label{l:local}
+After adjoining \(e_0^{-1}\), the module \(V\) is simple. Moreover the
+module on the coefficient space \(W\) obtained by dropping the
+\(t^a\) factors and \(d\) is simple after adjoining \(e_0^{-1}\).
+\end{lem}
+\begin{proof}
+In both cases the logarithmic derivative of \eqref{eq:e} recovers
+the \(J_i\), and the normalized constant term recovers \(E^{\pm1}\),
+by \cite[Lemma~3.1]{R} with \(N=0\). Indeed these identities follow
+also by the formal logarithm after extracting \(e_0\), using the
+bound on \(y\)-degrees. Consequently \(X_i\), all the indicated
+polynomial Weyl pairs and both input Weyl pairs are available. On
+\(W\), interpolation in \(h_0\) separates a Laurent exponent.
+Differentiating in a polynomial multi-index of maximal total degree
+isolates a nonzero coefficient in \(B\). Translations by \(q^{\pm1}\),
+simplicity of \(B\) and polynomial multiplication now give all of
+\(W\).
+
+On \(V\) an invariant subspace for the localized action splits into
+degree components by \(d\), and the operators \(S_{\pm p}\) send
+these components bijectively onto those \(p\) steps away. Its image
+at \(t=1\) is therefore a graded subspace of \(W\) determining the
+original subspace uniquely. The image is invariant under the localized
+coefficient action. The preceding paragraph proves simplicity.
+\end{proof}
+
+\begin{prop}\label{p:simple}
+The module \(V\) is simple for the ordinary affine action with \(d\).
+\end{prop}
+\begin{proof}
+Let \(U\) be a nonzero ordinary submodule. Its localization at \(e_0\)
+equals \(V\) by Lemma~\ref{l:local} and the Ore property. Thus for
+each vector \(v\) some \(e_0^a v\) belongs to \(U\).
+Consider the subspace
+\[
+ V^0=\bigoplus_{m\in p\Z} \big(B\otimes\C[q,q^{-1}]\big)t^m
+\]
+of constant polynomials in \(y,z\). On it \(e_i\) for \(i>0\) and
+\(h_i\) for \(i>2p\) vanish, and \(e_0=E\). It follows that \(C_j(h,h)\)
+vanishes there for \(j>4p\): for nonnegative indices the two factors
+commute if the sum is positive, and otherwise normal ordering puts a
+sufficiently high index on the right. The descending recursion of
+Lemma~\ref{l:reconstruct} gives on \(V^0\)
+\[
+          f_j=0\ (j>5p),\qquad
+          f_{5p}=E^{-1} S_{5p},\qquad
+          S_{-5p}f_{5p}=E^{-1}.
+\]
+In particular \(U\) contains \(V^0\), by applying the last operation
+to \(e_0^a v\) for \(v\in V^0\). This step uses the actual ordinary
+action of the prescribed quadratic modes, including \(S_{-5p}\).
+
+On the entire \(y\)-free subspace the negative coefficients of
+\eqref{eq:e} are \(e_{-i}=E P_i\), where
+\[
+  1+\sum_{i>0} P_i w^i
+       =\exp\left(\sum_{i>0} J_{-i} w^i/i\right).
+\]
+Each \(J_{-i}\) is a weighted homogeneous polynomial in
+\(P_1,\ldots,P_i\), by taking the logarithm. Every product of the
+\(P_i\) applied to \(V^0\) belongs to \(U\), since one may start
+with the compensating power of \(E^{-1}\) on \(V^0\) before applying
+the \(e_{-i}\). This gives all \(z\)-polynomials at every allowed
+degree, using that the initial exponent ranges over \(p\Z\).
+Finally \(h_{-i}=y_i+(k/2)J_{-i}\) with the common degree translation.
+By induction on the total \(y\)-degree the second term is already
+available, so multiplication by each \(y_i\) gives all remaining
+vectors. Hence \(U=V\).
+\end{proof}
+
+\section{Recovery and shifts}
+\begin{proof}[Proof of Theorem~\ref{t:critical}]
+The \(q\)-exponent gives every horizontal weight in the prescribed
+coset. The powers of \(y_1\) give infinitely many distinct monomials
+of every residue. Thus every weight of \(\lambda+Q\) occurs with
+multiplicity \(\aleph_0\), and no others occur.
+
+Any homogeneous commuting shift respects all the quadratic modes,
+so in particular it commutes with \(S_p=t^p\). It therefore induces
+a bijection of \(V/(S_p-1)V=W\), homogeneous modulo \(p\). This
+identification follows by taking representative degrees and evaluating
+at \(t=1\). The induced operator commutes with the coefficient currents,
+hence with \(e_0^{-1}\). It is scalar by Lemma~\ref{l:local} and the
+countable-dimensional Schur lemma. A nonzero scalar is homogeneous
+only of degree zero modulo \(p\). Conversely \(S_p\) is itself a
+commuting shift of degree \(p\). Thus \(D(V)=p\Z\).
+
+An affine isomorphism descends through the same quotient, without
+a rescaling ambiguity because \(S_p\) is a specified quadratic mode.
+On \(W\) it intertwines \(e_0^{-1}\), the recovered \(J_i,E^{\pm1}\)
+and the \(X_i\). The coefficient \(B\) is the subspace of horizontal
+weight \(\lambda(h_0)\) killed by all \(J_i\) with \(i>0\) and by
+all \(X_i\) with \(i>0\) outside \(\Gamma_0\). On this subspace the
+remaining two pairs are the original Weyl operators. Thus the inputs
+are isomorphic. Conversely any input isomorphism extends by identity
+on the displayed variables and degrees, and it respects \(f_j\)
+by the uniqueness in Lemma~\ref{l:reconstruct}.
+
+All bases can be enumerated with the input basis and finite
+monomials. The operator formulas are Borel: in \eqref{eq:e} the
+weighted \(y\)-degree supplies a cutoff on each vector. For the
+recursion for \(f\), proceed by total \(y\)-degree of the argument.
+For a given basis vector, the contribution from positive \(e_i\)
+involves only finitely many lower-degree vectors. Their already
+constructed restricted sequences and the known right side of
+\eqref{eq:reconstruct} have a common high cutoff, selected by a
+countable search. Descending to any specified index is then finite.
+Inverting \(e_0\) uses the finite geometric series noted above.
+Thus the map is Borel.
+
+The target is a Borel class. The support and multiplicities are
+read from diagonal weight tables. For any proposed shift degree \(j\),
+compare a simple table with the one obtained by replacing \(d\) by
+\(d-j\). Isomorphism is Borel by testing the common kernel of the
+annihilator of a chosen cyclic vector on successive finite coordinate
+spaces, as in \cite[Lemma~2.1]{I}. The lower bound for the input
+is given in \cite[Corollary~3.2 and \S5]{Z}. Applying
+\cite[Theorem~1.1]{R} and \cite[Theorem~1.1]{W} gives the upper bound
+and proves the final assertion.
+\end{proof}
+
+The construction takes place inside the restricted class. The
+unrestricted fixed-period problem at the same level has a different
+lower bound \cite[Theorem~1.1]{I}. We have not asserted here either
+a zero-period lower bound in the restricted class or an extension
+of the construction to noncritical levels.
+
+\Needspace{14\baselineskip}
+\begin{thebibliography}{W}
+\raggedright
+\bibitem[A]{A} D. Adamovi\'c,
+\emph{Realizations of simple affine vertex algebras and their modules:
+the cases \(\widehat{\mathfrak{sl}(2)}\) and
+\(\widehat{\mathfrak{osp}(1,2)}\)},
+\href{https://arxiv.org/abs/1711.11342v3}{arXiv:1711.11342v3},
+pp.~9--10.
+\bibitem[ALZ]{ALZ} D. Adamovi\'c, R. L\"u and K. Zhao,
+\emph{Whittaker modules for the affine Lie algebra \(A_1^{(1)}\)},
+\href{https://arxiv.org/abs/1409.5354v2}{arXiv:1409.5354v2},
+pp.~18, 30.
+\bibitem[I]{I} \emph{The Borel complexity of isomorphism for simple
+affine weight modules}, companion manuscript, 18 December 2026.
+\bibitem[R]{R} \emph{Restricted simple modules over affine
+\(\mathfrak{sl}_2\)}, companion manuscript, 18 December 2026.
+\bibitem[W]{W} \emph{Isomorphism of simple modules over the countable
+Weyl algebra}, companion manuscript, 18 December 2026.
+\bibitem[Z]{Z} \emph{Nonsmooth isomorphism at level zero with prescribed
+commuting shifts}, companion manuscript, 18 December 2026.
+\end{thebibliography}
+\end{document}

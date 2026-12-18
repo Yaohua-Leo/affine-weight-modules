@@ -1,0 +1,585 @@
+\chapter{中性塔与投影缺失}\label{ch:neutral}
+
+本章处理极锥“中性”的那一半：存在非零 $\ell\in\cP$ 使
+$\ell(\delta)=0$。这与第 \ref{ch:nonneutral} 章形成鲜明对比：
+那里 $\ell$ 在 $\delta$ 上非零，可以用“次数”制造 conductor；这里
+次数方向完全失去信息，必须换一套工具。
+
+论文的路线可以用三句话概括：
+\begin{enumerate}[leftmargin=2em]
+\item 一个严格负的单射根，会通过逐点仿射 Weyl 共轭，生成一对完整的
+      相反 loop 塔：$\alpha+r\delta$ 全部局部幂零，$-\alpha+r\delta$
+      全部单射；
+\item 这对塔迫使整个极锥中性（所有极泛函在 $\delta$ 上为零）；
+\item 塔把任何一个缺失的权传播成一整条缺失的 $\delta$-纤维；再用
+      “投影支撑的首次缺失”把它变成一个原始向量（经森林）。
+\end{enumerate}
+
+本章对应论文第 7 节。第 \ref{ch:forest} 章会完成森林部分；本章的
+推论 \ref{cor:neutral-cut} 会直接调用那里的结果。
+
+\section{中性极分支的设定}
+
+\begin{setup}[中性极分支，论文 Setup 7.1]\label{setup:neutral}
+  设 $V\ne0$ 是单权 $\g$-模，$\lambda_0\in\Supp V$ 使
+  $\Supp V\subseteq\lambda_0+Q$。假设
+  \[
+    \Supp V\subsetneq\lambda_0+Q,\qquad
+    I(V)\ne\varnothing,\qquad
+    \Z I(V)=Q .
+  \]
+  令
+  \[
+    C=\cone_{\R_{\ge0}}I(V)\subsetneq E,\qquad
+    \cP=C^\circ=\{p\in E^{*}:p(x)\le0\ \forall x\in C\},
+  \]
+  并设存在
+  \[
+    0\ne\ell\in\cP\cap\delta^\perp .
+  \]
+  于是 $\ell(\gamma)\le0$ 对一切 $\gamma\in I(V)$，且 $\ell(\delta)=0$。
+\end{setup}
+
+注意与第 \ref{ch:nonneutral} 章的差别：那里假设
+$\cP\cap\delta^\perp=\{0\}$；这里假设有非零元落在交中。第
+\ref{ch:nonneutral} 章的定理 \ref{thm:nn-whole-polar}（全极中性）会
+说明：一旦交非零，整个 $\cP$ 都落在 $\delta^\perp$ 中。所以“中性”
+不是部分现象，而是极锥的整体性质。
+
+\section{逐点仿射 Weyl 共轭}
+
+本节的技术核心是一个“指数共轭”构造。它把一个 $\mathfrak{sl}_2$-三元组
+的局部幂零性转化为仿射 Weyl 反射在颜色上的作用。
+
+\subsection{三元组}
+
+设 $\alpha=\eps_i-\eps_j$ 是有限根，$k\in\Z$，令
+\[
+  \beta=\alpha-k\delta .
+\]
+取
+\[
+  e=x_\beta=E_{ij}t^{-k},\qquad
+  f=x_{-\beta}=E_{ji}t^k .
+\]
+由矩阵单位括号，
+\[
+  [e,f]=E_{ii}-E_{jj}-kc=\alpha^\vee-kc=\beta^\vee,
+\]
+且
+\[
+  [\beta^\vee,e]=2e,\qquad [\beta^\vee,f]=-2f .
+\]
+所以 $(e,f,\beta^\vee)$ 是附着于 $\beta$ 的仿射 $\mathfrak{sl}_2$-三元组。
+注意中心项 $c$ 被吸收进 $\beta^\vee$，这是仿射情形与有限维情形的
+关键差别。
+
+\subsection{指数映射}
+
+\begin{lemma}[逐点仿射 Weyl 共轭，论文引理 7.2]\label{lem:pointwise-conjugation}
+  若 $\beta,-\beta\in F(V)$，则
+  \[
+    R_\beta=\exp(e)\exp(-f)\exp(e)
+  \]
+  是 $V$ 上良定义的可逆线性映射。并且对每个实根 $\eta$ 与每个非零
+  $x_\eta\in\g_\eta$，存在 $a_{\beta,\eta}\in\C^{\times}$ 使
+  \[
+    R_\beta x_\eta R_\beta^{-1}=a_{\beta,\eta}x_{s_\beta\eta}.
+  \]
+  从而
+  \[
+    \eta\in I(V)\iff s_\beta\eta\in I(V).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \textbf{第一步：指数良定义。} 因为 $\beta,-\beta\in F(V)$，$e$ 与
+  $f$ 都在 $V$ 上点态局部幂零。对固定 $u\in V$，
+  \[
+    \exp(\pm e)u=\sum_{q\ge0}\frac{(\pm e)^q}{q!}u
+  \]
+  只有有限多个非零项。先作用一个指数后得到有限个向量之和；点态局部
+  幂零性使下一个指数在每个加项上也有限。故乘积 $R_\beta$ 在 $V$ 上
+  逐点有定义。由有限多项式乘法，
+  \[
+    \exp(e)\exp(-e)=\exp(-e)\exp(e)=\id_V,
+    \qquad
+    \exp(f)\exp(-f)=\exp(-f)\exp(f)=\id_V,
+  \]
+  于是
+  \[
+    R_\beta^{-1}=\exp(-e)\exp(f)\exp(-e).
+  \]
+
+  \textbf{第二步：伴随作用。} 先证 $\ad e$ 与 $\ad f$ 在 $\g$ 上
+  局部幂零。矩阵单位括号把重复交换化为 $\mathfrak{sl}_N$ 中的有限
+  根串；一旦产生中心项，它与一切交换。$c$ 被立即杀死；与 $d$ 的第一
+  次交换给出同一个根向量的标量倍，第二次为零。故对每个 $z\in\g$，
+  $(\ad e)^q z=0$ 对充分大的 $q$。
+
+  对每个固定的 $z$，恒等式
+  \[
+    e^qz=\sum_{a=0}^{q}\binom qa(\ad e)^a(z)e^{q-a}
+  \]
+  只含有限项（因为 $(\ad e)^a(z)$ 最终为零），求和得
+  \[
+    \exp(e)z\exp(-e)=\exp(\ad e)(z).
+  \]
+  对 $f$ 同理。于是共轭 $R_\beta(\cdot)R_\beta^{-1}$ 实现李代数
+  自同构
+  \[
+    \vartheta_\beta=\exp(\ad e)\exp(-\ad f)\exp(\ad e).
+  \]
+
+  \textbf{第三步：Cartan 上的作用。} 对 $h\in\widehat{\h}$，令
+  $a=\beta(h)$。$\mathfrak{sl}_2$-关系给出
+  \[
+    \exp(\ad e)h=h-ae,\qquad
+    \exp(-\ad f)h=h-af,
+  \]
+  以及
+  \[
+    \exp(-\ad f)e=e+\beta^\vee-f,\qquad
+    \exp(\ad e)\beta^\vee=\beta^\vee-2e .
+  \]
+  依次作用三个因子：
+  \[
+    h\mapsto h-ae\mapsto h-ae-a\beta^\vee
+    \mapsto h-a\beta^\vee .
+  \]
+  $e$ 与 $f$ 项相消，得到
+  \[
+    \vartheta_\beta(h)=h-\beta(h)\beta^\vee=s_\beta h .
+  \]
+  这个计算对 $c$ 与 $d$ 同样成立。
+
+  \textbf{第四步：根空间。} 若 $z_\eta\in\g_\eta$，则对每个
+  $h\in\widehat{\h}$，
+  \[
+    [h,\vartheta_\beta(z_\eta)]
+    =\vartheta_\beta([\vartheta_\beta^{-1}(h),z_\eta])
+    =\eta(s_\beta h)\vartheta_\beta(z_\eta)
+    =(s_\beta\eta)(h)\vartheta_\beta(z_\eta).
+  \]
+  故 $\vartheta_\beta(\g_\eta)=\g_{s_\beta\eta}$。两个空间都是一维，
+  故非零根向量被送到非零根向量的非零标量倍。
+
+  相似变换与乘以非零标量都保持单射性，故
+  $\eta\in I\iff s_\beta\eta\in I$。
+\end{proof}
+
+\begin{corollary}[Weyl 不变性，论文推论 7.3]\label{cor:neutral-weyl}
+  在引理 \ref{lem:pointwise-conjugation} 的假设下，
+  \[
+    s_\beta I(V)=I(V),\qquad
+    s_\beta C=C,\qquad
+    s_\beta\cP=\cP .
+  \]
+  并且 $R_\beta$ 把每个权空间 $V_\xi$ 同构地送到 $V_{s_\beta\xi}$。
+  特别地，$\Supp V$ 是 $s_\beta$-不变的。
+\end{corollary}
+
+\begin{proof}
+  引理在两个方向保持单射性，$s_\beta$ 是对合，故
+  $s_\beta I=I$。取非负实锥得 $s_\beta C=C$。在对偶作用
+  $(s_\beta p)(q)=p(s_\beta^{-1}q)$ 下，锥等式给出 $s_\beta\cP=\cP$。
+
+  对 $v\in V_\xi$、$h\in\widehat{\h}$，第三步的 Cartan 计算给出
+  \[
+    hR_\beta v=R_\beta(s_\beta h)v=\xi(s_\beta h)R_\beta v
+    =(s_\beta\xi)(h)R_\beta v .
+  \]
+  故 $R_\beta V_\xi\subseteq V_{s_\beta\xi}$；对 $R_\beta^{-1}$ 用同样
+  论证得等号。
+\end{proof}
+
+\subsection{一个配对计算}
+
+后面要用到一个具体的反射公式。设 $\gamma=-\alpha+m\delta$。因为每个
+仿射根在 $c$ 上为零，且 $\delta(\alpha^\vee)=0$，有
+\begin{equation}\label{eq:neutral-pairing}
+  \langle-\alpha+m\delta,\beta^\vee\rangle
+  =(-\alpha+m\delta)(\alpha^\vee-kc)=-2 .
+\end{equation}
+于是
+\begin{equation}\label{eq:neutral-reflection}
+  s_\beta(-\alpha+m\delta)
+  =(-\alpha+m\delta)+2\beta
+  =\alpha+(m-2k)\delta .
+\end{equation}
+
+\section{严格负方向与完整对偶塔}
+
+\begin{lemma}[严格负的单射根，论文引理 7.4]\label{lem:neutral-negative-root}
+  存在有限根 $\alpha$ 与整数 $m$，使
+  \[
+    \ell(\alpha)>0,\qquad
+    -\alpha+m\delta\in I(V).
+  \]
+\end{lemma}
+
+\begin{proof}
+  由 $\ell\in\cP$，$\ell(\gamma)\le0$ 对一切 $\gamma\in I(V)$。若对
+  每个 $\gamma\in I(V)$ 都有 $\ell(\gamma)=0$，则 $\ell$ 在
+  $\Z I(V)=Q$ 上为零，从而在 $E$ 上为零，与 $\ell\ne0$ 矛盾。故存在
+  $\gamma\in I(V)$ 使 $\ell(\gamma)<0$。写 $\gamma=-\alpha+m\delta$，
+  由 $\ell(\delta)=0$ 得 $\ell(\alpha)=-\ell(\gamma)>0$。
+\end{proof}
+
+\begin{theorem}[完整相反 loop 塔，论文定理 7.5]\label{thm:neutral-towers}
+  对引理 \ref{lem:neutral-negative-root} 给出的 $\alpha$，
+  \[
+    \alpha+r\delta\in F(V),\qquad
+    -\alpha+r\delta\in I(V)
+    \qquad(r\in\Z).
+  \]
+\end{theorem}
+
+\begin{proof}
+  中性性给出
+  \[
+    \ell(\alpha+r\delta)=\ell(\alpha)>0\qquad(r\in\Z).
+  \]
+  极不等式把这些根排除出 $I(V)$；实根二分给出
+  \begin{equation}\label{eq:neutral-positive-tower}
+    \alpha+r\delta\in F(V)\qquad(r\in\Z).
+  \end{equation}
+
+  设 $m$ 使 $-\alpha+m\delta\in I(V)$。固定 $k\in\Z$，反设
+  \begin{equation}\label{eq:neutral-opposite-assumption}
+    -\alpha+k\delta\in F(V).
+  \end{equation}
+  若 $k=m$，直接与选定的单射根矛盾。设 $k\ne m$，令
+  $\beta=\alpha-k\delta$。由 \eqref{eq:neutral-positive-tower}（取
+  $r=-k$）得 $\beta\in F(V)$；由假设得 $-\beta\in F(V)$。于是引理
+  \ref{lem:pointwise-conjugation} 适用。
+
+  由配对计算 \eqref{eq:neutral-reflection}，
+  \[
+    s_\beta(-\alpha+m\delta)=\alpha+(m-2k)\delta .
+  \]
+  左边是单射根；Weyl 共轭保持单射性，故右边也是单射根，与
+  \eqref{eq:neutral-positive-tower} 矛盾。因此
+  $-\alpha+k\delta\notin F(V)$ 对一切 $k$ 成立；由二分，整条相反塔
+  都在 $I(V)$ 中。
+\end{proof}
+
+\begin{remark}[“完整”的含义]
+  塔是整条 $\Z$-族的：$r$ 取遍所有整数，不只是某个同余类。这是
+  因为 $\alpha+r\delta$ 与 $-\alpha+r\delta$ 对每个 $r$ 都是实根，
+  而颜色律/共轭对每个 $r$ 都适用。
+\end{remark}
+
+\begin{example}[对偶塔的几何图像]\label{ex:tower-picture}
+  取 $N=3$、$\alpha=\eps_1-\eps_2$。在 $E$ 中，两条塔
+  $\{\alpha+r\delta:r\in\Z\}$ 与 $\{-\alpha+r\delta:r\in\Z\}$ 是两条
+  平行的仿射直线，方向都是 $\delta$。定理 \ref{thm:neutral-towers}
+  说：若 $\ell(\alpha)>0$ 且 $\ell(\delta)=0$，则第一条整条是 $F$、
+  第二条整条是 $I$。颜色沿 $\delta$ 方向不变，这与 $\ell(\delta)=0$
+  一致；若 $\ell(\delta)\ne0$，颜色会随 $r$ 改变，那正是非中性分支的
+  情形。
+\end{example}
+
+\section{全极中性}
+
+\begin{theorem}[全极中性，论文定理 7.6]\label{thm:nn-whole-polar}
+  \[
+    0\ne\cP\subseteq\delta^\perp .
+  \]
+  因此 proper-polar 情形没有“混合中性/非中性”的子情形：要么
+  $\cP\cap\delta^\perp=\{0\}$，要么 $\cP$ 的每个元素都在 $\delta$ 上
+  为零。
+\end{theorem}
+
+\begin{proof}
+  选定的 $0\ne\ell\in\cP$ 说明 $\cP\ne\{0\}$。任取 $p\in\cP$。由定理
+  \ref{thm:neutral-towers}，$-\alpha+r\delta\in I(V)$ 对一切 $r$ 成立。
+  极不等式给出
+  \begin{equation}\label{eq:whole-polar-neutrality}
+    -p(\alpha)+r p(\delta)\le0\qquad(r\in\Z).
+  \end{equation}
+  若 $p(\delta)>0$，取充分大的正 $r$ 使不等式失败；若 $p(\delta)<0$，
+  取充分大的负 $r$。故 $p(\delta)=0$。由 $p$ 任意，
+  $\cP\subseteq\delta^\perp$。
+
+  若 $\cP\cap\delta^\perp\ne\{0\}$，取其中非零元作为初始中性泛函，
+  重复上述论证，仍得整个 $\cP$ 中性。否则就是非中性分支。
+\end{proof}
+
+\section{洞传播与投影首次缺失}
+
+\subsection{支撑洞}
+
+在 $\lambda_0+Q$ 中，称 $\mu$ 为\emph{支撑洞}，如果
+$\mu\notin\Supp V$（等价地 $V_\mu=0$）。注意洞不提供任何向量，不能
+直接对洞“作用”根算子；所有传播论证都必须从“假设洞上有向量”出发，
+用单射算子把它推到已知的洞上，制造矛盾。
+
+\begin{lemma}[洞传播，论文引理 7.7]\label{lem:hole-propagation}
+  设 $\mu\in(\lambda_0+Q)\setminus\Supp V$。对定理
+  \ref{thm:neutral-towers} 的 $\alpha$，
+  \[
+    \mu+k\alpha+r\delta\notin\Supp V
+    \qquad(k\ge1,\ r\in\Z).
+  \]
+\end{lemma}
+
+\begin{proof}
+  反设存在 $k\ge1$、$r\in\Z$ 与非零向量
+  \[
+    0\ne w_0\in V_{\mu+k\alpha+r\delta}.
+  \]
+  取整数 $n_1,\dots,n_k$ 使 $n_1+\cdots+n_k=-r$（例如 $n_1=-r$，
+  其余为 $0$）。对每个 $a$ 取非零
+  \[
+    x_a\in\g_{-\alpha+n_a\delta}.
+  \]
+  由定理 \ref{thm:neutral-towers}，每个 $-\alpha+n_a\delta\in I(V)$，
+  故每个 $x_a$ 全局单射。递推定义
+  \[
+    w_a=x_aw_{a-1}\qquad(1\le a\le k).
+  \]
+  单射性保证每步 $w_a\ne0$；根分次给出
+  \[
+    w_a\in V_{\mu+(k-a)\alpha+
+      (r+\sum_{b=1}^a n_b)\delta}.
+  \]
+  当 $a=k$，由 $\sum n_b=-r$ 得
+  \[
+    0\ne w_k\in V_\mu,
+  \]
+  与 $V_\mu=0$ 矛盾。算子不必交换：每个单射只作用在前一步非零的
+  向量上。
+\end{proof}
+
+\subsection{投影支撑}
+
+令
+\[
+  \pi\colon\lambda_0+Q\longrightarrow(\lambda_0+Q)/\Z\delta,
+  \qquad
+  \overline S=\pi(\Supp V).
+\]
+
+\begin{theorem}[投影首次缺失与被杀 loop 串，论文定理 7.8]\label{thm:projected-absence}
+  投影支撑 $\overline S$ 是 $(\lambda_0+Q)/\Z\delta$ 的非空真子集。
+  并且存在实际支撑权 $\nu\in\Supp V$、有限根 $\beta$ 与实际非零向量
+  $0\ne v\in V_\nu$，使
+  \[
+    V_{\nu+\beta+r\delta}=0\qquad(r\in\Z),
+  \]
+  从而
+  \[
+    \g_{\beta+r\delta}v=0\qquad(r\in\Z).
+  \]
+  每个 $\beta+r\delta$ 都属于 $F(V)$。
+\end{theorem}
+
+\begin{proof}
+  取支撑洞 $\mu\in(\lambda_0+Q)\setminus\Supp V$。引理
+  \ref{lem:hole-propagation}（取 $k=1$）给出
+  \[
+    \mu+\alpha+r\delta\notin\Supp V\qquad(r\in\Z).
+  \]
+  故整个 $\delta$-纤维在
+  \[
+    \overline\tau=\pi(\mu+\alpha)
+  \]
+  处缺失，$\overline\tau\notin\overline S$。另一方面
+  $\pi(\lambda_0)\in\overline S$，故 $\overline S$ 非空且真。
+
+  取任意 $\overline\sigma\in\overline S$。商仿射格
+  \[
+    (\lambda_0+Q)/\Z\delta\cong\pi(\lambda_0)+Q_0 .
+  \]
+  把差 $\overline\tau-\overline\sigma\in Q_0$ 用有限单根基
+  \[
+    \alpha_i^{(0)}=\eps_i-\eps_{i+1}\qquad(1\le i<N)
+  \]
+  展开；把每个整数系数换成对应个数的 $\alpha_i^{(0)}$ 或
+  $-\alpha_i^{(0)}$，得到有限根列表 $\beta_1,\dots,\beta_L$（$L\ge1$），
+  使
+  \[
+    \overline\tau-\overline\sigma=\beta_1+\cdots+\beta_L .
+  \]
+  令
+  \[
+    \overline\sigma_j=\overline\sigma+\sum_{a=1}^j\beta_a
+    \qquad(0\le j\le L).
+  \]
+  起点在 $\overline S$，终点 $\overline\tau$ 不在；故存在首个
+  $j_0\ge1$ 使
+  \[
+    \overline\sigma_{j_0-1}\in\overline S,\qquad
+    \overline\sigma_{j_0}\notin\overline S .
+  \]
+
+  由投影支撑的定义，取实际提升
+  \[
+    \nu\in\Supp V,\qquad \pi(\nu)=\overline\sigma_{j_0-1},
+  \]
+  并取 $0\ne v\in V_\nu$。令 $\beta=\beta_{j_0}$。对每个 $r\in\Z$，
+  \[
+    \pi(\nu+\beta+r\delta)=\overline\sigma_{j_0}\notin\overline S .
+  \]
+  若某个 $V_{\nu+\beta+r\delta}\ne0$，其权属于 $\Supp V$，投影类
+  属于 $\overline S$，矛盾。故
+  \[
+    V_{\nu+\beta+r\delta}=0\qquad(r\in\Z).
+  \]
+  由根分次，对同一个 $v$，
+  \[
+    \g_{\beta+r\delta}v\subseteq V_{\nu+\beta+r\delta}=0
+    \qquad(r\in\Z).
+  \]
+  最后，每个一维实根空间中的非零向量都杀死非零的 $v$，故它不是
+  单射；由实根二分，每个 $\beta+r\delta\in F(V)$。
+\end{proof}
+
+\begin{remark}[“缺失”与“湮灭”的区别]\label{rem:absence-vs-annihilation}
+  引理 \ref{lem:hole-propagation} 中的洞 $V_\mu=0$ 不含向量。该引理
+  通过“假设目标处有向量，再用单射算子把它推到洞上”来传播零空间，
+  从不对洞本身作用算子。定理 \ref{thm:projected-absence} 中，首次
+  缺失投影类的前驱被提升为实际支撑权 $\nu$；只有在这之后，根分次才把
+  缺失的目标柱翻译成湮灭陈述 $\g_{\beta+r\delta}v=0$。
+\end{remark}
+
+\section{从单条缺失纤维到原始向量}
+
+\begin{corollary}[单纤维切割，论文推论 7.10]\label{cor:neutral-cut}
+  在 Setup \ref{setup:neutral} 下，存在分划 $[N]=S\sqcup T$（$S,T$
+  非空）、权 $\mu\in\Supp V$ 与非零向量 $w\in V_\mu$，使
+  \[
+    (E_{st}t^m)w=0\qquad(s\in S,\ t\in T,\ m\in\Z).
+  \]
+  这样的向量可在至多 $N-2$ 个森林步骤内得到。
+\end{corollary}
+
+\begin{proof}
+  把定理 \ref{thm:projected-absence} 的根写成 $\eps_i-\eps_j$，并取
+  其支撑前驱处的 $0\ne u\in V_\nu$。令
+  \[
+    A=\{i\},\qquad D=\{j\},\qquad K=[N]\setminus\{i,j\}.
+  \]
+  定理给出
+  \[
+    V_{\nu+\eps_i-\eps_j+m\delta}=0\qquad(m\in\Z),
+  \]
+  这正是第 \ref{ch:forest} 章附录中的矩形假设
+  \eqref{eq:forest-rectangle-hypothesis}。于是森林湮灭定理
+  \ref{thm:forest-annihilation} 与终止定理 \ref{thm:forest-termination}
+  给出所需的湮灭，步数至多 $|K|=N-2$。每一步都作用一个像非零的
+  齐次根向量，故终止向量是非零权向量。引理
+  \ref{lem:forest-cut-parabolic} 把这些跨块根空间识别为切割抛物子代数
+  的正幂零部分。
+\end{proof}
+
+\section{固定柱传播}
+
+最后一个技术引理用于第 \ref{ch:forest} 章的块商分析。它把“一条缺失
+的 $\delta$-柱”沿单射根方向平移。
+
+\begin{lemma}[固定柱传播，论文引理 7.11]\label{lem:fixed-cylinder}
+  设 $\nu\in\Supp V$，$\gamma,\theta$ 是有限根且 $\gamma+\theta$ 仍是
+  有限根。若
+  \[
+    V_{\nu+\gamma+r\delta}=0\qquad(r\in\Z),\qquad
+    -\theta\in I(V),
+  \]
+  则
+  \[
+    V_{\nu+\gamma+\theta+r\delta}=0\qquad(r\in\Z).
+  \]
+  从而每个 $0\ne v\in V_\nu$ 被整条 loop 串
+  \[
+    \g_{\gamma+\theta+r\delta}v=0\qquad(r\in\Z)
+  \]
+  杀死。
+\end{lemma}
+
+\begin{proof}
+  固定 $r$。若存在非零
+  \[
+    0\ne w\in V_{\nu+\gamma+\theta+r\delta},
+  \]
+  取非零的模式零根向量 $x_{-\theta}\in\g_{-\theta}$。由
+  $-\theta\in I(V)$，$x_{-\theta}$ 单射，故
+  \[
+    0\ne x_{-\theta}w\in V_{\nu+\gamma+r\delta}=0,
+  \]
+  矛盾。于是整条目标柱缺失。对 $v\in V_\nu$，根分次给出
+  \[
+    \g_{\gamma+\theta+r\delta}v
+    \subseteq V_{\nu+\gamma+\theta+r\delta}=0
+  \]
+  对一切 $r$。整个论证中基权 $\nu$ 与模式 $r$ 固定；单射算子作用在
+  新目标空间的假设向量上，而不是作用在已知的零空间上。
+\end{proof}
+
+\begin{warning}[洞不是向量]
+  $V_\mu=0$ 表示“洞处没有向量”，不是“洞处有一个被杀的向量”。洞传播
+  引理的做法是反设目标处有向量，用单射算子把它推到洞上，制造矛盾；
+  绝不能对洞本身作用算子。定理 \ref{thm:projected-absence} 之后才把
+  缺失柱翻译成湮灭陈述，两者的区别见注 \ref{rem:absence-vs-annihilation}。
+\end{warning}
+
+\section{本章小结}
+
+本章的逻辑链：
+\[
+  \ell\in\cP\cap\delta^\perp
+  \ \Rightarrow\
+  \text{严格负单射根}
+  \ \Rightarrow\
+  \text{完整对偶塔}
+  \ \Rightarrow\
+  \cP\subseteq\delta^\perp,
+\]
+\[
+  \text{洞}+\text{塔}
+  \ \Rightarrow\
+  \text{整条缺失纤维}
+  \ \Rightarrow\
+  \text{投影首次缺失}
+  \ \Rightarrow\
+  \text{被 loop 串杀死的权向量}.
+\]
+最后一步到“被整个两块抛物幂零部分湮灭”需要森林；这是下一章的内容。
+
+\section*{习题}
+
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{7.\arabic*}]
+\item 验证 $[E_{ij}t^{-k},E_{ji}t^k]=\alpha^\vee-kc$，并说明中心项为什么
+      被吸收进 $\beta^\vee$。
+\item 证明 $\exp(e)\exp(-e)=\id_V$，其中 $e$ 点态局部幂零但可能没有
+      一致指数。
+\item 补全 Cartan 作用计算：$\vartheta_\beta(h)=h-\beta(h)\beta^\vee$。
+\item 验证配对公式 \eqref{eq:neutral-pairing} 与反射公式
+      \eqref{eq:neutral-reflection}。
+\item 在定理 \ref{thm:neutral-towers} 中，若 $k=m$ 为什么直接矛盾？
+      若 $k\ne m$，$\beta$ 与 $-\beta$ 为什么都在 $F(V)$ 中？
+\item 证明定理 \ref{thm:nn-whole-polar}：若某个 $p\in\cP$ 在 $\delta$
+      上非零，用足够大/小的 $r$ 使 \eqref{eq:whole-polar-neutrality}
+      失败。
+\item 在洞传播引理中，为什么可以取 $n_1=-r$、其余 $n_a=0$？验证
+      $w_a$ 的权公式。
+\item 在投影首次缺失的证明中，为什么 $\overline S$ 非空且真？为什么
+      $\beta_{j_0}$ 的整条 $\delta$-柱缺失？
+\item 证明推论 \ref{cor:neutral-cut} 中的矩形假设与森林假设一致。
+\item （论证型）证明固定柱传播引理，并说明为什么单射算子只能作用在
+      “假设存在的向量”上。
+\end{enumerate}
+
+\section*{研究型讨论}
+
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{塔的显式构造。} 定理 \ref{thm:neutral-towers} 说整条塔
+      存在，但没有给出塔的起点 $\alpha$ 与 $\ell$ 的关系。能否用
+      $\ell$ 的极值面刻画 $\alpha$？
+\item \textbf{逐点指数与一致指数。} 引理 \ref{lem:pointwise-conjugation}
+      只用点态局部幂零；若 $V$ 有最高权，能否得到一致指数，从而把
+      $R_\beta$ 写成有限阶自同构？
+\item \textbf{投影缺失的算法。} 定理 \ref{thm:projected-absence} 的
+      “首次缺失”依赖一条具体的根路径；不同的路径会给出不同的 $\beta$。
+      能否选择路径使森林步数最少？
+\end{enumerate}

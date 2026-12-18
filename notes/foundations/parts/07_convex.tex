@@ -1,0 +1,214 @@
+\chapter{凸锥、凸包与分离定理}\label{ch:convex}
+
+论文第 4 节与附录 A 反复使用有限维凸几何：锥的分离、凸包、多面体、
+支撑函数。本章给出这些事实的完整证明。读者只需知道欧氏空间的内积与
+紧性。
+
+\section{凸集与凸包}
+
+\begin{definition}[凸集]\label{def:convex}
+  设 \(W\) 是有限维实向量空间。子集 \(C\subseteq W\) 称为\emph{凸集}，
+  若对任意 \(x,y\in C\) 与 \(t\in[0,1]\)，\(tx+(1-t)y\in C\)。
+\end{definition}
+
+\begin{definition}[凸包]\label{def:convex-hull}
+  对 \(S\subseteq W\)，其\emph{凸包}为
+  \[
+    \conv S=\Bigl\{\sum_{i=1}^m t_i s_i:\ m\ge0,\ s_i\in S,\
+      t_i\ge0,\ \sum_i t_i=1\Bigr\}.
+  \]
+  它是包含 \(S\) 的最小凸集。
+\end{definition}
+
+\begin{proposition}\label{prop:convex-hull-convex}
+  \(\conv S\) 是凸集，且等于所有包含 \(S\) 的凸集之交。
+\end{proposition}
+
+\begin{proof}
+  凸性：两个凸组合再取凸组合仍是凸组合。最小性：任何包含 \(S\) 的凸集
+  必包含 \(S\) 中点的所有有限凸组合（对组合长度归纳）。
+\end{proof}
+
+\section{锥}
+
+\begin{definition}[锥]\label{def:cone}
+  子集 \(C\subseteq W\) 称为\emph{锥}，若 \(x\in C\) 与 \(t\ge0\) 蕴含
+  \(tx\in C\)。由 \(S\) 生成的锥为
+  \[
+    \cone_{\R_{\ge0}}(S)
+    =\Bigl\{\sum_{i=1}^m t_i s_i:\ m\ge0,\ s_i\in S,\ t_i\ge0\Bigr\}.
+  \]
+\end{definition}
+
+\begin{remark}\label{rem:cone-not-closed}
+  这个锥不必是闭的。例如 \(S=\{(1,t):t>0\}\subseteq\R^2\)，其锥是
+  开上半平面加上原点，不闭。论文因此专门处理“可能非闭”的锥。
+\end{remark}
+
+\begin{definition}[对偶锥]\label{def:dual-cone}
+  对 \(C\subseteq W\)，其\emph{负向极}为
+  \[
+    C^\circ=\{f\in W^{*}:f(x)\le0\ \ \forall x\in C\}.
+  \]
+  它是 \(W^{*}\) 中的闭凸锥。
+\end{definition}
+
+\begin{proposition}\label{prop:polar-basic}
+  \(C^\circ\) 是闭凸锥；若 \(C\subseteq D\)，则 \(D^\circ\subseteq C^\circ\)。
+\end{proposition}
+
+\begin{proof}
+  逐点不等式定义，故闭；线性性与非负缩放给出凸锥；包含关系由定义。
+\end{proof}
+
+\section{真锥的分离}
+
+\begin{lemma}[闭包也真]\label{lem:proper-closure}
+  设 \(C\subseteq W\) 是凸锥。若 \(C\ne W\)，则 \(\overline C\ne W\)。
+\end{lemma}
+
+\begin{proof}
+  取内积与基 \(b_1,\dots,b_d\)，令 \(P_0=\conv\{\pm b_1,\dots,\pm b_d\}\)。
+  它含 \(0\) 为内点，故存在 \(r>0\) 使 \(rB\subseteq P_0\)（\(B\) 是
+  闭单位球）。
+
+  反设 \(\overline C=W\)。取 \(0<\eps<r\)。由稠密性，存在
+  \(c_i^\pm\in C\) 使 \(\norm{c_i^\pm\mp b_i}<\eps\)。令
+  \(P_\eps=\conv\{c_i^\pm\}\)。对单位向量 \(u\)，比较对应顶点得
+  \[
+    h_{P_\eps}(u)\ge h_{P_0}(u)-\eps\ge r-\eps,
+  \]
+  其中 \(h_{P'}(u)=\max_{p\in P'}\langle u,p\rangle\) 是支撑函数。
+
+  于是 \((r-\eps)B\subseteq P_\eps\)。若不然，取球内 \(x\notin P_\eps\)，
+  \(p\) 为最近点，\(u=(x-p)/\norm{x-p}\)。最近点不等式给出
+  \(h_{P_\eps}(u)=\langle u,p\rangle<\langle u,x\rangle\le\norm x
+  \le r-\eps\)，矛盾。
+
+  \(P_\eps\) 的顶点在 \(C\) 中，\(C\) 凸，故 \(P_\eps\subseteq C\)。
+  于是 \(C\) 含 \(0\) 的邻域；由锥对非负缩放的封闭性，\(C=W\)，
+  与假设矛盾。
+\end{proof}
+
+\begin{theorem}[真锥分离]\label{thm:cone-separation}
+  设 \(C\subseteq W\) 是凸锥，\(C\ne W\)。则存在非零 \(f\in W^{*}\)
+  使 \(f\le0\) 在 \(C\) 上。
+\end{theorem}
+
+\begin{proof}
+  由引理 \ref{lem:proper-closure}，\(K=\overline C\) 是闭凸锥且
+  \(K\ne W\)。取 \(y\notin K\)，令 \(k_0\in K\) 为使 \(\norm{y-k}\)
+  最小的点（\(K\) 闭，距离函数强制）。令 \(w=y-k_0\ne0\)。最近点
+  不等式：
+  \[
+    \langle w,k-k_0\rangle\le0\qquad(k\in K).
+  \]
+  \(K\) 是锥，故 \(0,2k_0\in K\)。代入得 \(\langle w,k_0\rangle\ge0\)
+  与 \(\langle w,k_0\rangle\le0\)，故 \(\langle w,k_0\rangle=0\)。
+  于是
+  \[
+    f(k):=\langle w,k\rangle\le0\quad(k\in K),
+    \qquad f(y)=\norm w^2>0.
+  \]
+  \(f\ne0\) 且在 \(K\) 上非正，故在 \(C\subseteq K\) 上非正。
+\end{proof}
+
+\begin{corollary}\label{cor:pointed}
+  若 \(C\ne W\) 是凸锥且张成 \(W\)，则其负向极 \(C^\circ\) 是尖的：
+  \(C^\circ\cap(-C^\circ)=\{0\}\)。
+\end{corollary}
+
+\begin{proof}
+  若 \(f,-f\in C^\circ\)，则 \(f=0\) 在 \(C\) 上；由 \(C\) 张成 \(W\)，
+  \(f=0\) 在 \(W\) 上。
+\end{proof}
+
+\section{凸多面体与支撑函数}
+
+\begin{definition}[多面体]\label{def:polytope}
+  有限点集的凸包称为\emph{多面体}（polytope）。
+\end{definition}
+
+\begin{definition}[支撑函数]\label{def:support-function}
+  对紧凸集 \(P\)，其\emph{支撑函数}为
+  \[
+    h_P(u)=\max_{p\in P}\langle u,p\rangle.
+  \]
+\end{definition}
+
+\begin{proposition}\label{prop:support-function}
+  \(h_P\) 是正齐次、凸函数；并且
+  \[
+    P=\{x:\langle u,x\rangle\le h_P(u)\ \ \forall u\}.
+  \]
+\end{proposition}
+
+\begin{proof}
+  正齐次与凸性由最大值的性质。包含“\(\subseteq\)”显然。反向：若
+  \(x\notin P\)，取 \(p\) 为 \(P\) 上最近点，\(u=x-p\)，则
+  \(\langle u,x\rangle>\langle u,p\rangle=h_P(u)\)（最近点不等式），
+  故 \(x\) 不在右边。
+\end{proof}
+
+\subsection{置换多面体与优超}
+
+\begin{definition}[置换多面体]\label{def:permutahedron}
+  对 \(p\in\R^N\)，\(\conv(S_Np)\) 称为 \(p\) 的\emph{置换多面体}。
+\end{definition}
+
+\begin{proposition}[优超判别]\label{prop:majorization}
+  设 \(p,q\in E_0\)（\(\sum p_i=\sum q_i=0\)）。则
+  \(q\in\conv(S_Np)\) 当且仅当对每个 \(a=1,\dots,N-1\)，
+  \[
+    \sum_{i=1}^{a}p_i^{\downarrow}\ge\sum_{i=1}^{a}q_i^{\downarrow},
+  \]
+  其中 \(p^{\downarrow}\) 为降序重排。
+\end{proposition}
+
+\begin{proof}
+  必要性：函数 \(x\mapsto\sum_{i=1}^{a}x_i^{\downarrow}\) 是凸的、
+  \(S_N\)-不变的齐次函数，故在 \(\conv(S_Np)\) 上不超过其在 \(p\) 的值。
+
+  充分性：对任意 \(c\in\R^N\)，设 \(c^{\downarrow}\) 为降序重排。
+  由重排不等式，
+  \[
+    (c,q)\le(c^{\downarrow},q),\qquad
+    \max_{w\in S_N}(c,wp)=(c^{\downarrow},p).
+  \]
+  分部求和：
+  \[
+    (c^{\downarrow},p-q)
+    =\sum_{a=1}^{N-1}(c_a^{\downarrow}-c_{a+1}^{\downarrow})
+      \sum_{i=1}^{a}(p_i-q_i)\ge0,
+  \]
+  故 \((c,q)\le h_{\conv(S_Np)}(c)\) 对一切 \(c\)。由
+  命题 \ref{prop:support-function}，\(q\in\conv(S_Np)\)。
+\end{proof}
+
+\section*{习题}
+
+\begin{exercise}\label{exe:convex-1}
+  证明 \(\conv S\) 等于所有包含 \(S\) 的凸集之交。
+\end{exercise}
+
+\begin{exercise}\label{exe:convex-2}
+  举例说明锥 \(\cone(S)\) 不必闭，并画出 \(\R^2\) 中的例子。
+\end{exercise}
+
+\begin{exercise}\label{exe:convex-3}
+  补全引理 \ref{lem:proper-closure} 中“\((r-\eps)B\subseteq P_\eps\)”
+  的最近点论证。
+\end{exercise}
+
+\begin{exercise}\label{exe:convex-4}
+  证明定理 \ref{thm:cone-separation} 中 \(k_0\) 的存在性：为什么距离
+  函数在闭凸锥上取到最小值？
+\end{exercise}
+
+\begin{exercise}\label{exe:convex-5}
+  证明命题 \ref{prop:majorization} 的分部求和公式。
+\end{exercise}
+
+\begin{exercise}\label{exe:convex-6}
+  设 \(P\) 是紧凸集，证明 \(P\) 等于其支撑半空间之交。
+\end{exercise}

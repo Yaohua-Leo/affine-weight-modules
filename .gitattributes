@@ -5,3 +5,9 @@
 *.tex diff
 *.lean diff
 *.py diff
+
+# Normalize new contribution text even when edited with Windows line endings.
+contributions/**/*.md text eol=lf
+contributions/**/*.tex text eol=lf
+contributions/**/*.lean text eol=lf
+contributions/**/*.py text eol=lf

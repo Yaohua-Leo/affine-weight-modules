@@ -1,5 +1,19 @@
 # 结论边界与开放问题 · Open problems
 
+[如何提交研究结果 · Contributing](CONTRIBUTING.md) · [中文首页](README.md) · [English overview](README.en.md)
+
+三个问题分为五个可分别提交的任务。点击左列取得中英文提示词，右列跟踪进展。完整提示词包含公开 Draft PR 的授权，私下研究时可改为仅交付补丁。
+
+| Prompt / 提示词 | 建议起点 | Issue |
+|---|---|---|
+| [Q1A · 周期支撑上的 E₁ 上界](prompts/Q1A.md) | 先攻非零水平秩一的一个完整固定数据类。 | [#1](https://github.com/Yaohua-Leo/affine-weight-modules/issues/1) |
+| [Q1B · 中心商忠实分支的精确复杂度](prompts/Q1B.md) | 先攻零水平 sl₂、满陪集、无非零移位的忠实分支。 | [#2](https://github.com/Yaohua-Leo/affine-weight-modules/issues/2) |
+| [Q2A · 单一评价轨道的增长维数](prompts/Q2A.md) | 最小未决例为 N=s=3，GK 维数 5，共同 Casimir 为 0。 | [#3](https://github.com/Yaohua-Leo/affine-weight-modules/issues/3) |
+| [Q2B · 固定理想与移位后的 E₀ 下界](prompts/Q2B.md) | 先在一个已证非空的固定层上构造双向同构判据。 | [#4](https://github.com/Yaohua-Leo/affine-weight-modules/issues/4) |
+| [Q3 · 直接判定重数函数的可实现性](prompts/Q3.md) | 先研究具有有限、无限混合重数的真周期支撑。 | [#5](https://github.com/Yaohua-Leo/affine-weight-modules/issues/5) |
+
+Q1A 研究所有固定层的上界，Q1B 聚焦中心商忠实分支。二者可能互相推进，请在 PR 中说明交集。Q2A 研究存在性，Q2B 研究非空层的下界。Q2B 可以先交条件引理，须列出尚未证明的前提。Q3 研究给定重数是否可实现。
+
 ## 1. 周期支撑上的同构问题
 
 固定可实现的 $(S,F,s)$，其中 $F=\varnothing$ 且支撑有非零的虚根方向周期。记对应同构关系为 $R$。已有 $E_1\le_B R$，其中 $E_1$ 表示实数序列从某项起完全相等。是否也有 $R\le_B E_1$？

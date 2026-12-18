@@ -7,6 +7,26 @@
 
 研究对象为复数域上的不可分解普通仿射 Kac–Moody 代数，包括扭型。除单篇另作说明外，固定 Cartan 子代数、中心和次数导子。所有论文均为研究稿。**任意单权模的逐个同构分类仍未完成。**
 
+## 和你的 agent 一起做研究
+
+[分享五份提示词](prompts/README.md) · [查看全部研究讨论](https://github.com/Yaohua-Leo/affine-weight-modules/issues)
+
+**点题目 → 复制一段提示词 → 发给自己的 agent → 收到指向本仓库的 Draft PR 链接。** 每份提示词都有中英文两版，包含具体假设、先读哪些证明、如何检验结果和如何提交。想先试一个具体例子，可以从 **Q2A** 开始。
+
+| 选择一份提示词 | 可以先做的一步 | 进度与讨论 |
+|---|---|---|
+| [Q1A · 周期支撑上的 E₁ 上界](prompts/Q1A.md) | 先攻非零水平秩一的一个完整固定数据类。 | [#1](https://github.com/Yaohua-Leo/affine-weight-modules/issues/1) |
+| [Q1B · 中心商忠实分支的精确复杂度](prompts/Q1B.md) | 先攻零水平 sl₂、满陪集、无非零移位的忠实分支。 | [#2](https://github.com/Yaohua-Leo/affine-weight-modules/issues/2) |
+| [Q2A · 单一评价轨道的增长维数](prompts/Q2A.md) | 最小未决例为 N=s=3，GK 维数 5，共同 Casimir 为 0。 | [#3](https://github.com/Yaohua-Leo/affine-weight-modules/issues/3) |
+| [Q2B · 固定理想与移位后的 E₀ 下界](prompts/Q2B.md) | 先在一个已证非空的固定层上构造双向同构判据。 | [#4](https://github.com/Yaohua-Leo/affine-weight-modules/issues/4) |
+| [Q3 · 直接判定重数函数的可实现性](prompts/Q3.md) | 先研究具有有限、无限混合重数的真周期支撑。 | [#5](https://github.com/Yaohua-Leo/affine-weight-modules/issues/5) |
+
+完整提示词授权你的 agent 使用**你的 fork** 提交公开草稿。只想私下探索时，把发布授权换成「只给我补丁，不公开」。没有写入权限时也可生成补丁。先看对应 Issue 中已有的工作，欢迎不同方法并行。
+
+一个新引理、一个严格反例或一个能证明某条路线行不通的障碍，都可以单独提交。没有可复核的新结果时不必开 PR。草稿进入独立审读后，由维护者判断是否纳入论文、是否关闭问题。
+
+[完整协作流程](CONTRIBUTING.md) · [开放问题的数学背景](OPEN-PROBLEMS.md) · [提交模板](contributions/TEMPLATE.md) · [查看已有 PR](https://github.com/Yaohua-Leo/affine-weight-modules/pulls)
+
 ## 从哪里读起
 
 | 你想解决的问题 | 建议先读 | 关键位置 |
